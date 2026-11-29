@@ -213,4 +213,21 @@ class PermissionAskedFlagsTest {
 
         assertTrue(ContactSearchEngine.shouldShowPermissionRequest(context, "contact Jane"))
     }
+
+    /**
+     * R7, the same restore shape for the Wi-Fi row on the SAME API the screen uses. The existing restore test only covers the flashlight flag
+     * through isAsked, and the engine test above uses three flags at once; this one pins the Wi-Fi row alone, with a positive control that the
+     * row DOES hide once a real denial wrote the marker, so "row shown" cannot be a side effect of the permission being granted.
+     */
+    @Test
+    fun `wifi row shows for a restored flag and hides only after a real denial on this install`() {
+        Shadows.shadowOf(context).denyPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
+        UtilSettings(context).save(UtilSettings.KEY_WIFI_SSID_PERMISSION_REQUESTED, true)
+
+        assertTrue("restored flag, no marker: the permission row is offered again", QuickActionEngine.resolveWifiSsid(context, "wifi name") != null)
+
+        PermissionAskedFlags.markAsked(context, UtilSettings.KEY_WIFI_SSID_PERMISSION_REQUESTED)
+
+        assertEquals("flag plus local marker: a real denial, the row is hidden", null, QuickActionEngine.resolveWifiSsid(context, "wifi name"))
+    }
 }
