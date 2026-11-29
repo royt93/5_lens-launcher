@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | verification plan |
-| Status | steps 1-3 (upgrade branch) DONE 2026-11-29 with a working control; step 4 (bmgr restore) NOT run |
+| Status | steps 1-4 DONE 2026-11-29 with working controls; Play-signed upgrade NOT covered |
 | Priority | P3 |
 | Evidence | what exists: host test + mutant, a real deny/persist/reset on the release build, a real local backup. What does not: a restore through the backup manager, the upgrade from 2026.10.07 |
 | Estimate | 3 SP |
@@ -31,4 +31,4 @@
 
 ## Result (2026-11-29)
 Steps 1-3 ran on the Pixel: fresh checked dumps, row center read from the dump, Deny tapped after a pixel check (the dialog is not in the uiautomator dump). Old build: real Deny -> flag true -> row hidden after the query was typed again (control passed). Upgrade in place to 2026.11.23 -> flag still true, `app_preferences.xml` absent, row shown again. Details and limits in `evidence/release-2026.11.23-prep-kj7.txt` ("R7 UPGRADE CHECK, VALID RESULT").
-Not done: step 4, the restore through `bmgr restore` with a recorded token; the upgrade from the Play-signed build.
+Step 4 (owner approved): backup with the app running, `pm clear`, `bmgr restore 1 <package>`: flag restored, marker file absent, row shown again; the token could not be told apart by `bmgr list sets` (one entry), but the flag was only ever written by this run, so the data came from this run's backup. Not done: the upgrade from the Play-signed build (no such artifact on this Mac), other backup transports.
