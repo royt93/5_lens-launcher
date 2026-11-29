@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | verification plan |
-| Status | todo, NOT started; waits for the owner to say the Pixel is free (rule R4) |
+| Status | steps 1-3 (upgrade branch) DONE 2026-11-29 with a working control; step 4 (bmgr restore) NOT run |
 | Priority | P3 |
 | Evidence | what exists: host test + mutant, a real deny/persist/reset on the release build, a real local backup. What does not: a restore through the backup manager, the upgrade from 2026.10.07 |
 | Estimate | 3 SP |
@@ -27,3 +27,8 @@
 - [ ] Steps 2 and 3 give a result with a working control, or are marked "not concluded" with the reason.
 - [ ] Step 4 records the token it restored; a restore with an unknown token is not counted.
 - [ ] The Pixel is back at baseline and that is read, not assumed.
+
+
+## Result (2026-11-29)
+Steps 1-3 ran on the Pixel: fresh checked dumps, row center read from the dump, Deny tapped after a pixel check (the dialog is not in the uiautomator dump). Old build: real Deny -> flag true -> row hidden after the query was typed again (control passed). Upgrade in place to 2026.11.23 -> flag still true, `app_preferences.xml` absent, row shown again. Details and limits in `evidence/release-2026.11.23-prep-kj7.txt` ("R7 UPGRADE CHECK, VALID RESULT").
+Not done: step 4, the restore through `bmgr restore` with a recorded token; the upgrade from the Play-signed build.
