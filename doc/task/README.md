@@ -216,7 +216,7 @@ Source: S24U release measurements of 2026-11-28 (corrected block at the end of `
 | Story | Pri | SP | Evidence | File |
 |---|---|---|---|---|
 | `I18N-001` ✅ done 2026-11-29 import confirmation contradicted the S2 rule in 17 locales (host test red/green, AI translation) | P2 | 2 | confirmed | [done/p2-i18n-i18n-001-import-preview-wording.md](done/p2-i18n-i18n-001-import-preview-wording.md) |
-| `TEST-003` S2 / R7 on a release build with positive controls | P2 | 3 | unproven | [todo/p2-test-test-003-s2-r7-release-positive-controls.md](todo/p2-test-test-003-s2-r7-release-positive-controls.md) |
+| `TEST-003` S2 ✅ done 2026-11-29 on the Pixel release build with before/after counts; R7 still NOT exercised | P2 | 3 | S2 proven, R7 open | [done/p2-test-test-003-s2-r7-release-positive-controls.md](done/p2-test-test-003-s2-r7-release-positive-controls.md) |
 | `UI-033` ✅ done 2026-11-29 on host + Pixel, NOT yet verified on the S24U (ad overlay text 3.80:1) | P2 | 2 | confirmed | [done/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md](done/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md) |
 | `UI-031` language sheet in phone landscape (E4) | P2 | 2 | suspicious, not proven | [todo/p2-ui-ui-031-language-sheet-landscape-probe.md](todo/p2-ui-ui-031-language-sheet-landscape-probe.md) |
 | `UI-032` search insets (E1) and bar icons on a dark wallpaper (E6) | P3 | 3 | not reproduced | [todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md](todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md) |
