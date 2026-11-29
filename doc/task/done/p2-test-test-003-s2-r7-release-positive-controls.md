@@ -39,3 +39,9 @@ Read in order, each with its screen:
 5. Settings, "Hỏi lại các quyền hành động nhanh": my first tap's toast was missed (screenshot 2.5 s later, toast already gone). A second tap showed "Không có yêu cầu quyền nào để đặt lại" (nothing to reset). After that the row was back, also after a second force-stop and relaunch. The "nothing to reset" on the second tap is consistent with the first tap having cleared the flags; the first toast was NOT seen, so that is an inference.
 6. 0 crash lines, 0 FATAL. Pixel restored and verified directly: APKs 134ba042 / a48a5efd, data-hash diff 0 over 151 files, 1440x3120, launcher focus.
 NOT measured: (a) a flag restored from a backup (flag set, no marker) being ignored: needs a real backup restore, covered only by the unit test `a flag restored from a backup without this installs marker does not count as asked`; (b) the upgrade from 2026.10.07 for a user who had denied (asked once more): needs the old APK on a phone; (c) flashlight and contacts rows; (d) the S24U.
+
+
+## Follow-up: backup / old APK attempt (2026-11-29)
+- The saved 2026.10.07 APK is versionCode 20261007, but signing cert `e653e983...` differs from the current release cert `dac2ea69...`; Android cannot upgrade in place. No uninstall or data-loss workaround was attempted.
+- A debug-only attempt to write a legacy raw flag without a local marker hung at `run-as` while reading shared_prefs. I stopped it, gated, restored, and verified the Pixel baseline directly (main/test APKs 134ba042/a48a5efd, data hashes identical 151/151, rotation 0, Nexus Launcher). No result was taken from that attempt.
+- Both the backup-restored-marker branch and upgrade from a prior signed version remain open. Current Pixel baseline is clean.
