@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | verification |
-| Status | S2 and the R7 deny/persist/reset path done 2026-11-29 on the Pixel release build; R7 restore-from-backup and upgrade cases NOT measured |
+| Status | S2 and the R7 deny/persist/reset path done 2026-11-29 on the Pixel release build; R7 marker-after-restore covered by a host test (red on a mutant), NOT by a real backup; old-signer upgrade NOT measured |
 | Priority | P2 |
 | Evidence | S2: unproven on release (no before-count, no completion signal); R7: not exercised (wrong tap order) |
 | Epic | Release confidence |
@@ -45,3 +45,9 @@ NOT measured: (a) a flag restored from a backup (flag set, no marker) being igno
 - The saved 2026.10.07 APK is versionCode 20261007, but signing cert `e653e983...` differs from the current release cert `dac2ea69...`; Android cannot upgrade in place. No uninstall or data-loss workaround was attempted.
 - A debug-only attempt to write a legacy raw flag without a local marker hung at `run-as` while reading shared_prefs. I stopped it, gated, restored, and verified the Pixel baseline directly (main/test APKs 134ba042/a48a5efd, data hashes identical 151/151, rotation 0, Nexus Launcher). No result was taken from that attempt.
 - Both the backup-restored-marker branch and upgrade from a prior signed version remain open. Current Pixel baseline is clean.
+
+
+## Closing round (2026-11-29, owner picked: host test + real bmgr + accept the risk and close)
+- Host test added: `PermissionAskedFlagsTest#wifi row shows for a restored flag and hides only after a real denial on this install`. It uses the Wi-Fi row on the same engine call the screen uses and has a positive control (row hidden once the install-local marker exists). Class 17/17 green. Mutant that makes `isAsked` ignore the marker: 3 tests go red (this one, the flashlight restore test, the three-engine restore test), then the source was restored (`git diff -- app/src/main` empty).
+- Real backup attempt on the Pixel (debug build, `com.android.localtransport` selected, read before running; no cloud account touched): `bmgr backupnow` answered `Package com.mckimquyen.lenslauncher with result: Backup is not allowed`. The debug build is `DEBUGGABLE`, and `dumpsys package` lists `ALLOW_BACKUP`, so I do not know why the framework refused; I did not look further or force it. No restore step was run. The legacy flag had been planted by `run-as` (1 occurrence read back), and the Pixel was then restored: APKs 134ba042 / a48a5efd, data-hash diff 0 over 151 files, rotation 0, Nexus Launcher focus, local transport still the selected one.
+- So the marker-after-restore branch is verified only by the host test and its mutant, NOT by a real Android backup/restore. The upgrade from a build signed with the old certificate is still not measured. Both are accepted as known limits by the owner's choice.
