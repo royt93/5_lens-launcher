@@ -182,6 +182,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
 
     private void setupViews() {
         flAdOpenApp = findViewById(R.id.flAdOpenApp);
+        applyReadableAdOverlayColors();
         toolbar = findViewById(R.id.toolbar);
         tabs = findViewById(R.id.tabs);
         viewpager = findViewById(R.id.viewpager);
@@ -211,6 +212,32 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         }
 
         // BUG-1: loadInterstitial moved to checkShowAd() callback — after consent resolved
+    }
+
+    /**
+     * UI-033: the open-app overlay draws a spinner and a disclosure over ?attr/colorPrimary. With Material You the theme's own on-colour can be
+     * under 4.5:1 on that colour (S24U: 3.80:1), so the text and spinner colours are re-chosen from the real contrast. Layout keeps
+     * ?attr/colorOnPrimary, which stays the first choice whenever it already reads well.
+     */
+    private void applyReadableAdOverlayColors() {
+        if (flAdOpenApp == null) return;
+        int background = com.google.android.material.color.MaterialColors.getColor(flAdOpenApp, androidx.appcompat.R.attr.colorPrimary);
+        int preferred = com.google.android.material.color.MaterialColors.getColor(flAdOpenApp, com.google.android.material.R.attr.colorOnPrimary);
+        int readable = com.mckimquyen.util.ReadableOnColor.over(background, preferred);
+        applyColorToOverlayChildren(flAdOpenApp, readable);
+    }
+
+    private static void applyColorToOverlayChildren(android.view.ViewGroup group, int color) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            android.view.View child = group.getChildAt(i);
+            if (child instanceof android.widget.TextView) {
+                ((android.widget.TextView) child).setTextColor(color);
+            } else if (child instanceof android.widget.ProgressBar) {
+                ((android.widget.ProgressBar) child).setIndeterminateTintList(android.content.res.ColorStateList.valueOf(color));
+            } else if (child instanceof android.view.ViewGroup) {
+                applyColorToOverlayChildren((android.view.ViewGroup) child, color);
+            }
+        }
     }
 
     @Override

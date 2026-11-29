@@ -217,7 +217,7 @@ Source: S24U release measurements of 2026-11-28 (corrected block at the end of `
 |---|---|---|---|---|
 | `I18N-001` ✅ done 2026-11-29 import confirmation contradicted the S2 rule in 17 locales (host test red/green, AI translation) | P2 | 2 | confirmed | [done/p2-i18n-i18n-001-import-preview-wording.md](done/p2-i18n-i18n-001-import-preview-wording.md) |
 | `TEST-003` S2 / R7 on a release build with positive controls | P2 | 3 | unproven | [todo/p2-test-test-003-s2-r7-release-positive-controls.md](todo/p2-test-test-003-s2-r7-release-positive-controls.md) |
-| `UI-033` ad overlay text 3.80:1 on the S24U dynamic colour | P2 | 2 | confirmed, needs owner decision | [todo/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md](todo/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md) |
+| `UI-033` ✅ done 2026-11-29 on host + Pixel, NOT yet verified on the S24U (ad overlay text 3.80:1) | P2 | 2 | confirmed | [done/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md](done/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md) |
 | `UI-031` language sheet in phone landscape (E4) | P2 | 2 | suspicious, not proven | [todo/p2-ui-ui-031-language-sheet-landscape-probe.md](todo/p2-ui-ui-031-language-sheet-landscape-probe.md) |
 | `UI-032` search insets (E1) and bar icons on a dark wallpaper (E6) | P3 | 3 | not reproduced | [todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md](todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md) |
 | `CORE-010` ✅ done 2026-11-29 two unguarded `startActivity` sites (host tests; one site untested) | P3 | 1 | read only | [done/p3-core-core-010-unguarded-startactivity-sites.md](done/p3-core-core-010-unguarded-startactivity-sites.md) |
