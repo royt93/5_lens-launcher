@@ -209,6 +209,23 @@ Checked one by one against the decisions recorded in this file. None is workable
 
 Reopen any of these only when the owner says so explicitly. `UI-027` was the last real one and was closed on 2026-11-14.
 
+## 🧭 Audit 2026-11-29 — proposed stories, waiting for the owner's approval
+
+Source: S24U release measurements of 2026-11-28 (corrected block at the end of `evidence/release-2026.11.23-prep-kj7.txt`) plus a read of every `startActivity` site and every file in `todo/`. Nothing here is started. Declined chains (TEST-001, ADS-001/VIP-001/REL-002/MON-001/INSIGHT-001, STORE-*, A11Y-*, FISH-001/002/003/005) were re-read, not re-proposed.
+
+| Story | Pri | SP | Evidence | File |
+|---|---|---|---|---|
+| `I18N-001` import confirmation contradicts the S2 rule in 17 locales | P2 | 2 | confirmed | [todo/p2-i18n-i18n-001-import-preview-wording.md](todo/p2-i18n-i18n-001-import-preview-wording.md) |
+| `TEST-003` S2 / R7 on a release build with positive controls | P2 | 3 | unproven | [todo/p2-test-test-003-s2-r7-release-positive-controls.md](todo/p2-test-test-003-s2-r7-release-positive-controls.md) |
+| `UI-033` ad overlay text 3.80:1 on the S24U dynamic colour | P2 | 2 | confirmed, needs owner decision | [todo/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md](todo/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md) |
+| `UI-031` language sheet in phone landscape (E4) | P2 | 2 | suspicious, not proven | [todo/p2-ui-ui-031-language-sheet-landscape-probe.md](todo/p2-ui-ui-031-language-sheet-landscape-probe.md) |
+| `UI-032` search insets (E1) and bar icons on a dark wallpaper (E6) | P3 | 3 | not reproduced | [todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md](todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md) |
+| `CORE-010` two unguarded `startActivity` sites | P3 | 1 | read only | [todo/p3-core-core-010-unguarded-startactivity-sites.md](todo/p3-core-core-010-unguarded-startactivity-sites.md) |
+| `TEST-004` four device tests that fail once and pass alone | P3 | 3 | flake, cause unknown | [todo/p3-test-test-004-flaky-device-tests.md](todo/p3-test-test-004-flaky-device-tests.md) |
+| `OPS-001` A50s and S24U restore, verified | P3 | 1 | A50s confirmed, S24U unverified | [todo/p3-ops-ops-001-device-hygiene.md](todo/p3-ops-ops-001-device-hygiene.md) |
+
+Suggested order: `OPS-001` (when the phones return) -> `I18N-001` -> `TEST-003` -> `UI-031` probe -> `UI-033` decision -> the rest.
+
 ## 💭 Ideas
 
 - Accessible list mode, large-screen support, store asset automation, local insights, privacy-first monetization, and five Fisheye Smart concepts remain captured as individual `idea` stories in `todo`.
