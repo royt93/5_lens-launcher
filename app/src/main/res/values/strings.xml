@@ -62,7 +62,7 @@
     <string name="layout_import_preview_title">Import layout?</string>
     <string name="layout_import_preview_message">Apps updated: %1$d. Apps skipped (not installed): %2$d.</string>
     <!-- Two independent counts in one sentence: a single plurals resource cannot express both. -->
-    <string name="layout_import_workspace_preview_message" tools:ignore="PluralsCandidate">This replaces your current workspace: %1$d lenses and %2$d app layout entries. Apps absent from this backup stay hidden on the default lens.</string>
+    <string name="layout_import_workspace_preview_message" tools:ignore="PluralsCandidate">This replaces your current workspace: %1$d lenses and %2$d app layout entries. Apps installed now but absent from this backup stay visible; apps no longer installed stay out of sight.</string>
     <string name="layout_import_workspace_failed">Workspace import failed. Your previous workspace was restored.</string>
     <string name="layout_import_workspace_recovery_required">Workspace restore failed and automatic recovery was incomplete. Reopen the app and verify your lenses.</string>
     <string name="layout_import_v1_default_lens_note">This older backup updates the default lens layout only; other lenses stay unchanged.</string>

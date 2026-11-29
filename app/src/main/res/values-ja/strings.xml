@@ -233,7 +233,7 @@
     <string name="lens_unfreeze_positions">アプリの位置の固定を解除</string>
     <string name="lens_unfreeze_title">固定を解除しますか？</string>
     <string name="lens_unfreeze_message">ドラッグで設定した並び順も破棄されます。</string>
-    <string name="layout_import_workspace_preview_message">現在のワークスペースを置き換えます: レンズ %1$d 個、アプリ配置 %2$d 件。このバックアップにないアプリは、デフォルトのレンズで非表示のままになります。</string>
+    <string name="layout_import_workspace_preview_message">現在のワークスペースを置き換えます: レンズ %1$d 個、アプリ配置 %2$d 件。現在インストール済みでこのバックアップにないアプリは表示されたままになり、すでにアンインストールされたアプリは非表示のままになります。</string>
     <string name="layout_import_workspace_failed">ワークスペースのインポートに失敗しました。以前のワークスペースを復元しました。</string>
     <string name="layout_import_workspace_recovery_required">ワークスペースの復元に失敗し、自動復旧も完了しませんでした。アプリを開き直してレンズを確認してください。</string>
     <string name="layout_import_v1_default_lens_note">この古いバックアップはデフォルトのレンズの配置のみ更新します。他のレンズは変更されません。</string>

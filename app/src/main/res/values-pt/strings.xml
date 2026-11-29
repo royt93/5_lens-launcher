@@ -241,7 +241,7 @@
     <string name="lens_unfreeze_positions">Soltar posições dos apps</string>
     <string name="lens_unfreeze_title">Soltar posições?</string>
     <string name="lens_unfreeze_message">Isso também descarta a ordem definida ao arrastar.</string>
-    <string name="layout_import_workspace_preview_message">Isto substitui seu espaço de trabalho atual: %1$d lentes e %2$d entradas de layout de apps. Apps ausentes deste backup permanecem ocultos na lente padrão.</string>
+    <string name="layout_import_workspace_preview_message">Isto substitui seu espaço de trabalho atual: %1$d lentes e %2$d entradas de layout de apps. Apps instalados agora, mas ausentes deste backup, continuam visíveis; apps que já não estão instalados permanecem ocultos.</string>
     <string name="layout_import_workspace_failed">Falha ao importar o espaço de trabalho. Seu espaço anterior foi restaurado.</string>
     <string name="layout_import_workspace_recovery_required">Falha ao restaurar o espaço de trabalho e a recuperação automática ficou incompleta. Reabra o app e verifique suas lentes.</string>
     <string name="layout_import_v1_default_lens_note">Este backup antigo atualiza apenas o layout da lente padrão; as outras lentes permanecem inalteradas.</string>

@@ -259,7 +259,7 @@
     <string name="lens_unfreeze_positions">إلغاء تثبيت مواضع التطبيقات</string>
     <string name="lens_unfreeze_title">إلغاء التثبيت؟</string>
     <string name="lens_unfreeze_message">سيؤدي هذا أيضًا إلى تجاهل أي ترتيب ضبطته بالسحب.</string>
-    <string name="layout_import_workspace_preview_message">يستبدل هذا مساحة العمل الحالية: %1$d عدسات و%2$d إدخال تخطيط تطبيقات. التطبيقات غير الموجودة في هذه النسخة تبقى مخفية في العدسة الافتراضية.</string>
+    <string name="layout_import_workspace_preview_message">يستبدل هذا مساحة العمل الحالية: %1$d عدسات و%2$d إدخال تخطيط تطبيقات. تبقى التطبيقات المثبتة الآن وغير الموجودة في هذه النسخة ظاهرة؛ أما التطبيقات التي لم تعد مثبتة فتبقى خارج العرض.</string>
     <string name="layout_import_workspace_failed">فشل استيراد مساحة العمل. تمت استعادة مساحة العمل السابقة.</string>
     <string name="layout_import_workspace_recovery_required">فشلت استعادة مساحة العمل ولم تكتمل الاستعادة التلقائية. أعد فتح التطبيق وتحقق من العدسات.</string>
     <string name="layout_import_v1_default_lens_note">هذه النسخة القديمة تحدّث تخطيط العدسة الافتراضية فقط؛ تبقى العدسات الأخرى دون تغيير.</string>

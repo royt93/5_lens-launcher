@@ -233,7 +233,7 @@
     <string name="lens_unfreeze_positions">Lepas kunci posisi aplikasi</string>
     <string name="lens_unfreeze_title">Lepas kunci posisi?</string>
     <string name="lens_unfreeze_message">Ini juga menghapus urutan yang Anda atur dengan menyeret.</string>
-    <string name="layout_import_workspace_preview_message">Ini akan mengganti ruang kerja Anda saat ini: %1$d lensa dan %2$d entri tata letak aplikasi. Aplikasi yang tidak ada di cadangan ini tetap disembunyikan di lensa default.</string>
+    <string name="layout_import_workspace_preview_message">Ini akan mengganti ruang kerja Anda saat ini: %1$d lensa dan %2$d entri tata letak aplikasi. Aplikasi yang saat ini terpasang tetapi tidak ada di cadangan ini tetap terlihat; aplikasi yang sudah tidak terpasang tetap disembunyikan.</string>
     <string name="layout_import_workspace_failed">Impor ruang kerja gagal. Ruang kerja sebelumnya telah dipulihkan.</string>
     <string name="layout_import_workspace_recovery_required">Pemulihan ruang kerja gagal dan pemulihan otomatis tidak lengkap. Buka ulang aplikasi dan periksa lensa Anda.</string>
     <string name="layout_import_v1_default_lens_note">Cadangan lama ini hanya memperbarui tata letak lensa default; lensa lain tidak berubah.</string>

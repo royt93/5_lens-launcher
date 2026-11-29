@@ -237,7 +237,7 @@
     <string name="lens_unfreeze_positions">App-Positionen lösen</string>
     <string name="lens_unfreeze_title">Positionen lösen?</string>
     <string name="lens_unfreeze_message">Dadurch geht auch jede per Ziehen festgelegte Reihenfolge verloren.</string>
-    <string name="layout_import_workspace_preview_message">Dadurch wird dein aktueller Arbeitsbereich ersetzt: %1$d Linsen und %2$d App-Layout-Einträge. Apps, die nicht in dieser Sicherung enthalten sind, bleiben in der Standardlinse ausgeblendet.</string>
+    <string name="layout_import_workspace_preview_message">Dadurch wird dein aktueller Arbeitsbereich ersetzt: %1$d Linsen und %2$d App-Layout-Einträge. Jetzt installierte Apps, die in dieser Sicherung fehlen, bleiben sichtbar; nicht mehr installierte Apps bleiben ausgeblendet.</string>
     <string name="layout_import_workspace_failed">Import des Arbeitsbereichs fehlgeschlagen. Dein vorheriger Arbeitsbereich wurde wiederhergestellt.</string>
     <string name="layout_import_workspace_recovery_required">Wiederherstellung des Arbeitsbereichs fehlgeschlagen und die automatische Wiederherstellung war unvollständig. Öffne die App erneut und prüfe deine Linsen.</string>
     <string name="layout_import_v1_default_lens_note">Diese ältere Sicherung aktualisiert nur das Layout der Standardlinse; andere Linsen bleiben unverändert.</string>
