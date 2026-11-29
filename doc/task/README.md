@@ -221,7 +221,7 @@ Source: S24U release measurements of 2026-11-28 (corrected block at the end of `
 | `UI-031` closed 2026-11-29: language sheet in landscape opens collapsed but one drag-up reaches the list (Pixel), not a defect; S24U drag not re-run | P2 | 2 | probed | [done/p2-ui-ui-031-language-sheet-landscape-probe.md](done/p2-ui-ui-031-language-sheet-landscape-probe.md) |
 | `UI-032` search insets (E1) and bar icons on a dark wallpaper (E6) | P3 | 3 | not reproduced | [todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md](todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md) |
 | `CORE-010` ✅ done 2026-11-29 two unguarded `startActivity` sites (host tests; one site untested) | P3 | 1 | read only | [done/p3-core-core-010-unguarded-startactivity-sites.md](done/p3-core-core-010-unguarded-startactivity-sites.md) |
-| `TEST-004` four device tests that fail once and pass alone | P3 | 3 | flake, cause unknown | [todo/p3-test-test-004-flaky-device-tests.md](todo/p3-test-test-004-flaky-device-tests.md) |
+| `TEST-004` four prior device flakes: not reproduced on Pixel (ui 596/597 twice; four suspected classes in order 3/3); KJ7/S24U cause still unknown | P3 | 3 | device-specific flake not excluded | [todo/p3-test-test-004-flaky-device-tests.md](todo/p3-test-test-004-flaky-device-tests.md) |
 | `OPS-001` A50s and S24U restore, verified | P3 | 1 | A50s confirmed, S24U unverified | [todo/p3-ops-ops-001-device-hygiene.md](todo/p3-ops-ops-001-device-hygiene.md) |
 
 Suggested order: `OPS-001` (when the phones return) -> `I18N-001` -> `TEST-003` -> `UI-031` probe -> `UI-033` decision -> the rest.
