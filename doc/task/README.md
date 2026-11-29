@@ -220,7 +220,7 @@ Source: S24U release measurements of 2026-11-28 (corrected block at the end of `
 | `UI-033` ad overlay text 3.80:1 on the S24U dynamic colour | P2 | 2 | confirmed, needs owner decision | [todo/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md](todo/p2-ui-ui-033-ad-overlay-dynamic-colour-contrast.md) |
 | `UI-031` language sheet in phone landscape (E4) | P2 | 2 | suspicious, not proven | [todo/p2-ui-ui-031-language-sheet-landscape-probe.md](todo/p2-ui-ui-031-language-sheet-landscape-probe.md) |
 | `UI-032` search insets (E1) and bar icons on a dark wallpaper (E6) | P3 | 3 | not reproduced | [todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md](todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md) |
-| `CORE-010` two unguarded `startActivity` sites | P3 | 1 | read only | [todo/p3-core-core-010-unguarded-startactivity-sites.md](todo/p3-core-core-010-unguarded-startactivity-sites.md) |
+| `CORE-010` ✅ done 2026-11-29 two unguarded `startActivity` sites (host tests; one site untested) | P3 | 1 | read only | [done/p3-core-core-010-unguarded-startactivity-sites.md](done/p3-core-core-010-unguarded-startactivity-sites.md) |
 | `TEST-004` four device tests that fail once and pass alone | P3 | 3 | flake, cause unknown | [todo/p3-test-test-004-flaky-device-tests.md](todo/p3-test-test-004-flaky-device-tests.md) |
 | `OPS-001` A50s and S24U restore, verified | P3 | 1 | A50s confirmed, S24U unverified | [todo/p3-ops-ops-001-device-hygiene.md](todo/p3-ops-ops-001-device-hygiene.md) |
 

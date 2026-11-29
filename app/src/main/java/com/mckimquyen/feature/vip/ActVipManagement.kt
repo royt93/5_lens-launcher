@@ -205,7 +205,9 @@ class ActVipManagement : BaseActivity() {
         }
 
         binding.tvPrivacyPolicy.setOnClickListener {
-            startActivity(Intent(Intent.ACTION_VIEW, AdKeys.PRIVACY_POLICY_URL.toUri()))
+            if (!com.mckimquyen.ui.settings.SettingsIntentHelper.startSafely(this, Intent(Intent.ACTION_VIEW, AdKeys.PRIVACY_POLICY_URL.toUri()))) {
+                Toast.makeText(this, R.string.error_app_not_found, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

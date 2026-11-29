@@ -3,8 +3,10 @@ package com.mckimquyen.ui.settings
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import com.mckimquyen.feature.vip.ActVipManagement
+import com.mckimquyen.ext.launchSystemSetting
 import com.mckimquyen.ui.ActAbout
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -116,5 +118,64 @@ class SettingsIntentHelperTest {
 
         assertEquals(false, SettingsIntentHelper.startIfResolvable(activity, SettingsIntentHelper.createFeedbackEmailIntent()))
         assertEquals("positive control: the start was attempted", 1, MailHost.started)
+    }
+
+    /** CORE-010: a plain Context (not an Activity) that resolves, refuses or does not resolve; same stand-in idea as [MailHost]. */
+    class RefusingContext(base: Context, private val refuse: Boolean) : android.content.ContextWrapper(base) {
+        var started = 0
+        override fun startActivity(intent: Intent?) {
+            started++
+            if (refuse) throw SecurityException("refused")
+        }
+    }
+
+    private fun contextWithHandlerFor(intent: Intent, refuse: Boolean = false, hasHandler: Boolean = true): RefusingContext {
+        val base = ApplicationProvider.getApplicationContext<Context>()
+        if (hasHandler) {
+            org.robolectric.Shadows.shadowOf(base.packageManager).addResolveInfoForIntent(
+                intent,
+                android.content.pm.ResolveInfo().apply {
+                    activityInfo = android.content.pm.ActivityInfo().apply { packageName = "com.example.handler"; name = "com.example.handler.Open" }
+                }
+            )
+        }
+        return RefusingContext(base, refuse)
+    }
+
+    private fun settingsIntent() = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = "package:com.example.target".toUri() }
+
+    @Test
+    fun `startSafely opens the intent when a handler exists`() {
+        val intent = settingsIntent()
+        val context = contextWithHandlerFor(intent)
+
+        assertTrue(SettingsIntentHelper.startSafely(context, intent))
+        assertEquals("positive control: the intent really reached startActivity", 1, context.started)
+    }
+
+    @Test
+    fun `startSafely returns false and starts nothing when no handler exists`() {
+        val intent = settingsIntent()
+        val context = contextWithHandlerFor(intent, hasHandler = false)
+
+        assertEquals(false, SettingsIntentHelper.startSafely(context, intent))
+        assertEquals(0, context.started)
+    }
+
+    @Test
+    fun `startSafely returns false instead of crashing when the handler refuses`() {
+        val intent = settingsIntent()
+        val context = contextWithHandlerFor(intent, refuse = true)
+
+        assertEquals(false, SettingsIntentHelper.startSafely(context, intent))
+        assertEquals("positive control: the start was attempted", 1, context.started)
+    }
+
+    @Test
+    fun `launchSystemSetting reports false when no settings app resolves the intent`() {
+        val context = contextWithHandlerFor(settingsIntent(), hasHandler = false)
+
+        assertEquals(false, context.launchSystemSetting("com.example.target"))
+        assertEquals(0, context.started)
     }
 }

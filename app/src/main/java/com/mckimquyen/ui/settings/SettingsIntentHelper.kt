@@ -46,6 +46,23 @@ object SettingsIntentHelper {
         }
     }
 
+    /**
+     * Same contract as [startIfResolvable] for a plain [Context] (settings rows, a link in a screen without its own Activity type).
+     * CORE-010: two callers used to call startActivity bare; a phone without a settings or browser handler, or one that refuses, crashed the app.
+     */
+    @JvmStatic
+    fun startSafely(context: Context, intent: Intent): Boolean {
+        if (intent.resolveActivity(context.packageManager) == null) return false
+        return try {
+            context.startActivity(intent)
+            true
+        } catch (_: android.content.ActivityNotFoundException) {
+            false
+        } catch (_: SecurityException) {
+            false
+        }
+    }
+
     @JvmStatic
     fun createFeedbackEmailIntent(): Intent {
         return Intent(Intent.ACTION_SENDTO).apply {

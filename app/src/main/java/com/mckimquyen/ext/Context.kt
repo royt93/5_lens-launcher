@@ -36,10 +36,10 @@ fun Context.isDefaultLauncher(): Boolean {
 //mo app setting default cua device
 fun Context.launchSystemSetting(
     packageName: String,
-) {
+): Boolean {
     val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
     intent.data = "package:$packageName".toUri()
-    this.startActivity(intent)
+    return com.mckimquyen.ui.settings.SettingsIntentHelper.startSafely(this, intent)
 }
 
 /*

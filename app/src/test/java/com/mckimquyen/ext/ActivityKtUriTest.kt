@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import androidx.core.net.toUri
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -120,7 +121,14 @@ class ActivityKtUriTest {
         // starting an Activity from a non-Activity Context requires FLAG_ACTIVITY_NEW_TASK,
         // which this extension function does not set.
         val activity = activity()
-        activity.launchSystemSetting(packageName = "com.example.target")
+        // The function now starts the screen only when some app can handle it (CORE-010), so the test phone needs a handler for it.
+        shadowOf(activity.packageManager).addResolveInfoForIntent(
+            Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = "package:com.example.target".toUri() },
+            android.content.pm.ResolveInfo().apply {
+                activityInfo = android.content.pm.ActivityInfo().apply { packageName = "com.android.settings"; name = "com.android.settings.AppDetails" }
+            }
+        )
+        assertTrue(activity.launchSystemSetting(packageName = "com.example.target"))
 
         val started = shadowOf(activity).nextStartedActivity
         assertEquals(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, started.action)
