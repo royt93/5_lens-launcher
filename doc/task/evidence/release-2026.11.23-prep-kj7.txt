@@ -405,7 +405,7 @@ Root cause of several invalid upgrade runs (found by comparing files, not guesse
 State: the upgrade (old 2026.10.07 -> 2026.11.23) was NOT measured, the real restore (bmgr restore) was NOT run. Reason for not running it: `bmgr list sets` shows one token, "1 : Local disk image", and I could not tell which of my two backups it holds; a restore onto the phone's data without that would prove nothing. The planted flag was never written. The Pixel was restored and read directly after the last run (APK 134ba042, data-hash diff 0 over 151 files).
 What exists: host test + mutant for the marker branch (red when `isAsked` ignores the marker), a real deny/persist/reset on the release build, a real local backup that succeeds when the app is running. What does not: restore through the backup manager, and the upgrade from 2026.10.07.
 
-=== R7 UPGRADE CHECK, VALID RESULT (2026-11-29 19:59, Pixel, TEST-005 steps 1-3) ===
+=== R7 UPGRADE CHECK, VALID RESULT (2026-11-29 19:59, Pixel, TEST-006 steps 1-3; story ID corrected 2026-12-06) ===
 What was different from the invalid runs: every dump was taken fresh (device file deleted first, output checked); the search bar and the permission row were tapped at the centers read from those dumps; the dialog was opened and photographed first; the Deny button is NOT in the uiautomator dump (the dialog belongs to another window), so it was tapped at (720,2440) only after a pixel check showed the dark button colour (140,78,71) against the light dialog (254,233,231) at that point.
 Old build (dev flavor debug 2026.10.07, label "Fisheye Launcher DEV", debug cert 2d4e41f4), location not granted, saved flag empty before:
 - query "wifi name": row "Chạm để cho phép" shown (dump center 1179,708).

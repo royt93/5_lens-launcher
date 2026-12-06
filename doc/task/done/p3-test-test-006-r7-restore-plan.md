@@ -1,6 +1,6 @@
-# R7 restore verification — measured upgrade, file-level restore only
+# TEST-006 — R7 restore verification — measured upgrade, file-level restore only
 
-Audit correction 2026-12-06: this story was assigned `TEST-005`, already used by the DeviceStateGuard story. The file path is retained pending an owner-approved ID change.
+Renamed 2026-12-06 with owner approval: the previous ID `TEST-005` belongs to the DeviceStateGuard story. Verification status is unchanged.
 
 | Field | Value |
 |---|---|
