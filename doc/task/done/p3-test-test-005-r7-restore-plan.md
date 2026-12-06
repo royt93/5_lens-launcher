@@ -1,11 +1,13 @@
-# TEST-005 — R7 through a real restore and an upgrade: a plan with a known token (not run)
+# R7 restore verification — measured upgrade, file-level restore only
+
+Audit correction 2026-12-06: this story was assigned `TEST-005`, already used by the DeviceStateGuard story. The file path is retained pending an owner-approved ID change.
 
 | Field | Value |
 |---|---|
 | Type | verification plan |
-| Status | steps 1-4 DONE 2026-11-29 with working controls; Play-signed upgrade NOT covered |
+| Status | Partial, corrected 2026-12-06: upgrade measured; restore file reads measured, post-restore UI NOT verified. Existing done/ location does not mean every criterion passed. |
 | Priority | P3 |
-| Evidence | what exists: host test + mutant, a real deny/persist/reset on the release build, a real local backup. What does not: a restore through the backup manager, the upgrade from 2026.10.07 |
+| Evidence | Host test + mutant, release deny/persist/reset, debug in-place upgrade, local bmgr backup/restore with direct flag/marker reads. Missing: new-build UI after bmgr restore, Play-signed upgrade, cloud/device-transfer checks. |
 | Estimate | 3 SP |
 | Risk | Medium: a restore overwrites the app's data on the owner's phone |
 | Dependencies | the owner's go-ahead for the Pixel |
@@ -31,4 +33,4 @@
 
 ## Result (2026-11-29)
 Steps 1-3 ran on the Pixel: fresh checked dumps, row center read from the dump, Deny tapped after a pixel check (the dialog is not in the uiautomator dump). Old build: real Deny -> flag true -> row hidden after the query was typed again (control passed). Upgrade in place to 2026.11.23 -> flag still true, `app_preferences.xml` absent, row shown again. Details and limits in `evidence/release-2026.11.23-prep-kj7.txt` ("R7 UPGRADE CHECK, VALID RESULT").
-Step 4 (owner approved): backup with the app running, `pm clear`, `bmgr restore 1 <package>`: flag restored, marker file absent, row shown again; the token could not be told apart by `bmgr list sets` (one entry), but the flag was only ever written by this run, so the data came from this run's backup. Not done: the upgrade from the Play-signed build (no such artifact on this Mac), other backup transports.
+Step 4 (owner approved): backup with the app running, `pm clear`, `bmgr restore 1 <package>` restored the flag but not the marker file, read directly before baseline cleanup. Correction 2026-12-06: `rb-4` then called `restore rb4` before `rb-5` photographed the permission row, so that screenshot cannot verify the restored new build's UI. The sole token stayed `1`; the returned flag is consistent with this run's backup but is not a unique provenance marker. Still missing: post-restore row verification before cleanup, a Play-signed upgrade, and other backup transports.

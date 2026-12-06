@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Type | verification |
-| Status | S2 and the R7 deny/persist/reset path done 2026-11-29 on the Pixel release build; R7 marker-after-restore covered by a host test (red on a mutant), NOT by a real backup; old-signer upgrade NOT measured |
+| Status | S2 and R7 deny/persist/reset measured on Pixel release; later debug upgrade and local bmgr file-level exclusion measured. Correction 2026-12-06: post-restore UI NOT verified; Play-signed upgrade and cloud/device-transfer checks missing. |
 | Priority | P2 |
-| Evidence | S2: unproven on release (no before-count, no completion signal); R7: not exercised (wrong tap order) |
+| Evidence | S2 release: 101 apps before/after and imported favorite applied; R7 release deny/restart/reset observed. Later restore file reads valid, post-restore row screenshot invalid; see corrected R7 restore story. |
 | Epic | Release confidence |
 | Estimate | 3 SP |
 | Risk | Medium |
