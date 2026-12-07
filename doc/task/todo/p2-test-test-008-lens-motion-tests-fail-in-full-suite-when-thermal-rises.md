@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | investigate — test environment dependency, cause not proven |
-| Status | todo — owner decision pending |
+| Status | todo — cause proven for 26 tests, fix needs owner approval |
 | Priority | P2 |
 | Evidence | `doc/task/evidence/test-008-thermal-full-suite-2026-12-07.txt` |
 | Risk | Full connected suite is not green on a warm device; product impact only if real users hit thermal 2 (lens effects switch off by design) |
@@ -14,18 +14,25 @@
 - Full suite on Pixel `2B051FDH3006MU`, commit `411ab45d`: run A 32 fail, run C 26 fail (all in A), 32/32 pass when rerun alone at thermal 0.
 - Runs at thermal 0–1 on 2026-12-06 showed none of these failures. Both 2026-12-07 runs reached thermal 2.
 
-## Why thermal is the lead (not a conclusion)
+## Cause (measured 2026-12-07)
+
+Thermal override A/B, 3 interleaved pairs on the 26 tests: level 0 = 0 fail, level 2 = 26 fail, every time. Tests read the live device thermal state; the product is behaving as designed (`shouldReduceLensMotion` is true at thermal >= 2). Not a product bug.
+
+Six more failures of run A (5 `ActHomeTiltWidgetTest`, 1 `BaseActivityRefreshRateWidgetTest`) were not in the A/B set; likely the same cause, unmeasured.
+
+## Why thermal was the lead
+
 
 - `LensPhysicsPolicy.shouldReduceLensMotion` is true at thermal >= 2, which turns off inertia, hover magnify, cluster haptics and the warp. The failing assertions say exactly that (lag 0.0, pulses 0, nothing magnified).
-- Counter-evidence: five `ActHomeTiltWidgetTest` and one `BaseActivityRefreshRateWidgetTest` failures in run A did not repeat in run C at the same level.
+- Run C failures repeat run A except the Tilt/RefreshRate six (see above).
 
 ## Next step if the owner wants it
 
-1. Controlled A/B on the Pixel with `cmd thermalservice override-status 2` vs `0` on the 26 failing tests alone, then `cmd thermalservice reset`. Changes device state, needs owner approval.
-2. If confirmed: make the affected tests force a known thermal/animator state (as `FrmSettingsHapticIntensityWidgetTest` does for animator scale) instead of reading the device, and add one test proving the guard.
-3. No product change until confirmed.
+1. Done: controlled A/B (above).
+2. Fix in tests only: the affected classes force thermal 0 around each test (`cmd thermalservice override-status 0` ... `reset` in a shared test rule, like the animator-scale helpers), then rerun the full suite at natural thermal 2 and expect green. Needs owner approval (touches ~16 test classes or one rule).
+3. No product change.
 
 ## Done when
 
-- [ ] Cause measured (thermal override A/B), or owner records acceptance of this specific risk.
+- [x] Cause measured (thermal override A/B, 2026-12-07).
 - [ ] Full suite green at thermal 0–2, or documented as thermal-dependent.

@@ -17,4 +17,10 @@ Failing classes in C: LensViewSharpClusterHapticWidgetTest 3, LensViewFocusSnapC
 
 Source fact: LensPhysicsPolicy.shouldReduceLensMotion returns true at thermal >= MODERATE (value 2) as well as animator scale 0 or battery saver. Failure texts match no lens motion (lag 0.0, pulses 0, magnified 0, "reduced motion" precondition).
 
-Not proven: that thermal level 2 causes the failures. Two runs only, the level was not controlled, and ActHomeTilt/BaseActivityRefreshRate failed in A but passed in C although C also reached level 2.
+Controlled A/B (2026-12-07 15:26, same APKs, the 26 tests of run C alone, `cmd thermalservice override-status`, 3 interleaved pairs):
+ pair1 level0 0/26 fail, level2 26/26 fail
+ pair2 level0 0/26 fail, level2 26/26 fail
+ pair3 level0 0/26 fail, level2 26/26 fail
+ Result: thermal status 2 causes these 26 failures (6/6 runs, no exception). Override reset afterwards: IsStatusOverride false, Thermal Status 1 (natural). Restore verified: main absent, test APK a48a5efd, 0 settings diffs, 0 package diffs. No ad window.
+
+Still not measured: ActHomeTiltWidgetTest (5) and BaseActivityRefreshRateWidgetTest (1) failed in run A only. They also read the motion policy, so thermal is the likely cause, but they were not in the A/B set.
