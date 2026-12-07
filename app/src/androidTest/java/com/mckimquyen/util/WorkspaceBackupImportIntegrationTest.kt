@@ -166,6 +166,118 @@ class WorkspaceBackupImportIntegrationTest {
         assertEquals(setOf("lens_default", "lens_work"), shortcutIds.toSet())
     }
 
+    @Test
+    fun anInstalledAppAbsentFromTheBackupKeepsItsOrganizationInEveryRetainedLens() = runBlocking {
+        val workLensId = "work"
+        val packageName = "com.example.installed.later"
+        val componentName = "$packageName.Main"
+        val identifier = AppPersistent.generateIdentifier(packageName, componentName)
+        val lenses = listOf(LensWorkspace.createDefault(), LensWorkspace(workLensId, "Work", 1))
+        val personalRow = AppPersistent(
+            packageName = packageName,
+            name = componentName,
+            identifier = identifier,
+            lensId = LensWorkspace.DEFAULT_LENS_ID,
+            isFavorite = true,
+            folderName = "Personal",
+            orderNumber = 2,
+            appVisible = true,
+            pinnedZone = PinnedZone.START.name
+        )
+        val workRow = personalRow.copy(
+            lensId = workLensId,
+            isFavorite = false,
+            folderName = "Work",
+            orderNumber = 5,
+            appVisible = false,
+            pinnedZone = PinnedZone.END.name
+        )
+        val expected = listOf(personalRow, workRow).associateBy { it.lensId }
+        database.lensWorkspaceDao().replaceWorkspace(lenses, expected.values.toList())
+        RAppsSingleton.instance.apps = arrayListOf(App(packageName = packageName, name = componentName))
+        val before = database.appPersistentDao().getAllRows()
+            .filter { it.identifier == identifier }
+            .associate { it.lensId to it.copy(id = null) }
+        assertEquals("fixture must contain independent organization in both lenses", expected, before)
+        val backup = LayoutBackupSnapshotFactory.create(
+            lenses,
+            emptyList(),
+            lenses.map { LensAppSettingsBackup(it.id, LensAppScope.ALL, emptySet(), false) },
+            exportedAt = 10L
+        )
+
+        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context)).apply(backup)
+
+        assertEquals(WorkspaceBackupImportResult.Applied, result)
+        assertEquals(lenses.map { it.id }.toSet(), database.lensWorkspaceDao().getAll().map { it.id }.toSet())
+        val after = database.appPersistentDao().getAllRows()
+            .filter { it.identifier == identifier }
+            .associate { it.lensId to it.copy(id = null) }
+        assertEquals("an installed app omitted from the backup must keep each lens's organization", expected, after)
+    }
+
+    @Test
+    fun aFailedImportRollbackRestoresExactlyTheRowsOfTheSnapshot() = runBlocking {
+        val installed = AppPersistent(
+            packageName = "com.example.kept", name = "com.example.kept.Main",
+            identifier = AppPersistent.generateIdentifier("com.example.kept", "com.example.kept.Main"),
+            lensId = LensWorkspace.DEFAULT_LENS_ID, isFavorite = true, folderName = "Before", orderNumber = 1
+        )
+        val onlyInBackup = AppPersistent(
+            packageName = "com.example.fromBackup", name = "com.example.fromBackup.Main",
+            identifier = AppPersistent.generateIdentifier("com.example.fromBackup", "com.example.fromBackup.Main"),
+            lensId = LensWorkspace.DEFAULT_LENS_ID, isFavorite = true, folderName = "ImportedOnly", orderNumber = 0
+        )
+        val lenses = listOf(LensWorkspace.createDefault())
+        database.lensWorkspaceDao().replaceWorkspace(lenses, listOf(installed))
+        RAppsSingleton.instance.apps = arrayListOf(App(packageName = "com.example.kept", name = "com.example.kept.Main"))
+        suspend fun snapshotOfRows() = database.appPersistentDao().getAllRows().associate { (it.lensId to it.identifier) to it.copy(id = null) }
+        val before = snapshotOfRows()
+        val backup = LayoutBackupSnapshotFactory.create(
+            lenses, listOf(onlyInBackup),
+            lenses.map { LensAppSettingsBackup(it.id, LensAppScope.ALL, emptySet(), false) },
+            exportedAt = 12L
+        )
+        val failingPrefs = object : WorkspaceBackupImportStore by WorkspaceBackupRoomStore(context) {
+            override fun replacePreferences(plan: LayoutImportApplier.WorkspacePlan) = error("injected prefs failure")
+        }
+
+        val result = WorkspaceBackupImportCoordinator(failingPrefs).apply(backup)
+
+        assertTrue(result is WorkspaceBackupImportResult.Failed)
+        assertEquals("rollback must not keep rows that only the failed import created", before, snapshotOfRows())
+    }
+
+    @Test
+    fun whenOneLensIsRemovedTheRetainedLensRowOfAnInstalledAppWinsTheRemapCollision() = runBlocking {
+        val workLensId = "work"
+        val packageName = "com.example.collide"
+        val componentName = "$packageName.Main"
+        val identifier = AppPersistent.generateIdentifier(packageName, componentName)
+        val defaultRow = AppPersistent(
+            packageName = packageName, name = componentName, identifier = identifier,
+            lensId = LensWorkspace.DEFAULT_LENS_ID, isFavorite = true, folderName = "Personal", orderNumber = 2
+        )
+        val workRow = defaultRow.copy(lensId = workLensId, isFavorite = false, folderName = "Work", orderNumber = 5)
+        val both = listOf(LensWorkspace.createDefault(), LensWorkspace(workLensId, "Work", 1))
+        // Work row first so that "first row wins" would pick it, independent of how the default row ranks.
+        database.lensWorkspaceDao().replaceWorkspace(both, listOf(workRow, defaultRow))
+        RAppsSingleton.instance.apps = arrayListOf(App(packageName = packageName, name = componentName))
+        val onlyDefault = listOf(LensWorkspace.createDefault())
+        val backup = LayoutBackupSnapshotFactory.create(
+            onlyDefault, emptyList(),
+            onlyDefault.map { LensAppSettingsBackup(it.id, LensAppScope.ALL, emptySet(), false) },
+            exportedAt = 13L
+        )
+
+        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context)).apply(backup)
+
+        assertEquals(WorkspaceBackupImportResult.Applied, result)
+        val rows = database.appPersistentDao().getAllRows().filter { it.identifier == identifier }
+        assertEquals("unique (lens, app) must hold after the remap", listOf(LensWorkspace.DEFAULT_LENS_ID), rows.map { it.lensId })
+        assertEquals("the retained default lens keeps its own organization", defaultRow, rows.single().copy(id = null))
+    }
+
     /**
      * Audit S2 (owner decision 2026-11-28): through the real store, an app that is installed (it is in the in-memory snapshot) but absent from the backup keeps its
      * row, visible and favourite, while an app that is not installed is still parked invisibly. The snapshot stands for "what is installed".

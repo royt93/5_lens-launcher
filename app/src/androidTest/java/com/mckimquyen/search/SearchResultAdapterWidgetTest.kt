@@ -210,12 +210,14 @@ class SearchResultAdapterWidgetTest {
                         R.id.menuItemUnpin,
                         R.id.menuItemHideFromLens,
                         R.id.menuItemRemoveFromLens,
+                        R.id.menuItemMoveToLens,
                         R.id.menuItemElementUninstall,
                         R.id.menuItemRemoveFromRecent
                     ),
                     ids
                 )
                 assertFalse("Action ẩn chỉ hiện trên lens grid", menu.findItem(R.id.menuItemHideFromLens).isVisible)
+                assertFalse("Move to lens is only offered on the lens grid", menu.findItem(R.id.menuItemMoveToLens).isVisible)
                 // No favorite/folder/move items - those need a stable grid position search
                 // results don't have.
                 assertNull(menu.findItem(R.id.menuItemFavorite))

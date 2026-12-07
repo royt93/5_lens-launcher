@@ -106,7 +106,7 @@ class WorkspaceBackupRoomStore(context: Context) : WorkspaceBackupImportStore {
 
     override suspend fun restoreDatabase(snapshot: Any) {
         val previous = snapshot as WorkspaceBackupRoomSnapshot
-        database.lensWorkspaceDao().replaceWorkspace(previous.lenses, previous.rows)
+        database.lensWorkspaceDao().restoreWorkspaceExactly(previous.lenses, previous.rows)
     }
 
     override fun restorePreferences(snapshot: Any): Boolean =
