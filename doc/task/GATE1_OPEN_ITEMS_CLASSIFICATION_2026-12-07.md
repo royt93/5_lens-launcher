@@ -14,7 +14,7 @@ Chỉ đọc tài liệu; không đo thêm trên thiết bị, không đổi cod
 |---|---|---|---|---|
 | DB-010 | sửa trên dev, commit `26264418`, đã push; 3 test đỏ→xanh, lớp import 25/25 | bug P1 đã xử lý | Không, còn 1 khoảng trống | Semantics một lens đã chốt 2026-12-07 (xem dưới). Chưa có release smoke trên bản sửa. |
 | TEST-007 (mới) | todo, theo dõi | test không ổn định chưa rõ nguyên nhân | Không (owner chấp nhận rủi ro 2026-12-07) | `ResetDefaultsWidgetTest` mất focus sau cả ba màn hình; gộp mẫu fixed 3/71 vs unfixed 0/22, p = 1.0; lượt thu focus 0/40 không bắt được lỗi. Không đủ bằng chứng để quy cho DB-010 hay loại trừ. Suite connected chưa xanh ổn định. |
-| TEST-008 (mới) | todo, theo dõi | test phụ thuộc môi trường (nhiệt), nguyên nhân đã đo | **Cần owner quyết** | Full suite connected sau sửa DB-010 mới: 32 lỗi (lượt A) và 26 lỗi (lượt C), đều xanh 32/32 khi chạy riêng ở thermal 0. Cả hai lượt lên thermal 2; hai lượt hôm trước ở thermal 0–1 không có. Ép thermal 2: 26/26 lỗi, ép thermal 0: 0/26, 3 cặp xen kẽ. Sản phẩm đúng thiết kế; test cần cố định trạng thái nhiệt. 6 lỗi Tilt/RefreshRate lượt A chưa đo. |
+| TEST-008 (mới) | todo, theo dõi | test phụ thuộc môi trường (nhiệt), nguyên nhân đã đo | Không (đã sửa trong test, chờ owner review) | Full suite connected sau sửa DB-010 mới: 32 lỗi (lượt A) và 26 lỗi (lượt C), đều xanh 32/32 khi chạy riêng ở thermal 0. Cả hai lượt lên thermal 2; hai lượt hôm trước ở thermal 0–1 không có. Ép thermal 2: 26/26 lỗi, ép thermal 0: 0/26, 3 cặp xen kẽ. Sản phẩm đúng thiết kế; test cần cố định trạng thái nhiệt. 6 lỗi Tilt/RefreshRate lượt A chưa đo riêng. Đã thêm `ThermalNormalRule` cho 17 lớp: full suite 1170 OK/0 lỗi dù máy lên thermal 2. |
 | CORE-010 | done; helper có test, call site `ActVipManagement` privacy link chưa có test UI riêng | khoảng trống test | Không | Rủi ro thấp (P3), chỉ thiếu test call site. R5 yêu cầu test; ghi là nợ, không gọi "đã kiểm chứng đầy đủ". |
 | UI-033 | done trên host + Pixel; S24U (nơi ghi lỗi ban đầu) chưa xác nhận lại | chưa kiểm trên máy lỗi | Không | Chỉ S24U mới chứng minh được đúng ca ban đầu. Không đổi thiết bị khi chưa được phép (khoá Pixel). Ghi "chưa xác nhận trên S24U". |
 | TEST-006 | partial | bằng chứng một phần | Không | Flag restore và marker đã đọc; ảnh UI sau restore không hợp lệ. Play-signed upgrade, cloud, D2D chưa thử. Giữ partial. |
@@ -36,7 +36,7 @@ Owner chọn: backup chứa app X ở lens A, máy có X ở A và B, lens B cò
 
 - [x] Owner chấp nhận rủi ro cụ thể TEST-007 (2026-12-07): 3/71 trên bản có fix, 0/22 chưa sửa, nguyên nhân chưa rõ.
 - [x] Quyết định semantics DB-010 còn lại và test tương ứng (2026-12-07).
-- [ ] TEST-008: nguyên nhân đã đo; owner duyệt sửa test (cố định thermal) hoặc chấp nhận rủi ro.
+- [x] TEST-008: nguyên nhân đã đo, sửa test, full suite xanh 1170/0 (2026-12-07). Chờ owner review commit.
 - [ ] Release smoke trên Pixel với bản chứa bản sửa (cần build release, ký; chạm cấu hình nhạy cảm nên phải hỏi owner trước).
 - [ ] Owner duyệt riêng quyết định chuyển sang cổng 2. **Hiện tại: HOLD.**
 

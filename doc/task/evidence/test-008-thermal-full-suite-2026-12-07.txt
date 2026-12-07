@@ -24,3 +24,10 @@ Controlled A/B (2026-12-07 15:26, same APKs, the 26 tests of run C alone, `cmd t
  Result: thermal status 2 causes these 26 failures (6/6 runs, no exception). Override reset afterwards: IsStatusOverride false, Thermal Status 1 (natural). Restore verified: main absent, test APK a48a5efd, 0 settings diffs, 0 package diffs. No ad window.
 
 Still not measured: ActHomeTiltWidgetTest (5) and BaseActivityRefreshRateWidgetTest (1) failed in run A only. They also read the motion policy, so thermal is the likely cause, but they were not in the A/B set.
+
+Fix verification (2026-12-07 15:37-16:10): new test rule testing/ThermalNormalRule (pins `cmd thermalservice override-status 0` per test, always `reset` after), attached to 17 affected classes, plus ThermalNormalRuleTest (hot device reads normal inside the rule and is unlocked after; unlocked even when the body throws).
+ - Test APK 4c9dc66bff38119cef03d4a414b15ba3850477b1c98a5aa37dd82ff7761d2c06, main APK unchanged 0069f33e.
+ - The 32 failing tests (union of runs A and C) + 2 rule self-checks, forced thermal 2 from outside, 2 runs: 34/34 pass, 0 fail, both runs.
+ - Full connected suite at natural thermal: 1170 tests OK, 1156 pass, 14 skipped, 0 fail. Thermal samples: 25x level 0, 54x level 1, 84x level 2 (device was warm, suite still green). ResetDefaultsWidgetTest (TEST-007) also passed this run; one run proves nothing about its rate.
+ - Override after run: IsStatusOverride false. Restore verified: main absent, test APK a48a5efd, 0 settings diffs, 0 package diffs. No ad window.
+ Limit: tests now run with thermal pinned to normal, so they do not exercise the product at thermal 2 (the reduced-motion behaviour itself is covered by LensPhysicsPolicy unit tests, not re-proven here).

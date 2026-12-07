@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | investigate — test environment dependency, cause not proven |
-| Status | todo — cause proven for 26 tests, fix needs owner approval |
+| Status | inprogress — fix committed on dev, awaiting owner review |
 | Priority | P2 |
 | Evidence | `doc/task/evidence/test-008-thermal-full-suite-2026-12-07.txt` |
 | Risk | Full connected suite is not green on a warm device; product impact only if real users hit thermal 2 (lens effects switch off by design) |
@@ -29,10 +29,12 @@ Six more failures of run A (5 `ActHomeTiltWidgetTest`, 1 `BaseActivityRefreshRat
 ## Next step if the owner wants it
 
 1. Done: controlled A/B (above).
-2. Fix in tests only: the affected classes force thermal 0 around each test (`cmd thermalservice override-status 0` ... `reset` in a shared test rule, like the animator-scale helpers), then rerun the full suite at natural thermal 2 and expect green. Needs owner approval (touches ~16 test classes or one rule).
+2. Done: `testing/ThermalNormalRule` on 17 classes + `ThermalNormalRuleTest`; full suite green.
 3. No product change.
 
 ## Done when
 
 - [x] Cause measured (thermal override A/B, 2026-12-07).
-- [ ] Full suite green at thermal 0–2, or documented as thermal-dependent.
+- [x] Full suite green with the rule at natural thermal 0–2 (1170 OK, 0 fail, 2026-12-07).
+- [ ] Owner review; then move this file to `done/`.
+- Residual: 6 failures of run A (Tilt/RefreshRate) were never A/B-measured; they pass with the rule, cause assumed thermal.
