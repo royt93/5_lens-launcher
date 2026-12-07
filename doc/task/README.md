@@ -8,6 +8,17 @@
 
 > Audit baseline: 2026-09-05 · Branch: `dev` · Scope: Android app + tests/resources/config/docs + `store-assets`
 
+## Cổng phát hành hiện tại — 2026-12-06
+
+Owner chốt thứ tự: **(1) audit bug/risk/feature dang dở/todo → (2) migrate Ad SDK sau khi cổng 1 đạt và được duyệt → (3) audit bản sau migration để publish**. Kế hoạch: [RELEASE_GATES_2026-12-06.md](RELEASE_GATES_2026-12-06.md).
+
+**Cổng 1: HOLD, chưa đủ bằng chứng để chuyển migration.** Host mới tại `f2e384df`: 1889 tests, 0 failures/errors, lint 0 errors/16 warnings. Review độc lập hai mảng lỗi API, chưa hoàn tất; kết quả review diff rỗng không thay thế audit toàn codebase. Connected full baseline với test đã sửa: 1156 pass/3 lỗi DB-010 dự kiến/9 skip; full suite cùng APK test trên production có fix: 1157 pass/2 lỗi `ResetDefaultsWidgetTest` do root mất focus10giây/9 skip. DB-010 3 test và import integration25/25 xanh; cả 35 lỗi cũ đạt ở hai lượt mới. Hai lỗi mới chưa rõ nguyên nhân, không gọi flake. Pixel phục hồi khớp snapshot. Release smoke chưa chạy lại.
+
+- [DB-010 — bảo toàn bố cục theo lens khi import](todo/p1-db-db-010-preserve-per-lens-import-rows.md): P1 đã xác nhận: test Room trên Pixel giữ hai lens nhưng làm mất hàng app ở lens `work`. Đối chứng một lens xanh; test mới đỏ đúng assertion mất dữ liệu. Đã sửa production trên dev, chưa commit; ba test từng đỏ nay xanh. Bằng chứng: [db-010-pixel-2026-12-06.txt](evidence/db-010-pixel-2026-12-06.txt). Rollback giữ hàng thừa và remap collision ghi đè lens giữ lại cũng đã có test đỏ trên Pixel; đã sửa trên dev (chưa commit): ba test đỏ xanh trên Pixel, host 1889/0, lint 0 lỗi/16 cảnh báo; còn connected suite rộng + release smoke trước khi cổng 1 đạt.
+- CORE-010/UI-033: còn khoảng trống test tại call site/thiết bị gây lỗi.
+- TEST-006: file-level restore đã đọc; post-restore UI chưa chứng minh; không nâng trạng thái thành hoàn tất.
+- Ý tưởng hoặc task đã decline/defer không tự động là điều kiện bắt buộc phải làm trước migration; chỉ rủi ro thực tế được phân loại.
+
 ## Working agreement
 
 - Workflow: move one story file from `todo` → `inprogress` → `done`; do not copy it.

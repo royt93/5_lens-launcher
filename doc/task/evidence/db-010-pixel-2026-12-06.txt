@@ -1,0 +1,113 @@
+DB-010 reproducer — 2026-12-06
+Source baseline: dev f2e384df, production code unchanged.
+Device: Pixel 7 Pro 2B051FDH3006MU, user 0.
+Scope authorized: reproduce only, no production fix.
+
+Preparation:
+- Fresh pre-test backup: ~/lens-launcher-device-backups/pixel-db010-20261206-194529.
+- Before test: main app absent, original instrumentation APK present; no active instrumentation processes.
+- Original test APK SHA-256: a48a5efdfa7461233d7d072ca480882e2beadf6cdedee72a70def5962f341650.
+- assembleDevDebug assembleDevDebugAndroidTest lintDevDebug: exit 0, lint 0 errors / 16 warnings.
+
+Existing control:
+com.mckimquyen.util.WorkspaceBackupImportIntegrationTest#anInstalledAppAbsentFromTheBackupStaysVisibleAndAnUninstalledOneIsParked
+INSTRUMENTATION_STATUS_CODE: 0
+OK (1 test)
+
+New reproducer:
+com.mckimquyen.util.WorkspaceBackupImportIntegrationTest#anInstalledAppAbsentFromTheBackupKeepsItsOrganizationInEveryRetainedLens
+Fixture independently verified before import: installed app com.example.installed.later has both rows below. Backup retains both lenses and has no entries for this app. Coordinator returns Applied; both lenses still exist.
+Expected rows:
+- default: favorite=true, folder=Personal, order=2, visible=true, pinned=START.
+- work: favorite=false, folder=Work, order=5, visible=false, pinned=END.
+Actual rows:
+- default only, with original default organization.
+- work row absent.
+AssertionError: an installed app omitted from the backup must keep each lens's organization
+INSTRUMENTATION_STATUS_CODE: -2
+Tests run: 1, Failures: 1
+The instrumentation shell command itself returned 0; this does NOT mean the test passed. Its status and assertion show RED.
+
+Root cause:
+AppPersistent has unique key (LENS_ID, IDENTIFIER), but LensWorkspaceDao.replaceWorkspace groups old rows by identifier and keeps rows.first(). The preservation path then consumes only that map's values before replacing the whole table. Separate per-lens state is discarded.
+This confirms the app-absent-from-backup/two-retained-lenses case through real Room and the real import coordinator. It does NOT establish the separate rollback-risk hypothesis, lens-remap collision behavior, or every import scenario.
+
+Cleanup verification saved as restore-verification.json in the fresh backup directory:
+main_absent=true
+test_hash_matches=true
+system_state_diffs={}
+packages_added=[]
+packages_removed=[]
+No old November main-app/data baseline was installed; exact pre-test package state was restored.
+
+Additional edge tests (same Pixel session; fresh dev/test APKs; restored original test APK and package/system state afterward):
+- `aFailedImportRollbackRestoresExactlyTheRowsOfTheSnapshot`: RED. Coordinator returns Failed after injected preference failure, but rollback leaves `com.example.fromBackup` row created by failed import. `restoreDatabase` reuses preservation-oriented `replaceWorkspace`, so it is not exact snapshot replacement.
+- `whenOneLensIsRemovedTheRetainedLensRowOfAnInstalledAppWinsTheRemapCollision`: RED. The default row is intentionally inserted after work; when work lens is removed, `first()` picks work organization and remaps it onto default, overwriting retained default organization. Unique key remains valid; data selection is wrong.
+- Both are newly confirmed distinct consequences of same preservation/grouping and rollback semantics; implementation scope still not authorized.
+
+Conclusion: DB-010 plus rollback/remap cases are confirmed P1 data-loss risks. Gate 1 HOLD. No production fix, SDK migration or store publication performed.
+
+Fix (owner approved "Duyệt bản sửa tối thiểu", 2026-12-06, uncommitted on dev):
+- LensWorkspaceDao.replaceWorkspace: preservation now iterates every old row (per lens, app), sorted so rows of retained lenses win remap collisions, then distinctBy (lens, identifier). Global stats still come from the per-identifier map.
+- New LensWorkspaceDao.restoreWorkspaceExactly; WorkspaceBackupRoomStore.restoreDatabase uses it (exact snapshot, no preservation logic).
+Verification: host testDevDebugUnitTest 1889 tests / 0 failures / 0 errors / 0 skipped; lintDevDebug 0 errors / 16 warnings; Pixel full WorkspaceBackupImportIntegrationTest class: OK (25 tests), the three previously RED tests now green; original package/system state restored (RESTORE_VERIFICATION: main_absent, test hash a48a5efd, no diffs).
+Not covered: "app present in the backup for one lens only" semantics (needs owner decision); connected suite beyond this class and release smoke still pending for gate 1.
+
+Full connected suite after fix (Pixel 2B051FDH3006MU, dev debug, HEAD f2e384df + uncommitted fix; log /tmp/db010-full-20261206.log, raw output in backup dir full-suite.txt):
+- FAILURES!!! Tests run: 1168, Failures: 35. Status codes: 1119 ok, 35 failed (-2), 14 assumption/skipped (-4). Instrumentation shell exit 0 does NOT mean pass.
+- Corrected parsing: 35 failed methods across 20 classes (the earlier parser associated some methods with wrong classes). Mostly LensView* motion/pan/pinch/haptic, ActHomeTiltWidgetTest (listener count 0 while resumed), reduced-motion preconditions, LensPagerAdapter InflateException on item_lens_page line 14, SearchResultAdapterWidgetTest menu ids.
+- No test-source reference to replaceWorkspace/restoreWorkspaceExactly is not proof of independence. At the time of this full-suite run no baseline comparison existed; see the comparison below.
+- Possibly environmental (not verified): Pixel was at launcher with AC power; animator scales 1.0 afterwards. During the run the screen/foreground state was not recorded.
+- Restore check: main absent, test APK hash a48a5efd, no system diffs, but packages_added=["package:com.royt93.coloring"]. Compared against the 19:45 snapshot, package appeared by the end of the full-suite run; no fresh package list was taken immediately before that run, so its installation time/source is UNKNOWN. Not removed.
+Gate 1 stays HOLD; do not call the connected suite green.
+
+Baseline comparison — 2026-12-06 20:40:
+- Owner approved rerunning the failures without DB-010 fix. Only the two production-file changes were temporarily reverse-applied; no branch/worktree/stash created. The build restored the patch in an EXIT trap. Both production file hashes matched pre-build hashes afterward.
+- Production baseline: f2e384df. Kept the same test APK as the fixed full-suite run (SHA-256 a10543825e3e1c5c8b9766e04e5eafb884777518db85a3ace826b3d60326a5a7). Baseline main APK SHA-256: 7c907fca9df04e0edfad1f295380a1038a6ad77df46c617e6060efb3295e270e. assembleDevDebug: BUILD SUCCESSFUL.
+- Selected exactly the 35 previously failed methods, in one instrumentation invocation: Tests run: 35, Failures: 3. Status codes: 32 passed (0), 3 failed (-2), no skips.
+- Failed on baseline: LensPagerAdapterLockWidgetTest#unlockedPageStillUsesNormalLensBinding; LensPagerAdapterLockWidgetTest#prefetchedLockedPageNeverRunsAppBindingAndShowsContentFreePlaceholder (LensView inflation); SearchResultAdapterWidgetTest#searchResultMenuResourceHasExactlyTheExpectedActions (expected 8 action IDs, actual 9).
+- These three failures are reproducible without DB-010 changes. Their root causes and whether they are product or test defects are NOT established by this comparison.
+- Other 32 methods passed in this selected baseline run. Cannot label them flakes or clear DB-010: production version, preceding tests and suite length/order differ from the full fixed run. Need matched selection on the fixed APK and/or sequence-aware diagnosis.
+- Fresh backup: ~/lens-launcher-device-backups/pixel-db010-baseline-20261206-204043. Raw: baseline-failed-methods.txt; parsed: baseline-results.json; runner: /tmp/run-db010-baseline-comparison.py; log: /tmp/db010-baseline-device.log.
+- Cleanup matches this fresh pre-run snapshot: main_absent=true, test_hash_matches=true (a48a5efd...), system_state_diffs={}, packages_added=[], packages_removed=[]. Existing com.royt93.coloring left untouched.
+- Launcher working tree remains on dev with the DB-010 patch restored. No commit/push/branch/PR. Gate 1 still HOLD.
+
+Matched comparison — 2026-12-06 20:57 (same 35 methods, same single instrumentation command, same test APK a10543825e..., fixed main APK SHA-256 ce7feee5748ab3b126edd8cb0b820851ee900e833387f860e5009f5b3000dcea):
+- Tests run: 35, Failures: 3. 32 passed. The 3 failures are identical to the baseline run (2x LensPagerAdapterLockWidgetTest LensView inflation, 1x SearchResultAdapterWidgetTest menu 8 vs 9 ids).
+- Result: fixed and unfixed APKs behave identically for these 35 methods run in isolation. No outcome difference was observed for these 35 methods in these two selected runs; this does not exclude a DB-010/full-suite interaction. The 3 failures are pre-existing, root cause not yet investigated.
+- The 32 methods that failed in the full suite but pass in a 35-method run: full-suite order/state is a hypothesis, not a proven cause. Matching isolated outcomes do not exclude an interaction with DB-010 or a changing device/process state. Cause of full-suite-only failures is still UNKNOWN; NOT proven flaky and NOT proven fixed. Need a sequence-aware run (e.g. full suite on the unfixed APK) to confirm they fail there too.
+- Before this run the Pixel was showing com.royt93.coloring (not idle); owner chose "Máy rảnh, chạy test"; only KEYCODE_HOME was sent. Fresh backup: ~/lens-launcher-device-backups/pixel-db010-fixed-same35-20261206-205714. Cleanup verified: main_absent, test hash a48a5efd, no system diffs, no package changes.
+
+Full-suite baseline attempt — 2026-12-06 21:14, interrupted:
+- Same baseline APK 7c907fca9df04e0edfad1f295380a1038a6ad77df46c617e6060efb3295e270e and test APK a10543825e3e1c5c8b9766e04e5eafb884777518db85a3ace826b3d60326a5a7. Production patch was restored immediately after build.
+- Of 1168 planned tests, 564 completed: 558 passed, 3 failed, 3 skipped. Device disconnected during test 565; instrumentation shell exit 255. No terminal test summary. This is NOT a complete baseline suite.
+- Same 3 failures: LensPagerAdapterLockWidgetTest x2 (deepest cause: Handler created on instrumentation thread without Looper), SearchResultAdapterWidgetTest menu count 8 vs 9 (expected list lacks hidden menuItemMoveToLens).
+- Of the previous 35 failures, 11 had been reached: same 3 failed, other 8 passed. Remaining 24 were not reached. Full-suite order/state or DB-010 interactions remain unresolved.
+- Environment recorder (57 samples, started after suite began): animator 1.0 and low_power 0 throughout, Thermal Status 0 in 11 samples / 1 in 46. LensPhysicsPolicy thermal reduction threshold is >=2. These samples do not explain earlier fixed-run failures and do not describe the earlier run's environment.
+- Ad-window polling: 331 samples, zero AD_STOP events. This is window-level detection, not proof that no inline/banner ad appeared.
+- Initial cleanup failed (adb: device not found). After reconnection, verified installed main and test hashes matched known temporary APKs, stopped test process, removed only temporary main, restored original test APK. Recovery: main_absent=true, test_hash_matches=true (a48a5efdfa7461233d7d072ca480882e2beadf6cdedee72a70def5962f341650), system_state_diffs={}, packages_added=[], packages_removed=[].
+- Backup: ~/lens-launcher-device-backups/pixel-db010-baseline-full-20261206-211428. Raw baseline-full.txt; parsed baseline-full-results.json; runtime runtime-environment.jsonl; guard guard-events.jsonl; recovery restore-verification.json.
+- Separate workflow incident: two audit-agent isolation calls created worktree-agent-a1b9ba77c69e8f42b and worktree-agent-acae2dd84c232ea86 contrary to owner no-branch instruction. Agents stopped, no deletion attempted. Main launcher remains dev. Neither agent completed a valid independent audit. No launcher commit/push. Gate 1 HOLD.
+
+Repaired test classes, owner approved — 2026-12-06:
+- LensPagerAdapterLockWidgetTest: both tests now create/bind/assert view state inside runOnMainSync. The unlocked test also verifies LensView is VISIBLE. SearchResultAdapterWidgetTest: expected menu includes hidden menuItemMoveToLens and explicitly asserts it remains hidden. No production behavior change for these repairs.
+- assembleDevDebug + assembleDevDebugAndroidTest + lintDevDebug: BUILD SUCCESSFUL, lint 0 errors /16 warnings. Targeted Pixel two classes: OK (13 tests), all three former failures green. Fresh backup ~/lens-launcher-device-backups/pixel-testfix-targeted-20261206-214024; original device package/settings/test APK restored.
+
+Completed full baseline with repaired tests — 2026-12-06 21:41:
+- Production has NO DB-010 fix (main SHA-256 7c907fca9df04e0edfad1f295380a1038a6ad77df46c617e6060efb3295e270e); new test APK SHA-256 a72c15437d3dbaf5be9a2c4c3571aace292f8760a956301defe2dde6c63adc0f. This test APK differs from earlier full/selected runs because of the two repaired test files.
+- Tests run 1168, Failures 3: 1156 passed, 9 skipped, 3 failed. Exactly the three DB-010 reproducers failed (per-lens preservation, remap collision, exact rollback). Expected RED because production baseline lacks the fix. All previous 35 failed methods pass in this run.
+- Nine skips: 2 DND tests (device DND enabled), 3 work-profile tests (no secondary profile), 1 ad probe (opt-in), 2 motion benchmarks (opt-in), 1 reduced-motion haptic test (its assumeTrue precondition false on normal-motion device). Skip is NOT pass.
+- 151 environment samples: low_power=0 and animator=1.0 throughout; thermal status 0 (44 samples) or 1 (107 samples), below policy threshold >=2. No AD_STOP events in window guard. These samples do not establish the environment/cause of the first fixed run's 32 failures.
+- Fresh backup ~/lens-launcher-device-backups/pixel-db010-baseline-testfix-full-20261206-214148. Raw baseline-full.txt, parsed baseline-full-results.json, guard/environment guard-events.jsonl. Restore verified: main_absent=true, original test hash a48a5efd..., system_state_diffs={}, packages_added=[], packages_removed=[].
+- DB-010 production patch remains restored on dev. Matching full suite on fixed production with the SAME new test APK is now running. No whole-suite PASS claim yet; 32 earlier failures remain unexplained rather than labeled flakes. Gate 1 HOLD.
+
+Completed matched full fixed suite — 2026-12-06 22:10:
+- Main APK SHA-256 ce7feee5748ab3b126edd8cb0b820851ee900e833387f860e5009f5b3000dcea; SAME test APK a72c15437d3dbaf5be9a2c4c3571aace292f8760a956301defe2dde6c63adc0f as completed baseline above.
+- Tests run 1168, Failures 2: 1157 passed, 9 skipped, 2 failed. Both failures: ResetDefaultsWidgetTest#cancelLeavesEveryValueUntouched and #resetThenUndoRestoresValuesAndAbsentKeysAndLeavesOtherPrefsAlone, RootViewWithoutFocusException (10-second root focus wait) at awaitDialogSettled line97, before cancel/confirm/undo checks execute. Root reports has-window-focus=false. Which competing window or application action caused loss is NOT established; do not label flaky.
+- The complete set of 1168 class/method pairs matches baseline. Exactly five outcomes changed: all three DB-010 reproducers RED in baseline now GREEN; the two ResetDefaults tests GREEN in baseline now RED. Other outcomes unchanged; all 35 formerly failing methods GREEN.
+- WorkspaceBackupImportIntegrationTest all 25 pass within full fixed run. This confirms DB-010 changes for those cases, NOT the whole release gate. No change to reset behavior/test was made in this step; no DB-010 causal claim without further evidence.
+- Nine skips unchanged from full baseline. 154 environment samples: animator1.0/low_power0; thermal0 (15 samples),1 (139 samples), below policy threshold2. Zero AD_STOP in window-level polling, not proof about every inline ad.
+- Backup ~/lens-launcher-device-backups/pixel-db010-fixed-testfix-full-20261206-221016. Full raw and parsed outputs under baseline-full.txt/baseline-full-results.json (runner retains filenames), guard/environment guard-events.jsonl, restore-verification.json.
+- Cleanup VERIFIED: main_absent=true, original test APK hash a48a5efdfa7461233d7d072ca480882e2beadf6cdedee72a70def5962f341650, system_state_diffs={}, packages_added=[], packages_removed=[]. Main repo on dev, approved production patch hashes unchanged.
+- Latest host command assembleDevDebug testDevDebugUnitTest lintDevDebug: BUILD SUCCESSFUL; tasks may be up-to-date; report counts1889/0fail/0error/0skip and lint0errors/16warnings. Earlier forced host run remains recorded above. No new formatter configured/run; git diff --check used for whitespace, not a formatter.
+- Status: full suite NOT green; gate1 HOLD. Two ResetDefaults focus failures now need root-cause investigation; original32 motion failures not reproduced in either latest full run, cause still unknown. No release smoke or SDK migration/publication, no launcher commit/push.
