@@ -448,6 +448,25 @@ class LensWorkspaceDaoTest {
     }
 
     @Test
+    fun `replaceWorkspace keeps an installed app's row in a retained lens the backup does not list it for`() = runBlocking {
+        val work = LensWorkspace("work", "Work", 1, 11L)
+        dao.insertOrUpdate(LensWorkspace.createDefault())
+        dao.insertOrUpdate(work)
+        val x = "com.x-com.x.Main"
+        apps.insert(AppPersistent(packageName="com.x", name="com.x.Main", identifier=x, orderNumber=9, lensId="default"))
+        apps.insert(AppPersistent(packageName="com.x", name="com.x.Main", identifier=x, orderNumber=5, isFavorite=true, folderName="Mine", lensId="work"))
+        val backupRows = listOf(AppPersistent(packageName="com.x", name="com.x.Main", identifier=x, orderNumber=1, lensId="default"))
+
+        dao.replaceWorkspace(listOf(LensWorkspace.createDefault(), work), backupRows, installedIdentifiers = setOf(x))
+
+        assertEquals("the backup row wins in the lens it lists", 1, apps.findByIdentifier("default", x)?.orderNumber)
+        val kept = apps.findByIdentifier("work", x) ?: throw AssertionError("row in the retained work lens was dropped")
+        assertEquals(5, kept.orderNumber)
+        assertEquals(true, kept.isFavorite)
+        assertEquals("Mine", kept.folderName)
+    }
+
+    @Test
     fun `replaceWorkspace moves an installed absent app out of a lens the import removed instead of leaving an orphan row`() = runBlocking {
         dao.insertOrUpdate(LensWorkspace.createDefault())
         dao.insertOrUpdate(LensWorkspace("old-work", "Old work", 1, 11L))

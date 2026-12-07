@@ -107,6 +107,7 @@ interface LensWorkspaceDao {
         val preservedByIdentifier = oldRows.groupBy { it.identifier }.mapValues { (_, rows) -> rows.first() }
         val retainedLensFirst = compareBy<AppPersistent>({ it.lensId !in lensIds }, { it.lensId })
         val importedIds = importedRows.mapTo(mutableSetOf()) { it.identifier }
+        val importedKeys = importedRows.mapTo(mutableSetOf()) { it.lensId to it.identifier }
         val restoredRows = importedRows.map { imported ->
             val preserved = preservedByIdentifier[imported.identifier]
             imported.copy(
@@ -116,7 +117,7 @@ interface LensWorkspaceDao {
                 notificationCount = preserved?.notificationCount ?: imported.notificationCount
             )
         } + oldRows
-            .filter { it.identifier !in importedIds }
+            .filter { (it.lensId to it.identifier) !in importedKeys && !(it.lensId !in lensIds && it.identifier in importedIds) }
             .sortedWith(retainedLensFirst)
             .map { old ->
                 // Owner decision 2026-11-28: an app that is still installed (installed after the backup was taken, or a work-profile app, which exports

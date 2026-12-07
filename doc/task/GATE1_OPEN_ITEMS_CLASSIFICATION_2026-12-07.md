@@ -12,7 +12,7 @@ Chỉ đọc tài liệu; không đo thêm trên thiết bị, không đổi cod
 
 | Mục | Trạng thái trong repo | Loại | Chặn cổng 1? | Lý do / bằng chứng còn thiếu |
 |---|---|---|---|---|
-| DB-010 | sửa trên dev, commit `26264418`, đã push; 3 test đỏ→xanh, lớp import 25/25 | bug P1 đã xử lý | Không, còn 1 khoảng trống | Chưa có quyết định semantics cho app có trong backup ở một lens (xem dưới). Chưa có release smoke trên bản sửa. |
+| DB-010 | sửa trên dev, commit `26264418`, đã push; 3 test đỏ→xanh, lớp import 25/25 | bug P1 đã xử lý | Không, còn 1 khoảng trống | Semantics một lens đã chốt 2026-12-07 (xem dưới). Chưa có release smoke trên bản sửa. |
 | TEST-007 (mới) | todo, theo dõi | test không ổn định chưa rõ nguyên nhân | Không (owner chấp nhận rủi ro 2026-12-07) | `ResetDefaultsWidgetTest` mất focus sau cả ba màn hình; gộp mẫu fixed 3/71 vs unfixed 0/22, p = 1.0; lượt thu focus 0/40 không bắt được lỗi. Không đủ bằng chứng để quy cho DB-010 hay loại trừ. Suite connected chưa xanh ổn định. |
 | CORE-010 | done; helper có test, call site `ActVipManagement` privacy link chưa có test UI riêng | khoảng trống test | Không | Rủi ro thấp (P3), chỉ thiếu test call site. R5 yêu cầu test; ghi là nợ, không gọi "đã kiểm chứng đầy đủ". |
 | UI-033 | done trên host + Pixel; S24U (nơi ghi lỗi ban đầu) chưa xác nhận lại | chưa kiểm trên máy lỗi | Không | Chỉ S24U mới chứng minh được đúng ca ban đầu. Không đổi thiết bị khi chưa được phép (khoá Pixel). Ghi "chưa xác nhận trên S24U". |
@@ -27,14 +27,14 @@ Chỉ đọc tài liệu; không đo thêm trên thiết bị, không đổi cod
 | TEST-001 | todo | CI gates | Không | Owner decline 2026-09-07. |
 | A11Y-002/003, MON-001, FISH-001/002/003/005, INSIGHT-001 | todo | ý tưởng chưa triển khai | Không | Không phải lỗi tính năng đã phát hành. FISH-002 và TalkBack owner đã decline. |
 
-## Khoảng trống còn lại của DB-010 (cần owner quyết định nghiệp vụ)
+## Quyết định semantics DB-010 (2026-12-07)
 
-Tình huống: backup chứa app X ở lens A nhưng không chứa X ở lens B, trong khi máy đang có X ở cả A và B. Code hiện tại (`importedIds` chỉ xét app, không xét lens) cho hàng X ở B vẫn đi qua nhánh "bảo toàn". Chưa có test và chưa có quyết định: hàng ở B nên được giữ hay thay theo backup. Không tự quyết.
+Owner chọn: backup chứa app X ở lens A, máy có X ở A và B, lens B còn sau import: **giữ hàng X ở B**. Code lọc hàng cũ theo `(lensId, identifier)`; hàng ở lens bị xóa vẫn nhường backup và bị remap về default. Test host `replaceWorkspace keeps an installed app's row in a retained lens the backup does not list it for` đỏ trước, xanh sau. Pixel `2B051FDH3006MU`: 6 lớp import/lens 63/63 xanh, APK main `0069f33e`, test APK `a72c1543`; khôi phục khớp.
 
 ## Điều kiện để cổng 1 đạt (chưa đạt)
 
 - [x] Owner chấp nhận rủi ro cụ thể TEST-007 (2026-12-07): 3/71 trên bản có fix, 0/22 chưa sửa, nguyên nhân chưa rõ.
-- [ ] Quyết định semantics DB-010 còn lại và test tương ứng.
+- [x] Quyết định semantics DB-010 còn lại và test tương ứng (2026-12-07).
 - [ ] Release smoke trên Pixel với bản chứa bản sửa (cần build release, ký; chạm cấu hình nhạy cảm nên phải hỏi owner trước).
 - [ ] Owner duyệt riêng quyết định chuyển sang cổng 2. **Hiện tại: HOLD.**
 
