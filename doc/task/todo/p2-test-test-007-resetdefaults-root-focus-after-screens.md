@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | investigate — test intermittent, nguyên nhân chưa rõ |
-| Status | todo — theo dõi, chưa sửa |
+| Status | todo — theo dõi, owner chấp nhận rủi ro 2026-12-07, chưa sửa |
 | Priority | P2 |
 | Evidence | `doc/task/evidence/db-010-pixel-2026-12-06.txt` (mục ResetDefaults) |
 | Risk | Suite connected không xanh ổn định; chưa biết là lỗi test hay lỗi app |
@@ -19,14 +19,21 @@
 | APK | Chuỗi sau cả 3 màn hình | Ghi chú |
 |---|---|---|
 | Chưa sửa DB-010 | 0/22 lỗi | gồm 20 lượt A/B xen kẽ |
-| Đã sửa DB-010 | 3/31 lỗi | A/B cùng giao thức: 1/20 |
+| Đã sửa DB-010 | 3/71 lỗi | gồm A/B 1/20 và lượt thu focus 0/40 (2026-12-07) |
 
 - A/B cùng giao thức: fixed 1/20 vs unfixed 0/20, Fisher hai phía p = 1.0. Gộp mọi mẫu: p = 0.258. Không có ý nghĩa thống kê.
+- Gộp mọi mẫu: fixed 3/71 vs unfixed 0/22, Fisher hai phía p = 1.0. Vẫn không phân biệt được.
 - Full suite có fix: 2 lỗi này. Full suite chưa sửa: 0.
+
+## Lượt thu focus 2026-12-07
+
+- 40 lượt chuỗi `RemainingScreensMaterialYouTest` + `ResetDefaultsWidgetTest` trên APK có fix (`ce7feee5`) và test APK `a72c15437d`, poller `dumpsys window/activity` mỗi ~0,4 giây, không có cửa sổ quảng cáo.
+- Kết quả: **0/40 lỗi**, nên không thu được cửa sổ giữ focus. Pixel khôi phục khớp (app chính vắng, test APK `a48a5efd`, 0 diff settings/package).
+- Lỗi hiếm trong điều kiện này; nguyên nhân vẫn chưa biết.
 
 ## Chưa biết
 
-- Cửa sổ nào đang giữ focus khi lỗi; chưa thu `dumpsys window` đúng lúc lỗi.
+- Cửa sổ nào đang giữ focus khi lỗi; 40 lượt thu focus không bắt được lỗi nào.
 - Có liên quan DB-010 không: đọc source không thấy đường nối; số liệu không đủ để loại trừ hoặc khẳng định. Không gọi là flake.
 - Giả thuyết chưa kiểm: `SplashAct` sau 1 giây gọi `startActivity(ActSettings)` rồi `finish()`; nếu `scenario.close()` xảy ra trước, ActSettings có thể xuất hiện giữa các test. Chưa đo.
 
@@ -40,4 +47,4 @@
 
 - [ ] Biết cửa sổ gây mất focus bằng bằng chứng đo được.
 - [ ] Sửa tối thiểu và chạy lặp ≥ 30 lượt cùng chuỗi, cả hai APK, không lỗi.
-- [ ] Hoặc owner ghi nhận chấp nhận rủi ro cụ thể (không phải "flaky").
+- [x] Hoặc owner ghi nhận chấp nhận rủi ro cụ thể (không phải "flaky"): 2026-12-07 owner chọn chấp nhận. Rủi ro: `ResetDefaultsWidgetTest` có thể mất focus root sau chuỗi 3 màn hình; đo 3/71 trên bản có fix, 0/22 trên bản chưa sửa, p=1.0, nguyên nhân chưa biết. Story giữ mở để theo dõi.
