@@ -1,0 +1,20 @@
+TEST-008 evidence 2026-12-07
+Device: Pixel 7 Pro 2B051FDH3006MU, user 0. Branch dev, code commit 411ab45d (DB-010 per-lens retention).
+APKs: main 0069f33ed4303d56783cb0590f053c590b817e2cddecc5247eb0f7b4d140d979, test a72c15437d3dbaf5be9a2c4c3571aace292f8760a956301defe2dde6c63adc0f.
+Restore after every run: main absent, original test APK a48a5efdfa7461233d7d072ca480882e2beadf6cdedee72a70def5962f341650, 0 settings diffs, 0 package diffs. No ad window seen (ad guard on).
+
+Runs (full connected suite, 1168 tests, 14 skipped):
+ A) 2026-12-07 14:10 start thermal 1: 1122 pass / 32 fail. Thermal 2 from t=43s to the end (148 of 152 samples). animator_duration_scale 1.0, low_power 0 in all samples except one transient animator=0 sample at t=387s (tests that set it themselves).
+ B) rerun of the 32 failed tests alone, thermal 0: 32/32 pass.
+ C) 2026-12-07 14:49 start thermal 0: 1128 pass / 26 fail. Thermal samples: 3x level 0, 57x level 1, 92x level 2.
+    All 26 failures are in set A. Not failing in C: ActHomeTiltWidgetTest (5) and BaseActivityRefreshRateWidgetTest (1).
+
+Earlier full runs on the same Pixel, same test APK (thermal 0-1 only, no level-2 sample):
+ - 2026-12-06 baseline without DB-010 fix: 1156 pass / 3 fail (DB-010 tests) / 9 skip.
+ - 2026-12-06 with DB-010 fix: 1157 pass / 2 fail (TEST-007) / 9 skip.
+
+Failing classes in C: LensViewSharpClusterHapticWidgetTest 3, LensViewFocusSnapClusterInteractionTest 3, LensViewFocusSnapReachabilityTest 2, LensViewPinchIntegrationTest 2, FrmSettingsHapticIntensityWidgetTest 2, LensViewHoverMagnifyReachabilityTest 2, LensViewInertiaIntegrationTest 2, LensViewElasticOverscrollWidgetTest 2, and 1 each: LensViewFocusSnapProfileTest, LensInertiaScreenshotSmokeTest, LensViewFocusRingIntegrationTest, LensViewHoverMagnifySelfRedrawTest, LensViewAllOpticalEffectsCombinedTest, LensPhysicsPolicyIntegrationTest, LensViewSharpClusterHapticReachabilityTest, LensManagementActivityWidgetTest.
+
+Source fact: LensPhysicsPolicy.shouldReduceLensMotion returns true at thermal >= MODERATE (value 2) as well as animator scale 0 or battery saver. Failure texts match no lens motion (lag 0.0, pulses 0, magnified 0, "reduced motion" precondition).
+
+Not proven: that thermal level 2 causes the failures. Two runs only, the level was not controlled, and ActHomeTilt/BaseActivityRefreshRate failed in A but passed in C although C also reached level 2.
