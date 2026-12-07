@@ -19,6 +19,7 @@ import org.junit.runner.RunWith
 /** Reachability test: a real ACTION_DOWN/MOVE/UP sweep must reach a sharp-cluster change without priming any tracker. */
 @RunWith(AndroidJUnit4::class)
 class LensViewSharpClusterHapticReachabilityTest {
+    @get:org.junit.Rule val thermalNormal = com.mckimquyen.testing.ThermalNormalRule()
     @get:org.junit.Rule val deviceStateGuard = com.mckimquyen.testing.DeviceStateGuard()
 
     private companion object {

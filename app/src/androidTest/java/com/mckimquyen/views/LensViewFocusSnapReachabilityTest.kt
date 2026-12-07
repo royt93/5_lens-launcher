@@ -21,6 +21,7 @@ import kotlin.math.hypot
 /** Reachability: real DOWN/MOVE/UP events, no speed or pan hook. Slow moves snap, fast moves and no-switch do not. */
 @RunWith(AndroidJUnit4::class)
 class LensViewFocusSnapReachabilityTest {
+    @get:org.junit.Rule val thermalNormal = com.mckimquyen.testing.ThermalNormalRule()
     @get:org.junit.Rule val deviceStateGuard = com.mckimquyen.testing.DeviceStateGuard()
 
     private companion object {

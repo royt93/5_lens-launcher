@@ -35,6 +35,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 class LensInertiaScreenshotSmokeTest {
+    @get:org.junit.Rule val thermalNormal = com.mckimquyen.testing.ThermalNormalRule()
     @get:org.junit.Rule val deviceStateGuard = com.mckimquyen.testing.DeviceStateGuard()
 
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()

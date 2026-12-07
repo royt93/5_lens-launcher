@@ -21,6 +21,7 @@ import org.junit.runner.RunWith
 /** Reachability: real DOWN/MOVE events and real waiting. No speed, index, clock or pan hook. */
 @RunWith(AndroidJUnit4::class)
 class LensViewHoverMagnifyReachabilityTest {
+    @get:org.junit.Rule val thermalNormal = com.mckimquyen.testing.ThermalNormalRule()
     @get:org.junit.Rule val deviceStateGuard = com.mckimquyen.testing.DeviceStateGuard()
 
     private companion object {
@@ -138,6 +139,7 @@ class LensViewHoverMagnifyReachabilityTest {
  */
 @RunWith(AndroidJUnit4::class)
 class LensViewHoverMagnifySelfRedrawTest {
+    @get:org.junit.Rule val thermalNormal = com.mckimquyen.testing.ThermalNormalRule()
     @get:org.junit.Rule val deviceStateGuard = com.mckimquyen.testing.DeviceStateGuard()
 
     private companion object {

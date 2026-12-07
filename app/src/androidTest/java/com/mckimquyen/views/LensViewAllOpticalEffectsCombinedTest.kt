@@ -36,6 +36,7 @@ import kotlin.math.hypot
  */
 @RunWith(AndroidJUnit4::class)
 class LensViewAllOpticalEffectsCombinedTest {
+    @get:org.junit.Rule val thermalNormal = com.mckimquyen.testing.ThermalNormalRule()
     @get:org.junit.Rule val deviceStateGuard = com.mckimquyen.testing.DeviceStateGuard()
 
     private companion object {

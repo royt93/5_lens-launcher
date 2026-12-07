@@ -22,6 +22,7 @@ import org.junit.runner.RunWith
 /** FISH-041 attached-view proof: sampling time, a real pan, release, and detach. */
 @RunWith(AndroidJUnit4::class)
 class LensViewInertiaIntegrationTest {
+    @get:org.junit.Rule val thermalNormal = com.mckimquyen.testing.ThermalNormalRule()
     @get:org.junit.Rule val deviceStateGuard = com.mckimquyen.testing.DeviceStateGuard()
 
     private companion object {
