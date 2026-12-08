@@ -185,6 +185,7 @@ class RAppsSingleton private constructor() {
                         newOpenCount = openCount ?: app.openCount
                     ).copyWithPaletteColor(paletteColor ?: app.paletteColor)
                         .copyWithNotificationCount(notificationCount ?: app.notificationCount)
+                    mSnapshotVersion++
                     break
                 }
             }
@@ -211,6 +212,7 @@ class RAppsSingleton private constructor() {
             val index = list.indexOfFirst { it.matches(packageName, name, userId) }
             if (index >= 0) {
                 list[index] = list[index].copyWithOrganization(favorite, folder, zone)
+                mSnapshotVersion++
             }
         }
     }
@@ -219,7 +221,10 @@ class RAppsSingleton private constructor() {
         synchronized(this) {
             val list = mApps ?: return
             val index = list.indexOfFirst { it.matches(packageName, name, userId) }
-            if (index >= 0) list[index] = list[index].copyWithOrder(order)
+            if (index >= 0) {
+                list[index] = list[index].copyWithOrder(order)
+                mSnapshotVersion++
+            }
         }
     }
 

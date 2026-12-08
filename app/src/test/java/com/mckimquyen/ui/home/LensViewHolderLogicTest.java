@@ -48,4 +48,20 @@ public class LensViewHolderLogicTest {
         assertFalse(LensViewHolder.isValidPosition(3, 3));
         assertFalse(LensViewHolder.isValidPosition(0, 0));
     }
+
+    @Test
+    public void edgeSwipeTargetStaysInsideTheListAndNeverWraps() {
+        assertEquals(1, LensViewHolder.edgeSwipeTarget(0, 3, 3, true));
+        assertEquals(0, LensViewHolder.edgeSwipeTarget(1, 3, 3, false));
+        assertEquals(LensViewHolder.NO_EDGE_TARGET, LensViewHolder.edgeSwipeTarget(0, 3, 3, false));
+        assertEquals(LensViewHolder.NO_EDGE_TARGET, LensViewHolder.edgeSwipeTarget(2, 3, 3, true));
+    }
+
+    @Test
+    public void edgeSwipeTargetIsRefusedWhenThePagerAndTheLensListDisagree() {
+        assertEquals(LensViewHolder.NO_EDGE_TARGET, LensViewHolder.edgeSwipeTarget(1, 3, 1, true));
+        assertEquals(LensViewHolder.NO_EDGE_TARGET, LensViewHolder.edgeSwipeTarget(0, 2, 0, true));
+        assertEquals(LensViewHolder.NO_EDGE_TARGET, LensViewHolder.edgeSwipeTarget(5, 3, 3, false));
+        assertEquals(LensViewHolder.NO_EDGE_TARGET, LensViewHolder.edgeSwipeTarget(0, 1, 1, true));
+    }
 }

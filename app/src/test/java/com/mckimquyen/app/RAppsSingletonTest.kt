@@ -266,6 +266,39 @@ class RAppsSingletonTest {
     }
 
     // Helper function
+    @Test
+    fun `targeted mutations advance the snapshot version so a stale sorter cannot overwrite them`() {
+        val app = createTestApp("com.example.lost")
+        RAppsSingleton.instance.apps = arrayListOf(app)
+        val pkg = app.packageName.toString()
+        val name = app.name.toString()
+
+        var staleVersion = RAppsSingleton.instance.snapshotVersion
+        RAppsSingleton.instance.updateAppState(pkg, name, openCount = 5L)
+        assertFalse("stale write must be refused after updateAppState", RAppsSingleton.instance.replaceAppsIfUnchanged(staleVersion, arrayListOf(app)))
+        assertEquals(5L, RAppsSingleton.instance.findApp(pkg, name)?.openCount)
+
+        staleVersion = RAppsSingleton.instance.snapshotVersion
+        RAppsSingleton.instance.updateOrganization(pkg, name, true, "Work", com.mckimquyen.model.PinnedZone.NONE)
+        assertFalse("stale write must be refused after updateOrganization", RAppsSingleton.instance.replaceAppsIfUnchanged(staleVersion, arrayListOf(app)))
+        assertEquals("Work", RAppsSingleton.instance.findApp(pkg, name)?.folderName)
+
+        staleVersion = RAppsSingleton.instance.snapshotVersion
+        RAppsSingleton.instance.updateAppOrder(pkg, name, 9)
+        assertFalse("stale write must be refused after updateAppOrder", RAppsSingleton.instance.replaceAppsIfUnchanged(staleVersion, arrayListOf(app)))
+        assertEquals(9, RAppsSingleton.instance.findApp(pkg, name)?.orderNumber)
+    }
+
+    @Test
+    fun `a mutation that matches no app leaves the snapshot version alone`() {
+        RAppsSingleton.instance.apps = arrayListOf(createTestApp("com.example.only"))
+        val before = RAppsSingleton.instance.snapshotVersion
+        RAppsSingleton.instance.updateAppState("missing", "missing", openCount = 1L)
+        RAppsSingleton.instance.updateOrganization("missing", "missing", false, null, com.mckimquyen.model.PinnedZone.NONE)
+        RAppsSingleton.instance.updateAppOrder("missing", "missing", 3)
+        assertEquals(before, RAppsSingleton.instance.snapshotVersion)
+    }
+
     private fun createTestApp(packageName: String): App {
         return App(
             packageName = packageName,

@@ -129,6 +129,18 @@ public final class LensViewHolder {
         return position >= 0 && position < size;
     }
 
+    public static final int NO_EDGE_TARGET = -1;
+
+    /**
+     * Page an edge swipe moves to, or [NO_EDGE_TARGET]. The pager and the lens list must agree on the count: they can disagree briefly while the adapter
+     * has not yet been given a new list, and indexing the shorter one would throw.
+     */
+    public static int edgeSwipeTarget(int current, int pagerCount, int lensCount, boolean next) {
+        if (pagerCount <= 1 || pagerCount != lensCount || !isValidPosition(current, lensCount)) return NO_EDGE_TARGET;
+        int target = next ? current + 1 : current - 1;
+        return isValidPosition(target, lensCount) ? target : NO_EDGE_TARGET;
+    }
+
     /** FISH-012: lens ids this Activity instance has already offered the resurrect Snackbar for -
      *  guards against showing it twice for the same cold-launch page (bindLensView AND
      *  onPageSelected both fire for page 0 at launch). A second show would call
@@ -230,9 +242,9 @@ public final class LensViewHolder {
                     ? utilSettings().getString(UtilSettings.KEY_ACTIVE_LENS_ID) : null;
             com.mckimquyen.util.LensTargetResolution active =
                     com.mckimquyen.util.LensAccessPolicy.INSTANCE.resolveActive(saved, lenses, locked);
+            lensPagerAdapter.submitLenses(lenses);
             if (active.getLensId() == null) return Unit.INSTANCE;
             if (utilSettings() != null) utilSettings().save(UtilSettings.KEY_ACTIVE_LENS_ID, active.getLensId());
-            lensPagerAdapter.submitLenses(lenses);
             updateLensNavigationChrome();
             if (lensManagementReturnTargetId != null) {
                 String targetId = lensManagementReturnTargetId;
@@ -370,16 +382,14 @@ public final class LensViewHolder {
         // FISH-025: confirmed edge swipe switches pages; do not wrap past first/last lens.
         view.setOnEdgeSwipeListener(direction -> {
             if (lensPager == null || lensPager.getAdapter() == null) return;
-            int count = lensPager.getAdapter().getItemCount();
-            if (count <= 1) return;
-            int current = lensPager.getCurrentItem();
-            int target = current;
-            if (direction == com.mckimquyen.gesture.EdgeSwipeDirection.PREVIOUS && current > 0) {
-                target = current - 1;
-            } else if (direction == com.mckimquyen.gesture.EdgeSwipeDirection.NEXT && current < count - 1) {
-                target = current + 1;
-            }
-            if (target != current) {
+            int target = edgeSwipeTarget(
+                    lensPager.getCurrentItem(),
+                    lensPager.getAdapter().getItemCount(),
+                    currentLenses.size(),
+                    direction == com.mckimquyen.gesture.EdgeSwipeDirection.NEXT);
+            if (direction != com.mckimquyen.gesture.EdgeSwipeDirection.NEXT
+                    && direction != com.mckimquyen.gesture.EdgeSwipeDirection.PREVIOUS) return;
+            if (target != NO_EDGE_TARGET) {
                 LensWorkspace targetLens = currentLenses.get(target);
                 if (host.isLensLocked(targetLens.getId())) {
                     host.onLensBlocked(targetLens.getId());
