@@ -64,7 +64,7 @@ class AppDatabaseLargeMigrationIntegrationTest {
             } finally { db.endTransaction() }
             db.version = V12
         }
-        val migrated = Room.databaseBuilder(context, AppDatabase::class.java, DB).addMigrations(AppDatabase.MIGRATION_12_13).build()
+        val migrated = Room.databaseBuilder(context, AppDatabase::class.java, DB).addMigrations(AppDatabase.MIGRATION_12_13, AppDatabase.MIGRATION_13_14).build()
         try {
             val lenses = migrated.lensWorkspaceDao().getAll()
             assertEquals("every lens must survive", LENSES, lenses.size)

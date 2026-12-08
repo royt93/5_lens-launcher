@@ -81,7 +81,7 @@ class AppDatabaseMigrationIntegrationTest {
             // compiled database version. Assertions below focus on fields introduced by 10->11;
             // later columns have harmless defaults.
             val migrated = Room.databaseBuilder(context, AppDatabase::class.java, TEST_DB)
-                .addMigrations(migration10To11(), migration11To12(), AppDatabase.MIGRATION_12_13)
+                .addMigrations(migration10To11(), migration11To12(), AppDatabase.MIGRATION_12_13, AppDatabase.MIGRATION_13_14)
                 .build()
             try {
                 val workspaces = migrated.lensWorkspaceDao().getAll()
@@ -134,7 +134,7 @@ class AppDatabaseMigrationIntegrationTest {
         }
 
         val migrated = Room.databaseBuilder(context, AppDatabase::class.java, V12_DB)
-            .addMigrations(migration12To13())
+            .addMigrations(migration12To13(), AppDatabase.MIGRATION_13_14)
             .build()
         try {
             val lenses = migrated.lensWorkspaceDao().getAll()
