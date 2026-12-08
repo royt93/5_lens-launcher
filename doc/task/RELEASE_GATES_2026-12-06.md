@@ -66,7 +66,7 @@ Cổng 1 (HOLD):
 - [x] Release smoke S24U `productionRelease` ký: chỉ smoke mở màn hình (ActSettings, ActHome), 0 crash, 0 log app, 0 cửa sổ quảng cáo. Đã kiểm nâng cấp tại chỗ trên Pixel (`134ba042` 2026.10.07 → `5004336a` dev mới, seed v12 → v13 → v14): 0 hàng mất/đổi, cả hai index có mặt, 0 crash. Giới hạn: cặp APK debug cùng chứng thư, chưa phải bản ký trên Play Store.
 - [ ] `LensViewFocusSnapProfileTest`: xanh 3/3 trên Pixel (animator 1.0, thermal 0), nhưng lỗi trên S24U (`apps=40` trong full suite, `apps=120` khi chạy riêng, pull 0.0) chưa tái hiện và chưa rõ nguyên nhân vì S24U đã rời adb. Cũng chưa rõ ai đặt window/transition scale về 0 lúc chạy full suite S24U. Đọc code (không cần máy): pull chỉ bằng 0 khi `snapOn` false, tức reduced motion được lấy mẫu một lần ở `ACTION_DOWN`; sweep lỗi đổi từ `apps=40` sang `apps=120` giữa hai lượt nên giống trạng thái thay đổi hơn là hình học/mật độ. Giả thuyết chưa chứng minh. Owner khóa Pixel; cần owner quyết: chấp nhận rủi ro cụ thể này, hoặc cắm lại S24U để poll animator/battery saver trong lúc chạy.
 - [x] Full connected suite Pixel (khóa thiết bị hiện tại, 2026-12-08): **1173 test, 0 lỗi, 9 skip**; release `productionRelease` ký: gesture thật qua adb trên Pixel, 0 crash/ANR, 0 log app, 0 quảng cáo (`evidence/gate1-pixel-full-suite-release-smoke-2026-12-08.txt`). Cùng mã trên S24U cho 23 lỗi nên đó là đặc thù máy/trạng thái S24U, chưa rõ nguyên nhân.
-- [ ] Owner duyệt rời cổng 1 (chờ quyết định của owner).
+- [x] **Owner duyệt rời cổng 1 (2026-12-08)**, chấp nhận hai giới hạn cụ thể: (1) smoke nâng cấp mới dùng cặp APK debug cùng chứng thư (`134ba042` → `5004336a`), chưa phải APK Play Store ký → làm lại ở cổng 3/Internal Testing; (2) 23 lỗi cùng mã chỉ xảy ra trên S24U (21 hết khi chạy riêng; còn TEST-007 đã chấp nhận và `LensViewFocusSnapProfileTest` chưa rõ nguyên nhân), Pixel 1173/0 lỗi. Không thêm điều kiện nào khác.
 
 Cổng 2 (owner làm): consent trước init, offline/timeout không tính là đã đồng ý, ID rewarded thật, test-device/GAID, regression test, ghi commit migration.
 Cổng 3: audit đúng release artifact sau migration, kết luận GO/HOLD, upload/publish do owner duyệt riêng.
@@ -77,8 +77,8 @@ Cổng 3: audit đúng release artifact sau migration, kết luận GO/HOLD, upl
 - Kết quả mới: unit/lint, test phù hợp với fix, connected suite và smoke trên đúng Pixel; fail được phân loại bằng bằng chứng, không bằng nhãn 'flake' do rerun xanh.
 - Owner duyệt riêng quyết định chuyển cổng 2. **Hiện tại: HOLD, chưa duyệt migration.**
 
-## Cổng 2 — Owner migrate Ad SDK (CHƯA BẮT ĐẦU)
-- [ ] Chỉ bắt đầu sau owner chấp thuận cổng 1.
+## Cổng 2 — Owner migrate Ad SDK (MỞ từ 2026-12-08, chờ owner thực hiện)
+- [x] Owner đã chấp thuận cổng 1 (2026-12-08).
 - [ ] Chốt SDK version/contract, consent callback, load/show lifecycle, error/timeout, listener cleanup, entitlement và test-ad setup.
 - [ ] Mọi thay đổi dependency/build/manifest/permission phải được duyệt trước.
 - [ ] Có regression test và ghi rõ diff/commit migration.
