@@ -40,7 +40,7 @@ class WorkspaceImportRecoveryTest {
     )
 
     /** Records what the store was asked to write; failures are switched per attempt. */
-    private class FakeStore : WorkspaceBackupImportStore {
+    private open class FakeStore : WorkspaceBackupImportStore {
         val events = mutableListOf<String>()
         val replacedLensNames = mutableListOf<String>()
         var failPreferencesOnce = false
@@ -69,7 +69,7 @@ class WorkspaceImportRecoveryTest {
         override suspend fun refreshWorkspace() { events += "refresh" }
     }
 
-    private fun recovery(store: FakeStore, current: suspend () -> String = { backup("current state").toJson() }) =
+    private fun recovery(store: WorkspaceBackupImportStore, current: suspend () -> String = { backup("current state").toJson() }) =
         WorkspaceImportRecovery(store, backups, current)
 
     @Test
@@ -162,5 +162,45 @@ class WorkspaceImportRecoveryTest {
         assertEquals(LocalWorkspaceBackups.MAX_BACKUPS, names.size)
         assertFalse(names.contains("state-0"))
         assertEquals("state-${LocalWorkspaceBackups.MAX_BACKUPS + 1}", names.first())
+    }
+
+    @Test
+    fun `an interrupted import leaves an in-progress checkpoint that startup recovery restores once`() = runBlocking {
+        val killedStore = object : FakeStore() {
+            override fun replacePreferences(plan: LayoutImportApplier.WorkspacePlan) {
+                throw Error("simulated process death between replaceDatabase and replacePreferences")
+            }
+        }
+        try {
+            recovery(killedStore) { backup("before crash").toJson() }.apply(backup("half applied"))
+        } catch (_: Error) {
+        }
+
+        val startupStore = FakeStore()
+        assertTrue(WorkspaceImportRecovery.recoverPending(startupStore, backups))
+        assertEquals(listOf("before crash"), startupStore.replacedLensNames)
+        assertEquals(listOf("replace-db", "replace-prefs", "refresh"), startupStore.events)
+
+        val secondStartStore = FakeStore()
+        assertFalse(WorkspaceImportRecovery.recoverPending(secondStartStore, backups))
+        assertTrue(secondStartStore.events.isEmpty())
+    }
+
+    @Test
+    fun `a completed import clears the in-progress marker so startup recovery is a no-op`() = runBlocking {
+        recovery(FakeStore()) { backup("before").toJson() }.apply(backup("imported"))
+        val startupStore = FakeStore()
+        assertFalse(WorkspaceImportRecovery.recoverPending(startupStore, backups))
+        assertTrue(startupStore.events.isEmpty())
+    }
+
+    @Test
+    fun `a clean rollback clears the in-progress marker so startup recovery is a no-op`() = runBlocking {
+        val store = FakeStore().apply { failPreferencesOnce = true }
+        val result = recovery(store) { backup("before").toJson() }.apply(backup("imported"))
+        assertTrue(result is WorkspaceBackupImportResult.Failed)
+        val startupStore = FakeStore()
+        assertFalse(WorkspaceImportRecovery.recoverPending(startupStore, backups))
+        assertTrue(startupStore.events.isEmpty())
     }
 }

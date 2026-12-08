@@ -61,6 +61,35 @@ class LocalWorkspaceBackups(
         null
     }
 
+    /** Records that an import is running and [checkpoint] holds the state to return to if the process dies before it finishes. */
+    fun markImportPending(checkpoint: File) {
+        try {
+            FileOutputStream(File(directory, PENDING_MARKER)).use { out ->
+                out.write(checkpoint.name.toByteArray(Charsets.UTF_8))
+                out.fd.sync()
+            }
+        } catch (error: Exception) {
+            Logger.e("LocalWorkspaceBackups: pending marker write failed", error)
+        }
+    }
+
+    fun clearImportPending() {
+        File(directory, PENDING_MARKER).delete()
+    }
+
+    /** The checkpoint of an import that never finished, or null. The marker content is only trusted if it names a snapshot file. */
+    fun pendingCheckpoint(): File? {
+        val marker = File(directory, PENDING_MARKER)
+        if (!marker.isFile) return null
+        val name = try {
+            marker.readText(Charsets.UTF_8).trim()
+        } catch (error: Exception) {
+            Logger.e("LocalWorkspaceBackups: pending marker read failed", error)
+            return null
+        }
+        return File(directory, name).takeIf { NAME_PATTERN.matches(name) && it.isFile }
+    }
+
     /** The newest snapshot that still parses (a corrupt newest file is skipped, not fatal). */
     fun latest(): LayoutBackup? = list().firstNotNullOfOrNull(::read)
 
@@ -81,6 +110,7 @@ class LocalWorkspaceBackups(
         private const val PREFIX = "backup-"
         private const val JSON_SUFFIX = ".json"
         private const val TEMP_SUFFIX = ".tmp"
+        private const val PENDING_MARKER = "import-pending"
         private const val STAMP_DIGITS = 16
         private val NAME_PATTERN = Regex("""backup-(\d{$STAMP_DIGITS})\.json""")
 

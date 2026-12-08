@@ -99,6 +99,21 @@ object LayoutBackupIo {
         }
     }
 
+    /** Startup bootstrap: recover an import killed mid-flight before seeding or normalizing lenses. */
+    @JvmStatic
+    fun bootstrapWorkspace(context: Context) {
+        val appContext = context.applicationContext
+        ApplicationScope.scope.launch(Dispatchers.IO) {
+            WorkspaceImportRecovery.recoverPending(
+                WorkspaceBackupRoomStore(appContext),
+                LocalWorkspaceBackups(LocalWorkspaceBackups.defaultDirectory(appContext))
+            )
+            val dao = AppDatabase.getInstance().lensWorkspaceDao()
+            dao.insertIfAbsent(LensWorkspace.createDefault())
+            dao.normalizeOrderIndices()
+        }
+    }
+
     @JvmStatic
     fun applyWorkspaceAsync(context: Context, backup: LayoutBackup, onResult: (WorkspaceBackupImportResult) -> Unit) {
         val appContext = context.applicationContext

@@ -160,7 +160,7 @@ public class RApplication extends android.app.Application {
         AppDatabase.Companion.init(this);
         // FISH-008 Phase 2: seed the default lens for fresh installs (existing installs get it
         // via MIGRATION_10_11 already).
-        com.mckimquyen.model.LensWorkspace.Companion.seedDefaultIfAbsent();
+        com.mckimquyen.util.LayoutBackupIo.bootstrapWorkspace(this);
 
         // One application-owned pipeline serializes startup and package-event refreshes.
         appRefreshPipeline = new TaskUpdateApps(

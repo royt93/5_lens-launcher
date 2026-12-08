@@ -837,6 +837,36 @@ class WorkspaceBackupImportIntegrationTest {
     }
 
     @Test
+    fun startupBootstrapRestoresTheCheckpointOfAnImportThatDiedAfterTheDatabaseWrite() = runBlocking {
+        seedTwoLensWorkspace()
+        val dir = LocalWorkspaceBackups.defaultDirectory(context)
+        dir.deleteRecursively()
+        try {
+            val realStore = WorkspaceBackupRoomStore(context)
+            val dyingStore = object : WorkspaceBackupImportStore by realStore {
+                override fun replacePreferences(plan: LayoutImportApplier.WorkspacePlan) {
+                    throw Error("simulated process death after replaceDatabase")
+                }
+            }
+            val recovery = WorkspaceImportRecovery(dyingStore, LocalWorkspaceBackups(dir)) { LayoutBackupIo.currentWorkspaceJson(context) }
+            try {
+                recovery.apply(v2Backup())
+            } catch (_: Error) {
+            }
+            assertEquals("import replaced the workspace before dying", listOf("default"), database.lensWorkspaceDao().getAll().map { it.id })
+
+            LayoutBackupIo.bootstrapWorkspace(context)
+            val deadline = System.currentTimeMillis() + 10_000L
+            while (database.lensWorkspaceDao().getAll().size < 2 && System.currentTimeMillis() < deadline) Thread.sleep(50)
+
+            assertEquals(listOf("default", "work"), database.lensWorkspaceDao().getAll().map { it.id })
+            assertEquals("marker cleared after recovery", null, LocalWorkspaceBackups(dir).pendingCheckpoint())
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test
     fun uiEntryPointWritesACheckpointIntoTheRealPrivateDirectoryAndRotates() {
         seedTwoLensWorkspace()
         val dir = LocalWorkspaceBackups.defaultDirectory(context)
