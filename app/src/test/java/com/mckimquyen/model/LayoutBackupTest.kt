@@ -42,6 +42,38 @@ class LayoutBackupTest {
         groupName: String? = null
     ) = LayoutBackupLens(id, name, orderIndex, scope, selectedAppIds, frozen, entries, groupName)
 
+    private fun backupWith(lenses: List<LayoutBackupLens>) =
+        LayoutBackup(LayoutBackup.CURRENT_SCHEMA_VERSION, 1L, lenses = lenses, activeLensId = LensWorkspace.DEFAULT_LENS_ID)
+
+    private fun lensesOf(count: Int) = (0 until count).map { index ->
+        sampleLens(id = if (index == 0) LensWorkspace.DEFAULT_LENS_ID else "lens-$index", orderIndex = index, entries = emptyList())
+    }
+
+    @Test
+    fun `import accepts the largest allowed lens count and rejects one more`() {
+        val limit = LayoutBackup.MAX_IMPORT_LENSES
+        assertTrue(LayoutBackup.parse(backupWith(lensesOf(limit)).toJson()) is LayoutBackupParseResult.Success)
+        assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse(backupWith(lensesOf(limit + 1)).toJson()))
+    }
+
+    @Test
+    fun `import accepts the largest allowed entry count per lens and rejects one more`() {
+        fun entries(count: Int) = (0 until count).map { sampleEntry().copy(packageName = "p$it", name = "p$it.Main") }
+        val limit = LayoutBackup.MAX_IMPORT_ENTRIES_PER_LENS
+        assertTrue(LayoutBackup.parse(backupWith(listOf(sampleLens(entries = entries(limit)))).toJson()) is LayoutBackupParseResult.Success)
+        assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse(backupWith(listOf(sampleLens(entries = entries(limit + 1)))).toJson()))
+    }
+
+    @Test
+    fun `import accepts the longest allowed text and rejects one more character`() {
+        val limit = LayoutBackup.MAX_IMPORT_TEXT_LENGTH
+        assertTrue(LayoutBackup.parse(backupWith(listOf(sampleLens(name = "n".repeat(limit)))).toJson()) is LayoutBackupParseResult.Success)
+        assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse(backupWith(listOf(sampleLens(name = "n".repeat(limit + 1)))).toJson()))
+        assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse(backupWith(listOf(sampleLens(id = "i".repeat(limit + 1)))).toJson()))
+        val longEntry = sampleEntry().copy(folderName = "f".repeat(limit + 1))
+        assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse(backupWith(listOf(sampleLens(entries = listOf(longEntry)))).toJson()))
+    }
+
     @Test
     fun `hidden ids round trip including orphans and legacy defaults empty`() {
         val lens = sampleLens().copy(temporarilyHiddenAppIds = setOf("missing-Activity", "com.mail-Main"))

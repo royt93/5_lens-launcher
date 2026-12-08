@@ -354,6 +354,10 @@ data class LayoutBackup(
         private const val SCHEMA_VERSION_V2 = 2
         const val CURRENT_SCHEMA_VERSION = SCHEMA_VERSION_V2
         private const val JSON_INDENT_SPACES = 2
+        /** Import ceilings: a real backup is ~12 lenses / 3000 rows; anything past these is hostile or corrupt and would bloat Room and the prefs file. */
+        const val MAX_IMPORT_LENSES = 100
+        const val MAX_IMPORT_ENTRIES_PER_LENS = 10_000
+        const val MAX_IMPORT_TEXT_LENGTH = 512
         private const val KEY_SCHEMA_VERSION = "schemaVersion"
         private const val KEY_EXPORTED_AT = "exportedAt"
         private const val KEY_ENTRIES = "entries"
@@ -398,15 +402,25 @@ data class LayoutBackup(
             return LayoutBackupParseResult.Success(LayoutBackup(SCHEMA_VERSION_V1, exportedAt, entries))
         }
 
+        private fun exceedsImportLimits(lens: LayoutBackupLens): Boolean {
+            fun tooLong(text: String?) = text != null && text.length > MAX_IMPORT_TEXT_LENGTH
+            return lens.entries.size > MAX_IMPORT_ENTRIES_PER_LENS ||
+                tooLong(lens.id) || tooLong(lens.name) || tooLong(lens.groupName) ||
+                lens.selectedAppIds.any(::tooLong) || lens.temporarilyHiddenAppIds.any(::tooLong) ||
+                lens.entries.any { tooLong(it.packageName) || tooLong(it.name) || tooLong(it.folderName) }
+        }
+
         private fun parseV2(root: JSONObject, exportedAt: Long): LayoutBackupParseResult {
             val lensesArray = root.optJSONArray(KEY_LENSES)
             if (!root.has(KEY_LENSES) || lensesArray == null) return LayoutBackupParseResult.Malformed
 
+            if (lensesArray.length() > MAX_IMPORT_LENSES) return LayoutBackupParseResult.Malformed
             val lenses = mutableListOf<LayoutBackupLens>()
             for (index in 0 until lensesArray.length()) {
                 val lensObject = lensesArray.optJSONObject(index) ?: return LayoutBackupParseResult.Malformed
                 lenses.add(LayoutBackupLens.fromJson(lensObject) ?: return LayoutBackupParseResult.Malformed)
             }
+            if (lenses.any(::exceedsImportLimits)) return LayoutBackupParseResult.Malformed
             if (lenses.any { it.entries.map { entry -> AppPersistent.generateIdentifier(entry.packageName, entry.name) }.toSet().size != it.entries.size }) {
                 return LayoutBackupParseResult.Malformed
             }
