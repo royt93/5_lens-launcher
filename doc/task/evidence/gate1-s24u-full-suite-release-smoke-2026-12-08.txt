@@ -1,0 +1,23 @@
+Gate 1 — full connected suite and release smoke on S24U — 2026-12-08
+Device: Samsung S24 Ultra R5CX613VZBR (SM-S928B), --user 0. Locked by owner ("dùng s24u cho mọi phiên"). Pixel not used.
+Code: dev 0bf8af75. Dev debug APK 5004336a..., test APK 084b8368..., release APK 7dc2db06... (signed, v2 scheme, not debuggable, minSdk 25, targetSdk 37).
+Restore after every run: main app absent, original test APK sha256 d7fb756f matches baseline, launcher in front. Package list differs from the 2026-11-24 snapshot by unrelated apps (none com.mckimquyen).
+
+1) Full connected suite (1173 tests): 1139 pass, 23 fail, 11 skipped (assumptions: DND, ad probe, haptic, draw-cost, wide-screen). 0 ad windows seen (ad guard on).
+   An earlier attempt was stopped at 3 failures: two migration integration tests built Room without MIGRATION_13_14 ("migration from 12 to 14 was required but not found"). Fixed in f4e40704 (test setup only); 7/7 migration device tests then passed.
+   Environment during the run: low_power 0; thermal 0-2; animator_duration_scale was 0 from about t=520s to t=1141s (sampled every ~11s) and 1.0 at the end; after the run window_animation_scale and transition_animation_scale were left at 0 (baseline 1.0). I set both back to 1.0 by hand. Which test or system feature wrote them is NOT identified; no test in app/src/androidTest writes window/transition scale.
+   The 23 failures are the lens motion classes (inertia, overscroll, hover magnify, focus snap, pinch, sharp cluster haptic, optical effects combined) plus ResetDefaultsWidgetTest. Their messages (lag 0.0, pulses 0, nothing magnified) match reduced motion, as on the A50s in 2026-11 notes.
+
+2) Rerun of those 23 alone, animator confirmed 1.0 before and after: 21 pass, 2 fail.
+   - ResetDefaultsWidgetTest#cancelLeavesEveryValueUntouched: RootViewWithoutFocusException. This is TEST-007, owner accepted 2026-12-07; not caused by this work.
+   - LensViewFocusSnapProfileTest#pullProfileAcrossSpeedsAndGridDensities: "apps=120: the slowest pan pulls (mean 0.0)". It failed at apps=40 in the full run and at apps=120 alone. It passed on the Pixel (suite green 2026-12-07). Cause NOT known; not called a flake. Needs measurement on this phone (display size, refresh rate) before deciding whether the test or the product is wrong.
+   Conclusion: 21 of 23 failures coincide with animator=0 in the full run and pass with animator=1.0, which is consistent with reduced motion but not proven (cause of animator=0 unknown). 2 failures remain unexplained or accepted.
+
+3) Release smoke (signed productionRelease installed over adb, launched, then uninstalled; ad guard on):
+   - SplashAct is not exported (SecurityException from adb), as designed; the launcher entry is ActSettings.
+   - ActSettings launched and held focus; no FATAL EXCEPTION; 0 "roy93~" log lines (debug-only tag); 0 "badged icon unavailable" lines.
+   - ActHome launched via adb; Play Store InAppReviewActivity took focus once (a Play window, not an app ad); after one swipe focus was ActHome. No crash. No ad window.
+   - This is a launch smoke only: no real lens gesture, no import, no upgrade-over-previous-release, no consent screen interaction.
+   - Release dex check (earlier, unsigned R8 build): Log.e calls 237 -> 0 in app code.
+
+Not done: upgrade from the previously published build, release gesture smoke, accessibility, other devices.

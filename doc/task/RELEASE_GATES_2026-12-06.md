@@ -60,9 +60,11 @@ Cổng 1 (HOLD):
 - [x] TEST-008: nguyên nhân đã đo (thermal), sửa bằng `ThermalNormalRule`; full connected 1170 OK/0 lỗi.
 - [x] Push `dev` lên `origin/dev` đến `b13b1b45`; các commit sau đó chưa push.
 - [x] Xác minh và xử lý phát hiện review (2026-12-08, bằng chứng `evidence/gate1-review-findings-2026-12-08.txt`): cap import (`7821b32c`), index IDENTIFIER Room 14 (`c85b4267`), strip `Log.e` (`961ddcdc`), recovery checkpoint DB-009 khi khởi động (`ee4d90af`). `setCurrentActivity` bị bác bỏ: SDK dùng WeakReference.
-- [ ] Full connected suite sau 4 thay đổi trên (S24U `R5CX613VZBR`).
+- [x] Full connected suite S24U sau các thay đổi (2026-12-08): 1139 pass / 23 fail / 11 skip; 21/23 xanh khi chạy riêng với animator 1.0 (lúc chạy full animator tụt về 0, chưa rõ ai đặt); còn 2: `ResetDefaultsWidgetTest` (TEST-007 đã chấp nhận) và `LensViewFocusSnapProfileTest` (chưa rõ nguyên nhân). Chi tiết `evidence/gate1-s24u-full-suite-release-smoke-2026-12-08.txt`.
+- [x] Sửa 2 lỗi lifecycle (`0bf8af75`): guard lướt cạnh `LensViewHolder`, tăng `snapshotVersion` ở `RAppsSingleton`.
 - [ ] Lifecycle audit (agent trước hỏng do lỗi 503; làm lại, không dùng worktree/remote).
-- [ ] Release smoke S24U với `productionRelease` ký (chạm signing, cần owner duyệt trước; không in/commit secrets).
+- [x] Release smoke S24U `productionRelease` ký: chỉ smoke mở màn hình (ActSettings, ActHome), 0 crash, 0 log app, 0 cửa sổ quảng cáo. Chưa có upgrade từ bản đã phát hành, chưa có gesture thật.
+- [ ] Điều tra `LensViewFocusSnapProfileTest` trên S24U (apps=120 pull = 0) và xác định ai đặt animator/window/transition scale về 0 khi chạy full suite.
 - [ ] Owner duyệt rời cổng 1.
 
 Cổng 2 (owner làm): consent trước init, offline/timeout không tính là đã đồng ý, ID rewarded thật, test-device/GAID, regression test, ghi commit migration.
