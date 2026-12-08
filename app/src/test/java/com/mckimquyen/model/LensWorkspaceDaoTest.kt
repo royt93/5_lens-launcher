@@ -467,6 +467,22 @@ class LensWorkspaceDaoTest {
     }
 
     @Test
+    fun `replaceWorkspace does not collide when an uninstalled app is parked into a lens the backup already lists it for`() = runBlocking {
+        val work = LensWorkspace("work", "Work", 1, 11L)
+        dao.insertOrUpdate(LensWorkspace.createDefault())
+        dao.insertOrUpdate(work)
+        val x = "com.x-com.x.Main"
+        apps.insert(AppPersistent(packageName="com.x", name="com.x.Main", identifier=x, orderNumber=5, lensId="work"))
+        val backupRows = listOf(AppPersistent(packageName="com.x", name="com.x.Main", identifier=x, orderNumber=1, lensId="default"))
+
+        dao.replaceWorkspace(listOf(LensWorkspace.createDefault(), work), backupRows, installedIdentifiers = emptySet())
+
+        val rows = apps.getAllRows().filter { it.identifier == x }
+        assertEquals("one row per (lens, app)", rows.size, rows.map { it.lensId }.toSet().size)
+        assertEquals("the backup row wins in default", 1, apps.findByIdentifier("default", x)?.orderNumber)
+    }
+
+    @Test
     fun `replaceWorkspace moves an installed absent app out of a lens the import removed instead of leaving an orphan row`() = runBlocking {
         dao.insertOrUpdate(LensWorkspace.createDefault())
         dao.insertOrUpdate(LensWorkspace("old-work", "Old work", 1, 11L))

@@ -249,6 +249,37 @@ class WorkspaceBackupImportIntegrationTest {
     }
 
     @Test
+    fun importParksAnUninstalledRetainedLensRowWhenBackupAlreadyHasThatAppInDefault() = runBlocking {
+        val work = LensWorkspace("work", "Work", 1, 11L)
+        val packageName = "com.example.uninstalled"
+        val componentName = "$packageName.Main"
+        val identifier = AppPersistent.generateIdentifier(packageName, componentName)
+        database.lensWorkspaceDao().replaceWorkspace(
+            listOf(LensWorkspace.createDefault(), work),
+            listOf(AppPersistent(packageName = packageName, name = componentName, identifier = identifier, orderNumber = 5, lensId = "work"))
+        )
+        RAppsSingleton.instance.apps = arrayListOf(
+            App(packageName = "com.example.installed", name = "Main")
+        )
+        val backupLenses = listOf(LensWorkspace.createDefault(), work)
+        val backup = LayoutBackupSnapshotFactory.create(
+            backupLenses,
+            listOf(AppPersistent(packageName = packageName, name = componentName, identifier = identifier, orderNumber = 1, lensId = "default")),
+            backupLenses.map { LensAppSettingsBackup(it.id, LensAppScope.ALL, emptySet(), false) },
+            exportedAt = 10L
+        )
+
+        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context)).apply(backup)
+
+        assertEquals(WorkspaceBackupImportResult.Applied, result)
+        val rows = database.appPersistentDao().getAllRows().filter { it.identifier == identifier }
+        assertEquals("the backup row must win where it lists the app", 1, database.appPersistentDao().findByIdentifier("default", identifier)?.orderNumber)
+        assertEquals("the obsolete work row must be dropped", listOf("default"), rows.map { it.lensId })
+        assertTrue(rows.single().appVisible)
+        assertEquals(1, rows.single().orderNumber)
+    }
+
+    @Test
     fun whenOneLensIsRemovedTheRetainedLensRowOfAnInstalledAppWinsTheRemapCollision() = runBlocking {
         val workLensId = "work"
         val packageName = "com.example.collide"

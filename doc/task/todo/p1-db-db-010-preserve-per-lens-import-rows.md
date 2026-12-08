@@ -63,3 +63,8 @@ Audit `f2e384df`, 2026-12-06:
 - [x] Remap collision và rollback có test đỏ trên Pixel (chưa sửa; cần xanh sau sửa).
 - [ ] Không có fail chưa phân loại trong bộ kiểm tra phù hợp.
 - [ ] Owner duyệt kết quả cổng 1 trước migration SDK.
+
+
+## Follow-up 2026-12-08 — imported-row parking collision
+
+A second confirmed import failure: an uninstalled app row retained in `work` is parked to `default` while the backup already imports the same `(default, identifier)`, violating the unique key. Fixed by applying dedupe to the full restored row list, with imported rows first, preserving the backup as winner. DAO and coordinator integration regressions added. Pixel 64/64 relevant tests pass; full host 1891/0 and lint 0 errors. See `doc/task/evidence/db-010-pixel-2026-12-08.txt`.

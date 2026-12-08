@@ -108,7 +108,7 @@ interface LensWorkspaceDao {
         val retainedLensFirst = compareBy<AppPersistent>({ it.lensId !in lensIds }, { it.lensId })
         val importedIds = importedRows.mapTo(mutableSetOf()) { it.identifier }
         val importedKeys = importedRows.mapTo(mutableSetOf()) { it.lensId to it.identifier }
-        val restoredRows = importedRows.map { imported ->
+        val restoredRows = (importedRows.map { imported ->
             val preserved = preservedByIdentifier[imported.identifier]
             imported.copy(
                 id = null,
@@ -117,7 +117,10 @@ interface LensWorkspaceDao {
                 notificationCount = preserved?.notificationCount ?: imported.notificationCount
             )
         } + oldRows
-            .filter { (it.lensId to it.identifier) !in importedKeys && !(it.lensId !in lensIds && it.identifier in importedIds) }
+            .filter {
+                (it.lensId to it.identifier) !in importedKeys &&
+                    (it.identifier !in importedIds || (installedIdentifiers != null && it.identifier in installedIdentifiers))
+            }
             .sortedWith(retainedLensFirst)
             .map { old ->
                 // Owner decision 2026-11-28: an app that is still installed (installed after the backup was taken, or a work-profile app, which exports
@@ -138,7 +141,8 @@ interface LensWorkspaceDao {
                 )
             }
             // Remapped rows can collide on (lens, app); the sort above makes a row from a retained lens win over one from a removed lens.
-            .distinctBy { it.lensId to it.identifier }
+            .filter { (it.lensId to it.identifier) !in importedKeys }
+            .distinctBy { it.lensId to it.identifier })
 
         appDao.replaceWorkspaceLayout(restoredRows)
         deleteAll()

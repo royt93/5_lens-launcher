@@ -1,0 +1,15 @@
+DB-010 follow-up — duplicate-key collision during import
+Date: 2026-12-08
+Branch: dev; base commit 411ab45d; no push.
+Device: Pixel 7 Pro 2B051FDH3006MU, user 0.
+
+Reproduction: DB has default + work lens; an app absent from the installed-app snapshot has a retained row in work; v2 backup lists same identifier in default. `WorkspaceBackupImportCoordinator.apply` returned `Failed(SQLiteConstraintException: UNIQUE constraint failed: APP_PERSISTENT.LENS_ID, APP_PERSISTENT.IDENTIFIER)` because parking the retained work row moved it into default, colliding with imported row. Source: `LensWorkspaceDao.replaceWorkspace` restored imported rows plus old rows; `distinctBy` applied only to old-row side of `+`, not entire combined list.
+
+Fix: apply `distinctBy(lensId, identifier)` to the full concatenated rows (imported rows first, so imported backup wins); only discard an old row in a matching imported lens/app key. Existing retained rows for installed apps in other retained lenses still survive. Add DAO regression and coordinator/Room integration regression.
+
+Verification:
+- DAO host test red before fix (`SQLiteConstraintException`), green after; class 31 tests / 0 failures.
+- Full host `testDevDebugUnitTest lintDevDebug --rerun-tasks`: 1891 tests / 0 failures/errors, lint 0 errors.
+- Pixel `WorkspaceBackupImportIntegrationTest`, `WorkspaceBackupPhysicsIntegrationTest`, `WorkspaceImportRefreshesMemoryTest`, `LensRenameKeepsGroupTest`, `ActSettingsLegacyImportWidgetTest`, `ActHomeLensManagementWidgetTest`: 64/64 pass.
+- Main APK SHA-256 `76adc74a9b2eb497d490d240a69f6998511d4af0c4d0a1476870289ebfba2cbf`; test APK `88943428c99056a3cd969db5d2eada8ebcc304eb6d2fe3788f0a00c7114f7984`.
+- Restore verification: app absent; original test APK SHA-256 `a48a5efdfa7461233d7d072ca480882e2beadf6cdedee72a70def5962f341650`; no settings/package diffs.
