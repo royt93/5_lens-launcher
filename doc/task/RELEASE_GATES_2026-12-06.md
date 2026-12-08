@@ -58,13 +58,14 @@ Cổng 1 (HOLD):
 - [x] DB-010 sửa + test (host 1891/0, lint 0 lỗi; Pixel 64/64 lớp import/lens).
 - [x] TEST-007: owner chấp nhận rủi ro cụ thể (3/71 fixed vs 0/22 unfixed, p=1.0).
 - [x] TEST-008: nguyên nhân đã đo (thermal), sửa bằng `ThermalNormalRule`; full connected 1170 OK/0 lỗi.
-- [ ] Push các commit `dev` lên `origin/dev` (fast-forward, owner duyệt).
-- [ ] Xác minh từng phát hiện review chưa kiểm chứng: giới hạn lens/entry/độ dài khi import; recovery checkpoint DB-009 khi khởi động; `DROP INDEX index_APP_PERSISTENT_IDENTIFIER`; `Log.e` không bị R8 xóa; `AdManager.setCurrentActivity` không clear.
+- [x] Push `dev` lên `origin/dev` đến `b13b1b45`; các commit sau đó chưa push.
+- [x] Xác minh và xử lý phát hiện review (2026-12-08, bằng chứng `evidence/gate1-review-findings-2026-12-08.txt`): cap import (`7821b32c`), index IDENTIFIER Room 14 (`c85b4267`), strip `Log.e` (`961ddcdc`), recovery checkpoint DB-009 khi khởi động (`ee4d90af`). `setCurrentActivity` bị bác bỏ: SDK dùng WeakReference.
+- [ ] Full connected suite sau 4 thay đổi trên (S24U `R5CX613VZBR`).
 - [ ] Lifecycle audit (agent trước hỏng do lỗi 503; làm lại, không dùng worktree/remote).
-- [ ] Release smoke Pixel với `productionRelease` ký (chạm signing, cần owner duyệt trước; không in/commit secrets).
+- [ ] Release smoke S24U với `productionRelease` ký (chạm signing, cần owner duyệt trước; không in/commit secrets).
 - [ ] Owner duyệt rời cổng 1.
 
-Cổng 2 (owner làm): consent trước init, offline/timeout không tính là đã đồng ý, ID rewarded thật, test-device/GAID, dọn Activity, regression test, ghi commit migration.
+Cổng 2 (owner làm): consent trước init, offline/timeout không tính là đã đồng ý, ID rewarded thật, test-device/GAID, regression test, ghi commit migration.
 Cổng 3: audit đúng release artifact sau migration, kết luận GO/HOLD, upload/publish do owner duyệt riêng.
 
 ### Điều kiện qua cổng 1

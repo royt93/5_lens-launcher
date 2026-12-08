@@ -1,0 +1,35 @@
+Gate 1 review findings, verified and handled — 2026-12-08
+Branch dev. Commits: 7821b32c (import caps), c85b4267 (index 13->14), 961ddcdc (strip Log.e), ee4d90af (DB-009 startup recovery).
+Device lock this session: Samsung S24 Ultra R5CX613VZBR (--user 0). Pixel 2B051FDH3006MU was disconnected and not touched. Earlier Pixel runs in this file's period are labelled in their own evidence files.
+
+Method: review agents found candidates; each was re-read in the code, tested red where possible, fixed minimally, and re-run. Agent claims were not trusted blind.
+
+1) Import had no lens/entry/text caps (only a 16 MB byte cap).
+   Confirmed by reading LayoutBackup.parseV2: a 16 MB file of ~100k tiny lenses passed every check.
+   Fix: MAX_IMPORT_LENSES=100, MAX_IMPORT_ENTRIES_PER_LENS=10000, MAX_IMPORT_TEXT_LENGTH=512; file over any ceiling is Malformed.
+   Tests: LayoutBackupTest boundary pairs (limit accepted, limit+1 rejected) for lenses, entries and text; red before (no constants), green after.
+
+2) Migration 8->9..10->11 dropped index_APP_PERSISTENT_IDENTIFIER and nothing replaced it, while 7 queries filter on IDENTIFIER alone.
+   Confirmed by reading AppDatabase.kt:149 and AppPersistentDao.kt:41-75.
+   Fix (owner approved schema change): Room version 14, MIGRATION_13_14 creates the index, AppPersistent declares it, schemas/14.json committed.
+   Tests: AppDatabaseMigration13To14Test (host, red then green) and AppDatabaseMigration13To14IntegrationTest (device). First device run used an old main APK and failed with NoSuchMethodError; rebuilt matching APKs, then OK (1 test). Pixel restore verified that run.
+   Not measured: how slow the full-scan query actually was on a real table.
+
+3) Logger.e always calls Log.e and R8 only stripped v/d/i/w, so icon cache keys and package names reached logcat in release.
+   Confirmed by reading Logger.java and proguard-rules.pro.
+   Fix: add `public static int e(...)` to assumenosideeffects.
+   Verification: minifyProductionReleaseWithR8 (unsigned, no signing config touched). Log.e invocations in the app dex: 237 before, 0 after (classes.dex 76->0, classes2.dex 161->2). The 2 remaining are inside Google Ads SDK class zzfuo, not app code. The string "badged icon unavailable" is absent from the release dex.
+   Tradeoff: release error logs are gone; there is no crash reporter, so field diagnosis relies on other signals.
+
+4) DB-009 checkpoint was written but never read: a process death between replaceDatabase and replacePreferences left Room on the imported workspace and prefs on the old one.
+   Confirmed: rg for LocalWorkspaceBackups.latest() found no production caller.
+   Fix: LocalWorkspaceBackups writes an import-pending marker naming the checkpoint (fsync); WorkspaceImportRecovery clears it on any completed outcome (Applied, Failed, Recovered); an exception or process death leaves it. LayoutBackupIo.bootstrapWorkspace (called from RApplication.onCreate in place of seedDefaultIfAbsent) restores that checkpoint once on the next start, then seeds the default lens. A mutex serialises recovery and import.
+   Tests: WorkspaceImportRecoveryTest adds 3 (interrupted import restored once; completed import and clean rollback leave nothing to recover). Device test startupBootstrapRestoresTheCheckpointOfAnImportThatDiedAfterTheDatabaseWrite uses real Room.
+   Device result (S24U): that test OK (1), whole WorkspaceBackupImportIntegrationTest OK (27 tests). Restore: main app absent, original test APK sha256 d7fb756f matches baseline, settings equal, launcher in front. The package list differs from the 2026-11-24 snapshot by 84 added and 22 removed packages, none of them com.mckimquyen; unrelated apps were installed or updated on the phone between sessions.
+   Limit: process death was simulated with a thrown Error after replaceDatabase, not a real kill.
+
+5) Claimed: AdManager.setCurrentActivity leaks the Activity. REJECTED.
+   javap of AdmobApplovinWrapper-1.1.5 shows it stores `new WeakReference(activity)`. No change made. (Consent and ad-init findings stay in gate 2.)
+
+Host after all four: 1898 tests, 0 failures, lint 0 errors (testDevDebugUnitTest lintDevDebug --rerun-tasks).
+Not done: lifecycle audit result (agent still running), full connected suite after these four changes, release smoke (signing needs owner approval).
