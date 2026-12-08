@@ -3,7 +3,7 @@ package name: com.mckimquyen.lenslauncher
 app id: ca-app-pub-3004713799155145~2060672536
 banner: 
 inter: 
-open app: 
+open app: ca-app-pub-3004713799155145/1705449318
 reward: 
 native: 
 
