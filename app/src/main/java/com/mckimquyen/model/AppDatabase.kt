@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [AppPersistent::class, LensWorkspace::class], version = 13, exportSchema = true)
+@Database(entities = [AppPersistent::class, LensWorkspace::class], version = 14, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun appPersistentDao(): AppPersistentDao
     abstract fun lensWorkspaceDao(): LensWorkspaceDao
@@ -33,7 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
         internal fun builder(context: Context, name: String): RoomDatabase.Builder<AppDatabase> =
             Room.databaseBuilder(context, AppDatabase::class.java, name)
                 .addMigrations(*LEGACY_TO_FIRST_ROOM_MIGRATIONS)
-                .addMigrations(MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13)
+                .addMigrations(MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14)
 
         fun getInstance(): AppDatabase {
             return INSTANCE ?: throw IllegalStateException("Database not initialized. Call init(context) in Application.")
@@ -170,6 +170,13 @@ abstract class AppDatabase : RoomDatabase() {
         internal val MIGRATION_12_13 = object : Migration(12, 13) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE LENS_WORKSPACE ADD COLUMN GROUP_NAME TEXT")
+            }
+        }
+
+        @androidx.annotation.VisibleForTesting
+        internal val MIGRATION_13_14 = object : Migration(13, 14) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_APP_PERSISTENT_IDENTIFIER ON APP_PERSISTENT (IDENTIFIER)")
             }
         }
 

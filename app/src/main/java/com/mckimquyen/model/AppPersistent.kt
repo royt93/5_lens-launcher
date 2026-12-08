@@ -25,7 +25,10 @@ enum class OrderCommitOutcome { COMMITTED, FAILED, SUPERSEDED }
 
 @Entity(
     tableName = "APP_PERSISTENT",
-    indices = [Index(value = ["LENS_ID", "IDENTIFIER"], unique = true)]
+    indices = [
+        Index(value = ["LENS_ID", "IDENTIFIER"], unique = true),
+        Index(value = ["IDENTIFIER"])
+    ]
 )
 data class AppPersistent(
     @PrimaryKey(autoGenerate = true)
