@@ -52,6 +52,21 @@
 - [ ] `OPS-001`: tình trạng máy khác là ghi nhận lịch sử, không tự chạm ngoài khóa Pixel.
 - [ ] Tách ý tưởng chưa triển khai khỏi bug của tính năng đã phát hành; không bắt làm mọi idea để đạt cổng.
 
+### Checklist còn lại để release (cập nhật 2026-12-08)
+
+Cổng 1 (HOLD):
+- [x] DB-010 sửa + test (host 1891/0, lint 0 lỗi; Pixel 64/64 lớp import/lens).
+- [x] TEST-007: owner chấp nhận rủi ro cụ thể (3/71 fixed vs 0/22 unfixed, p=1.0).
+- [x] TEST-008: nguyên nhân đã đo (thermal), sửa bằng `ThermalNormalRule`; full connected 1170 OK/0 lỗi.
+- [ ] Push các commit `dev` lên `origin/dev` (fast-forward, owner duyệt).
+- [ ] Xác minh từng phát hiện review chưa kiểm chứng: giới hạn lens/entry/độ dài khi import; recovery checkpoint DB-009 khi khởi động; `DROP INDEX index_APP_PERSISTENT_IDENTIFIER`; `Log.e` không bị R8 xóa; `AdManager.setCurrentActivity` không clear.
+- [ ] Lifecycle audit (agent trước hỏng do lỗi 503; làm lại, không dùng worktree/remote).
+- [ ] Release smoke Pixel với `productionRelease` ký (chạm signing, cần owner duyệt trước; không in/commit secrets).
+- [ ] Owner duyệt rời cổng 1.
+
+Cổng 2 (owner làm): consent trước init, offline/timeout không tính là đã đồng ý, ID rewarded thật, test-device/GAID, dọn Activity, regression test, ghi commit migration.
+Cổng 3: audit đúng release artifact sau migration, kết luận GO/HOLD, upload/publish do owner duyệt riêng.
+
 ### Điều kiện qua cổng 1
 - Không còn bug P0/P1 mất dữ liệu/crash/khóa người dùng chưa xử lý hoặc chưa được owner chấp nhận cụ thể.
 - Tính năng quan trọng đang dở phải hoàn thiện hoặc được owner loại khỏi phạm vi với lý do rõ.
