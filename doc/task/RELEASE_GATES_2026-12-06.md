@@ -64,7 +64,7 @@ Cổng 1 (HOLD):
 - [x] Sửa 2 lỗi lifecycle (`0bf8af75`): guard lướt cạnh `LensViewHolder`, tăng `snapshotVersion` ở `RAppsSingleton`.
 - [ ] Lifecycle audit (agent trước hỏng do lỗi 503; làm lại, không dùng worktree/remote).
 - [x] Release smoke S24U `productionRelease` ký: chỉ smoke mở màn hình (ActSettings, ActHome), 0 crash, 0 log app, 0 cửa sổ quảng cáo. Chưa có upgrade từ bản đã phát hành, chưa có gesture thật.
-- [ ] Điều tra `LensViewFocusSnapProfileTest` trên S24U (apps=120 pull = 0) và xác định ai đặt animator/window/transition scale về 0 khi chạy full suite.
+- [ ] `LensViewFocusSnapProfileTest`: xanh 3/3 trên Pixel (animator 1.0, thermal 0), nhưng lỗi trên S24U (`apps=40` trong full suite, `apps=120` khi chạy riêng, pull 0.0) chưa tái hiện và chưa rõ nguyên nhân vì S24U đã rời adb. Cũng chưa rõ ai đặt window/transition scale về 0 lúc chạy full suite S24U. Owner chọn khóa thiết bị lại là Pixel; cần owner quyết: chấp nhận rủi ro cụ thể này hoặc cắm lại S24U để điều tra.
 - [ ] Owner duyệt rời cổng 1.
 
 Cổng 2 (owner làm): consent trước init, offline/timeout không tính là đã đồng ý, ID rewarded thật, test-device/GAID, regression test, ghi commit migration.

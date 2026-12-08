@@ -21,3 +21,9 @@ Restore after every run: main app absent, original test APK sha256 d7fb756f matc
    - Release dex check (earlier, unsigned R8 build): Log.e calls 237 -> 0 in app code.
 
 Not done: upgrade from the previously published build, release gesture smoke, accessibility, other devices.
+
+Addendum — LensViewFocusSnapProfileTest on the Pixel (2026-12-08 15:19, owner switched the lock back to Pixel 2B051FDH3006MU because S24U left adb):
+ - Same APKs (main 5004336a, test 084b8368). 3 runs of pullProfileAcrossSpeedsAndGridDensities, 1 s environment poll: animator 1.0, window 1.0, transition 1.0, thermal 0 in every sample. Result: 3/3 OK. No ad window. Restore verified (main absent, test APK a48a5efd matches, 0 settings diffs, 0 package diffs).
+ - F044PROF at apps=40: speed 8 dp/s mean pull 9.04 dp; 28 dp/s 10.66; 57 dp/s 6.50; 84 dp/s 4.11; 142 dp/s 0.20; 339 dp/s 0.00 (cap respected, fast pan does not pull). That is the designed shape.
+ - So the test passes on the Pixel; the S24U failure (apps=40 in the full run, apps=120 alone, mean pull 0.0) was NOT reproduced here and its cause is NOT found. S24U was not available again this session, so the cause stays open. I do not call it a flake and do not blame the product: on the S24U the same pull was 0.0, which is what the reduced-motion/animator-0 state would produce, but the alone-run had animator 1.0 on the S24U, so that explanation does not cover it.
+ - Also unexplained: who set window/transition animation scale to 0 during the S24U full run. No test in app/src/androidTest writes those two settings.
