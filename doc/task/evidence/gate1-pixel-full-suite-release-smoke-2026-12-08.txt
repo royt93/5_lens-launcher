@@ -1,0 +1,16 @@
+Gate 1 — full connected suite and release gesture smoke on the Pixel — 2026-12-08
+Device: Pixel 7 Pro 2B051FDH3006MU, user 0 (owner lock: "dùng pixel cho mọi phiên"). Code: dev da8798fe (same APK content as the S24U run).
+APKs: dev debug 5004336a, test 084b8368, signed productionRelease 7dc2db06.
+Restore after both runs: main app absent, original test APK a48a5efd matches, 0 settings diffs, 0 package diffs.
+
+1) Full connected suite: 1173 tests, 0 failures, 9 skipped (OK (1173 tests)). Skips are assumptions: DND (2), ad probe (1), work profile absent (3), reduced-motion/draw-cost opt-in (3). 0 ad windows.
+   Environment polled every ~3 s over 1625 s (354 samples): thermal 0 in 335, 1 in 19; low_power 0; window_animation_scale and transition_animation_scale 1.0 in every sample. animator_duration_scale was 0 in exactly 2 samples (t=219 s, t=638 s) and 1.0 otherwise; those are tests that set it to 0 on purpose and restore it. Nothing left it at 0.
+   Includes: LensViewFocusSnapProfileTest, ResetDefaultsWidgetTest (TEST-007 sequence), the 4 changed areas (import caps, Room 14, startup recovery, edge-swipe/snapshot version) and the ThermalNormalRule classes.
+   Comparison with the S24U run of the same code (1173 tests): 1139 pass / 23 fail / 11 skip. The Pixel gives 1164 pass / 0 fail / 9 skip. The 23 S24U failures are therefore specific to that phone or its state, not to the code under test.
+
+2) Signed productionRelease gesture smoke (installed over adb, then uninstalled):
+   - ActHome launched and kept focus through a 900 ms swipe, a tap on empty area and a 1200 ms horizontal swipe on the real 1440x3120 touchscreen; same process id before and after (3656), so no restart/crash.
+   - logcat: 0 FATAL EXCEPTION, 0 ANR, 0 "roy93~" lines, 0 "badged icon" lines. 0 ad windows (guard checked after every gesture).
+   - Limits: adb swipes, not a human; no icon launch, no long-press menu, no import/export, no upgrade over the previously published build, no consent screen, no work profile.
+
+3) What this does not settle: the S24U-only failures (see the S24U evidence file). The owner chose to keep the Pixel lock.
