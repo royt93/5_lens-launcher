@@ -14,3 +14,10 @@ Restore after both runs: main app absent, original test APK a48a5efd matches, 0 
    - Limits: adb swipes, not a human; no icon launch, no long-press menu, no import/export, no upgrade over the previously published build, no consent screen, no work profile.
 
 3) What this does not settle: the S24U-only failures (see the S24U evidence file). The owner chose to keep the Pixel lock.
+
+3) In-place upgrade smoke on Pixel (2026-12-08 18:50):
+   - No store-signed APK was present on disk; `origin/master` (8430da6d) failed to configure on Gradle dependency verification (57 plugin-repo artifacts). Used the saved 2026.10.07 devDebug APK (134ba042, Room v13) from ~/lens-launcher-device-backups/pixel-20261115-003038, which shares the debug certificate with the new devDebug APK (5004336a, Room v14).
+   - Seeded a v12 Room database (identity hash 99df6472d178e733c1c6e3985d887bba) with two lenses (default, work) and 10 rows of real installed apps (custom order, favorite, folder, pinned zone, palette color, open count). Opened with old APK (migrated to v13, 109 rows total), then upgraded in place with `adb install -r` to the new APK, launched ActHome, ran a real pan swipe, and pulled the resulting database.
+   - Result: user_version 14, both index_APP_PERSISTENT_IDENTIFIER and index_APP_PERSISTENT_LENS_ID_IDENTIFIER present, PRAGMA integrity_check ok, 109 rows before and after, 0 seeded rows missing, 0 seeded rows changed, both lenses intact, 0 FATAL EXCEPTION, 0 migration errors, 0 ad windows.
+   - Restore verified (main absent, test APK a48a5efd matches, 0 settings diffs, 0 package diffs).
+   - Limit: debug-signed APK pair from 2026.10.07 to current dev, NOT a Play-signed store APK to productionRelease upgrade; real store upgrade stays unverified until gate 3 / Internal Testing.
