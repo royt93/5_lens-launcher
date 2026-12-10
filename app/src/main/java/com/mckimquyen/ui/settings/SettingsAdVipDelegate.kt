@@ -72,6 +72,8 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
     private val handler = Handler(Looper.getMainLooper())
     private var consentTimeout: Runnable? = null
     private var destroyed = false
+    private var consentAsked = false
+    private var pendingOverlay: WeakReference<ViewGroup>? = null
 
     companion object {
         const val TIMEOUT_CONSENT_FALLBACK_MS = 8_000L
@@ -171,9 +173,13 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         activity: Activity,
         bannerContainer: ViewGroup?,
         tvLabelAd: TextView?,
-        isVip: Boolean
+        isVip: Boolean,
+        isNetworkAvailable: Boolean = false
     ) {
         if (destroyed) return
+        if (!consentAsked && isNetworkAvailable) {
+            runConsentFlow(activity, pendingOverlay?.get(), bannerContainer, tvLabelAd)
+        }
         if (isVip) {
             destroyBanner()
             bannerContainer?.visibility = View.GONE
@@ -230,12 +236,28 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         handler.postDelayed(timeout, TIMEOUT_CONSENT_FALLBACK_MS)
 
         if (!isNetworkAvailable) {
+            pendingOverlay = WeakReference(flAdOpenApp)
             flAdOpenApp?.visibility = View.GONE
             isConsentResolved = true
             ads.loadInterstitial(activity)
             return
         }
 
+        runConsentFlow(activity, flAdOpenApp, bannerContainer, tvLabelAd)
+    }
+
+    private fun runConsentFlow(
+        activity: Activity,
+        flAdOpenApp: ViewGroup?,
+        bannerContainer: ViewGroup?,
+        tvLabelAd: TextView?
+    ) {
+        if (consentAsked) return
+        consentAsked = true
+        val activityRef = WeakReference(activity)
+        val overlayRef = WeakReference(flAdOpenApp)
+        val containerRef = WeakReference(bannerContainer)
+        val labelRef = WeakReference(tvLabelAd)
         ads.requestConsent(activity) {
             val a = activityRef.get() ?: return@requestConsent
             if (destroyed || a.isFinishing || a.isDestroyed) return@requestConsent

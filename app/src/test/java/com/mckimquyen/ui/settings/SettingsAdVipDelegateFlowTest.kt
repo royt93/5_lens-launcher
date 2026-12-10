@@ -91,6 +91,44 @@ class SettingsAdVipDelegateFlowTest {
     }
 
     @Test
+    fun offlineStartDoesNotAskConsentYetButAsksOnceAsSoonAsTheNetworkIsBack() {
+        val ads = FakeAds()
+        val delegate = SettingsAdVipDelegate(ads)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = false)
+        assertEquals("nothing to ask while offline", 0, ads.consentRequests)
+
+        delegate.onResume(activity, container, label, isVip = false, isNetworkAvailable = true)
+        delegate.onResume(activity, container, label, isVip = false, isNetworkAvailable = true)
+
+        assertEquals("consent must be requested exactly once after the network returns", 1, ads.consentRequests)
+        ads.consentCallback!!.invoke()
+        ads.splashCallback!!.invoke()
+        assertEquals("the banner loads once consent is gathered", 1, ads.bannerLoads)
+    }
+
+    @Test
+    fun resumeWhileStillOfflineNeverAsksConsent() {
+        val ads = FakeAds()
+        val delegate = SettingsAdVipDelegate(ads)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = false)
+
+        delegate.onResume(activity, container, label, isVip = false, isNetworkAvailable = false)
+
+        assertEquals(0, ads.consentRequests)
+    }
+
+    @Test
+    fun anOnlineStartThatAlreadyAskedConsentIsNotAskedAgainOnResume() {
+        val ads = FakeAds()
+        val delegate = SettingsAdVipDelegate(ads)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
+
+        delegate.onResume(activity, container, label, isVip = false, isNetworkAvailable = true)
+
+        assertEquals(1, ads.consentRequests)
+    }
+
+    @Test
     fun onlineWaitsForTheConsentDecisionBeforeResolving() {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)

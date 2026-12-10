@@ -262,7 +262,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
     protected void onResume() {
         super.onResume();
         boolean isVip = AdManager.INSTANCE.isVIPMember() || AdManager.INSTANCE.isVipByKeyActive();
-        adVipDelegate.onResume(this, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isVip);
+        adVipDelegate.onResume(this, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isVip, SettingsAdVipDelegate.isNetworkConnected(this));
         adView = adVipDelegate.getBannerView();
         bindToolbarVipBadge();
 
