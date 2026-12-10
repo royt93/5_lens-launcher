@@ -27,6 +27,18 @@ class AdSdkConfiguredWithoutStartIntegrationTest {
     }
 
     @Test
+    fun theConsentOverlayIsGoneAtOnceBecauseNoConsentFlowCanFinishWithoutAStartedSdk() {
+        assertFalse(com.mckimquyen.util.AdSdkInitializer.isStarted())
+        ActivityScenario.launch(ActSettings::class.java).use { scenario ->
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+            scenario.onActivity {
+                val overlay = it.findViewById<android.view.View>(com.mckimquyen.R.id.flAdOpenApp)
+                assertTrue("overlay must not wait for a consent flow that cannot finish", overlay.visibility != android.view.View.VISIBLE)
+            }
+        }
+    }
+
+    @Test
     fun settingsOpensInAProcessWhereOnlyTheConfigExists() {
         ActivityScenario.launch(ActSettings::class.java).use { scenario ->
             scenario.onActivity { assertFalse(it.isFinishing) }

@@ -20,6 +20,13 @@ import com.roy.sdkadbmob.adSdkConfig
 object AdSdkInitializer {
     private const val LOG_TAG = "AdSdk"
 
+    @Volatile
+    private var started = false
+
+    /** False under tests and benchmark builds: screens must not wait for a consent flow that can never finish. */
+    @JvmStatic
+    fun isStarted(): Boolean = started
+
     /**
      * Always stores the config, because screens read AdManager state (VIP badge, banner slot) and the SDK throws
      * if it was never configured. [startSdk] false (tests, benchmark builds) never calls initialize(), so no
@@ -65,6 +72,7 @@ object AdSdkInitializer {
             android.util.Log.w(LOG_TAG, "[$context] ${throwable.javaClass.simpleName}")
         }
         if (!startSdk) return
+        started = true
         AdManager.initialize(application) { success, gaid ->
             android.util.Log.d(LOG_TAG, "initialized=$success, gaidAvailable=${!gaid.isNullOrBlank()}")
             kotlin.Unit

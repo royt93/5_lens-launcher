@@ -70,6 +70,7 @@ import com.mckimquyen.util.UtilNightModeUtil;
 import com.mckimquyen.util.UtilSettings;
 
 import com.mckimquyen.ui.settings.SettingsAdVipDelegate;
+import com.mckimquyen.util.AdSdkInitializer;
 import com.mckimquyen.ui.settings.ResetEntry;
 import com.mckimquyen.ui.settings.ResetFlow;
 import com.mckimquyen.ui.settings.ResetPlan;
@@ -262,7 +263,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
     protected void onResume() {
         super.onResume();
         boolean isVip = AdManager.INSTANCE.isVIPMember() || AdManager.INSTANCE.isVipByKeyActive();
-        adVipDelegate.onResume(this, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isVip, SettingsAdVipDelegate.isNetworkConnected(this));
+        adVipDelegate.onResume(this, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isVip, canAskAdConsent());
         adView = adVipDelegate.getBannerView();
         bindToolbarVipBadge();
 
@@ -789,8 +790,12 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         }
     }
 
+    private boolean canAskAdConsent() {
+        return AdSdkInitializer.isStarted() && SettingsAdVipDelegate.isNetworkConnected(this);
+    }
+
     private void checkShowAd() {
-        boolean isNet = SettingsAdVipDelegate.isNetworkConnected(this);
+        boolean isNet = canAskAdConsent();
         adVipDelegate.checkShowAd(this, flAdOpenApp, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isNet);
     }
 }
