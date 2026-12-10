@@ -346,4 +346,6 @@
     <string name="setting_neighbour_labels_hint">拖动时为所选图标左右相邻的图标显示淡色名称，仅在空间足够时显示。默认关闭。</string>
     <string name="setting_recent_dots">最近应用圆点</string>
     <string name="setting_recent_dots_hint">拖动时为过去 24 小时内打开的最多三个应用显示一个小圆点，方便再次找到。默认关闭。</string>
+    <string name="privacy_options_title">隐私选项</string>
+    <string name="privacy_options_summary">查看或更改广告同意设置</string>
 </resources>

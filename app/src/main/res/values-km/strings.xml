@@ -346,4 +346,6 @@
     <string name="setting_neighbour_labels_hint">បង្ហាញឈ្មោះស្រាលៗសម្រាប់រូបតំណាងដែលនៅជាប់នឹងរូបដែលបានជ្រើស នៅពេលអូស ប្រសិនបើមានទំហំគ្រប់គ្រាន់។ បិទតាមលំនាំដើម។</string>
     <string name="setting_recent_dots">ចំណុចកម្មវិធីបានបើកថ្មីៗ</string>
     <string name="setting_recent_dots_hint">ដាក់ចំណុចតូចលើកម្មវិធីរហូតដល់បីដែលបានបើកក្នុង 24 ម៉ោងចុងក្រោយ នៅពេលអូស ដើម្បីងាយស្រួលរកឃើញ។ បិទតាមលំនាំដើម។</string>
+    <string name="privacy_options_title">ជម្រើសឯកជនភាព</string>
+    <string name="privacy_options_summary">ពិនិត្យ ឬផ្លាស់ប្តូរការយល់ព្រមផ្សាយពាណិជ្ជកម្ម</string>
 </resources>

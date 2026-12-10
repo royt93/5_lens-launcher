@@ -185,6 +185,12 @@ class FrmSettings : Fragment(), SettingsInterface {
         view.findViewById<View>(R.id.llHomeLauncher).setOnClickListener {
             showHomeLauncherChooser()
         }
+
+        view.findViewById<View>(R.id.llPrivacyOptions).setOnClickListener {
+            activity?.let { host ->
+                com.roy.sdkadbmob.AdManager.showConsentFormIfAvailable(host) { bindPrivacyOptionsRow() }
+            }
+        }
         view.findViewById<View>(R.id.llIconPack).setOnClickListener {
             showIconPackDialog()
         }
@@ -396,8 +402,17 @@ class FrmSettings : Fragment(), SettingsInterface {
         })
     }
 
+    private fun bindPrivacyOptionsRow() {
+        val root = view ?: return
+        val visible = com.mckimquyen.ui.settings.PrivacyOptionsPolicy.isVisibleNow()
+        val visibility = if (visible) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.llPrivacyOptions)?.visibility = visibility
+        root.findViewById<View>(R.id.dividerPrivacyOptions)?.visibility = visibility
+    }
+
     private fun assignValues() {
         utilSettings?.let { us ->
+            bindPrivacyOptionsRow()
             val isVip = com.roy.sdkadbmob.AdManager.isVIPMember()
             tvVipStatusSummary?.text = if (isVip) getString(R.string.vip_active) else getString(R.string.vip_free_user)
 

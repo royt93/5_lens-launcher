@@ -19,6 +19,33 @@ import android.widget.TextView
 import androidx.core.graphics.toColorInt
 import com.mckimquyen.R
 import com.roy.sdkadbmob.AdManager
+import java.lang.ref.WeakReference
+
+/** Seam over [AdManager] so consent/banner flow can be tested without the real SDK. */
+interface AdGateway {
+    fun requestConsent(activity: Activity, onResolved: () -> Unit)
+    fun startSplash(activity: Activity, onDone: () -> Unit)
+    fun loadInterstitial(activity: Activity)
+    fun isVip(): Boolean
+    fun loadBanner(activity: Activity, container: ViewGroup, label: TextView): View?
+}
+
+object SdkAdGateway : AdGateway {
+    override fun requestConsent(activity: Activity, onResolved: () -> Unit) {
+        AdManager.requestConsentInfoUpdate(activity, false) { onResolved() }
+    }
+
+    override fun startSplash(activity: Activity, onDone: () -> Unit) {
+        AdManager.initSplashScreen(activity) { onDone(); kotlin.Unit }
+    }
+
+    override fun loadInterstitial(activity: Activity) = AdManager.loadInterstitial(activity)
+
+    override fun isVip(): Boolean = AdManager.isVIPMember() || AdManager.isVipByKeyActive()
+
+    override fun loadBanner(activity: Activity, container: ViewGroup, label: TextView): View? =
+        AdManager.loadBanner(activity, container, label, AdManager.getAdaptiveBannerSize(activity), true)
+}
 
 /**
  * Visual styling data for the Toolbar VIP badge.
@@ -34,13 +61,17 @@ data class VipBadgeVisualState(
 /**
  * ARCH-001: Encapsulates VIP badge styling/animation and Ad lifecycle delegation.
  */
-class SettingsAdVipDelegate {
+class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
 
     private var vipBadgeAnimator: ObjectAnimator? = null
     var bannerView: View? = null
         private set
     var isConsentResolved: Boolean = false
         internal set
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var consentTimeout: Runnable? = null
+    private var destroyed = false
 
     companion object {
         const val TIMEOUT_CONSENT_FALLBACK_MS = 8_000L
@@ -133,7 +164,8 @@ class SettingsAdVipDelegate {
     }
 
     /**
-     * Handles banner resume/reload or destruction based on VIP/Consent status.
+     * Banner lifecycle is owned by the SDK (autoManageLifecycle = true), so this class never
+     * forwards resume/pause/destroy to it - doing both double-manages the banner.
      */
     fun onResume(
         activity: Activity,
@@ -141,6 +173,7 @@ class SettingsAdVipDelegate {
         tvLabelAd: TextView?,
         isVip: Boolean
     ) {
+        if (destroyed) return
         if (isVip) {
             destroyBanner()
             bannerContainer?.visibility = View.GONE
@@ -148,41 +181,32 @@ class SettingsAdVipDelegate {
         } else if (isConsentResolved) {
             bannerContainer?.visibility = View.VISIBLE
             tvLabelAd?.visibility = View.VISIBLE
-            if (bannerView == null && bannerContainer != null && tvLabelAd != null) {
-                bannerView = AdManager.loadBanner(
-                    activity,
-                    bannerContainer,
-                    tvLabelAd,
-                    AdManager.getAdaptiveBannerSize(activity),
-                    true
-                )
-            } else if (bannerView != null) {
-                AdManager.bannerResume(bannerView)
+            if ((bannerView == null || bannerView?.parent == null) && bannerContainer != null && tvLabelAd != null) {
+                bannerView = ads.loadBanner(activity, bannerContainer, tvLabelAd)
             }
         }
     }
 
     fun onPause() {
         stopVipBadgeAnimation()
-        if (bannerView != null) {
-            AdManager.bannerPause(bannerView)
-        }
     }
 
     fun destroyBanner() {
-        if (bannerView != null) {
-            AdManager.bannerDestroy(bannerView)
-            bannerView = null
-        }
+        (bannerView?.parent as? ViewGroup)?.removeView(bannerView)
+        bannerView = null
     }
 
     fun onDestroy() {
+        destroyed = true
+        consentTimeout?.let { handler.removeCallbacks(it) }
+        consentTimeout = null
         destroyBanner()
         stopVipBadgeAnimation()
     }
 
     /**
-     * Requests ad consent or falls back safely when offline or timed out.
+     * Requests ad consent or falls back safely when offline or timed out. The timeout only dismisses
+     * the overlay: it never marks consent resolved, because nobody has decided anything.
      */
     fun checkShowAd(
         activity: Activity,
@@ -191,45 +215,48 @@ class SettingsAdVipDelegate {
         tvLabelAd: TextView?,
         isNetworkAvailable: Boolean
     ) {
-        val handler = Handler(Looper.getMainLooper())
-        handler.postDelayed({
-            if (!activity.isFinishing && !activity.isDestroyed && flAdOpenApp?.visibility == View.VISIBLE) {
-                flAdOpenApp.visibility = View.GONE
-                isConsentResolved = true
-            }
-        }, TIMEOUT_CONSENT_FALLBACK_MS)
+        val activityRef = WeakReference(activity)
+        val overlayRef = WeakReference(flAdOpenApp)
+        val containerRef = WeakReference(bannerContainer)
+        val labelRef = WeakReference(tvLabelAd)
+
+        consentTimeout?.let { handler.removeCallbacks(it) }
+        val timeout = Runnable {
+            val a = activityRef.get() ?: return@Runnable
+            if (destroyed || a.isFinishing || a.isDestroyed) return@Runnable
+            overlayRef.get()?.takeIf { it.visibility == View.VISIBLE }?.visibility = View.GONE
+        }
+        consentTimeout = timeout
+        handler.postDelayed(timeout, TIMEOUT_CONSENT_FALLBACK_MS)
 
         if (!isNetworkAvailable) {
             flAdOpenApp?.visibility = View.GONE
             isConsentResolved = true
-            AdManager.loadInterstitial(activity)
+            ads.loadInterstitial(activity)
             return
         }
 
-        AdManager.requestConsentInfoUpdate(activity, false) {
-            AdManager.initSplashScreen(activity) {
-                flAdOpenApp?.visibility = View.GONE
+        ads.requestConsent(activity) {
+            val a = activityRef.get() ?: return@requestConsent
+            if (destroyed || a.isFinishing || a.isDestroyed) return@requestConsent
+            ads.startSplash(a) {
+                val live = activityRef.get() ?: return@startSplash
+                if (destroyed || live.isFinishing || live.isDestroyed) return@startSplash
+                overlayRef.get()?.visibility = View.GONE
                 isConsentResolved = true
-                AdManager.loadInterstitial(activity)
+                ads.loadInterstitial(live)
 
-                val isVip = AdManager.isVIPMember() || AdManager.isVipByKeyActive()
-                if (!isVip) {
-                    if (bannerView == null && bannerContainer != null && tvLabelAd != null) {
-                        bannerView = AdManager.loadBanner(
-                            activity,
-                            bannerContainer,
-                            tvLabelAd,
-                            AdManager.getAdaptiveBannerSize(activity),
-                            true
-                        )
+                val container = containerRef.get()
+                val label = labelRef.get()
+                if (!ads.isVip()) {
+                    if (bannerView == null && container != null && label != null) {
+                        bannerView = ads.loadBanner(live, container, label)
                     }
                 } else {
-                    bannerContainer?.visibility = View.GONE
-                    tvLabelAd?.visibility = View.GONE
+                    container?.visibility = View.GONE
+                    label?.visibility = View.GONE
                 }
-                kotlin.Unit
             }
-            kotlin.Unit
         }
     }
 }

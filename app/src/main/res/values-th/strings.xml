@@ -346,4 +346,6 @@
     <string name="setting_neighbour_labels_hint">แสดงชื่อจาง ๆ ของไอคอนที่อยู่ข้างไอคอนที่เลือกขณะลาก เฉพาะเมื่อมีที่ว่างพอ ปิดไว้เป็นค่าเริ่มต้น</string>
     <string name="setting_recent_dots">จุดแอปที่เปิดล่าสุด</string>
     <string name="setting_recent_dots_hint">ใส่จุดเล็ก ๆ ให้แอปสูงสุดสามแอปที่เปิดในรอบ 24 ชั่วโมงขณะลาก เพื่อให้หาเจอง่าย ปิดไว้เป็นค่าเริ่มต้น</string>
+    <string name="privacy_options_title">ตัวเลือกความเป็นส่วนตัว</string>
+    <string name="privacy_options_summary">ตรวจสอบหรือเปลี่ยนความยินยอมโฆษณา</string>
 </resources>

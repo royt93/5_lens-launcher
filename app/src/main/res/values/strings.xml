@@ -396,4 +396,6 @@
     <string name="setting_neighbour_labels_hint">Shows a faint name for the icons right beside the selected one while you drag, only where there is room for it. Off by default.</string>
     <string name="setting_recent_dots">Recent app dots</string>
     <string name="setting_recent_dots_hint">Marks up to three apps you opened in the last 24 hours with a small dot while you drag, so they are easy to find again. Off by default.</string>
+    <string name="privacy_options_title">Privacy options</string>
+    <string name="privacy_options_summary">Review or change your ad consent</string>
 </resources>

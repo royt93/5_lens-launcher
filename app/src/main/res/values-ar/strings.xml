@@ -377,4 +377,6 @@
     <string name="setting_neighbour_labels_hint">يعرض اسمًا خافتًا للأيقونات المجاورة مباشرة للأيقونة المحددة أثناء السحب، وفقط عند توفر مساحة. متوقف افتراضيًا.</string>
     <string name="setting_recent_dots">نقاط التطبيقات الأخيرة</string>
     <string name="setting_recent_dots_hint">تضع نقطة صغيرة على ما يصل إلى ثلاثة تطبيقات فتحتها في آخر 24 ساعة أثناء السحب ليسهل العثور عليها. متوقف افتراضيًا.</string>
+    <string name="privacy_options_title">خيارات الخصوصية</string>
+    <string name="privacy_options_summary">مراجعة موافقتك على الإعلانات أو تغييرها</string>
 </resources>
