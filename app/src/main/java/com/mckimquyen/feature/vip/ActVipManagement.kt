@@ -45,6 +45,10 @@ class ActVipManagement : BaseActivity() {
     private lateinit var vipPrefs: VipPrefs
     private var lastMinute: Int? = null
 
+    private companion object {
+        const val REWARDED_VIP_DAYS = 3
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActVipManagementBinding.inflate(layoutInflater)
@@ -101,29 +105,23 @@ class ActVipManagement : BaseActivity() {
             val normalizedKey = rawKey.uppercase() // BUG-4: normalize to uppercase before SDK call
             val days = VipKeys.lookupDays(normalizedKey)
             if (days != null) {
-                val originalSecret = AdManager.adConfig.vipKeySecret
-                try { // BUG-5: exception-safe — always restore secret in finally
-                    AdManager.adConfig = AdManager.adConfig.copy(vipKeySecret = normalizedKey)
-                    val success = AdManager.activateVipByKey(this, normalizedKey, days)
-                    if (success) {
-                        showMaterialDialog(
-                            getString(R.string.vip_success_title),
-                            resources.getQuantityString(R.plurals.vip_activation_success_message, days, days),
-                            R.drawable.ic_star_24dp
-                        )
-                        binding.edtVipKey.text?.clear()
-                        binding.edtVipKey.clearFocus()
-                        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
-                        imm.hideSoftInputFromWindow(binding.edtVipKey.windowToken, 0)
-                        handleVipSuccess(days)
-                    } else {
-                        showMaterialDialog(
-                            R.string.vip_failed_title,
-                            R.string.vip_activation_failed_message
-                        )
-                    }
-                } finally {
-                    AdManager.adConfig = AdManager.adConfig.copy(vipKeySecret = originalSecret)
+                val success = AdManager.activateVipByKey(this, normalizedKey, days)
+                if (success) {
+                    showMaterialDialog(
+                        getString(R.string.vip_success_title),
+                        resources.getQuantityString(R.plurals.vip_activation_success_message, days, days),
+                        R.drawable.ic_star_24dp
+                    )
+                    binding.edtVipKey.text?.clear()
+                    binding.edtVipKey.clearFocus()
+                    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+                    imm.hideSoftInputFromWindow(binding.edtVipKey.windowToken, 0)
+                    handleVipSuccess(days)
+                } else {
+                    showMaterialDialog(
+                        R.string.vip_failed_title,
+                        R.string.vip_activation_failed_message
+                    )
                 }
             } else {
                 showMaterialDialog(
@@ -138,52 +136,12 @@ class ActVipManagement : BaseActivity() {
                 Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            val fallbackTriggered = java.util.concurrent.atomic.AtomicBoolean(false)
-            val showFallbackInterstitial = {
-                if (fallbackTriggered.compareAndSet(false, true)) {
-                    if (!isFinishing) {
-                        AdManager.showInterstitial(this) { success ->
-                            if (!isFinishing) {
-                                if (success) {
-                                    grantViaRewarded()
-                                } else {
-                                    showMaterialDialog(
-                                        R.string.vip_failed_title,
-                                        R.string.vip_ad_reward_failed_message
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            val originalListener = AdManager.rewardedListener
-            val tempRewardedListener = object : com.roy.sdkadbmob.RewardedAdListener {
-                override fun onAdLoaded() {}
-                override fun onAdFailedToLoad(error: com.roy.sdkadbmob.AdError) {
-                    showFallbackInterstitial()
-                }
-                override fun onAdShowed() {}
-                override fun onAdDismissed() {}
-                override fun onAdClicked() {}
-                override fun onAdFailedToShow(error: com.roy.sdkadbmob.AdError) {
-                    showFallbackInterstitial()
-                }
-                override fun onAdNotAvailable() {
-                    showFallbackInterstitial()
-                }
-                override fun onUserEarnedReward(type: String, amount: Int) {}
-            }
-            AdManager.rewardedListener = tempRewardedListener
-
             AdManager.showRewarded(this) { earned ->
-                if (AdManager.rewardedListener === tempRewardedListener) {
-                    AdManager.rewardedListener = originalListener
-                }
-                if (isFinishing) return@showRewarded
+                if (isFinishing || isDestroyed) return@showRewarded
                 if (earned) {
-                    grantViaRewarded()
+                    grantRewardedVip()
+                } else {
+                    showMaterialDialog(R.string.vip_failed_title, R.string.vip_ad_reward_failed_message)
                 }
             }
         }
@@ -211,21 +169,16 @@ class ActVipManagement : BaseActivity() {
         }
     }
 
-    private fun grantViaRewarded() {
-        val originalSecret = AdManager.adConfig.vipKeySecret
-        try { // BUG-11: always restore original secret regardless of success/failure/exception
-            AdManager.adConfig = AdManager.adConfig.copy(vipKeySecret = VipKeys.VIP_3D_KEY)
-            val success = AdManager.activateVipByKey(this, VipKeys.VIP_3D_KEY, 3)
-            if (success) {
-                showMaterialDialog(
-                    getString(R.string.vip_success_title),
-                    resources.getQuantityString(R.plurals.vip_activation_success_message, 3, 3),
-                    R.drawable.ic_star_24dp
-                )
-                handleVipSuccess(3)
-            }
-        } finally {
-            AdManager.adConfig = AdManager.adConfig.copy(vipKeySecret = originalSecret)
+    private fun grantRewardedVip() {
+        if (AdManager.grantVipDays(this, REWARDED_VIP_DAYS)) {
+            showMaterialDialog(
+                getString(R.string.vip_success_title),
+                resources.getQuantityString(R.plurals.vip_activation_success_message, REWARDED_VIP_DAYS, REWARDED_VIP_DAYS),
+                R.drawable.ic_star_24dp
+            )
+            handleVipSuccess(REWARDED_VIP_DAYS)
+        } else {
+            showMaterialDialog(R.string.vip_failed_title, R.string.vip_ad_reward_failed_message)
         }
     }
 

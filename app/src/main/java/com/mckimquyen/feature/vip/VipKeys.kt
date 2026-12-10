@@ -1,28 +1,21 @@
 package com.mckimquyen.feature.vip
 
-import android.util.Base64
+import com.mckimquyen.BuildConfig
 
 object VipKeys {
-    private const val VIP_30D_B64 = "OWZBMHE3ZU4hMjdjTHgwNEAyMTk5M1kydTBJNyNRMA=="
-    private const val VIP_3D_B64  = "ZVE3QDkzTDBmITJZMjcwN3hOMDQwMjE5OTN1MEkjMmFL"
+    private const val VIP_30D_DAYS = 30
+    private const val VIP_3D_DAYS = 3
 
-    val VIP_30D_KEY: String by lazy {
-        String(Base64.decode(VIP_30D_B64, Base64.NO_WRAP))
-    }
-    val VIP_3D_KEY: String by lazy {
-        String(Base64.decode(VIP_3D_B64, Base64.NO_WRAP))
-    }
-
-    /** Plain key (đã decode) → số ngày. Dùng để validate input từ user. */
-    private val KEY_TO_DAYS: Map<String, Int> by lazy {
+    private val CODE_TO_DAYS: Map<String, Int> by lazy {
         mapOf(
-            VIP_30D_KEY.uppercase() to 30,
-            VIP_3D_KEY.uppercase() to 3,
+            BuildConfig.VIP_LEGACY_30D_CODE.uppercase() to VIP_30D_DAYS,
+            BuildConfig.VIP_LEGACY_3D_CODE.uppercase() to VIP_3D_DAYS,
         )
     }
 
-    /** Trả số ngày nếu key hợp lệ, hoặc null. Auto trim + uppercase trước khi lookup. */
-    fun lookupDays(rawInput: String): Int? =
-        KEY_TO_DAYS[rawInput.trim().uppercase()]
-}
+    /** Redeem codes handed to the SDK; the SDK is the only place that grants VIP from a code. */
+    fun redeemCodes(): Map<String, Int> = CODE_TO_DAYS
 
+    /** Days for a valid code, or null. Trims and uppercases before lookup. */
+    fun lookupDays(rawInput: String): Int? = CODE_TO_DAYS[rawInput.trim().uppercase()]
+}

@@ -1,5 +1,6 @@
 package com.mckimquyen.feature.vip
 
+import com.mckimquyen.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -85,7 +86,7 @@ class VipKeysTest {
         val normalizedKey = rawInput.uppercase()
         assertEquals(
             "Normalized key must equal VIP_30D_KEY.uppercase()",
-            VipKeys.VIP_30D_KEY.uppercase(),
+            BuildConfig.VIP_LEGACY_30D_CODE.uppercase(),
             normalizedKey
         )
     }

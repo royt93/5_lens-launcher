@@ -243,59 +243,12 @@ public class RApplication extends android.app.Application {
     // ========================================================================
 
     /**
-     * Khởi tạo Google AdMob SDK
-
-     * CHÚ Ý:
-     * - Chạy trên background thread để không block main thread
-     * - MobileAds.initialize() có thể mất 1-2 giây
-     * - AdMobManager.init() cần GAID (Google Advertising ID) nên cũng mất thời gian
-
-     * PROCESS:
-     * 1. MobileAds.initialize(): Khởi tạo AdMob SDK
-     * 2. AdMobManager.init(): Setup custom ad manager (GAID, consent, etc.)
-
-     * THREADING:
-     * - new Thread().start(): Background thread để tránh ANR (Application Not Responding)
-     * - Lambda callback: Được gọi khi initialization hoàn tất
+     * The SDK is always configured (screens read its state) but never started under an instrumentation runner or a
+     * benchmark/profile build: isEnableAdmob=false would select AppLovin, not "no ads".
      */
     private void setupAdmob() {
-        boolean isTestEnv = isTestEnvironment();
-
-        com.roy.sdkadbmob.AdSafetyLimits safety = com.mckimquyen.BuildConfig.DEBUG ? 
-                com.roy.sdkadbmob.AdSafetyLimits.Companion.getTEST() : 
-                new com.roy.sdkadbmob.AdSafetyLimits();
-
-        com.roy.sdkadbmob.AdSdkConfig adConfig = new com.roy.sdkadbmob.AdSdkConfig(
-            isTestEnv ? false : com.mckimquyen.BuildConfig.IS_ENABLE_ADMOB,
-            com.mckimquyen.BuildConfig.DEBUG,
-            isTestEnv ? "" : com.mckimquyen.BuildConfig.ADMOB_APP_OPEN_ID,
-            isTestEnv ? "" : com.mckimquyen.BuildConfig.ADMOB_INTERSTITIAL_ID,
-            isTestEnv ? "" : com.mckimquyen.BuildConfig.ADMOB_BANNER_ID,
-            isTestEnv ? "" : com.mckimquyen.BuildConfig.ADMOB_REWARDED_ID,
-            isTestEnv ? "" : com.mckimquyen.BuildConfig.APPLOVIN_APP_OPEN_ID,
-            isTestEnv ? "" : com.mckimquyen.BuildConfig.APPLOVIN_INTERSTITIAL_ID,
-            isTestEnv ? "" : com.mckimquyen.BuildConfig.APPLOVIN_BANNER_ID,
-            isTestEnv ? "" : com.mckimquyen.BuildConfig.APPLOVIN_REWARDED_ID,
-            safety,
-            com.mckimquyen.feature.vip.AdKeys.INSTANCE.getVIP_SECRET(),
-            "e75FnQfS9XTTqM1Kne69U7PW_MBgAnGQTFvtwVVui6kRPKs5L7ws9twr5IQWwVfzPKZ5pF2IfDa7lguMgGlCyt"
-        );
-
-        // FEAT: Ensure developer test devices always receive test ads across all builds (including release)
-        com.mckimquyen.util.TestDeviceHelper.configureTestDevices(this);
-
-        com.roy.sdkadbmob.AdManager.INSTANCE.setConfig(adConfig);
-        com.roy.sdkadbmob.AdManager.INSTANCE.initialize(this, (success, gaid) -> {
-            Logger.d(TAG, "AdManager init success=" + success + ", gaid=" + gaid);
-            if (gaid != null && !gaid.isEmpty()) {
-                java.util.List<String> currentList = new java.util.ArrayList<>(com.roy.sdkadbmob.AdManager.INSTANCE.getTestDeviceIds());
-                if (!currentList.contains(gaid)) {
-                    currentList.add(gaid);
-                    com.roy.sdkadbmob.AdManager.INSTANCE.setTestDeviceIds(currentList.toArray(new String[0]));
-                }
-            }
-            return kotlin.Unit.INSTANCE;
-        });
+        boolean startSdk = !isTestEnvironment() && com.mckimquyen.BuildConfig.IS_ENABLE_ADMOB;
+        com.mckimquyen.util.AdSdkInitializer.initialize(this, startSdk);
     }
 
     // ========================================================================

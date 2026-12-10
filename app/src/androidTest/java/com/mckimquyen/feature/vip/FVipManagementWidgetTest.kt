@@ -32,6 +32,8 @@ class FVipManagementWidgetTest {
     @After
     fun tearDown() {
         AdManager.clearVipByKey()
+        com.mckimquyen.testing.VipTestConfig.resetRedeemLedger()
+        com.mckimquyen.testing.VipTestConfig.resetActivationBackoff()
     }
 
     @Test
@@ -147,13 +149,8 @@ class FVipManagementWidgetTest {
     fun bug7_watchAdButtonDisabledWhenVipIsActive() {
         val context = androidx.test.platform.app.InstrumentationRegistry
             .getInstrumentation().targetContext
-        val originalSecret = AdManager.adConfig.vipKeySecret
-        try {
-            AdManager.adConfig = AdManager.adConfig.copy(vipKeySecret = VipKeys.VIP_3D_KEY)
-            AdManager.activateVipByKey(context, VipKeys.VIP_3D_KEY, 3)
-        } finally {
-            AdManager.adConfig = AdManager.adConfig.copy(vipKeySecret = originalSecret)
-        }
+        com.mckimquyen.testing.VipTestConfig.install()
+        AdManager.activateVipByKey(context, com.mckimquyen.testing.VipTestConfig.threeDayCode, 0)
 
         val scenario = ActivityScenario.launch(ActVipManagement::class.java)
         scenario.onActivity { activity ->
@@ -184,13 +181,8 @@ class FVipManagementWidgetTest {
     fun bug8_revokeButtonEnabledWhenVipActive() {
         val context = androidx.test.platform.app.InstrumentationRegistry
             .getInstrumentation().targetContext
-        val originalSecret = AdManager.adConfig.vipKeySecret
-        try {
-            AdManager.adConfig = AdManager.adConfig.copy(vipKeySecret = VipKeys.VIP_3D_KEY)
-            AdManager.activateVipByKey(context, VipKeys.VIP_3D_KEY, 3)
-        } finally {
-            AdManager.adConfig = AdManager.adConfig.copy(vipKeySecret = originalSecret)
-        }
+        com.mckimquyen.testing.VipTestConfig.install()
+        AdManager.activateVipByKey(context, com.mckimquyen.testing.VipTestConfig.threeDayCode, 0)
 
         val scenario = ActivityScenario.launch(ActVipManagement::class.java)
         scenario.onActivity { activity ->
