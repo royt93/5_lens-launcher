@@ -15,12 +15,28 @@ kapt {
 //apply plugin: 'com.google.gms.google-services'
 //apply plugin: 'com.google.firebase.crashlytics'
 
-// Release credentials must come from the environment or an untracked local file.
-// Environment variables take precedence over keystore.properties.
-def releaseSigningProperties = new Properties()
-def releaseSigningPropertiesFile = rootProject.file('keystore.properties')
-if (releaseSigningPropertiesFile.exists()) {
-    releaseSigningPropertiesFile.withInputStream { releaseSigningProperties.load(it) }
+// Private release material (signing, ad IDs, test devices, VIP secret) lives outside this repo in
+// myKeyStore/com.mckimquyen.lenslauncher/app.properties. Environment variables win for signing.
+def privateConfigOverride = System.getenv('LENSLAUNCHER_PRIVATE_CONFIG_DIR')?.trim()
+def privateConfigCandidates = privateConfigOverride ? [privateConfigOverride] : [
+        '/Users/loitran/AndroidStudioProjects/@mckimquyen/myKeyStore/com.mckimquyen.lenslauncher',
+        '/Users/LoiTP/StudioProjects/roy/myKeyStore/com.mckimquyen.lenslauncher'
+]
+def privateConfigDir = privateConfigCandidates.collect { new File(it) }.find { new File(it, 'app.properties').isFile() }
+if (privateConfigOverride && privateConfigDir == null) {
+    // An explicit override must never silently fall back to another key.
+    throw new GradleException("LENSLAUNCHER_PRIVATE_CONFIG_DIR has no app.properties: ${privateConfigOverride}")
+}
+def privateConfig = new Properties()
+if (privateConfigDir != null) {
+    new File(privateConfigDir, 'app.properties').withInputStream { privateConfig.load(it) }
+}
+def privateValue = { String name ->
+    def value = privateConfig.getProperty(name)
+    return value?.trim() ? value.trim() : null
+}
+def buildConfigString = { String value ->
+    "\"" + (value ?: '').replace('\\', '\\\\').replace('"', '\\"') + "\""
 }
 
 def releaseSigningValue = { String environmentName, String propertyName ->
@@ -28,21 +44,33 @@ def releaseSigningValue = { String environmentName, String propertyName ->
     if (environmentValue?.trim()) {
         return environmentValue.trim()
     }
-
-    def localValue = releaseSigningProperties.getProperty(propertyName)
-    return localValue?.trim() ? localValue.trim() : null
+    return privateValue(propertyName)
 }
 
-def releaseStoreFile = releaseSigningValue('ANDROID_RELEASE_STORE_FILE', 'storeFile')
-def releaseStorePassword = releaseSigningValue('ANDROID_RELEASE_STORE_PASSWORD', 'storePassword')
-def releaseKeyAlias = releaseSigningValue('ANDROID_RELEASE_KEY_ALIAS', 'keyAlias')
-def releaseKeyPassword = releaseSigningValue('ANDROID_RELEASE_KEY_PASSWORD', 'keyPassword')
+def releaseStoreFile = releaseSigningValue('ANDROID_RELEASE_STORE_FILE', 'KEYSTORE_FILE')
+if (releaseStoreFile != null && privateConfigDir != null && !new File(releaseStoreFile).isAbsolute()
+        && !System.getenv('ANDROID_RELEASE_STORE_FILE')?.trim()) {
+    releaseStoreFile = new File(privateConfigDir, releaseStoreFile).absolutePath
+}
+def releaseStorePassword = releaseSigningValue('ANDROID_RELEASE_STORE_PASSWORD', 'KS_STORE_PASSWORD')
+def releaseKeyAlias = releaseSigningValue('ANDROID_RELEASE_KEY_ALIAS', 'KS_ALIAS')
+def releaseKeyPassword = releaseSigningValue('ANDROID_RELEASE_KEY_PASSWORD', 'KS_KEY_PASSWORD')
 def hasReleaseSigning = [
         releaseStoreFile,
         releaseStorePassword,
         releaseKeyAlias,
         releaseKeyPassword
 ].every { it != null }
+
+def requiredReleaseAdKeys = [
+        'ADMOB_APP_ID', 'ADMOB_BANNER_ID', 'ADMOB_INTERSTITIAL_ID', 'ADMOB_APP_OPEN_ID', 'ADMOB_REWARDED_ID',
+        'APPLOVIN_SDK_KEY', 'APPLOVIN_BANNER_ID', 'APPLOVIN_INTERSTITIAL_ID', 'APPLOVIN_APP_OPEN_ID', 'APPLOVIN_REWARDED_ID',
+        'ADMOB_TEST_DEVICE_IDS', 'VIP_KEY_SECRET', 'VIP_LEGACY_30D_CODE', 'VIP_LEGACY_3D_CODE', 'PRIVACY_POLICY_URL'
+]
+def missingReleaseAdKeys = requiredReleaseAdKeys.findAll { privateValue(it) == null }
+
+// Google sample IDs: debug builds only ever request test ads.
+def googleSampleAdMobAppId = 'ca-app-pub-3940256099942544~3347511713'
 
 // ============================================================================
 // ANDROID CONFIGURATION
@@ -104,21 +132,24 @@ android {
     buildTypes {
         release {
             buildConfigField "Boolean", "IS_ENABLE_ADMOB", "true"
-            // AppLovin SDK Key injected via manifestPlaceholders (không hardcode trong Manifest)
-            manifestPlaceholders = [APPLOVIN_SDK_KEY: "e75FnQfS9XTTqM1Kne69U7PW_MBgAnGQTFvtwVVui6kRPKs5L7ws9twr5IQWwVfzPKZ5pF2IfDa7lguMgGlCyt"]
-            buildConfigField "String", "PRIVACY_POLICY_URL", "\"https://loitp.notion.site/Term-Privacy-Policy-Disclaimer-319b1cd8783942fa8923d2a3c9bce60f\""
+            manifestPlaceholders = [admobAppId: privateValue('ADMOB_APP_ID') ?: googleSampleAdMobAppId]
+            buildConfigField "String", "PRIVACY_POLICY_URL", buildConfigString(privateValue('PRIVACY_POLICY_URL'))
+            buildConfigField "String", "ADMOB_TEST_DEVICE_IDS", buildConfigString(privateValue('ADMOB_TEST_DEVICE_IDS'))
 
-            buildConfigField "String", "APPLOVIN_BANNER_ID", "\"aa291bda0fb0b6c5\""
-            buildConfigField "String", "APPLOVIN_INTERSTITIAL_ID", "\"7cf8ffccbdb242be\""
-            buildConfigField "String", "APPLOVIN_APP_OPEN_ID", "\"d4acd020c861e87a\""
-            buildConfigField "String", "APPLOVIN_REWARDED_ID", "\"6a333043c24bd06e\""
+            buildConfigField "String", "APPLOVIN_SDK_KEY", buildConfigString(privateValue('APPLOVIN_SDK_KEY'))
+            buildConfigField "String", "APPLOVIN_BANNER_ID", buildConfigString(privateValue('APPLOVIN_BANNER_ID'))
+            buildConfigField "String", "APPLOVIN_INTERSTITIAL_ID", buildConfigString(privateValue('APPLOVIN_INTERSTITIAL_ID'))
+            buildConfigField "String", "APPLOVIN_APP_OPEN_ID", buildConfigString(privateValue('APPLOVIN_APP_OPEN_ID'))
+            buildConfigField "String", "APPLOVIN_REWARDED_ID", buildConfigString(privateValue('APPLOVIN_REWARDED_ID'))
 
-            // Release config - sử dụng AdMob IDs thật
-            buildConfigField "String", "ADMOB_BANNER_ID", "\"ca-app-pub-3612191981543807/9970850592\""
-            buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3612191981543807/2896523398\""
-            buildConfigField "String", "ADMOB_APP_OPEN_ID", "\"ca-app-pub-3612191981543807/2604638100\""
-            // TODO BUG-6: Replace with real AdMob Rewarded ID before enabling IS_ENABLE_ADMOB=true
-            buildConfigField "String", "ADMOB_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\""
+            buildConfigField "String", "ADMOB_BANNER_ID", buildConfigString(privateValue('ADMOB_BANNER_ID'))
+            buildConfigField "String", "ADMOB_INTERSTITIAL_ID", buildConfigString(privateValue('ADMOB_INTERSTITIAL_ID'))
+            buildConfigField "String", "ADMOB_APP_OPEN_ID", buildConfigString(privateValue('ADMOB_APP_OPEN_ID'))
+            buildConfigField "String", "ADMOB_REWARDED_ID", buildConfigString(privateValue('ADMOB_REWARDED_ID'))
+
+            buildConfigField "String", "VIP_KEY_SECRET", buildConfigString(privateValue('VIP_KEY_SECRET'))
+            buildConfigField "String", "VIP_LEGACY_30D_CODE", buildConfigString(privateValue('VIP_LEGACY_30D_CODE'))
+            buildConfigField "String", "VIP_LEGACY_3D_CODE", buildConfigString(privateValue('VIP_LEGACY_3D_CODE'))
 
             debuggable false
 
@@ -146,21 +177,25 @@ android {
 
         debug {
             buildConfigField "Boolean", "IS_ENABLE_ADMOB", "true"
-            // AppLovin SDK Key injected via manifestPlaceholders (không hardcode trong Manifest)
-            manifestPlaceholders = [APPLOVIN_SDK_KEY: "e75FnQfS9XTTqM1Kne69U7PW_MBgAnGQTFvtwVVui6kRPKs5L7ws9twr5IQWwVfzPKZ5pF2IfDa7lguMgGlCyt"]
-            buildConfigField "String", "PRIVACY_POLICY_URL", "\"https://loitp.notion.site/Term-Privacy-Policy-Disclaimer-319b1cd8783942fa8923d2a3c9bce60f\""
+            manifestPlaceholders = [admobAppId: googleSampleAdMobAppId]
+            buildConfigField "String", "PRIVACY_POLICY_URL", buildConfigString(privateValue('PRIVACY_POLICY_URL'))
+            // Debug also registers the owner's test devices: a debug run must never serve real ads either.
+            buildConfigField "String", "ADMOB_TEST_DEVICE_IDS", buildConfigString(privateValue('ADMOB_TEST_DEVICE_IDS'))
 
-            // Use real AppLovin IDs for debug or place test logic if AppLovin requires it. AppLovin test mode can be enabled via code.
-            buildConfigField "String", "APPLOVIN_BANNER_ID", "\"aa291bda0fb0b6c5\""
-            buildConfigField "String", "APPLOVIN_INTERSTITIAL_ID", "\"7cf8ffccbdb242be\""
-            buildConfigField "String", "APPLOVIN_APP_OPEN_ID", "\"d4acd020c861e87a\""
-            buildConfigField "String", "APPLOVIN_REWARDED_ID", "\"6a333043c24bd06e\""
+            buildConfigField "String", "APPLOVIN_SDK_KEY", buildConfigString(privateValue('APPLOVIN_SDK_KEY'))
+            buildConfigField "String", "APPLOVIN_BANNER_ID", buildConfigString(privateValue('APPLOVIN_BANNER_ID'))
+            buildConfigField "String", "APPLOVIN_INTERSTITIAL_ID", buildConfigString(privateValue('APPLOVIN_INTERSTITIAL_ID'))
+            buildConfigField "String", "APPLOVIN_APP_OPEN_ID", buildConfigString(privateValue('APPLOVIN_APP_OPEN_ID'))
+            buildConfigField "String", "APPLOVIN_REWARDED_ID", buildConfigString(privateValue('APPLOVIN_REWARDED_ID'))
 
-            // Debug config - sử dụng AdMob test IDs
             buildConfigField "String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\""
             buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ADMOB_APP_OPEN_ID", "\"ca-app-pub-3940256099942544/9257395921\""
             buildConfigField "String", "ADMOB_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\""
+
+            buildConfigField "String", "VIP_KEY_SECRET", buildConfigString(privateValue('VIP_KEY_SECRET'))
+            buildConfigField "String", "VIP_LEGACY_30D_CODE", buildConfigString(privateValue('VIP_LEGACY_30D_CODE'))
+            buildConfigField "String", "VIP_LEGACY_3D_CODE", buildConfigString(privateValue('VIP_LEGACY_3D_CODE'))
 
             // Có thể bật minify cho debug build để test
             // nhưng nên tắt để build nhanh hơn khi develop
@@ -360,8 +395,12 @@ gradle.taskGraph.whenReady { taskGraph ->
         throw new GradleException(
                 'Release signing is not configured. Set ANDROID_RELEASE_STORE_FILE, ' +
                         'ANDROID_RELEASE_STORE_PASSWORD, ANDROID_RELEASE_KEY_ALIAS and ' +
-                        'ANDROID_RELEASE_KEY_PASSWORD, or create an untracked keystore.properties file.'
+                        'ANDROID_RELEASE_KEY_PASSWORD, or provide app.properties via ' +
+                        'LENSLAUNCHER_PRIVATE_CONFIG_DIR (myKeyStore/com.mckimquyen.lenslauncher).'
         )
+    }
+    if (createsReleaseArtifact && !missingReleaseAdKeys.isEmpty()) {
+        throw new GradleException("Release ad configuration is missing in app.properties: ${missingReleaseAdKeys}")
     }
 }
 
@@ -459,7 +498,7 @@ dependencies {
     // ========================================================================
     // MONETIZATION - ADMOB WRAPPER
     // ========================================================================
-    implementation 'com.github.royt93:AdmobApplovinWrapper:1.1.5'
+    implementation 'com.github.royt93:AdmobApplovinWrapper:1.8.5'
 
     // ========================================================================
     // GOOGLE PLAY SERVICES

@@ -21,7 +21,7 @@ class BackupRulesTest {
     private fun parse(path: String) =
         DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File(appDir, path)).documentElement
 
-    private val excludedPrefs = setOf(VIP_PREFS, SEARCH_HISTORY_PREFS, APP_PREFS, LENS_ACCESS_PREFS)
+    private val excludedPrefs = setOf(VIP_PREFS, SDK_AD_PREFS, SEARCH_HISTORY_PREFS, APP_PREFS, LENS_ACCESS_PREFS)
 
     private fun excludes(root: org.w3c.dom.Element, domain: String): Set<String> {
         val nodes = root.getElementsByTagName("exclude")
@@ -54,6 +54,13 @@ class BackupRulesTest {
         }
     }
 
+    @Test
+    fun `manifest declares the ads attribution tag required by the ad SDK on Android 12 plus`() {
+        val tags = parse("src/main/AndroidManifest.xml").getElementsByTagName("attribution")
+        val declared = (0 until tags.length).map { (tags.item(it) as org.w3c.dom.Element).getAttribute("android:tag") }
+        assertTrue("missing <attribution android:tag=\"ads\">: $declared", "ads" in declared)
+    }
+
     /**
      * DB-009: rotating workspace snapshots live in `noBackupFilesDir`, which Android never includes in cloud
      * backup or device transfer, so no rule entry is needed - but that only holds while the code keeps using it
@@ -76,6 +83,7 @@ class BackupRulesTest {
 
     private companion object {
         const val VIP_PREFS = "vip_screen_prefs"
+        const val SDK_AD_PREFS = "loitp_admob"
         const val SEARCH_HISTORY_PREFS = "app_search_history"
         const val APP_PREFS = "app_preferences"
         const val LENS_ACCESS_PREFS = "lens_access_prefs"
