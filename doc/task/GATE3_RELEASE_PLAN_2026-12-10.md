@@ -27,6 +27,17 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 - [x] Sau sửa trên signed release: cùng PID `16390`, cùng `ActSettings`, 3 request ở giây 5, 5 request ở cuối, tất cả test-device, 0 cảnh báo, 0 crash (`evidence/ad-migration-same-activity-network-AFTER-FIX-2026-12-11.json`).
 - [x] Mạng TECNO khôi phục đúng ban đầu.
 
+## Artifact chốt và bằng chứng ad cuối (2026-12-11)
+
+- [x] Release ký dựng lại từ commit sạch `a2b65db7`: version `2026.12.10` / `20261210`, chứng chỉ `DA:C2:EA:69…DB:FF`, chỉ publisher `3004713799155145`, đóng gói `baseline.prof` và `baseline.profm`.
+- [x] SHA-256 của APK: `a584ebc62cff92dd54ebeb7569a519ed0141de046edc396129f66f76b508c689`. Đã cài lên TECNO, chưa mở app.
+- [x] `origin/dev` = `a2b65db7` (đã push, fast-forward, 10 commit).
+- [x] Rewarded trên release cuối: ad hiện, báo VIP 3 ngày, đã thu hồi. 0 cảnh báo thiết bị lạ, 0 crash.
+- [x] Quay lại từ nền 3 lần trên release và debug: không thấy cửa sổ ad toàn màn hình.
+- [ ] App Open khi quay lại từ nền: chưa kết luận. Không có log quyết định của SDK và chưa biết lúc đó có ad sẵn sàng hay không.
+- [ ] Interstitial bằng nút About: chưa kết luận. Probe có sẵn chạy `OK (1 test)` nhưng không thấy cửa sổ ad và log SDK không ghi `showInterstitial`. Có thể do chưa có ad sẵn sàng hoặc SDK chặn; chưa phân biệt được.
+- [ ] Một cửa sổ ad toàn màn hình xuất hiện khi mở lại app trên bản debug. Chưa xác định loại. Đã force-stop theo R4, không chụp.
+
 ## Điều kiện phát hành chưa có bằng chứng
 
 - [ ] Audit riêng signed APK/AAB cuối cùng: version, certificate, manifest, ad config, R8 và permissions.
