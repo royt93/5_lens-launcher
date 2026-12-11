@@ -23,6 +23,22 @@ object AdSdkInitializer {
     @Volatile
     private var started = false
 
+    /**
+     * App Open on resume is never shown over the launcher home or Settings. The first cold start still shows
+     * one through the splash flow, which does not consult this list.
+     */
+    @JvmStatic
+    fun appOpenExcludedActivities(): List<Class<out android.app.Activity>> = listOf(
+        SplashAct::class.java,
+        ActHome::class.java,
+        ActSettings::class.java,
+        ActAbout::class.java,
+        LensManagementActivity::class.java,
+        LensSettingsActivity::class.java,
+        ActVipManagement::class.java,
+        SuperWebViewActivity::class.java
+    )
+
     /** False under tests and benchmark builds: screens must not wait for a consent flow that can never finish. */
     @JvmStatic
     fun isStarted(): Boolean = started
@@ -52,15 +68,7 @@ object AdSdkInitializer {
             applovinPrivacyPolicyUrl = BuildConfig.PRIVACY_POLICY_URL
             vipKeySecret = BuildConfig.VIP_KEY_SECRET
             vipRedeemCodes = VipKeys.redeemCodes()
-            appOpenExcludedActivities = listOf(
-                SplashAct::class.java,
-                ActHome::class.java,
-                ActAbout::class.java,
-                LensManagementActivity::class.java,
-                LensSettingsActivity::class.java,
-                ActVipManagement::class.java,
-                SuperWebViewActivity::class.java
-            )
+            appOpenExcludedActivities = appOpenExcludedActivities()
             skipAppOpenOnFirstEverLaunch = true
             grantRewardOnEarn = true
             safety = if (BuildConfig.DEBUG) AdSafetyLimits.TEST else AdSafetyLimits()

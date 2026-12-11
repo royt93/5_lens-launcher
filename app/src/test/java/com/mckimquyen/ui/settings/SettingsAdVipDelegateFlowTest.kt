@@ -78,54 +78,54 @@ class SettingsAdVipDelegateFlowTest {
     private fun looper() = shadowOf(android.os.Looper.getMainLooper())
 
     @Test
-    fun offlineResolvesConsentAtOnceAndNeverAsksTheSdkForConsent() {
+    fun offlineStartDismissesTheOverlayAtOnceButStillSendsTheFirstConsentRequest() {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
 
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = false)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = false, consentFlowEnabled = true)
 
-        assertTrue(delegate.isConsentResolved)
-        assertEquals(View.GONE, overlay.visibility)
-        assertEquals(0, ads.consentRequests)
-        assertEquals(1, ads.interstitialLoads)
+        assertEquals("the UI must never wait on a network that is not there", View.GONE, overlay.visibility)
+        assertEquals(
+            "the SDK only retries consent after a request that failed, so the first one must be sent offline too",
+            1,
+            ads.consentRequests
+        )
     }
 
     @Test
-    fun offlineStartDoesNotAskConsentYetButAsksOnceAsSoonAsTheNetworkIsBack() {
+    fun offlineConsentRequestIsNotRepeatedByLaterResumes() {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = false)
-        assertEquals("nothing to ask while offline", 0, ads.consentRequests)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = false, consentFlowEnabled = true)
 
-        delegate.onResume(activity, container, label, isVip = false, isNetworkAvailable = true)
-        delegate.onResume(activity, container, label, isVip = false, isNetworkAvailable = true)
-
-        assertEquals("consent must be requested exactly once after the network returns", 1, ads.consentRequests)
-        ads.consentCallback!!.invoke()
-        ads.splashCallback!!.invoke()
-        assertEquals("the banner loads once consent is gathered", 1, ads.bannerLoads)
-    }
-
-    @Test
-    fun resumeWhileStillOfflineNeverAsksConsent() {
-        val ads = FakeAds()
-        val delegate = SettingsAdVipDelegate(ads)
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = false)
-
-        delegate.onResume(activity, container, label, isVip = false, isNetworkAvailable = false)
-
-        assertEquals(0, ads.consentRequests)
-    }
-
-    @Test
-    fun anOnlineStartThatAlreadyAskedConsentIsNotAskedAgainOnResume() {
-        val ads = FakeAds()
-        val delegate = SettingsAdVipDelegate(ads)
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
-
-        delegate.onResume(activity, container, label, isVip = false, isNetworkAvailable = true)
+        repeat(3) { delegate.onResume(activity, container, label, isVip = false) }
 
         assertEquals(1, ads.consentRequests)
+    }
+
+    @Test
+    fun offlineStartThatEndsWithTheSdkAnswerLoadsTheBannerOnceAndOnlyOnce() {
+        val ads = FakeAds()
+        val delegate = SettingsAdVipDelegate(ads)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = false, consentFlowEnabled = true)
+
+        ads.consentCallback!!.invoke()
+        ads.splashCallback!!.invoke()
+        delegate.onResume(activity, container, label, isVip = false)
+
+        assertEquals(1, ads.bannerLoads)
+    }
+
+    @Test
+    fun withoutAStartedSdkTheOverlayIsDismissedAndNoConsentIsEverRequested() {
+        val ads = FakeAds()
+        val delegate = SettingsAdVipDelegate(ads)
+
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = false)
+
+        assertEquals(View.GONE, overlay.visibility)
+        assertTrue(delegate.isConsentResolved)
+        assertEquals(0, ads.consentRequests)
     }
 
     @Test
@@ -133,7 +133,7 @@ class SettingsAdVipDelegateFlowTest {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
 
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
 
         assertEquals(1, ads.consentRequests)
         assertFalse("nothing is decided yet", delegate.isConsentResolved)
@@ -152,7 +152,7 @@ class SettingsAdVipDelegateFlowTest {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
 
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
         looper().idleFor(java.time.Duration.ofMillis(SettingsAdVipDelegate.TIMEOUT_CONSENT_FALLBACK_MS + 1))
 
         assertEquals(View.GONE, overlay.visibility)
@@ -166,7 +166,7 @@ class SettingsAdVipDelegateFlowTest {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
 
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
         looper().idleFor(java.time.Duration.ofMillis(SettingsAdVipDelegate.TIMEOUT_CONSENT_FALLBACK_MS + 1))
         ads.consentCallback!!.invoke()
         ads.splashCallback!!.invoke()
@@ -180,7 +180,7 @@ class SettingsAdVipDelegateFlowTest {
         val ads = FakeAds(vip = true)
         val delegate = SettingsAdVipDelegate(ads)
 
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
         ads.consentCallback!!.invoke()
         ads.splashCallback!!.invoke()
 
@@ -193,7 +193,7 @@ class SettingsAdVipDelegateFlowTest {
     fun destroyBeforeConsentCancelsTheTimeoutAndIgnoresLateCallbacks() {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
 
         delegate.onDestroy()
         looper().idleFor(java.time.Duration.ofMillis(SettingsAdVipDelegate.TIMEOUT_CONSENT_FALLBACK_MS + 1))
@@ -210,7 +210,7 @@ class SettingsAdVipDelegateFlowTest {
     fun consentArrivingAfterTheActivityIsFinishedDoesNotTouchIt() {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
 
         activity.finish()
         ads.consentCallback!!.invoke()
@@ -290,7 +290,7 @@ class SettingsAdVipDelegateFlowTest {
     fun callbacksHeldByTheSdkReferenceTheActivityAndViewsOnlyWeakly() {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
-        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true)
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
         ads.consentCallback!!.invoke()
 
         listOf(ads.consentCallback!!, ads.splashCallback!!).forEach { callback ->

@@ -73,7 +73,6 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
     private var consentTimeout: Runnable? = null
     private var destroyed = false
     private var consentAsked = false
-    private var pendingOverlay: WeakReference<ViewGroup>? = null
 
     companion object {
         const val TIMEOUT_CONSENT_FALLBACK_MS = 8_000L
@@ -173,13 +172,9 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         activity: Activity,
         bannerContainer: ViewGroup?,
         tvLabelAd: TextView?,
-        isVip: Boolean,
-        isNetworkAvailable: Boolean = false
+        isVip: Boolean
     ) {
         if (destroyed) return
-        if (!consentAsked && isNetworkAvailable) {
-            runConsentFlow(activity, pendingOverlay?.get(), bannerContainer, tvLabelAd)
-        }
         if (isVip) {
             destroyBanner()
             bannerContainer?.visibility = View.GONE
@@ -219,7 +214,8 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         flAdOpenApp: ViewGroup?,
         bannerContainer: ViewGroup?,
         tvLabelAd: TextView?,
-        isNetworkAvailable: Boolean
+        isNetworkAvailable: Boolean,
+        consentFlowEnabled: Boolean = true
     ) {
         val activityRef = WeakReference(activity)
         val overlayRef = WeakReference(flAdOpenApp)
@@ -235,14 +231,20 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         consentTimeout = timeout
         handler.postDelayed(timeout, TIMEOUT_CONSENT_FALLBACK_MS)
 
-        if (!isNetworkAvailable) {
-            pendingOverlay = WeakReference(flAdOpenApp)
+        if (!consentFlowEnabled) {
             flAdOpenApp?.visibility = View.GONE
             isConsentResolved = true
             ads.loadInterstitial(activity)
             return
         }
 
+        if (!isNetworkAvailable) {
+            flAdOpenApp?.visibility = View.GONE
+            isConsentResolved = true
+            ads.loadInterstitial(activity)
+        }
+
+        // Sent even while offline: the SDK retries consent when the network returns, but only after a request that failed.
         runConsentFlow(activity, flAdOpenApp, bannerContainer, tvLabelAd)
     }
 
