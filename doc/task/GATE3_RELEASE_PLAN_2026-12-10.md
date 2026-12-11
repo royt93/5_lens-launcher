@@ -15,7 +15,7 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 - [x] Baseline profile sinh trực tiếp bằng instrumentation trên TECNO KJ7 `115333744A005844`, không dùng Gradle connected task có thể chạy nhiều máy.
 - [x] Profile baseline: 8910 rules (1237 app, 172 wrapper). Startup: 8681 rules (1259 app, 0 wrapper/AdMob/AppLovin theo bộ lọc). Cả hai lượt generator báo `OK (1 test)`; không có ad request trong log profiling.
 - [ ] Chưa đo lợi ích tốc độ của profile mới. Không tuyên bố nhanh hơn.
-- [ ] Chưa smoke UI release sau khi thay profile. Release chuẩn đã được cài lại trên TECNO, không mở app trong bước dọn dẹp.
+- [x] Smoke UI release sau khi thay profile (2026-12-11): app mở, chọn ngôn ngữ, banner Test Ad, About mở sau interstitial. Dữ liệu app trên TECNO đã xoá theo duyệt của owner để cài debug rồi cài lại release.
 - [ ] Package baseline helper `com.mckimquyen.baselineprofile` vẫn còn trên TECNO; chưa có lệnh gỡ trong lượt này.
 
 ## Lỗi phục hồi mạng — đã sửa, đã kiểm trên máy
@@ -34,9 +34,10 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 - [x] `origin/dev` = `a2b65db7` (đã push, fast-forward, 10 commit).
 - [x] Rewarded trên release cuối: ad hiện, báo VIP 3 ngày, đã thu hồi. 0 cảnh báo thiết bị lạ, 0 crash.
 - [x] Quay lại từ nền 3 lần trên release và debug: không thấy cửa sổ ad toàn màn hình.
-- [ ] App Open khi quay lại từ nền: chưa kết luận. Không có log quyết định của SDK và chưa biết lúc đó có ad sẵn sàng hay không.
-- [ ] Interstitial bằng nút About: chưa kết luận. Probe có sẵn chạy `OK (1 test)` nhưng không thấy cửa sổ ad và log SDK không ghi `showInterstitial`. Có thể do chưa có ad sẵn sàng hoặc SDK chặn; chưa phân biệt được.
-- [ ] Một cửa sổ ad toàn màn hình xuất hiện khi mở lại app trên bản debug. Chưa xác định loại. Đã force-stop theo R4, không chụp.
+- [x] App Open khi quay lại từ nền: không hiện là ĐÚNG THEO CẤU HÌNH. `AdSdkInitializer.appOpenExcludedActivities()` loại `ActSettings`; SDK 1.8.5 còn bỏ resume đầu của process, nền dưới 5 giây và vượt cap (`AdSafetyConfig.canShowAppOpenOnResume`). Bằng chứng là đọc source tag, chưa có log quyết định trên máy.
+- [x] Interstitial bằng nút About: CHẠY trên release ký (SHA `a584ebc6…c689`), process thật (`am start` + `input tap`), TECNO KJ7, test-device. `AdActivity` hiện từ giây 2 sau khi bấm, đóng xong thì `ActAbout` mở. Probe instrumentation trước đó không thấy ad vì `RApplication` đặt `startSdk=false` dưới test runner, không phải SDK chặn.
+- [x] Một ad toàn màn hình xuất hiện sau khi chọn ngôn ngữ lần đầu trên release: là ad thật của SDK, chưa phân biệt interstitial hay App Open (release không có tag log SDK). Không phải lỗi chặn.
+- [ ] Xác định loại ad sau chọn ngôn ngữ (cần build debug có log SDK trên process thật).
 
 ## Điều kiện phát hành chưa có bằng chứng
 
