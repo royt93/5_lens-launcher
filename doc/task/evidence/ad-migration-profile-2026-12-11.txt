@@ -1,0 +1,91 @@
+Ad migration profile generation verification 2026-12-11
+Source HEAD: 604ff997
+Device: TECNO KJ7 115333744A005844
+No runtime source changes; generated profile updates are uncommitted.
+Build: assembleProductionRelease testDevDebugUnitTest lintDevDebug; exit 0
+Host: 1925 tests, 0 failures/errors/skipped
+Lint: 0 errors/fatal, 17 warnings
+Baseline: 8910 rules; startup: 8681 rules
+Release SHA-256: 58552b3678c46b19878a009681961d49ecc9f60e6e4eb33e6d6dd35c4a11db9d
+Certificate SHA-256: dac2ea69c0c742f79fe3cc1861885008471db9bb57ceabf05ba00a3f7c43dbff
+Packaged: assets/dexopt/baseline.prof and baseline.profm
+No startup-speed comparison measured.
+Baseline helper package remains installed; no deletion authorised this turn.
+Normal release restored on TECNO and force-stopped; no post-profile release UI smoke.
+Network restored: airplane=0 wifi=1 mobile_data=1.
+
+===== lens-generateBaseline-repeated.txt =====
+
+com.mckimquyen.baselineprofile.BaselineProfileGenerator:INSTRUMENTATION_STATUS: additionalTestOutputFile_BaselineProfileGenerator_generateBaseline-baseline-prof.txt=/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateBaseline-baseline-prof.txt
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_BaselineProfileGenerator_generateBaseline-baseline-prof-2026-12-11-02-58-43.txt=/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateBaseline-baseline-prof-2026-12-11-02-58-43.txt
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=BaselineProfileGenerator_generateBaseline
+Total run time Ns: 66348940004.
+Baseline profile [results](file://BaselineProfileGenerator_generateBaseline-baseline-prof-2026-12-11-02-58-43.txt)
+
+To copy the profile use:
+adb -s 115333744A005844 pull "/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateBaseline-baseline-prof.txt" .
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=BaselineProfileGenerator_generateBaseline
+Total run time Ns: 66348940004.
+Baseline profile [results](file://BaselineProfileGenerator_generateBaseline-baseline-prof-2026-12-11-02-58-43.txt)
+
+To copy the profile use:
+adb -s 115333744A005844 pull "/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateBaseline-baseline-prof.txt" .
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile
+INSTRUMENTATION_STATUS: android.studio.v3display.benchmark=BaselineProfileGenerator_generateBaseline
+Total run time Ns: 66348940004.
+Baseline profile [results](file://BaselineProfileGenerator_generateBaseline-baseline-prof-2026-12-11-02-58-43.txt)
+
+To copy the profile use:
+adb -s 115333744A005844 pull "/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateBaseline-baseline-prof.txt" .
+
+INSTRUMENTATION_STATUS: android.studio.v3display.benchmark.outputDirPath=/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile
+INSTRUMENTATION_STATUS_CODE: 2
+.
+
+Time: 66.621
+
+OK (1 test)
+
+
+
+===== lens-generateStartup.txt =====
+
+com.mckimquyen.baselineprofile.BaselineProfileGenerator:INSTRUMENTATION_STATUS: additionalTestOutputFile_BaselineProfileGenerator_generateStartup-startup-prof.txt=/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateStartup-startup-prof.txt
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_BaselineProfileGenerator_generateStartup-startup-prof-2026-12-11-02-56-11.txt=/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateStartup-startup-prof-2026-12-11-02-56-11.txt
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=BaselineProfileGenerator_generateStartup
+Total run time Ns: 102148051929.
+Baseline profile [results](file://BaselineProfileGenerator_generateStartup-startup-prof-2026-12-11-02-56-11.txt)
+
+To copy the profile use:
+adb -s 115333744A005844 pull "/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateStartup-startup-prof.txt" .
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=BaselineProfileGenerator_generateStartup
+Total run time Ns: 102148051929.
+Baseline profile [results](file://BaselineProfileGenerator_generateStartup-startup-prof-2026-12-11-02-56-11.txt)
+
+To copy the profile use:
+adb -s 115333744A005844 pull "/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateStartup-startup-prof.txt" .
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile
+INSTRUMENTATION_STATUS: android.studio.v3display.benchmark=BaselineProfileGenerator_generateStartup
+Total run time Ns: 102148051929.
+Baseline profile [results](file://BaselineProfileGenerator_generateStartup-startup-prof-2026-12-11-02-56-11.txt)
+
+To copy the profile use:
+adb -s 115333744A005844 pull "/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile/BaselineProfileGenerator_generateStartup-startup-prof.txt" .
+
+INSTRUMENTATION_STATUS: android.studio.v3display.benchmark.outputDirPath=/storage/emulated/0/Android/media/com.mckimquyen.baselineprofile
+INSTRUMENTATION_STATUS_CODE: 2
+.
+
+Time: 102.418
+
+OK (1 test)
+
+

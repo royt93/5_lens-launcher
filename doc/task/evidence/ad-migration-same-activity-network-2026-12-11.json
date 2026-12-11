@@ -1,0 +1,268 @@
+{
+  "original_network": {
+    "airplane_mode_on": "0",
+    "wifi_on": "1",
+    "mobile_data": "1"
+  },
+  "samples": [
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 5,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 10,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 16,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 21,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 26,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 32,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 37,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 42,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 48,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 53,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 58,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 64,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 69,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 74,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 80,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 85,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 90,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 96,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 101,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 106,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 111,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 117,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 122,
+      "validated_network": true
+    },
+    {
+      "pid": "15912",
+      "focus": [
+        "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+      ],
+      "test_device_lines": 0,
+      "unrecognised_lines": 0,
+      "elapsed_seconds": 127,
+      "validated_network": true
+    }
+  ],
+  "no_navigation_after_network_return": true,
+  "offline_connectivity": [
+    "Active default network: none"
+  ],
+  "launch": "Starting: Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings }\nStatus: ok\nLaunchState: COLD\nActivity: com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings\nTotalTime: 566\nWaitTime: 619\nComplete",
+  "offline": {
+    "pid": "15912",
+    "focus": [
+      "mCurrentFocus=Window{acb7e34 u0 com.mckimquyen.lenslauncher/com.mckimquyen.ui.ActSettings}"
+    ],
+    "test_device_lines": 0,
+    "unrecognised_lines": 0
+  },
+  "crashes": "",
+  "restored_network": {
+    "airplane_mode_on": "0",
+    "wifi_on": "1",
+    "mobile_data": "1"
+  }
+}

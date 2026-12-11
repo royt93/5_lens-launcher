@@ -1,49 +1,52 @@
-# Gate 3 release plan — 2026-12-10
+# Gate 3 — checklist phát hành
 
-Status: plan only. Upload and publish stay the owner's decision.
+Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngoài code và duyệt diff. Code blocker phục hồi mạng đã đóng. Chưa upload/publish; chưa commit thay đổi mới.
 
-## Why release soon
+## Bằng chứng đã có
 
-- The live build (Play "Updated on Jun 21, 2026", source ~`67a82be3`, SDK 1.1.5) registers no test device.
-- It can serve real ads to every phone, including the owner's. That is invalid-traffic exposure today.
-- The migrated build (`dev`, 4 commits ahead of `origin/dev`) registers 34 owner hashes in debug and release.
+- [x] Version hiện tại: `2026.12.10` / `20261210`; không tự tăng thêm theo ngày.
+- [x] HEAD đã commit: `604ff997`; thay đổi sau đó hiện chưa commit.
+- [x] Host test mới nhất: 1925 tests, 0 failures, 0 errors, 0 skipped.
+- [x] Lint mới nhất: 0 errors, 0 fatal, 17 warnings.
+- [x] Full instrumentation trên TECNO sau bản sửa mạng và App Open, build debug: Gradle báo 1195 tests, 0 failed, 9 skipped, 32m8s. Không gọi các test skip là pass.
+- [x] Host: 1926 tests, 0 failures. Một test hợp đồng profile từng fail vì 27 rule startup chưa có trong baseline; đã gộp và chạy lại. Lint 0 errors.
+- [x] Release build sau khi thay profile: `assembleProductionRelease` thành công. Profile thay đổi dữ liệu tối ưu biên dịch, không thay source runtime.
+- [x] Các smoke trước đã có log test-device trên release; chủ app xác nhận banner và App Open có nhãn Test Ad. Interstitial có AdActivity; rewarded từng cấp 3 ngày VIP. Không suy rộng thành mọi định dạng đều đã được nhìn thấy nhãn trên artifact cuối.
+- [x] Baseline profile sinh trực tiếp bằng instrumentation trên TECNO KJ7 `115333744A005844`, không dùng Gradle connected task có thể chạy nhiều máy.
+- [x] Profile baseline: 8910 rules (1237 app, 172 wrapper). Startup: 8681 rules (1259 app, 0 wrapper/AdMob/AppLovin theo bộ lọc). Cả hai lượt generator báo `OK (1 test)`; không có ad request trong log profiling.
+- [ ] Chưa đo lợi ích tốc độ của profile mới. Không tuyên bố nhanh hơn.
+- [ ] Chưa smoke UI release sau khi thay profile. Release chuẩn đã được cài lại trên TECNO, không mở app trong bước dọn dẹp.
+- [ ] Package baseline helper `com.mckimquyen.baselineprofile` vẫn còn trên TECNO; chưa có lệnh gỡ trong lượt này.
 
-## Already verified on the migrated build
+## Lỗi phục hồi mạng — đã sửa, đã kiểm trên máy
 
-- Host tests 1925 pass / 0 fail. Lint 0 errors. Signing contract 8 pass. Secret scan rc=0.
-- Signed `productionRelease` certificate `DA:C2:EA:69…DB:FF`, matching myKeyStore.
-- TECNO KJ7 full instrumentation: 1194 tests, 0 fail, 9 skip (before the consent-retry fix).
-- Pixel and TECNO signed release: every ad request "sent from a test device", 0 warnings.
-- Seen on screen with Test Ad label: banner, app open, interstitial, rewarded (grants 3 days only when earned).
-- Offline start then network back: 0 ad requests before the fix, 4 test-device requests after (debug build).
+- [x] Nguyên nhân (source SDK tag `1.8.5`): app bỏ qua request consent đầu tiên khi offline; SDK chỉ tự retry sau một request đã lỗi (`ConsentBridge.needsRetry()` mặc định false).
+- [x] Sửa: offline vẫn đóng overlay ngay nhưng vẫn gửi request consent đầu tiên, giống example. Bỏ cơ chế retry theo `onResume` thêm trước đó.
+- [x] Test viết trước và thấy đỏ; hai mutation (bỏ request offline, bỏ ActSettings khỏi danh sách loại App Open) đều bị test bắt.
+- [x] Trước sửa: cùng PID, cùng `ActSettings`, mạng validated từ giây 5, hơn 120 giây vẫn 0 ad request (`evidence/ad-migration-same-activity-network-2026-12-11.json`).
+- [x] Sau sửa trên signed release: cùng PID `16390`, cùng `ActSettings`, 3 request ở giây 5, 5 request ở cuối, tất cả test-device, 0 cảnh báo, 0 crash (`evidence/ad-migration-same-activity-network-AFTER-FIX-2026-12-11.json`).
+- [x] Mạng TECNO khôi phục đúng ban đầu.
 
-## Blockers before upload
+## Điều kiện phát hành chưa có bằng chứng
 
-1. Bump `versionCode` and `versionName` (currently 20261123 / 2026.11.23). Needs owner approval (R20).
-2. Re-run the full connected suite after the consent-retry fix. Not re-run since.
-3. Re-run the signed release smoke after the fix, on TECNO only.
-4. Play Console Data Safety: advertising ID, install referrer, device or other IDs.
-5. `app-ads.txt` on the developer website for publisher `pub-3004713799155145`. Not documented in the repo.
-6. Permission declarations. Merged manifest holds CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, READ_CONTACTS, REQUEST_DELETE_PACKAGES.
-7. Privacy policy must disclose ads, advertising ID and the SDKs. UMP messages are reported as published by the owner.
+- [ ] Audit riêng signed APK/AAB cuối cùng: version, certificate, manifest, ad config, R8 và permissions.
+- [ ] Play Console/Data Safety, privacy policy, developer website `app-ads.txt`: cần bằng chứng phù hợp SDK và publisher hiện tại. Owner đã báo UMP messages published; chưa đối chiếu dashboard.
+- [ ] Đánh giá mục đích/quyền CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, READ_CONTACTS và REQUEST_DELETE_PACKAGES; không tự sửa manifest.
+- [ ] Nâng cấp từ APK Play đã phát hành với đúng chữ ký. Hiện chưa có artifact đó.
+- [ ] VIP user cũ: owner chọn chỉ đọc source, không chạy lại bản SDK cũ trên máy thật; chưa có kết luận bảo toàn entitlement.
+- [ ] Các máy README chưa đo hash theo signing certificate launcher: chỉ đo khi owner cắm và cho phép đúng serial. Không coi hash app khác là bằng chứng bao phủ launcher.
 
-## Evidence still missing
+## Những kết luận trước phải sửa
 
-- Old-VIP-user upgrade: code reading only, never run. Old build is unsafe to run on phones (real-ad warning seen).
-- Release hashes for about 10 README phones (A50s, TCL, Xiaomi, vivo, ZTE, SM-A115F, S24U and others).
-- Play-Store-signed upgrade path. Only debug-cert upgrade smoke exists.
-- Baseline profile still references SDK 1.1.5 classes.
+- Ngày cập nhật và release notes trên Play không chứng minh commit hoặc versionCode của binary đang phát hành. Chưa có APK/AAB live nên không kết luận chắc bản live không đăng ký test-device.
+- Test gọi `setConfig()` rồi `setTestDeviceIds()` chứng minh provider nhận danh sách hash; không chứng minh `initialize()` hoặc consent hoàn tất.
+- Phép thử offline trước có Home/resume chỉ chứng minh phục hồi sau resume, không chứng minh mạng về tự phục hồi khi giữ nguyên Activity.
+- Không xác định được nguyên nhân một lần rewarded báo Failed; không gán nhãn no-fill khi không có mã lỗi.
 
-## Risks to accept or fix
+## Trình tự còn lại
 
-- Local `app/keystore.jks` and `keystore.properties` still exist. The key is in the public repo history (commit `ac7e9441`).
-- VIP codes and the VIP secret are unchanged old values, already in public history.
-- Rewarded showed one "Could not load video" before a later success. Cause not proven, likely no-fill.
-
-## Suggested order
-
-1. Owner approves version bump.
-2. Full connected suite on TECNO.
-3. Signed release smoke on TECNO (banner, app open, interstitial, rewarded, offline then online).
-4. Owner completes Data Safety, `app-ads.txt` and permission declarations.
-5. Verdict GO or HOLD, then the owner uploads.
+1. Owner duyệt hướng sửa phục hồi mạng và chính sách App Open sau khi đối chiếu source.
+2. Sửa tối thiểu, test tái hiện và hồi quy; không commit/push nếu chưa được yêu cầu.
+3. Chạy lại full suite và signed release smoke trên TECNO; kiểm thực tế từng định dạng, fail/interrupt/reward và mạng.
+4. Owner kiểm các cấu hình ngoài code và duyệt các giới hạn còn thiếu.
+5. Chỉ kết luận GO sau khi đóng blocker; upload/publish là quyết định riêng.
