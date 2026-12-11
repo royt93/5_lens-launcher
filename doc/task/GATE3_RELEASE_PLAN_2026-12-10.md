@@ -41,7 +41,13 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 
 ## Điều kiện phát hành chưa có bằng chứng
 
-- [ ] Audit riêng signed APK/AAB cuối cùng: version, certificate, manifest, ad config, R8 và permissions.
+- [x] Audit APK ký cuối (2026-12-11, SHA `a584ebc6…c689`, chỉ APK, chưa có AAB): `apksigner verify` OK (chỉ scheme v2, minSdk 25 nên đủ; không có v3 nên chưa xoay khoá được), cert SHA-256 `dac2ea69…43dbff`; version `2026.12.10`/`20261210`, target/compile 37.
+  - Dex không chứa pub mẫu Google `3940256099942544`, có pub owner `3004713799155145`; 35 token hex 32 ký tự (hash test-device, đúng chủ ý; không in ra).
+  - R8: dex có 0 lệnh gọi `android.util.Log` (quy tắc `assumenosideeffects` hoạt động); `mapping.txt` có sẵn để upload Play.
+  - Manifest: `usesCleartextTraffic=false`, `allowBackup=true` kèm `fullBackupContent` + `dataExtractionRules`; attribution tag `ads`; `AdActivity`, `OutOfContextTestingActivity` không export.
+  - Export có chủ ý: `ActHome`, `ActSettings`, `ActFakeLauncher` (launcher), `BadgeCountReceiver` (action `BADGE_COUNT_UPDATE`, chưa kiểm sender), `ProfileInstallReceiver`, `SystemJobService`, `DiagnosticsReceiver` (thư viện AndroidX).
+  - AppLovin kéo vào ~20 activity Max debugger; không thuộc app, cần owner chốt có giữ AppLovin trong bản này không.
+  - Quyền do app khai báo, đều có code dùng: CAMERA (đèn pin), ACCESS_FINE/COARSE_LOCATION (đọc SSID wifi), READ_CONTACTS (tìm liên hệ), REQUEST_DELETE_PACKAGES (`ACTION_DELETE` gỡ app). Quyền SDK: AD_ID, ACCESS_ADSERVICES_*, WAKE_LOCK, FOREGROUND_SERVICE, USE_BIOMETRIC/FINGERPRINT, CHECK_LICENSE. Cần owner khai báo trên Play Console.
 - [ ] Play Console/Data Safety, privacy policy, developer website `app-ads.txt`: cần bằng chứng phù hợp SDK và publisher hiện tại. Owner đã báo UMP messages published; chưa đối chiếu dashboard.
 - [ ] Đánh giá mục đích/quyền CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, READ_CONTACTS và REQUEST_DELETE_PACKAGES; không tự sửa manifest.
 - [ ] Nâng cấp từ APK Play đã phát hành với đúng chữ ký. Hiện chưa có artifact đó.
