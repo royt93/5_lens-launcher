@@ -16,7 +16,7 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 - [x] Profile baseline: 8910 rules (1237 app, 172 wrapper). Startup: 8681 rules (1259 app, 0 wrapper/AdMob/AppLovin theo bộ lọc). Cả hai lượt generator báo `OK (1 test)`; không có ad request trong log profiling.
 - [ ] Chưa đo lợi ích tốc độ của profile mới. Không tuyên bố nhanh hơn.
 - [x] Smoke UI release sau khi thay profile (2026-12-11): app mở, chọn ngôn ngữ, banner Test Ad, About mở sau interstitial. Dữ liệu app trên TECNO đã xoá theo duyệt của owner để cài debug rồi cài lại release.
-- [ ] Package baseline helper `com.mckimquyen.baselineprofile` vẫn còn trên TECNO; chưa có lệnh gỡ trong lượt này.
+- [x] Đã gỡ `com.mckimquyen.baselineprofile` khỏi TECNO. TECNO chạy lại release `a584ebc6…c689` (đã xác minh SHA, version `2026.12.10`, không debuggable), chưa mở app.
 
 ## Lỗi phục hồi mạng — đã sửa, đã kiểm trên máy
 
@@ -37,7 +37,7 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 - [x] App Open khi quay lại từ nền: không hiện là ĐÚNG THEO CẤU HÌNH. `AdSdkInitializer.appOpenExcludedActivities()` loại `ActSettings`; SDK 1.8.5 còn bỏ resume đầu của process, nền dưới 5 giây và vượt cap (`AdSafetyConfig.canShowAppOpenOnResume`). Bằng chứng là đọc source tag, chưa có log quyết định trên máy.
 - [x] Interstitial bằng nút About: CHẠY trên release ký (SHA `a584ebc6…c689`), process thật (`am start` + `input tap`), TECNO KJ7, test-device. `AdActivity` hiện từ giây 2 sau khi bấm, đóng xong thì `ActAbout` mở. Probe instrumentation trước đó không thấy ad vì `RApplication` đặt `startSdk=false` dưới test runner, không phải SDK chặn.
 - [x] Một ad toàn màn hình xuất hiện sau khi chọn ngôn ngữ lần đầu trên release: là ad thật của SDK, chưa phân biệt interstitial hay App Open (release không có tag log SDK). Không phải lỗi chặn.
-- [ ] Xác định loại ad sau chọn ngôn ngữ (cần build debug có log SDK trên process thật).
+- [x] Ad sau chọn ngôn ngữ: tái hiện trên debug sau khi xoá dữ liệu, đóng bằng BACK. Khớp App Open của luồng splash lần đầu (`AdSdkInitializer.kt:27`, `SettingsAdVipDelegate.kt:39`), chỉ ở cold start đầu. Suy từ code; log SDK không có dòng quyết định và bộ đếm request báo 0 dù ad hiện (chưa rõ nguyên nhân). Lần debug đầu tiên không hiện ad, nên ad có điều kiện.
 
 ## Điều kiện phát hành chưa có bằng chứng
 
@@ -68,3 +68,15 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 3. Chạy lại full suite và signed release smoke trên TECNO; kiểm thực tế từng định dạng, fail/interrupt/reward và mạng.
 4. Owner kiểm các cấu hình ngoài code và duyệt các giới hạn còn thiếu.
 5. Chỉ kết luận GO sau khi đóng blocker; upload/publish là quyết định riêng.
+
+## Verdict 2026-12-11: HOLD
+
+Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded và phục hồi mạng đều có bằng chứng trên release ký. HOLD vì các mục ngoài code dưới đây chưa có bằng chứng.
+
+- [ ] Owner đối chiếu Play Console: Data Safety, khai báo quyền CAMERA/vị trí/READ_CONTACTS/REQUEST_DELETE_PACKAGES, UMP, `app-ads.txt` đúng publisher `3004713799155145`.
+- [ ] Owner chốt giữ hay bỏ AppLovin (~20 activity Max debugger trong manifest, đổi dependency cần duyệt R20).
+- [ ] Có AAB ký để audit riêng (hiện chỉ có APK) và upload `mapping.txt`.
+- [ ] Nâng cấp từ APK Play đã phát bằng đúng chữ ký; chưa có artifact.
+- [ ] VIP user cũ giữ entitlement sau migration (owner chọn chỉ đọc source).
+- [ ] Hash test-device các máy README khác, chỉ đo khi owner cắm máy.
+- [ ] Chưa đo lợi ích tốc độ của baseline profile mới.
