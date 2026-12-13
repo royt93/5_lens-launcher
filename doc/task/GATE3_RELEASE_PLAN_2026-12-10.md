@@ -79,7 +79,7 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - [ ] Nâng cấp từ APK Play đã phát bằng đúng chữ ký; chưa có artifact.
 - [x] VIP legacy: owner QUYẾT ĐỊNH GIỮ quyền cho VIP cũ (2026-12-13). Còn việc xác minh entitlement cũ vẫn đọc được sau migration (owner chọn chỉ đọc source).
 - [ ] Hash test-device các máy README khác, chỉ đo khi owner cắm máy.
-- [ ] Chưa đo lợi ích tốc độ của baseline profile mới.
+- [x] Baseline profile: owner BỎ ĐO (2026-12-13) để giữ dữ liệu app trên TECNO. Không tuyên bố nhanh hơn; không chặn release.
 
 ## Bộ đếm request báo 0 (2026-12-13) — ĐÃ ĐO LẠI
 
