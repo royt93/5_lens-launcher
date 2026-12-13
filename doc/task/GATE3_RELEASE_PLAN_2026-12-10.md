@@ -74,16 +74,19 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded và phục hồi mạng đều có bằng chứng trên release ký. HOLD vì các mục ngoài code dưới đây chưa có bằng chứng.
 
 - [ ] Owner đối chiếu Play Console: Data Safety, khai báo quyền CAMERA/vị trí/READ_CONTACTS/REQUEST_DELETE_PACKAGES, UMP, `app-ads.txt` đúng publisher `3004713799155145`.
-- [x] AppLovin: khuyến nghị GIỮ (chờ owner xác nhận). `applovin-sdk:13.6.3` là dependency con của `AdmobApplovinWrapper:1.8.5`, app không khai báo trực tiếp; `AdSdkInitializer.kt:63-67` chỉ truyền 5 ID; production dùng AdMob, AppLovin là nhà cung cấp dự phòng. Manifest vẫn có ~20 activity Max debugger. Bỏ AppLovin = đổi wrapper/dependency (R20) và làm mất hiệu lực APK đã audit. Cần khai báo trong Data Safety. Về sau: hỏi tác giả wrapper có bản chỉ AdMob không.
+- [x] AppLovin: owner XÁC NHẬN GIỮ (2026-12-13). `applovin-sdk:13.6.3` là dependency con của `AdmobApplovinWrapper:1.8.5`, app không khai báo trực tiếp; `AdSdkInitializer.kt:63-67` chỉ truyền 5 ID; production dùng AdMob, AppLovin là nhà cung cấp dự phòng. Manifest vẫn có ~20 activity Max debugger. Bỏ AppLovin = đổi wrapper/dependency (R20) và làm mất hiệu lực APK đã audit. Cần khai báo trong Data Safety. Về sau: hỏi tác giả wrapper có bản chỉ AdMob không.
 - [ ] Có AAB ký để audit riêng (hiện chỉ có APK) và upload `mapping.txt`.
 - [ ] Nâng cấp từ APK Play đã phát bằng đúng chữ ký; chưa có artifact.
 - [ ] VIP user cũ giữ entitlement sau migration (owner chọn chỉ đọc source).
 - [ ] Hash test-device các máy README khác, chỉ đo khi owner cắm máy.
 - [ ] Chưa đo lợi ích tốc độ của baseline profile mới.
 
-## Bộ đếm request báo 0 (2026-12-13)
+## Bộ đếm request báo 0 (2026-12-13) — ĐÃ ĐO LẠI
 
-- Bộ đếm đếm dòng `This request is sent from a test device` trong log từ lần `logcat -c` gần nhất.
-- Lần debug 1: in `requests 4` TRƯỚC khi xoá log. Lần debug 2: `logcat -c` chạy SAU khi app đã gửi request, rồi in `requests 0`.
-- Giải thích hợp lý nhất: request gửi lúc Agree/relaunch, ad được nạp sẵn, hiện khi chọn ngôn ngữ; log bị xoá giữa hai thời điểm đó. Đây là suy luận từ thứ tự lệnh, KHÔNG phải kết quả đo lại: log `/tmp` đã bị dọn, chưa chạy lại trên máy. Không ảnh hưởng quyết định phát hành.
-- Nếu cần chứng minh: chạy lại luồng lần đầu, KHÔNG xoá log sau khi relaunch, rồi so số request với thời điểm `AdActivity` bắt đầu.
+- Nguyên nhân: bộ đếm chỉ đếm log từ lần `logcat -c` gần nhất, mà `logcat -c` trước đó chạy SAU khi app đã gửi request.
+- Đo lại trên TECNO, debug, cài mới, luồng lần đầu, KHÔNG xoá log sau relaunch: 4 dòng `request sent test device` lúc 15:06.595, 15:07.032, 15:07.111, 15:11.119; `AdActivity` của app bắt đầu lúc 15:14.004. Request đến trước ad, ad hiện ~3 giây sau khi chọn English.
+- Kết luận: bộ đếm không lỗi, 0 là do thứ tự xoá log. Không có request ngoài test-device, không cảnh báo thiết bị lạ.
+- Log gốc 1,6 MB giữ ngoài repo (`~/lens_counter_run.log`, có thông tin máy), tài liệu chỉ trích các dòng cần.
+- Lưu ý: lúc đo, máy TECNO có game `com.vtcmobile.ghost` đang chạy nền (dumpsys liệt kê cả cửa sổ của nó). Cửa sổ ad xác nhận thuộc `com.mckimquyen.lenslauncher`, chỉ một display.
+- Loại ad vẫn suy từ code (App Open của splash lần đầu): log debug không có dòng quyết định của SDK.
+- TECNO đã cài lại release `a584ebc6…c689`, version `2026.12.10`, chưa mở app.
