@@ -20,6 +20,7 @@ Tôi không truy cập được Play Console. Mỗi mục dưới đây owner t�
 ## 3. Data Safety và quảng cáo
 
 - [ ] Khai báo có SDK quảng cáo: AdMob (`play-services-ads 24.5.0`), UMP `4.0.0`, AppLovin `13.6.3` (AppLovin có mặt dù production dùng AdMob; xem quyết định giữ AppLovin trong `GATE3_RELEASE_PLAN_2026-12-10.md`).
+- [ ] Quyền thường trong manifest (không cần form riêng): `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `VIBRATE`, `POST_NOTIFICATIONS`. `allowBackup=true`, loại `vip_screen_prefs` và search history khỏi backup.
 - [ ] Quyền SDK mang theo: `AD_ID`, `ACCESS_ADSERVICES_AD_ID/ATTRIBUTION/TOPICS`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `USE_BIOMETRIC`, `USE_FINGERPRINT`, `CHECK_LICENSE`. Đối chiếu khai báo Advertising ID với `AD_ID`.
 - [ ] Đối chiếu từng loại dữ liệu theo tài liệu công bố của chính Google AdMob và AppLovin, không tự suy.
 - [ ] UMP: tin nhắn đồng ý đã publish (owner báo đã xong), kiểm lại trên dashboard.
@@ -32,6 +33,7 @@ Tôi không truy cập được Play Console. Mỗi mục dưới đây owner t�
 
 ## 5. Việc owner quyết định
 
-- [ ] VIP user cũ giữ entitlement sau migration (owner đã chọn chỉ đọc source, chưa có kết luận).
+- [ ] VIP user cũ giữ entitlement sau migration. Đã đọc bytecode SDK 1.8.5 (2026-12-13): VIP lưu ở prefs `loitp_admob`, key `keyVipByKeyUntil`, trùng SDK 1.1.5; giá trị cũ không chữ ký được đọc qua `legacyAwareGetLong` rồi ký lại. Kết luận: khả năng giữ được cao, CHƯA chứng minh bằng chạy thật. Vẫn cần test nâng cấp internal testing.
+- [ ] `VIP_KEY_SECRET` (khoá ký prefs VIP) đang trùng giá trị với mã VIP legacy 30 ngày. Ai có mã 30 ngày đều biết khoá ký. Owner quyết định có đổi khoá không (đổi khoá làm VIP đã ký hỏng, cần cân nhắc).
 - [ ] Đo hash test-device trên các máy README khác khi owner cắm máy.
 - [ ] Upload và publish là quyết định riêng của owner.
