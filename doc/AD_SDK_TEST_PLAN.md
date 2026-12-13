@@ -82,7 +82,7 @@ roy93~AdManager: (KHÔNG có requestConsentInfoUpdate call)
 
 | Step | Action | Expected |
 |------|--------|----------|
-| 1 | Vào VIP screen, nhập `9fa0q7en!27clx04@21993y2u0i7#q0` | "Kích hoạt" button enable |
+| 1 | Vào VIP screen, nhập `<VIP_LEGACY_CODE> | "Kích hoạt" button enable |
 | 2 | Tap "Kích hoạt" | Dialog thành công "VIP đang kích hoạt" |
 | 3 | Header UI | Đổi sang gold gradient, "VIP đang kích hoạt" |
 | 4 | Logcat | `activateVipByKey success=true` |
@@ -210,7 +210,7 @@ roy93~AdManager: (KHÔNG có requestConsentInfoUpdate call)
 
 | TC | Lý do pending | Hướng dẫn test |
 |----|--------------|---------------|
-| TC-05 (BUG-4) | `adb input text` crash với `@`, `#`, `!` → không type được key có ký tự đặc biệt | Gõ tay: `9fa0q7en!27clx04@21993y2u0i7#q0` → Kích hoạt → phải thành công |
+| TC-05 (BUG-4) | `adb input text` crash với `@`, `#`, `!` → không type được key có ký tự đặc biệt | Gõ tay: `<VIP_LEGACY_CODE> → Kích hoạt → phải thành công |
 | TC-09 (BUG-5/11) | Cần chuỗi activate/revoke nhiều lần để verify secret restore | Activate 3-day → revoke → activate 30-day → phải thành công |
 | TC-10 (BUG-8) | Grace label chỉ active trên release build | Fresh install release → VIP screen → xem label header |
 | TC-11 (BUG-10) | Visual animation | Mở VIP screen → back trong < 1s → không crash |
