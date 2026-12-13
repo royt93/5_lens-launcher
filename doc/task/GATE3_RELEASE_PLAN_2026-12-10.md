@@ -75,9 +75,9 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 
 - [ ] Owner đối chiếu Play Console: Data Safety, khai báo quyền CAMERA/vị trí/READ_CONTACTS/REQUEST_DELETE_PACKAGES, UMP, `app-ads.txt` đúng publisher `3004713799155145`.
 - [x] AppLovin: owner XÁC NHẬN GIỮ (2026-12-13). `applovin-sdk:13.6.3` là dependency con của `AdmobApplovinWrapper:1.8.5`, app không khai báo trực tiếp; `AdSdkInitializer.kt:63-67` chỉ truyền 5 ID; production dùng AdMob, AppLovin là nhà cung cấp dự phòng. Manifest vẫn có ~20 activity Max debugger. Bỏ AppLovin = đổi wrapper/dependency (R20) và làm mất hiệu lực APK đã audit. Cần khai báo trong Data Safety. Về sau: hỏi tác giả wrapper có bản chỉ AdMob không.
-- [ ] Có AAB ký để audit riêng (hiện chỉ có APK) và upload `mapping.txt`.
+- [ ] Có AAB ký để audit riêng (hiện chỉ có APK) và upload `mapping.txt`. Owner tự build AAB, bỏ qua mục này với assistant (2026-12-13): owner tự chịu kiểm AAB và mapping.txt.
 - [ ] Nâng cấp từ APK Play đã phát bằng đúng chữ ký; chưa có artifact.
-- [ ] VIP user cũ giữ entitlement sau migration (owner chọn chỉ đọc source).
+- [x] VIP legacy: owner QUYẾT ĐỊNH GIỮ quyền cho VIP cũ (2026-12-13). Còn việc xác minh entitlement cũ vẫn đọc được sau migration (owner chọn chỉ đọc source).
 - [ ] Hash test-device các máy README khác, chỉ đo khi owner cắm máy.
 - [ ] Chưa đo lợi ích tốc độ của baseline profile mới.
 
