@@ -1,4 +1,6 @@
-# Câu hỏi nháp cho tác giả AdmobApplovinWrapper (CHƯA gửi)
+# ĐÓNG 2026-12-13: owner (cũng là tác giả wrapper) chốt giữ nguyên full SDK, chỉ enable cho Android. Không cần gửi câu hỏi dưới đây.
+
+# Câu hỏi nháp cho tác giả AdmobApplovinWrapper (không gửi)
 
 Mục đích: biết có đường bỏ AppLovin khỏi app chỉ dùng AdMob hay không. Không ảnh hưởng bản phát hành hiện tại, owner đã chốt giữ AppLovin.
 
