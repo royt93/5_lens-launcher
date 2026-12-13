@@ -8,7 +8,7 @@ Lý do dùng Play thay vì `adb install -r`: nếu dự án dùng Play App Signi
 
 - [ ] Ghi `versionCode` và `versionName` bản live trên Play Console. Bản mới phải có `versionCode` lớn hơn.
 - [ ] Cùng `applicationId` `com.mckimquyen.lenslauncher`.
-- [ ] Xác định schema Room của bản live (bản mới là 13, có migration). Nếu bản live thấp hơn 13, test đủ chuỗi migration lên 13.
+- [ ] Xác định schema Room của bản live (bản mới là 14, có migration 13→14). Nếu bản live thấp hơn 14, test đủ chuỗi migration lên 14.
 - [ ] Máy test: chỉ TECNO `115333744A005844`. Tài khoản Google là tester của track internal.
 
 ## Các bước

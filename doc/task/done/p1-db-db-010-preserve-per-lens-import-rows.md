@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | fix — đã có test Room đỏ |
-| Status | inprogress — đã sửa trên dev (chưa commit), ba test đỏ nay xanh trên Pixel; còn connected suite rộng hơn + release smoke |
+| Status | done — đã commit trên `dev` (`26264418`, `411ab45d`, `4fadb834`); connected suite 1170 OK/0 lỗi trên Pixel; owner duyệt rời cổng 1 ngày 2026-12-08 |
 | Priority | P1 |
 | Evidence | Room + import coordinator thật: đối chứng một lens xanh, test hai lens đỏ vì mất hàng work |
 | Risk | Mất favorite/folder/order/visibility theo lens |
