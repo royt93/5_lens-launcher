@@ -51,7 +51,7 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 - [ ] Play Console/Data Safety, privacy policy, developer website `app-ads.txt`: cần bằng chứng phù hợp SDK và publisher hiện tại. Owner đã báo UMP messages published; chưa đối chiếu dashboard.
 - [ ] Đánh giá mục đích/quyền CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, READ_CONTACTS và REQUEST_DELETE_PACKAGES; không tự sửa manifest.
 - [ ] Nâng cấp từ APK Play đã phát hành với đúng chữ ký. Hiện chưa có artifact đó.
-- [ ] VIP user cũ: owner chọn chỉ đọc source, không chạy lại bản SDK cũ trên máy thật; chưa có kết luận bảo toàn entitlement.
+- [x] VIP user cũ: đọc bytecode SDK 1.8.5 và test JVM `VipLegacyEntitlementTest` (5 test, commit `45e78d7f`): prefs `loitp_admob` / `keyVipByKeyUntil` không chữ ký vẫn được đọc rồi ký lại; sửa tay sau khi ký bị từ chối. Chưa chứng minh trên máy thật qua Play, test nâng cấp internal vẫn cần.
 - [ ] Các máy README chưa đo hash theo signing certificate launcher: chỉ đo khi owner cắm và cho phép đúng serial. Không coi hash app khác là bằng chứng bao phủ launcher.
 
 ## Những kết luận trước phải sửa
@@ -77,7 +77,7 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - [x] AppLovin: owner XÁC NHẬN GIỮ (2026-12-13). `applovin-sdk:13.6.3` là dependency con của `AdmobApplovinWrapper:1.8.5`, app không khai báo trực tiếp; `AdSdkInitializer.kt:63-67` chỉ truyền 5 ID; production dùng AdMob, AppLovin là nhà cung cấp dự phòng. Manifest vẫn có ~20 activity Max debugger. Bỏ AppLovin = đổi wrapper/dependency (R20) và làm mất hiệu lực APK đã audit. Cần khai báo trong Data Safety. Về sau: hỏi tác giả wrapper có bản chỉ AdMob không.
 - [ ] Có AAB ký để audit riêng (hiện chỉ có APK) và upload `mapping.txt`. Owner tự build AAB, bỏ qua mục này với assistant (2026-12-13): owner tự chịu kiểm AAB và mapping.txt.
 - [ ] Nâng cấp từ APK Play đã phát bằng đúng chữ ký; chưa có artifact.
-- [x] VIP legacy: owner QUYẾT ĐỊNH GIỮ quyền cho VIP cũ (2026-12-13). Còn việc xác minh entitlement cũ vẫn đọc được sau migration (owner chọn chỉ đọc source).
+- [x] VIP legacy: owner QUYẾT ĐỊNH GIỮ quyền cho VIP cũ (2026-12-13). Xác minh bằng source/test JVM xong (xem mục VIP user cũ). Rủi ro: `VIP_KEY_SECRET` trùng mã VIP 30 ngày, đổi khoá làm mất VIP đã ký (test `changingSecretAfterResigningDropsVip`); VIP-001 owner đã declined, không mở lại.
 - [ ] Hash test-device các máy README khác, chỉ đo khi owner cắm máy.
 - [x] Baseline profile: owner BỎ ĐO (2026-12-13) để giữ dữ liệu app trên TECNO. Không tuyên bố nhanh hơn; không chặn release.
 
