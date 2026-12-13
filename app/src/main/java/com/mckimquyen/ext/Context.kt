@@ -42,20 +42,6 @@ fun Context.launchSystemSetting(
     return com.mckimquyen.ui.settings.SettingsIntentHelper.startSafely(this, intent)
 }
 
-/*
-         * send email support
-         */
-fun Context?.sendEmail(
-) {
-    this?.let { context ->
-        val emailIntent = Intent(Intent.ACTION_SENDTO)
-        val emails = context.resources.getStringArray(R.array.support_emails)
-        val emailAddresses = emails.joinToString(",")
-        emailIntent.data = "mailto:$emailAddresses".toUri()
-        context.startActivity(Intent.createChooser(emailIntent, "Send feedback"))
-    }
-}
-
 //fun Context.openBrowserPolicy(
 //) {
 //    this.openUrlInBrowser(url = URL_POLICY_NOTION, isUsingInternalWebView = false, title = "Term and Policy")
