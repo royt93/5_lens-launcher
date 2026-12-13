@@ -129,10 +129,6 @@
     <string name="share_via">សូមជ្រើសរើស</string>
     <string name="biometric_error_generic">កំហុសក្នុងការផ្ទៀងផ្ទាត់ជីវមាត្រ៖ %1$s</string>
     <string name="biometric_error_authentication_failed">ការផ្ទៀងផ្ទាត់បានបរាជ័យ។ សូមព្យាយាមម្តងទៀត។</string>
-    <string-array name="support_emails">
-        <item>www.muathu@gmail.com</item>
-        <item>freuss47@gmail.com</item>
-    </string-array>
 
     <!-- Language Settings -->
     <string name="choose_language_title">ជ្រើសរើសភាសា</string>

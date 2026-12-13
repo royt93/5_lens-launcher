@@ -129,10 +129,6 @@
     <string name="share_via">Veuillez choisir</string>
     <string name="biometric_error_generic">Erreur d\'authentification biométrique : %1$s</string>
     <string name="biometric_error_authentication_failed">L\'authentification a échoué. Veuillez réessayer.</string>
-    <string-array name="support_emails">
-        <item>www.muathu@gmail.com</item>
-        <item>freuss47@gmail.com</item>
-    </string-array>
 
     <!-- Language Settings -->
     <string name="choose_language_title">Sélectionner la langue</string>

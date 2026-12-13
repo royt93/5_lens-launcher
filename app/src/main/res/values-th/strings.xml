@@ -129,10 +129,6 @@
     <string name="share_via">กรุณาเลือก</string>
     <string name="biometric_error_generic">ข้อผิดพลาดในการตรวจสอบสิทธิ์ไบโอเมตริกซ์: %1$s</string>
     <string name="biometric_error_authentication_failed">การตรวจสอบสิทธิ์ล้มเหลว กรุณาลองใหม่อีกครั้ง</string>
-    <string-array name="support_emails">
-        <item>www.muathu@gmail.com</item>
-        <item>freuss47@gmail.com</item>
-    </string-array>
 
     <!-- Language Settings -->
     <string name="choose_language_title">เลือกภาษา</string>

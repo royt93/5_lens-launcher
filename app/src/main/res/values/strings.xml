@@ -158,10 +158,6 @@
     <string name="changelog">Changelog</string>
 
     <!-- Support Emails -->
-    <string-array name="support_emails">
-        <item>www.muathu@gmail.com</item>
-        <item>freuss47@gmail.com</item>
-    </string-array>
 
     <!-- Share Messages -->
     <string name="share_app_message">I found this app really useful. Give it a try!</string>

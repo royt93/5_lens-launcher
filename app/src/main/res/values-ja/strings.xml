@@ -129,10 +129,6 @@
     <string name="share_via">選択してください</string>
     <string name="biometric_error_generic">生体認証エラー: %1$s</string>
     <string name="biometric_error_authentication_failed">認証に失敗しました。もう一度お試しください。</string>
-    <string-array name="support_emails">
-        <item>www.muathu@gmail.com</item>
-        <item>freuss47@gmail.com</item>
-    </string-array>
 
     <!-- Language Settings -->
     <string name="choose_language_title">言語の選択</string>

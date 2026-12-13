@@ -128,10 +128,6 @@
     <string name="share_via">Vui lòng chọn</string>
     <string name="biometric_error_generic">Lỗi xác thực sinh trắc học: %1$s</string>
     <string name="biometric_error_authentication_failed">Xác thực thất bại. Vui lòng thử lại.</string>
-    <string-array name="support_emails">
-        <item>www.muathu@gmail.com</item>
-        <item>freuss47@gmail.com</item>
-    </string-array>
 
     <!-- Ad / Network -->
     <string name="no_internet">Không có kết nối internet</string>

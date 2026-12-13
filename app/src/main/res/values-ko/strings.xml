@@ -129,10 +129,6 @@
     <string name="share_via">선택해 주세요</string>
     <string name="biometric_error_generic">생체 인식 인증 오류: %1$s</string>
     <string name="biometric_error_authentication_failed">인증에 실패했습니다. 다시 시도해 주세요.</string>
-    <string-array name="support_emails">
-        <item>www.muathu@gmail.com</item>
-        <item>freuss47@gmail.com</item>
-    </string-array>
 
     <!-- Language Settings -->
     <string name="choose_language_title">언어 선택</string>
