@@ -106,3 +106,11 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - `AdManager.loadInterstitial` bỏ qua khi consent chưa cho phép (UMP), kèm bỏ qua khi VIP.
 - Kết luận: phía SDK có chặn ad trước consent. Doc ADS-001 trong `inprogress/` mô tả hành vi cũ của bản 1.1.5, đã lỗi thời so với 1.8.5.
 - Chưa chứng minh: chạy thật trên máy sạch, lần mở đầu, xác nhận không có request ad trước khi người dùng chọn consent. Thuộc test nâng cấp/cài mới trên TECNO.
+
+## Điều tra 2 test lỗi suite connected (2026-12-13, TECNO KJ7)
+
+- Chạy lại trên TECNO, code `dev` `5c5fc5c3`, devDebug: `AppRowFontScaleWidgetTest` + `AccessibilityFontScaleWidgetTest` cạnh nhau 4/4 pass; cả hai package `a11y` + `adt` 44/44 pass; `AccessibilityFontScaleWidgetTest` riêng 2/2 pass; `RecentDotsFrameBudgetSmokeTest` riêng 1/1 pass.
+- Không tái hiện được trong tập con. Nguyên nhân lỗi trong full suite vẫn CHƯA chứng minh; không gọi là flake.
+- Đọc code: `DeviceStateGuard.after()` khôi phục `font_scale` nhưng không chờ cấu hình app cập nhật (khác `restoreAppLocales()` có chờ). Chỉ là giả thuyết, chưa kiểm chứng.
+- Muốn tái hiện cần chạy lại full suite 32 phút kèm log theo dõi `font_scale`. Chưa làm theo quy ước chỉ chạy full suite một lần.
+- Máy sau điều tra: `font_scale` 1.15 như trước; bản release ký `a584ebc6…c689` cài lại, chữ ký `a9459365`, dữ liệu app trống, chưa mở.
