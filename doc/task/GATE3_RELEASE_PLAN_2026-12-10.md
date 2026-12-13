@@ -99,3 +99,10 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - Chạy riêng hai class này: pass. Nguyên nhân lỗi trong full suite CHƯA chứng minh, không gọi là flake.
 - Bản release ký `a584ebc6…c689` đã cài lại trên TECNO, `versionCode=20261210`. Dữ liệu app trên TECNO đã xoá theo duyệt của owner.
 - Sau suite: xoá `Context.sendEmail` (`9a8eb19f`), host 1931 test/0 lỗi, lint 0 lỗi/17 cảnh báo (thêm `R.array.support_emails` không dùng).
+
+## Thứ tự consent trong SDK 1.8.5 (2026-12-13, đọc bytecode, chưa chạy thật)
+
+- `AdManager.initialize` có trạng thái `ProviderInitState.WAITING_FOR_CONSENT`; log SDK ghi "provider init DEFERRED — chờ consent decision", không có ad nào cho tới khi có quyết định.
+- `AdManager.loadInterstitial` bỏ qua khi consent chưa cho phép (UMP), kèm bỏ qua khi VIP.
+- Kết luận: phía SDK có chặn ad trước consent. Doc ADS-001 trong `inprogress/` mô tả hành vi cũ của bản 1.1.5, đã lỗi thời so với 1.8.5.
+- Chưa chứng minh: chạy thật trên máy sạch, lần mở đầu, xác nhận không có request ad trước khi người dùng chọn consent. Thuộc test nâng cấp/cài mới trên TECNO.
