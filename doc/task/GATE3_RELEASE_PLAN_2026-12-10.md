@@ -90,3 +90,12 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - Lưu ý: lúc đo, máy TECNO có game `com.vtcmobile.ghost` đang chạy nền (dumpsys liệt kê cả cửa sổ của nó). Cửa sổ ad xác nhận thuộc `com.mckimquyen.lenslauncher`, chỉ một display.
 - Loại ad vẫn suy từ code (App Open của splash lần đầu): log debug không có dòng quyết định của SDK.
 - TECNO đã cài lại release `a584ebc6…c689`, version `2026.12.10`, chưa mở app.
+
+## Full connected suite trên TECNO (2026-12-13)
+
+- Code `dev` `8c65fcb4` (trước khi xoá `Context.sendEmail`), devDebug + androidTest, TECNO KJ7 `115333744A005844`: 1186 test, 1175 pass, 9 bỏ qua, 2 lỗi, 32 phút.
+- Lỗi 1: `AccessibilityFontScaleWidgetTest` `expected 2.0 but was 1.15` (font_scale của máy là 1.15).
+- Lỗi 2: `RecentDotsFrameBudgetSmokeTest` positive control thấy `[3, 3, 0, 3]`, một lượt đo không vẽ chấm nào.
+- Chạy riêng hai class này: pass. Nguyên nhân lỗi trong full suite CHƯA chứng minh, không gọi là flake.
+- Bản release ký `a584ebc6…c689` đã cài lại trên TECNO, `versionCode=20261210`. Dữ liệu app trên TECNO đã xoá theo duyệt của owner.
+- Sau suite: xoá `Context.sendEmail` (`9a8eb19f`), host 1931 test/0 lỗi, lint 0 lỗi/17 cảnh báo (thêm `R.array.support_emails` không dùng).
