@@ -37,7 +37,7 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 - [x] App Open khi quay lại từ nền: không hiện là ĐÚNG THEO CẤU HÌNH. `AdSdkInitializer.appOpenExcludedActivities()` loại `ActSettings`; SDK 1.8.5 còn bỏ resume đầu của process, nền dưới 5 giây và vượt cap (`AdSafetyConfig.canShowAppOpenOnResume`). Bằng chứng là đọc source tag, chưa có log quyết định trên máy.
 - [x] Interstitial bằng nút About: CHẠY trên release ký (SHA `a584ebc6…c689`), process thật (`am start` + `input tap`), TECNO KJ7, test-device. `AdActivity` hiện từ giây 2 sau khi bấm, đóng xong thì `ActAbout` mở. Probe instrumentation trước đó không thấy ad vì `RApplication` đặt `startSdk=false` dưới test runner, không phải SDK chặn.
 - [x] Một ad toàn màn hình xuất hiện sau khi chọn ngôn ngữ lần đầu trên release: là ad thật của SDK, chưa phân biệt interstitial hay App Open (release không có tag log SDK). Không phải lỗi chặn.
-- [x] Ad sau chọn ngôn ngữ: tái hiện trên debug sau khi xoá dữ liệu, đóng bằng BACK. Khớp App Open của luồng splash lần đầu (`AdSdkInitializer.kt:27`, `SettingsAdVipDelegate.kt:39`), chỉ ở cold start đầu. Suy từ code; log SDK không có dòng quyết định và bộ đếm request báo 0 dù ad hiện (chưa rõ nguyên nhân). Lần debug đầu tiên không hiện ad, nên ad có điều kiện.
+- [x] Ad sau chọn ngôn ngữ: tái hiện trên debug sau khi xoá dữ liệu, đóng bằng BACK. Khớp App Open của luồng splash lần đầu (`AdSdkInitializer.kt:27`, `SettingsAdVipDelegate.kt:39`), chỉ ở cold start đầu. Suy từ code; log SDK không có dòng quyết định và bộ đếm request báo 0 dù ad hiện (nguyên nhân: xem mục "Bộ đếm request" bên dưới). Lần debug đầu tiên không hiện ad, nên ad có điều kiện.
 
 ## Điều kiện phát hành chưa có bằng chứng
 
@@ -74,9 +74,16 @@ Cập nhật 2026-12-11. **HOLD** cho tới khi owner hoàn tất các mục ngo
 Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded và phục hồi mạng đều có bằng chứng trên release ký. HOLD vì các mục ngoài code dưới đây chưa có bằng chứng.
 
 - [ ] Owner đối chiếu Play Console: Data Safety, khai báo quyền CAMERA/vị trí/READ_CONTACTS/REQUEST_DELETE_PACKAGES, UMP, `app-ads.txt` đúng publisher `3004713799155145`.
-- [ ] Owner chốt giữ hay bỏ AppLovin (~20 activity Max debugger trong manifest, đổi dependency cần duyệt R20).
+- [x] AppLovin: khuyến nghị GIỮ (chờ owner xác nhận). `applovin-sdk:13.6.3` là dependency con của `AdmobApplovinWrapper:1.8.5`, app không khai báo trực tiếp; `AdSdkInitializer.kt:63-67` chỉ truyền 5 ID; production dùng AdMob, AppLovin là nhà cung cấp dự phòng. Manifest vẫn có ~20 activity Max debugger. Bỏ AppLovin = đổi wrapper/dependency (R20) và làm mất hiệu lực APK đã audit. Cần khai báo trong Data Safety. Về sau: hỏi tác giả wrapper có bản chỉ AdMob không.
 - [ ] Có AAB ký để audit riêng (hiện chỉ có APK) và upload `mapping.txt`.
 - [ ] Nâng cấp từ APK Play đã phát bằng đúng chữ ký; chưa có artifact.
 - [ ] VIP user cũ giữ entitlement sau migration (owner chọn chỉ đọc source).
 - [ ] Hash test-device các máy README khác, chỉ đo khi owner cắm máy.
 - [ ] Chưa đo lợi ích tốc độ của baseline profile mới.
+
+## Bộ đếm request báo 0 (2026-12-13)
+
+- Bộ đếm đếm dòng `This request is sent from a test device` trong log từ lần `logcat -c` gần nhất.
+- Lần debug 1: in `requests 4` TRƯỚC khi xoá log. Lần debug 2: `logcat -c` chạy SAU khi app đã gửi request, rồi in `requests 0`.
+- Giải thích hợp lý nhất: request gửi lúc Agree/relaunch, ad được nạp sẵn, hiện khi chọn ngôn ngữ; log bị xoá giữa hai thời điểm đó. Đây là suy luận từ thứ tự lệnh, KHÔNG phải kết quả đo lại: log `/tmp` đã bị dọn, chưa chạy lại trên máy. Không ảnh hưởng quyết định phát hành.
+- Nếu cần chứng minh: chạy lại luồng lần đầu, KHÔNG xoá log sau khi relaunch, rồi so số request với thời điểm `AdActivity` bắt đầu.
