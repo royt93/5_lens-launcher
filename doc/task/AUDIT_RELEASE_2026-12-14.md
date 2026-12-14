@@ -14,7 +14,7 @@ Phạm vi: code `dev` `b685d8a1` (versionCode 20261210, `2026.12.10`), SDK Admob
 ## Phát hiện
 
 1. Ngoài EEA, AdMob khởi tạo, lấy GAID và request banner trước khi người dùng bấm Đồng ý Terms. Đo trên S24U cả debug và release ký `a584ebc6…c689`; hộp Terms vẫn hiện sau 40 giây. SDK chỉ chờ UMP (`canRequestAds=true`), không chờ Terms của app. **Owner quyết định chấp nhận hiện trạng (2026-12-14).**
-2. Release trên S24U gửi request thật, log gợi ý `setTestDeviceIds(["D07E87811147967352B926149F62B8FD"])`: máy này chưa là test device, banner thật hiện. Thêm hash vào danh sách test-device nếu muốn tránh lượt hiển thị thật từ máy dev (cần owner đổi cấu hình).
+2. Test-device trên S24U chưa kết luận chắc. Ảnh chụp release ký có nhãn "Quảng cáo thử nghiệm" trên banner, nhãn Google chỉ gắn cho request từ test device, và SDK 1.8.5 tự gộp danh sách hash cứng vào mọi cấu hình (`doc/AD_PROMPT_AOS.MD:221`). Ngược lại log SDK in gợi ý `setTestDeviceIds(["D07E…"])` và hash đó không có trong `ADMOB_TEST_DEVICE_IDS` của myKeyStore. Nhận định "lượt hiển thị thật" ghi lúc đầu chưa đủ chứng cứ, rút lại. Chưa xác định được; không cần đổi cấu hình.
 3. `ActSettings.setCurrentActivity` không xoá khi huỷ. Bytecode SDK cho thấy `currentActivity` là `WeakReference`, không phải leak mạnh.
 4. `ActFakeLauncher`, `BadgeCountReceiver` exported theo thiết kế; chưa kiểm cuộc gọi bật/tắt.
 5. `VIP_KEY_SECRET` trùng mã VIP 30 ngày nằm trong `BuildConfig`: ai biết mã đều biết khoá ký. Đã ghi nhận, VIP-001 declined.
