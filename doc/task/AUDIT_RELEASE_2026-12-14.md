@@ -1,0 +1,31 @@
+# Audit độc lập trước publish (2026-12-14)
+
+Phạm vi: code `dev` `b685d8a1` (versionCode 20261210, `2026.12.10`), SDK AdmobApplovinWrapper 1.8.5. Kết luận: **HOLD**.
+
+## Đã có bằng chứng
+
+- Room v14: chuỗi migration 1→14 đủ, `app/schemas/.../14.json` đã commit, không có `fallbackToDestructiveMigration` (`AppDatabase.kt:10,36,59-181`).
+- Backup: `backup_rules.xml` và `data_extraction_rules.xml` cùng loại trừ 5 file prefs (`vip_screen_prefs`, `loitp_admob`, `app_search_history`, `app_preferences`, `lens_access_prefs`).
+- Manifest: không có `QUERY_ALL_PACKAGES`, `usesCleartextTraffic=false`, quyền khớp code (CAMERA, vị trí, READ_CONTACTS, REQUEST_DELETE_PACKAGES).
+- Release: R8 bật, ký bắt buộc, không có keystore/secret bị track (`scripts/check-secrets.sh` pass).
+- VIP cũ: qua SDK 1.8.5 giữ được, 5 test JVM (`VipLegacyEntitlementTest`). Đổi `VIP_KEY_SECRET` sẽ mất VIP đã ký (VIP-001, owner đã từ chối xoay khoá).
+- Test: host 1931/0 lỗi, lint 0 lỗi. Connected TECNO 1187/1 lỗi, S24U 1187/2 lỗi; các lỗi không tái hiện ổn định, không thấy bug app (xem `GATE3_RELEASE_PLAN_2026-12-10.md`).
+
+## Phát hiện
+
+1. Ngoài EEA, AdMob khởi tạo, lấy GAID và request banner trước khi người dùng bấm Đồng ý Terms. Đo trên S24U cả debug và release ký `a584ebc6…c689`; hộp Terms vẫn hiện sau 40 giây. SDK chỉ chờ UMP (`canRequestAds=true`), không chờ Terms của app. **Owner quyết định chấp nhận hiện trạng (2026-12-14).**
+2. Release trên S24U gửi request thật, log gợi ý `setTestDeviceIds(["D07E87811147967352B926149F62B8FD"])`: máy này chưa là test device, banner thật hiện. Thêm hash vào danh sách test-device nếu muốn tránh lượt hiển thị thật từ máy dev (cần owner đổi cấu hình).
+3. `ActSettings.setCurrentActivity` không xoá khi huỷ. Bytecode SDK cho thấy `currentActivity` là `WeakReference`, không phải leak mạnh.
+4. `ActFakeLauncher`, `BadgeCountReceiver` exported theo thiết kế; chưa kiểm cuộc gọi bật/tắt.
+5. `VIP_KEY_SECRET` trùng mã VIP 30 ngày nằm trong `BuildConfig`: ai biết mã đều biết khoá ký. Đã ghi nhận, VIP-001 declined.
+
+## Chưa chứng minh (lý do HOLD)
+
+- Nâng cấp thật từ bản live qua Play: giữ dữ liệu, VIP, không crash.
+- Consent sau khi bấm Đồng ý và UMP cho người dùng EEA.
+- Nguyên nhân 3 lỗi test connected thấy một lần (`ActHomeFocusLockLifecycleTest` trên TECNO, `ResetDefaultsWidgetTest` trên S24U).
+- Merged manifest cuối cùng (quyền do SDK con thêm), `mapping.txt`, AAB: owner tự kiểm.
+
+## Máy test
+
+Khoá S24U `R5CX613VZBR` (2026-12-14, `--user 0`). Sau mọi lần đo: app chính đã gỡ, `font_scale` 1.08, launcher Samsung ở trước.
