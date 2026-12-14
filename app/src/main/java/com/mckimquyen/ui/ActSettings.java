@@ -194,6 +194,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
 
         fabSort.hide();
         setSupportActionBar(toolbar);
+        UIUtils.INSTANCE.applyPrimaryBarContrast(getWindow(), toolbar, (com.google.android.material.appbar.MaterialToolbar) toolbar);
         FragmentPagerAdapter mPagerAdapter = new FragmentPagerAdapter(ActSettings.this);
         viewpager.setOffscreenPageLimit(2);
         viewpager.setAdapter(mPagerAdapter);

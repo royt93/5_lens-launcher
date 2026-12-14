@@ -18,16 +18,16 @@ import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.mckimquyen.R
 import com.mckimquyen.databinding.ActVipManagementBinding
-import com.mckimquyen.ui.BaseActivity
+import com.mckimquyen.ui.ActBase
 import com.roy.sdkadbmob.AdManager
 import com.roy.sdkadbmob.AppPreferences
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-// Extends BaseActivity (not AppCompatActivity) so it gets the app-wide Keep Screen On flag,
+// Extends ActBase (not AppCompatActivity) so it gets the app-wide night-mode preference, Keep Screen On flag,
 // locale override and font-scale clamp like every other screen.
-class ActVipManagement : BaseActivity() {
+class ActVipManagement : ActBase() {
 
     // lateinit is safe here: binding is inflated first thing in onCreate (line below the super call), before any other
     // lifecycle callback or listener that could read it can run.
@@ -47,7 +47,6 @@ class ActVipManagement : BaseActivity() {
 
     private companion object {
         const val REWARDED_VIP_DAYS = 3
-        const val LIGHT_BAR_LUMINANCE = 0.5
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,11 +54,8 @@ class ActVipManagement : BaseActivity() {
         binding = ActVipManagementBinding.inflate(layoutInflater)
         com.mckimquyen.util.UIUtils.setupEdgeToEdge1(window)
         setContentView(binding.root)
-        com.mckimquyen.util.UIUtils.setupEdgeToEdge2(binding.rootLayout, true, true)
-        // The bar is painted in colorPrimary, which is a light tone in dark mode, so its icons must go dark there.
-        val primary = com.google.android.material.color.MaterialColors.getColor(binding.rootLayout, androidx.appcompat.R.attr.colorPrimary)
-        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
-            androidx.core.graphics.ColorUtils.calculateLuminance(primary) > LIGHT_BAR_LUMINANCE
+        com.mckimquyen.util.UIUtils.setupEdgeToEdge2(binding.rootLayout, true, true, includeIme = true)
+        com.mckimquyen.util.UIUtils.applyPrimaryBarContrast(window, binding.rootLayout, binding.toolbar)
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -413,6 +409,8 @@ class ActVipManagement : BaseActivity() {
     }
 
     private fun startAnimators() {
+        // Re-entering from the confetti end listener must not leave the previous infinite animators running.
+        pauseAnimators()
         pulseAnimator = ObjectAnimator.ofPropertyValuesHolder(
             binding.btnWatchAdVip,
             PropertyValuesHolder.ofFloat(View.SCALE_X, 1.0f, 1.05f),

@@ -497,7 +497,6 @@
                         app:iconGravity="textStart"
                         app:iconPadding="12dp"
                         app:iconTint="?attr/colorOnPrimary"
-                        android:background="@drawable/bg_vip_button_green"
                         android:text="@string/vip_watch_ad_3d"
                         android:textColor="?attr/colorOnPrimary"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
@@ -628,6 +627,9 @@
                     android:text="@string/privacy_policy"
                     android:textColor="?android:attr/textColorLink"
                     android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
                     android:padding="8dp" />
             </LinearLayout>
         </LinearLayout>
