@@ -59,6 +59,7 @@ class DeviceStateGuard : ExternalResource() {
                 }
             }.exceptionOrNull()?.let(failures::add)
         }
+        runCatching { awaitFontScale() }.exceptionOrNull()?.let(failures::add)
         runCatching { restoreAppLocales() }.exceptionOrNull()?.let(failures::add)
         failures.firstOrNull()?.let { first ->
             failures.drop(1).forEach(first::addSuppressed)
@@ -80,6 +81,27 @@ class DeviceStateGuard : ExternalResource() {
         db.appPersistentDao().getAllRows().map { it.lensId }.toSet()
             .filter { it !in lensIds }
             .forEach { db.appPersistentDao().deleteForLens(it) }
+    }
+
+    /**
+     * TECNO drops the later of two font_scale writes issued within ~300 ms (device probe 2026-12-13), so a
+     * restore right after a test's own write can be lost. Re-issue the restore until the app really sees it.
+     */
+    private fun awaitFontScale() {
+        val saved = savedSettings[SYSTEM to Settings.System.FONT_SCALE]
+        val expected = saved?.toFloatOrNull() ?: DEFAULT_FONT_SCALE
+        val deadline = android.os.SystemClock.uptimeMillis() + FONT_SCALE_RESTORE_TIMEOUT_MS
+        var nextRetry = android.os.SystemClock.uptimeMillis() + FONT_SCALE_RETRY_MS
+        while (context.resources.configuration.fontScale != expected && android.os.SystemClock.uptimeMillis() < deadline) {
+            if (android.os.SystemClock.uptimeMillis() >= nextRetry) {
+                shell(if (saved == null) "settings delete system ${Settings.System.FONT_SCALE}" else "settings put system ${Settings.System.FONT_SCALE} $saved")
+                nextRetry = android.os.SystemClock.uptimeMillis() + FONT_SCALE_RETRY_MS
+            }
+            Thread.sleep(FONT_SCALE_RESTORE_POLL_MS)
+        }
+        check(context.resources.configuration.fontScale == expected) {
+            "App còn thấy font scale ${context.resources.configuration.fontScale}, cần $expected"
+        }
     }
 
     /** I18N-001: API 33+ per-app locales live in the framework, not in prefs, so prefs restore can't undo them. */
@@ -131,6 +153,10 @@ class DeviceStateGuard : ExternalResource() {
     private companion object {
         const val LOCALE_RESTORE_TIMEOUT_MS = 5_000L
         const val LOCALE_RESTORE_POLL_MS = 100L
+        const val FONT_SCALE_RESTORE_TIMEOUT_MS = 8_000L
+        const val FONT_SCALE_RETRY_MS = 1_000L
+        const val FONT_SCALE_RESTORE_POLL_MS = 50L
+        const val DEFAULT_FONT_SCALE = 1.0f
         const val GLOBAL = "global"
         const val SYSTEM = "system"
         const val VIP_PREFERENCES = "vip_screen_prefs"

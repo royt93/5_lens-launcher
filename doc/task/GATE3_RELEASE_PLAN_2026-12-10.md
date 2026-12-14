@@ -114,3 +114,11 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - Đọc code: `DeviceStateGuard.after()` khôi phục `font_scale` nhưng không chờ cấu hình app cập nhật (khác `restoreAppLocales()` có chờ). Chỉ là giả thuyết, chưa kiểm chứng.
 - Muốn tái hiện cần chạy lại full suite 32 phút kèm log theo dõi `font_scale`. Chưa làm theo quy ước chỉ chạy full suite một lần.
 - Máy sau điều tra: `font_scale` 1.15 như trước; bản release ký `a584ebc6…c689` cài lại, chữ ký `a9459365`, dữ liệu app trống, chưa mở.
+
+## Sửa DeviceStateGuard và full suite lần 2 trên TECNO (2026-12-13)
+
+- Nguyên nhân gốc lỗi `font_scale`: TECNO bỏ lần ghi `font_scale` thứ hai khi hai lần ghi cách nhau dưới ~0,3 giây (đo bằng adb: gap 0 → giá trị cuối 2.0; gap 0,3s trở lên → 1.15). Khôi phục ngay sau ghi của test có thể bị mất.
+- Sửa: `DeviceStateGuard.awaitFontScale()` chờ app thấy đúng giá trị và ghi lại mỗi 1 giây tới 8 giây. Test mới `DeviceStateGuardTest.appSeesRestoredFontScaleImmediatelyAfterGuardCleanup` đỏ trước sửa (`App còn thấy font scale 2.0, cần 1.15`), xanh sau sửa 3/3.
+- Full suite TECNO sau sửa (devDebug): 1187 test, 1 lỗi, 9 bỏ qua, 33 phút. `AccessibilityFontScaleWidgetTest`, `AppRowFontScaleWidgetTest`, `RecentDotsFrameBudgetSmokeTest` đều pass.
+- Lỗi còn lại: `ActHomeFocusLockLifecycleTest.aPendingFirstTapDoesNotSurviveAPause` (`a fresh double tap after resume still pins`). Chạy riêng trên S24U `SM-S928B` 3/3 pass, không tái hiện. Chưa chứng minh nguyên nhân; chưa chạy riêng trên TECNO vì máy rút khỏi adb.
+- Thiết bị test khoá sang S24U `R5CX613VZBR` (2026-12-14, owner). Verdict vẫn HOLD.

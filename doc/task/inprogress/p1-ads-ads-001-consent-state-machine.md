@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | fix |
-| Status | inprogress — external (Ad SDK team) |
+| Status | inprogress — superseded in part by AdmobApplovinWrapper 1.8.5 (2026-12-13), xem Update |
 | Priority | P1 |
 | Evidence | confirmed |
 | Epic | Ads and privacy |
@@ -44,3 +44,9 @@ As a user, I want my consent choice respected before advertising SDKs request ad
 - [ ] Automated tests cover allow, deny, required form, no form, timeout, offline→online, and revoke.
 - [ ] Manual EEA/UK debug-geography matrix passes using test ad units.
 - [ ] Data Safety and privacy documentation match actual SDK behavior.
+
+## Update 2026-12-13
+
+- Wrapper 1.8.5 đã migrate. Bytecode: `AdManager.initialize` hoãn provider init (`WAITING_FOR_CONSENT`, log "DEFERRED — chờ consent decision"); `loadInterstitial` bỏ qua khi consent chưa cho phép.
+- Chạy thật trên TECNO (release ký `a584ebc6…c689`, dữ liệu app vừa xoá, mở lần đầu): hộp Terms hiện liên tục 2 phút, logcat không có dòng `Ads` request nào trong lúc đó.
+- Chưa chứng minh: luồng sau khi bấm đồng ý, và UMP cho người dùng EEA (máy ở Việt Nam). Mô tả cũ về `RApplication.setupAdmob()` và `ActSettings.checkShowAd()` ở trên là hành vi bản 1.1.5, chưa đối chiếu lại từng dòng với code hiện tại.

@@ -89,6 +89,19 @@ class DeviceStateGuardTest {
         }
     }
 
+    @Test
+    fun appSeesRestoredFontScaleImmediatelyAfterGuardCleanup() {
+        val key = android.provider.Settings.System.FONT_SCALE
+        val original = android.provider.Settings.System.getString(context.contentResolver, key)
+        val expected = original?.toFloatOrNull() ?: 1.0f
+        try {
+            underGuard { shell("settings put system $key 2.0") }
+            assertEquals(expected, context.resources.configuration.fontScale, 0f)
+        } finally {
+            shell(if (original == null) "settings delete system $key" else "settings put system $key $original")
+        }
+    }
+
     /** I18N-001: a test that changes the per-app locale must not leak it to the next class. */
     @Test
     fun appLocalesAreRestoredAfterATestChangesThem() {
