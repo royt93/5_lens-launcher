@@ -503,6 +503,8 @@ class ActVipManagement : ActBase() {
         entryAnimator = null
         countUpAnimator?.cancel()
         countUpAnimator = null
+        // cancel() fires onAnimationEnd, whose listener would restart the endless animators on this dying screen.
+        confettiAnimator?.removeAllListeners()
         confettiAnimator?.cancel()
         confettiAnimator = null
         super.onDestroy()
