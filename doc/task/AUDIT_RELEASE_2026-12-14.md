@@ -14,15 +14,16 @@ Phạm vi: code `dev` `b685d8a1` (versionCode 20261210, `2026.12.10`), SDK Admob
 ## Phát hiện
 
 1. Ngoài EEA, AdMob khởi tạo, lấy GAID và request banner trước khi người dùng bấm Đồng ý Terms. Đo trên S24U cả debug và release ký `a584ebc6…c689`; hộp Terms vẫn hiện sau 40 giây. SDK chỉ chờ UMP (`canRequestAds=true`), không chờ Terms của app. **Owner quyết định chấp nhận hiện trạng (2026-12-14).**
-2. Test-device trên S24U chưa kết luận chắc. Ảnh chụp release ký có nhãn "Quảng cáo thử nghiệm" trên banner, nhãn Google chỉ gắn cho request từ test device, và SDK 1.8.5 tự gộp danh sách hash cứng vào mọi cấu hình (`doc/AD_PROMPT_AOS.MD:221`). Ngược lại log SDK in gợi ý `setTestDeviceIds(["D07E…"])` và hash đó không có trong `ADMOB_TEST_DEVICE_IDS` của myKeyStore. Nhận định "lượt hiển thị thật" ghi lúc đầu chưa đủ chứng cứ, rút lại. Chưa xác định được; không cần đổi cấu hình.
-3. `ActSettings.setCurrentActivity` không xoá khi huỷ. Bytecode SDK cho thấy `currentActivity` là `WeakReference`, không phải leak mạnh.
-4. `ActFakeLauncher`, `BadgeCountReceiver` exported theo thiết kế; chưa kiểm cuộc gọi bật/tắt.
-5. `VIP_KEY_SECRET` trùng mã VIP 30 ngày nằm trong `BuildConfig`: ai biết mã đều biết khoá ký. Đã ghi nhận, VIP-001 declined.
+2. Test-device trên S24U: nhất quán với trí nhớ của owner. Release ký trên S24U: banner và quảng cáo toàn màn hình đều mang nhãn "Quảng cáo thử nghiệm" (nhãn Google chỉ gắn cho request test). Log SDK vẫn in gợi ý `setTestDeviceIds(["D07E…"])` và hash đó không có trong `ADMOB_TEST_DEVICE_IDS`, nhưng SDK 1.8.5 tự gộp danh sách hash cứng (`doc/AD_PROMPT_AOS.MD:221`). Kết luận: không phát sinh lượt hiển thị thật; không cần đổi cấu hình.
+3. Luồng cài mới trên release ký, S24U (2026-12-14 11:50-11:51): bấm Đồng ý Terms thì app mở trang Terms trên Chrome, quay lại app hiện bảng chọn ngôn ngữ; chọn ngôn ngữ xong sau ~3 giây hiện quảng cáo toàn màn hình `AdActivity` (kiểu "Tiếp tục đến ứng dụng", gần giống App Open). Dừng đo ở đây theo quy tắc quảng cáo.
+4. `ActSettings.setCurrentActivity` không xoá khi huỷ. Bytecode SDK cho thấy `currentActivity` là `WeakReference`, không phải leak mạnh.
+5. `ActFakeLauncher`, `BadgeCountReceiver` exported theo thiết kế; chưa kiểm cuộc gọi bật/tắt.
+6. `VIP_KEY_SECRET` trùng mã VIP 30 ngày nằm trong `BuildConfig`: ai biết mã đều biết khoá ký. Đã ghi nhận, VIP-001 declined.
 
 ## Chưa chứng minh (lý do HOLD)
 
 - Nâng cấp thật từ bản live qua Play: giữ dữ liệu, VIP, không crash.
-- Consent sau khi bấm Đồng ý và UMP cho người dùng EEA.
+- UMP cho người dùng EEA. Luồng sau Đồng ý ngoài EEA đã đo (mục 3).
 - Nguyên nhân 3 lỗi test connected thấy một lần (`ActHomeFocusLockLifecycleTest` trên TECNO, `ResetDefaultsWidgetTest` trên S24U).
 - Merged manifest cuối cùng (quyền do SDK con thêm), `mapping.txt`, AAB: owner tự kiểm.
 
