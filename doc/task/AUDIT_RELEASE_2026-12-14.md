@@ -23,10 +23,12 @@ Phạm vi: code `dev` `b685d8a1` (versionCode 20261210, `2026.12.10`), SDK Admob
 ## Chưa chứng minh (lý do HOLD)
 
 - Nâng cấp thật từ bản live qua Play: giữ dữ liệu, VIP, không crash.
-- UMP cho người dùng EEA. Luồng sau Đồng ý ngoài EEA đã đo (mục 3).
+- UMP cho người dùng EEA. Thử tạm với `umpDebugGeography = "EEA"` + hash `D07E…` trên S24U devDebug (patch cục bộ, đã hoàn nguyên, không commit): vẫn `consent canRequestAds=true` sau ~1 giây, không có form. KHÔNG kết luận được: hash ad có thể khác hash UMP, geography debug chưa chắc áp dụng. Luồng sau Đồng ý ngoài EEA đã đo (mục 3).
 - Nguyên nhân 3 lỗi test connected thấy một lần (`ActHomeFocusLockLifecycleTest` trên TECNO, `ResetDefaultsWidgetTest` trên S24U).
 - Merged manifest cuối cùng (quyền do SDK con thêm), `mapping.txt`, AAB: owner tự kiểm.
 
 ## Máy test
+
+Mục 3 giải thích: nút Đồng ý mở trang Terms bằng trình duyệt ngoài theo thiết kế (`ActSettings.java:272-285`, `SettingsDialogCoordinator.kt:276-300`). Lưu ý: Hủy và đóng hộp cũng ghi `KEY_READ_POLICY=true`, nên hộp Terms không phải cổng bắt buộc; khoá theo `VERSION_CODE` nên bản mới sẽ hiện lại hộp cho người dùng cũ.
 
 Khoá S24U `R5CX613VZBR` (2026-12-14, `--user 0`). Sau mọi lần đo: app chính đã gỡ, `font_scale` 1.08, launcher Samsung ở trước.
