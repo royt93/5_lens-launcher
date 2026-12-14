@@ -483,6 +483,8 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
         int searchBaseHorizontalMargin = getResources().getDimensionPixelSize(R.dimen.home_search_margin_horizontal);
         int lensSearchGap = getResources().getDimensionPixelSize(R.dimen.home_search_to_grid_gap);
         int defaultSearchBarHeight = getResources().getDimensionPixelSize(R.dimen.home_search_height);
+        int lensNameBaseBottomMargin = getResources().getDimensionPixelSize(R.dimen.home_lens_name_bottom_margin);
+        int lensIndicatorBaseBottomMargin = getResources().getDimensionPixelSize(R.dimen.home_lens_indicator_bottom_margin);
         // FEAT-004: cap the lens/list column width on tablets and landscape large screens so it
         // doesn't stretch edge-to-edge (matches home_content_max_width, previously defined but
         // never applied). Extra margin only kicks in once the screen is actually wider than the cap.
@@ -541,6 +543,9 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
                     lensHolder.pager().setLayoutParams(updatedLensParams);
                 }
 
+                applyBottomInset(lensHolder.nameLabel(), lensNameBaseBottomMargin + systemBars.bottom);
+                applyBottomInset(lensHolder.indicator(), lensIndicatorBaseBottomMargin + systemBars.bottom);
+
                 if (rvHomeAppList != null) {
                     ViewGroup.MarginLayoutParams updatedListParams =
                             (ViewGroup.MarginLayoutParams) rvHomeAppList.getLayoutParams();
@@ -559,6 +564,14 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
             return insets;
         });
         ViewCompat.requestApplyInsets(rootView);
+    }
+
+    private static void applyBottomInset(View view, int bottomMargin) {
+        if (view == null) return;
+        ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+        if (params.bottomMargin == bottomMargin) return;
+        params.bottomMargin = bottomMargin;
+        view.setLayoutParams(params);
     }
 
     // LINT-009: `android:configChanges` keeps ActHome alive across rotation/fold, so rows must be
