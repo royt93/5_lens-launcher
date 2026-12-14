@@ -140,3 +140,10 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - Đã loại: cướp focus từ work profile (bấm HOME, focus luôn ở `ActSettings`), cờ first-launch (test đã đặt sẵn `KEY_READ_POLICY` và ngôn ngữ).
 - NGUYÊN NHÂN ĐÃ TÌM RA (2026-12-14): Espresso không nhận cửa sổ dialog làm root có focus dù hệ thống gán focus cho nó; test đã chuyển sang `uiAutomation` accessibility, 10/10 xanh. Ghi cũ: chưa chứng minh nguyên nhân. Hành vi reset/cancel/undo của app không bị nghi ngờ: test đỏ ở bước chờ dialog, chưa tới bước kiểm giá trị.
 - Thay đổi chỉ ở test: thông báo lỗi nay in mẫu cuối `x,y,w,h,alpha,scaleX,scaleY,hasWindowFocus` và số lần đo ổn định, để lần đỏ sau có dữ liệu. Không đổi logic chờ.
+
+## Full suite S24U sau khi sửa ResetDefaults (2026-12-14)
+
+- S24U `R5CX613VZBR` (`SM-S928B`, Android 17), devDebug, code `dev` `b86d4733`: 1194 test, 0 lỗi, 9 bỏ qua, 30 phút 32 giây, `BUILD SUCCESSFUL`.
+- `ActHomeFocusLockLifecycleTest` chạy riêng 10/10 xanh. Lỗi thấy một lần trên TECNO vẫn chưa tái hiện, nguyên nhân chưa rõ.
+- S24U sau chạy: app chính đã gỡ, `font_scale` 1.08, launcher Samsung ở trước.
+
