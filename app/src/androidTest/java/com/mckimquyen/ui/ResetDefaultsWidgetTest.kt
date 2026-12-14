@@ -110,7 +110,7 @@ class ResetDefaultsWidgetTest {
             last = now
             Thread.sleep(SNACKBAR_POLL_MS)
         }
-        assertTrue("the reset dialog must settle", stable >= DIALOG_SETTLED_POLLS)
+        assertTrue("the reset dialog must settle, last sample: $last, stable polls: $stable", stable >= DIALOG_SETTLED_POLLS)
     }
 
     /** The Snackbar lives in the Activity window, so click it there instead of through Espresso's root matcher. */

@@ -131,3 +131,11 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - Giả thuyết cướp focus từ work profile (`com.facebook.katana` ở user 95 đang giữ focus lúc đầu) bị loại: bấm HOME đưa launcher Samsung lên trước, test vẫn đỏ.
 - Chú thích trong test đã ghi lỗi này riêng cho S24U (7/10 lần đỏ khi không chờ dialog ổn định); owner đã ghi nhận 23 lỗi chỉ có trên S24U so với Pixel 1173/0. Nguyên nhân chưa chứng minh.
 - S24U sau chạy: không có app chính, launcher Samsung ở trước, `font_scale` 1.08.
+
+## `ResetDefaultsWidgetTest` flaky trên S24U (2026-12-14)
+
+- Đỏ trong full suite (2 test) và 3 lần chạy riêng liên tiếp ngay sau suite (mỗi lần 1/3 test): `the reset dialog must settle`.
+- Sau đó 2 lần xanh, rồi thêm 6 lần xanh liên tiếp (3/3 mỗi lần) sau khi thêm giá trị mẫu cuối vào thông báo lỗi. Không bắt được lần đỏ có mẫu.
+- Đã loại: cướp focus từ work profile (bấm HOME, focus luôn ở `ActSettings`), cờ first-launch (test đã đặt sẵn `KEY_READ_POLICY` và ngôn ngữ).
+- Chưa chứng minh nguyên nhân. Hành vi reset/cancel/undo của app không bị nghi ngờ: test đỏ ở bước chờ dialog, chưa tới bước kiểm giá trị.
+- Thay đổi chỉ ở test: thông báo lỗi nay in mẫu cuối `x,y,w,h,alpha,scaleX,scaleY,hasWindowFocus` và số lần đo ổn định, để lần đỏ sau có dữ liệu. Không đổi logic chờ.
