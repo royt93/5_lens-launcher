@@ -32,3 +32,5 @@ Không có: `QUERY_ALL_PACKAGES` (chỉ `queries` cho MAIN/HOME/zxing SCAN), acc
 ## Việc cần quyết (chạm manifest, hỏi owner trước)
 
 - `POST_NOTIFICATIONS` không có code dùng: có thể bỏ khỏi `AndroidManifest.xml` để giảm quyền phải giải trình. Chưa kiểm thư viện nào khác có dựa vào nó. Chưa sửa.
+
+**Quyết định owner (2026-12-14):** giữ nguyên `POST_NOTIFICATIONS`, không sửa manifest. Khai Data safety theo bảng trên.
