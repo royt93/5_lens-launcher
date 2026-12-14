@@ -10,13 +10,17 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.core.graphics.toColorInt
 import androidx.core.net.toUri
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.mckimquyen.R
+import com.mckimquyen.adt.AppRowFontScalePolicy
 import com.mckimquyen.databinding.ActVipManagementBinding
 import com.mckimquyen.ui.ActBase
 import com.roy.sdkadbmob.AdManager
@@ -55,6 +59,7 @@ class ActVipManagement : ActBase() {
         com.mckimquyen.util.UIUtils.setupEdgeToEdge1(window)
         setContentView(binding.root)
         com.mckimquyen.util.UIUtils.setupEdgeToEdge2(binding.rootLayout, true, true, includeIme = true)
+        if (AppRowFontScalePolicy.shouldCollapseRowActions(resources.configuration.fontScale)) stackRedeemRow()
         com.mckimquyen.util.UIUtils.applyPrimaryBarContrast(window, binding.rootLayout, binding.toolbar)
 
         setSupportActionBar(binding.toolbar)
@@ -501,6 +506,19 @@ class ActVipManagement : ActBase() {
         confettiAnimator?.cancel()
         confettiAnimator = null
         super.onDestroy()
+    }
+
+    /** At large font the hint and the Activate button no longer fit side by side, so the button drops below the field. */
+    private fun stackRedeemRow() {
+        binding.redeemRow.orientation = LinearLayout.VERTICAL
+        binding.edtVipKey.updateLayoutParams<LinearLayout.LayoutParams> {
+            width = ViewGroup.LayoutParams.MATCH_PARENT
+            height = ViewGroup.LayoutParams.WRAP_CONTENT
+            weight = 0f
+        }
+        binding.btnActivateVipKey.updateLayoutParams<LinearLayout.LayoutParams> {
+            width = ViewGroup.LayoutParams.MATCH_PARENT
+        }
     }
 
     private fun isNetworkAvailable(): Boolean {

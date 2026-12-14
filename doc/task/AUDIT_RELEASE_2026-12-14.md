@@ -32,3 +32,14 @@ Phạm vi: code `dev` `b685d8a1` (versionCode 20261210, `2026.12.10`), SDK Admob
 Mục 3 giải thích: nút Đồng ý mở trang Terms bằng trình duyệt ngoài theo thiết kế (`ActSettings.java:272-285`, `SettingsDialogCoordinator.kt:276-300`). Lưu ý: Hủy và đóng hộp cũng ghi `KEY_READ_POLICY=true`, nên hộp Terms không phải cổng bắt buộc; khoá theo `VERSION_CODE` nên bản mới sẽ hiện lại hộp cho người dùng cũ.
 
 Khoá S24U `R5CX613VZBR` (2026-12-14, `--user 0`). Sau mọi lần đo: app chính đã gỡ, `font_scale` 1.08, launcher Samsung ở trước.
+
+## Full suite A50s sau sửa UI (2026-12-14, SM-A507FN, Android 11)
+
+`connectedDevDebugAndroidTest`: 1188 test, 31 lỗi (13 bỏ qua). Máy để animator/transition/window scale = 0.0 (`font_scale` 1.3).
+
+- 28 lỗi biến mất khi đặt 3 scale về 1.0 và chạy lại đúng các lớp đó (`ActHomeTiltWidgetTest` ×5, `LensView*` ×21, `LensInertiaScreenshotSmokeTest`, `ThermalNormalRuleTest`). Nguyên nhân là môi trường máy, không phải code.
+- 2 lỗi `NoClassDefFoundError: android.app.LocaleManager` (`DeviceStateGuardTest`, `AppLanguageSettingsIntegrationTest`): LocaleManager có từ API 33, A50s là Android 11. Chỉ chạy được trên máy API 33+.
+- 1 lỗi `ActHomeT9KeypadLandscapeBehaviorTest.typingOnTheKeypadStaysInsideTheFrameBudgetOnThisDisplay`: median p90 đo 5 lần trên `118fe0e5` (trước sửa) = 36.3, 37.0, 48.1, 52.2, 49.3 ms; trên bản sửa = 43.1, 44.1, 54.3, 45.1, 44.1 ms. Ngưỡng 33.3 ms bị vượt ở cả hai bản, nên không phải hồi quy. Máy A50s chậm, không phải bug app.
+- Sau đo, 3 scale đã trả về 0.0, `font_scale` 1.3, app và APK test gỡ khỏi máy.
+
+Lỗi mới tìm ra qua font 200%: nút VIP và ô nhập mã bị cắt chữ (chiều cao cố định 48/56/64dp, hint "Enter VIP code" cần 594px chỉ có 391px). Đã sửa bằng `wrap_content` + `minHeight` và xếp nút Activate xuống dưới khi font ≥ 1.5 (`AppRowFontScalePolicy`). Test: `ActVipManagementFontScaleWidgetTest` 2/2, đỏ trên bản cũ.
