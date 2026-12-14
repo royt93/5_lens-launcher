@@ -43,3 +43,15 @@ Khoá S24U `R5CX613VZBR` (2026-12-14, `--user 0`). Sau mọi lần đo: app chí
 - Sau đo, 3 scale đã trả về 0.0, `font_scale` 1.3, app và APK test gỡ khỏi máy.
 
 Lỗi mới tìm ra qua font 200%: nút VIP và ô nhập mã bị cắt chữ (chiều cao cố định 48/56/64dp, hint "Enter VIP code" cần 594px chỉ có 391px). Đã sửa bằng `wrap_content` + `minHeight` và xếp nút Activate xuống dưới khi font ≥ 1.5 (`AppRowFontScalePolicy`). Test: `ActVipManagementFontScaleWidgetTest` 2/2, đỏ trên bản cũ.
+
+## Audit độc lập trước build AAB (2026-12-14, dev `e00a100c`)
+
+Kết luận: GO có điều kiện. Chưa có lỗi làm crash.
+
+- Phiên bản phát hành là `2026.12.15` (`versionCode 20261215`). Commit `e00a100c` có message ghi nhầm `2026.12.14`, nhưng nội dung build.gradle là 20261215. Không viết lại lịch sử đã push.
+- Release ký (cert SHA-256 `dac2ea69…43dbff`, trùng bản đã audit), cài lên A50s: Lens, Settings, VIP mở bình thường khi tắt mạng, không crash, không `FATAL EXCEPTION`/`NoSuchMethod`. R8 `minifyProductionReleaseWithR8` exit 0. Manifest release vẫn 21 quyền, `usesCleartextTraffic=false`, không `debuggable`.
+- Rủi ro mở 1, consent offline: `SettingsAdVipDelegate.checkShowAd` gửi 1 request consent rồi chốt `consentAsked=true`. Comment trong code nói SDK tự thử lại sau request lỗi, chưa chứng minh được. Người dùng EEA mở app lúc offline lần đầu có thể không thấy form trong phiên đó; `isConsentResolved=true` đã được đặt trước nên banner vẫn có thể tải. Chưa đo trên thiết bị đặt ở EEA thật. Owner chấp nhận ghi nhận, chưa sửa.
+- Rủi ro mở 2, `ActVipManagement`: huỷ activity khi confetti đang chạy làm `onAnimationEnd` gọi `startAnimators()` lại. Chỉ xảy ra khi đổi giao diện, ngôn ngữ hoặc font trong 1 giây confetti. Trạng thái: xem commit sửa riêng.
+- Thấp: `VipKeysTest` cần `app.properties` riêng nên máy không có file đó sẽ chạy với mã rỗng; không ảnh hưởng bản phát hành.
+- Ghi nhận: nút "Watch ad" đổi từ xanh lá sang `colorPrimary` là chủ ý. `bg_vip_button_green.xml` không còn tham chiếu.
+- Chưa làm: full suite trên S24U sau 4 commit UI; A50s rớt khỏi adb giữa chừng (nghi cáp/sạc), Gradle không ghim serial nên đã thử cài nhầm lên Pixel `2B051FDH3006MU` và bị từ chối do chữ ký khác, không có thay đổi nào trên máy đó.
