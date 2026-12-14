@@ -122,3 +122,12 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - Full suite TECNO sau sửa (devDebug): 1187 test, 1 lỗi, 9 bỏ qua, 33 phút. `AccessibilityFontScaleWidgetTest`, `AppRowFontScaleWidgetTest`, `RecentDotsFrameBudgetSmokeTest` đều pass.
 - Lỗi còn lại: `ActHomeFocusLockLifecycleTest.aPendingFirstTapDoesNotSurviveAPause` (`a fresh double tap after resume still pins`). Chạy riêng trên S24U `SM-S928B` 3/3 pass, không tái hiện. Chưa chứng minh nguyên nhân; chưa chạy riêng trên TECNO vì máy rút khỏi adb.
 - Thiết bị test khoá sang S24U `R5CX613VZBR` (2026-12-14, owner). Verdict vẫn HOLD.
+
+## Full suite trên S24U (2026-12-14)
+
+- S24U `R5CX613VZBR` (`SM-S928B`, Android 17), devDebug, code `dev` `0ea98000`: 1187 test, 2 lỗi, 7 bỏ qua, 30 phút.
+- `ActHomeFocusLockLifecycleTest` 2/2 pass, `AccessibilityFontScaleWidgetTest`, `RecentDotsFrameBudgetSmokeTest` và `DeviceStateGuardTest` 9/9 pass. Lỗi lifecycle thấy trên TECNO không tái hiện được trên S24U (3 lần riêng + full suite).
+- 2 lỗi: `ResetDefaultsWidgetTest.cancelLeavesEveryValueUntouched` và `resetThenUndoRestoresValuesAndAbsentKeysAndLeavesOtherPrefsAlone`, báo `the reset dialog must settle`. Chạy riêng cũng đỏ 3/3 lần (mỗi lần 1 trong 3 test).
+- Giả thuyết cướp focus từ work profile (`com.facebook.katana` ở user 95 đang giữ focus lúc đầu) bị loại: bấm HOME đưa launcher Samsung lên trước, test vẫn đỏ.
+- Chú thích trong test đã ghi lỗi này riêng cho S24U (7/10 lần đỏ khi không chờ dialog ổn định); owner đã ghi nhận 23 lỗi chỉ có trên S24U so với Pixel 1173/0. Nguyên nhân chưa chứng minh.
+- S24U sau chạy: không có app chính, launcher Samsung ở trước, `font_scale` 1.08.
