@@ -76,7 +76,7 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 - [ ] Owner đối chiếu Play Console: Data Safety, khai báo quyền CAMERA/vị trí/READ_CONTACTS/REQUEST_DELETE_PACKAGES, UMP, `app-ads.txt` đúng publisher `3004713799155145`.
 - [x] AppLovin: owner XÁC NHẬN GIỮ (2026-12-13). `applovin-sdk:13.6.3` là dependency con của `AdmobApplovinWrapper:1.8.5`, app không khai báo trực tiếp; `AdSdkInitializer.kt:63-67` chỉ truyền 5 ID; production dùng AdMob, AppLovin là nhà cung cấp dự phòng. Manifest vẫn có ~20 activity Max debugger. Bỏ AppLovin = đổi wrapper/dependency (R20) và làm mất hiệu lực APK đã audit. Cần khai báo trong Data Safety. Về sau: hỏi tác giả wrapper có bản chỉ AdMob không.
 - [ ] Có AAB ký để audit riêng (hiện chỉ có APK) và upload `mapping.txt`. Owner tự build AAB, bỏ qua mục này với assistant (2026-12-13): owner tự chịu kiểm AAB và mapping.txt.
-- [ ] Nâng cấp từ APK Play đã phát bằng đúng chữ ký; chưa có artifact.
+- [x] Nâng cấp từ APK Play đã phát bằng đúng chữ ký: owner BỎ QUA mục này (2026-12-14), tự chịu rủi ro mất dữ liệu/VIP khi cập nhật từ bản live; chưa chạy thật. Không nhắc lại.
 - [x] VIP legacy: owner QUYẾT ĐỊNH GIỮ quyền cho VIP cũ (2026-12-13). Xác minh bằng source/test JVM xong (xem mục VIP user cũ). Rủi ro: `VIP_KEY_SECRET` trùng mã VIP 30 ngày, đổi khoá làm mất VIP đã ký (test `changingSecretAfterResigningDropsVip`); VIP-001 owner đã declined, không mở lại.
 - [ ] Hash test-device các máy README khác, chỉ đo khi owner cắm máy.
 - [x] Baseline profile: owner BỎ ĐO (2026-12-13) để giữ dữ liệu app trên TECNO. Không tuyên bố nhanh hơn; không chặn release.

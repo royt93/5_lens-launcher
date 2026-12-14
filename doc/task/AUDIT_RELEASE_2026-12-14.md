@@ -22,7 +22,7 @@ Phạm vi: code `dev` `b685d8a1` (versionCode 20261210, `2026.12.10`), SDK Admob
 
 ## Chưa chứng minh (lý do HOLD)
 
-- Nâng cấp thật từ bản live qua Play: giữ dữ liệu, VIP, không crash.
+- Nâng cấp thật từ bản live qua Play: giữ dữ liệu, VIP, không crash. **Owner bỏ qua mục này (2026-12-14), tự chịu rủi ro.**
 - UMP cho người dùng EEA. Thử tạm với `umpDebugGeography = "EEA"` + hash `D07E…` trên S24U devDebug (patch cục bộ, đã hoàn nguyên, không commit): vẫn `consent canRequestAds=true` sau ~1 giây, không có form. KHÔNG kết luận được: hash ad có thể khác hash UMP, geography debug chưa chắc áp dụng. Luồng sau Đồng ý ngoài EEA đã đo (mục 3).
 - Nguyên nhân 3 lỗi test connected thấy một lần (`ActHomeFocusLockLifecycleTest` trên TECNO, `ResetDefaultsWidgetTest` trên S24U).
 - Merged manifest cuối cùng (quyền do SDK con thêm), `mapping.txt`, AAB: owner tự kiểm.
