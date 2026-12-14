@@ -94,8 +94,8 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // Version format: YYYYMMDD
-        versionCode 20261214
-        versionName "2026.12.14"
+        versionCode 20261215
+        versionName "2026.12.15"
 
         // ====================================================================
         // SIZE OPTIMIZATION - Giảm kích thước APK/AAB
