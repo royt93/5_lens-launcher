@@ -23,9 +23,9 @@ Phạm vi: code `dev` `b685d8a1` (versionCode 20261210, `2026.12.10`), SDK Admob
 ## Chưa chứng minh (lý do HOLD)
 
 - Nâng cấp thật từ bản live qua Play: giữ dữ liệu, VIP, không crash. **Owner bỏ qua mục này (2026-12-14), tự chịu rủi ro.**
-- UMP cho người dùng EEA. Thử tạm với `umpDebugGeography = "EEA"` + hash `D07E…` trên S24U devDebug (patch cục bộ, đã hoàn nguyên, không commit): vẫn `consent canRequestAds=true` sau ~1 giây, không có form. KHÔNG kết luận được: hash ad có thể khác hash UMP, geography debug chưa chắc áp dụng. Luồng sau Đồng ý ngoài EEA đã đo (mục 3).
-- Nguyên nhân 3 lỗi test connected thấy một lần (`ActHomeFocusLockLifecycleTest` trên TECNO, `ResetDefaultsWidgetTest` trên S24U).
-- Merged manifest cuối cùng (quyền do SDK con thêm), `mapping.txt`, AAB: owner tự kiểm.
+- ~~UMP cho EEA~~ ĐÃ CHỨNG MINH (2026-12-14, S24U devDebug, patch cục bộ đã hoàn nguyên): lần thử trước sai vì hash `D07E…` là của bản release ký; ANDROID_ID đổi theo chữ ký nên bản debug có hash UMP riêng (`07944946…BDDC`, lấy từ log `UserMessagingPlatform`). Với hash đúng + `umpDebugGeography="EEA"`: form đồng ý hiện (205 partner), `AdManager` giữ `provider init DEFERRED` cho tới khi người dùng chọn, không có request quảng cáo trong lúc form mở; sau khi chọn mới `AdManager.init`. Lỡ bấm Consent trên form thử nghiệm (test publisher), app đã gỡ. Chưa đo trên bản release ký thật.
+- ~~Nguyên nhân lỗi test~~ `ResetDefaultsWidgetTest` (S24U, Android 17): gốc là test, không phải app. Hệ thống gán focus cho cửa sổ dialog (dumpsys: `mCurrentFocus` = dialog) và ảnh chụp thấy dialog vẽ đủ, nhưng Espresso chọn root activity (không có focus) và chờ 10 s rồi `RootViewWithoutFocusException` (5/8 lần đỏ). Đã sửa test đọc/bấm dialog qua cây accessibility của `uiAutomation`: 10/10 lần xanh (30 test). `ActHomeFocusLockLifecycleTest` (TECNO, 1 lần) vẫn chưa rõ.
+- Merged manifest cuối: dựng lại `processProductionReleaseManifest` UP-TO-DATE, 21 quyền như bản 11/12 (không `QUERY_ALL_PACKAGES`, accessibility, vị trí nền, `foregroundServiceType`). `mapping.txt`, AAB: owner tự kiểm.
 
 ## Máy test
 

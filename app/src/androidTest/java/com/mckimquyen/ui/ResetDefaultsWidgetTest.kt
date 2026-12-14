@@ -1,14 +1,10 @@
 package com.mckimquyen.ui
 
 import android.content.Context
+import android.graphics.Rect
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
-import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.withId
-import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.viewpager2.widget.ViewPager2
@@ -17,6 +13,7 @@ import com.mckimquyen.util.UtilSettings
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -82,35 +79,38 @@ class ResetDefaultsWidgetTest {
     }
 
     /**
+     * Espresso cannot drive this dialog on a Samsung S24 Ultra (Android 17): the window manager gives the dialog window focus
+     * but Espresso keeps picking the activity root, which reports no window focus, and fails after 10 s (5 of 8 runs red, the
+     * screenshot at that moment shows the dialog fully drawn). Read and click the dialog through the accessibility tree instead,
+     * which follows the window the system considers active and is what a real user's taps reach.
+     */
+    private fun dialogNode(text: String): AccessibilityNodeInfo? =
+        instrumentation.uiAutomation.rootInActiveWindow?.findAccessibilityNodeInfosByText(text)
+            ?.firstOrNull { it.text?.toString() == text }
+
+    private fun clickDialogButton(text: String) {
+        val node = dialogNode(text)
+        assertNotNull("the dialog button '$text' must be on screen", node)
+        assertTrue("the dialog button '$text' must accept a click", node!!.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+    }
+
+    /**
      * The reset dialog animates in. A click injected while it is still moving lands where the confirm button used to be and the
      * dialog stays open with nothing written (on a Samsung S24 Ultra the confirm test failed 7 of 10 runs without this wait).
-     * Poll until the dialog's root has window focus and the button has kept the same screen position, size and alpha for a few
-     * polls in a row; no fixed sleep.
+     * Poll until the confirm button has kept the same screen bounds for a few polls in a row; no fixed sleep.
      */
     private fun awaitDialogSettled() {
+        val confirm = context.getString(R.string.reset_preview_confirm)
         val deadline = android.os.SystemClock.uptimeMillis() + DIALOG_SETTLE_WAIT_MS
-        var last: String? = null
+        var last: Rect? = null
         var stable = 0
         while (stable < DIALOG_SETTLED_POLLS && android.os.SystemClock.uptimeMillis() < deadline) {
-            var now: String? = null
-            try {
-                onView(withText(R.string.reset_preview_confirm)).perform(object : androidx.test.espresso.ViewAction {
-                    override fun getConstraints() = androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom(android.view.View::class.java)
-                    override fun getDescription() = "read the confirm button's on-screen geometry"
-                    override fun perform(uiController: androidx.test.espresso.UiController, view: android.view.View) {
-                        val xy = IntArray(2).also { view.getLocationOnScreen(it) }
-                        val root = view.rootView
-                        now = "${xy[0]},${xy[1]},${view.width},${view.height},${root.alpha},${root.scaleX},${root.scaleY},${view.hasWindowFocus()}"
-                    }
-                })
-            } catch (_: androidx.test.espresso.NoMatchingViewException) {
-                // dialog not on screen yet
-            }
-            stable = if (now != null && now == last && now!!.endsWith("true")) stable + 1 else 0
+            val now = dialogNode(confirm)?.let { node -> Rect().also(node::getBoundsInScreen) }
+            stable = if (now != null && now == last) stable + 1 else 0
             last = now
             Thread.sleep(SNACKBAR_POLL_MS)
         }
-        assertTrue("the reset dialog must settle, last sample: $last, stable polls: $stable", stable >= DIALOG_SETTLED_POLLS)
+        assertTrue("the reset dialog must settle, last bounds: $last, stable polls: $stable", stable >= DIALOG_SETTLED_POLLS)
     }
 
     /** The Snackbar lives in the Activity window, so click it there instead of through Espresso's root matcher. */
@@ -135,8 +135,8 @@ class ResetDefaultsWidgetTest {
         prefs.edit().putString(UtilSettings.KEY_SEARCH_HINT_TEXT, TEST_HINT).putBoolean(UtilSettings.KEY_VIBRATE_APP_HOVER, true).commit()
         ActivityScenario.launch(ActSettings::class.java).use { scenario ->
             openResetOnSettingsTab(scenario)
-            onView(withText(R.string.reset_preview_title)).check(matches(isDisplayed()))
-            onView(withText(android.R.string.cancel)).perform(click())
+            assertNotNull("the preview title must be on screen", dialogNode(context.getString(R.string.reset_preview_title)))
+            clickDialogButton(context.getString(android.R.string.cancel))
             instrumentation.waitForIdleSync()
         }
         assertEquals(TEST_HINT, prefs.getString(UtilSettings.KEY_SEARCH_HINT_TEXT, null))
@@ -149,7 +149,7 @@ class ResetDefaultsWidgetTest {
         assertFalse("setup: this key must start absent", prefs.contains(UtilSettings.KEY_VIBRATE_APP_HOVER))
         ActivityScenario.launch(ActSettings::class.java).use { scenario ->
             openResetOnSettingsTab(scenario)
-            onView(withText(R.string.reset_preview_confirm)).perform(click())
+            clickDialogButton(context.getString(R.string.reset_preview_confirm))
             instrumentation.waitForIdleSync()
 
             assertEquals("", prefs.getString(UtilSettings.KEY_SEARCH_HINT_TEXT, null))
