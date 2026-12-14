@@ -106,6 +106,14 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
     private final Set<String> mSelectedIdentifiers = new LinkedHashSet<>();
     private SelectionListener mSelectionListener;
     private final AppRowActions mRowActions = new AppRowActions();
+    /** Home's accessible list keeps only the overflow menu per row; hide and lock stay reachable from it. */
+    private boolean mCompactRowActions;
+
+    public void setCompactRowActions(boolean compact) {
+        if (mCompactRowActions == compact) return;
+        mCompactRowActions = compact;
+        notifyDataSetChanged();
+    }
 
     public interface SelectionListener {
         void onSelectionChanged(int selectedCount);
@@ -593,7 +601,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
             boolean isSelfApp = mApp.getPackageName().toString().equals(PKG_NAME);
             Context configContext = mActivityContext != null ? mActivityContext : mContext;
             float fontScale = configContext.getResources().getConfiguration().fontScale;
-            boolean isCollapsed = AppRowFontScalePolicy.shouldCollapseRowActions(fontScale);
+            boolean isCollapsed = mAdapter.mCompactRowActions || AppRowFontScalePolicy.shouldCollapseRowActions(fontScale);
 
             if (isSelfApp || isCollapsed) {
                 ivAppHide.setVisibility(View.GONE);
@@ -727,7 +735,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
             boolean isSelfApp = mApp.getPackageName().toString().equals(PKG_NAME);
             Context configContext = mActivityContext != null ? mActivityContext : mContext;
             float fontScale = configContext.getResources().getConfiguration().fontScale;
-            boolean isCollapsed = AppRowFontScalePolicy.shouldCollapseRowActions(fontScale);
+            boolean isCollapsed = mAdapter.mCompactRowActions || AppRowFontScalePolicy.shouldCollapseRowActions(fontScale);
 
             MenuItem hideItem = popupMenu.getMenu().findItem(R.id.menuItemHide);
             MenuItem lockItem = popupMenu.getMenu().findItem(R.id.menuItemLock);

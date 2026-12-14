@@ -15,6 +15,7 @@ import com.mckimquyen.model.App
 import com.mckimquyen.services.AppEventManager
 import com.mckimquyen.util.UtilSettings
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -67,6 +68,49 @@ class ActHomeCleanLensLiveUpdateWidgetTest {
                 }
             }
             awaitSearchBar(home, View.VISIBLE)
+        }
+    }
+
+    private fun pagerTopMargin(scenario: ActivityScenario<ActHome>): Int {
+        var margin = -1
+        scenario.onActivity {
+            margin = (it.findViewById<View>(R.id.lensPager).layoutParams as android.view.ViewGroup.MarginLayoutParams).topMargin
+        }
+        return margin
+    }
+
+    private fun awaitPagerTopMargin(scenario: ActivityScenario<ActHome>, accept: (Int) -> Boolean, message: String) {
+        val deadline = System.currentTimeMillis() + WAIT_MS
+        var actual = -1
+        while (System.currentTimeMillis() < deadline) {
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+            actual = pagerTopMargin(scenario)
+            if (accept(actual)) return
+            Thread.sleep(POLL_MS)
+        }
+        assertTrue("$message, last top margin: $actual", false)
+    }
+
+    @Test
+    fun hidingTheSearchBarReleasesItsReservedTopSpaceAndShowingRestoresIt() {
+        ActivityScenario.launch(ActHome::class.java).use { home ->
+            awaitSearchBar(home, View.VISIBLE)
+            val withBar = pagerTopMargin(home)
+            launchFragmentInContainer<FrmSettings>(themeResId = R.style.AppTheme_NoActionBar).use { settingsScenario ->
+                settingsScenario.onFragment { fragment ->
+                    fragment.requireView().findViewById<androidx.appcompat.widget.SwitchCompat>(R.id.swShowSearchBar).isChecked = false
+                }
+            }
+            awaitSearchBar(home, View.GONE)
+            awaitPagerTopMargin(home, { it < withBar }, "hiding the bar must shrink the lens column's top margin below $withBar")
+
+            launchFragmentInContainer<FrmSettings>(themeResId = R.style.AppTheme_NoActionBar).use { settingsScenario ->
+                settingsScenario.onFragment { fragment ->
+                    fragment.requireView().findViewById<androidx.appcompat.widget.SwitchCompat>(R.id.swShowSearchBar).isChecked = true
+                }
+            }
+            awaitSearchBar(home, View.VISIBLE)
+            awaitPagerTopMargin(home, { it >= withBar }, "showing the bar again must restore a top margin of at least $withBar")
         }
     }
 

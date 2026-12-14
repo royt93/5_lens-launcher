@@ -35,6 +35,16 @@ public class UtilCalculator {
     }
 
     /**
+     * Top margin of the lens/list column. A hidden search bar reserves neither its own height nor the gap
+     * below it, so only the base margin and the status-bar inset remain.
+     */
+    public static int calculateHomeColumnTopMargin(
+            int baseTopMargin, int statusBarInset, int barHeight, int barToGridGap, boolean barVisible) {
+        int top = baseTopMargin + statusBarInset;
+        return barVisible ? top + barHeight + barToGridGap : top;
+    }
+
+    /**
      * Calculate equispaced grid based on screen dimensions, item count, and icon size in DP
      */
     public static Grid calculateGrid(Context context, int screenWidth, int screenHeight, int itemCount, float iconSizeDp) {

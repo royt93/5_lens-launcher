@@ -313,8 +313,12 @@ class LensSettingsActivity : ActBase() {
         val bars = ViewCompat.getRootWindowInsets(root)?.getInsets(
             WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
         val width = root.width - (bars?.left ?: 0) - (bars?.right ?: 0)
-        val top = (bars?.top ?: 0) + resources.getDimensionPixelSize(R.dimen.home_search_top_margin) +
-            resources.getDimensionPixelSize(R.dimen.home_search_height) + resources.getDimensionPixelSize(R.dimen.home_search_to_grid_gap)
+        val searchBarShown = !settings.getBoolean(UtilSettings.KEY_CLEAN_LENS_MODE) &&
+            settings.getBoolean(UtilSettings.KEY_SHOW_SEARCH_BAR)
+        val top = UtilCalculator.calculateHomeColumnTopMargin(
+            resources.getDimensionPixelSize(R.dimen.home_search_top_margin), bars?.top ?: 0,
+            resources.getDimensionPixelSize(R.dimen.home_search_height),
+            resources.getDimensionPixelSize(R.dimen.home_search_to_grid_gap), searchBarShown)
         val height = root.height - top - (bars?.bottom ?: 0)
         val maxWidth = resources.getDimensionPixelSize(R.dimen.home_content_max_width)
         val grid = UtilCalculator.calculateGrid(this, width.coerceAtMost(maxWidth), height, visible.size, settings.getIconSize(id))

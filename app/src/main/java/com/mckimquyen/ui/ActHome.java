@@ -482,6 +482,7 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
         int searchBaseTopMargin = getResources().getDimensionPixelSize(R.dimen.home_search_top_margin);
         int searchBaseHorizontalMargin = getResources().getDimensionPixelSize(R.dimen.home_search_margin_horizontal);
         int lensSearchGap = getResources().getDimensionPixelSize(R.dimen.home_search_to_grid_gap);
+        int defaultSearchBarHeight = getResources().getDimensionPixelSize(R.dimen.home_search_height);
         // FEAT-004: cap the lens/list column width on tablets and landscape large screens so it
         // doesn't stretch edge-to-edge (matches home_content_max_width, previously defined but
         // never applied). Extra margin only kicks in once the screen is actually wider than the cap.
@@ -518,9 +519,11 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
             }
 
             searchBar.post(() -> {
-                int targetLensTopMargin = targetSearchTopMargin
-                        + searchBar.getHeight()
-                        + lensSearchGap;
+                // A GONE view keeps its last laid-out height, so visibility decides, not getHeight().
+                int barHeight = searchBar.getHeight() > 0 ? searchBar.getHeight() : defaultSearchBarHeight;
+                int targetLensTopMargin = UtilCalculator.calculateHomeColumnTopMargin(
+                        searchBaseTopMargin, systemBars.top, barHeight, lensSearchGap,
+                        searchBar.getVisibility() != View.GONE);
 
                 int targetLensSideMargin = Math.max(systemBars.left, contentMaxWidthMargin);
                 int targetLensRightMargin = Math.max(systemBars.right, contentMaxWidthMargin);
@@ -585,6 +588,7 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
         utilSettings = new UtilSettings(this);
         lensLockStore = new com.mckimquyen.util.LensLockStore(this);
         homeAppAdapter = new AppAdapter(this, new ArrayList<>());
+        homeAppAdapter.setCompactRowActions(true);
         rvHomeAppList.setLayoutManager(new LinearLayoutManager(this));
         rvHomeAppList.setAdapter(homeAppAdapter);
         progressBarHome = findViewById(R.id.progressBarHome);
@@ -949,6 +953,8 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
         boolean isCleanMode = settings.getBoolean(UtilSettings.KEY_CLEAN_LENS_MODE);
         boolean showSearchBar = !isCleanMode && settings.getBoolean(UtilSettings.KEY_SHOW_SEARCH_BAR);
         searchBar.setVisibility(showSearchBar ? View.VISIBLE : View.GONE);
+        // The lens/list column margin depends on the bar, and it is only recomputed on an insets pass.
+        ViewCompat.requestApplyInsets(findViewById(R.id.rootLayout));
         // A hidden bar (Clean mode / KEY_SHOW_SEARCH_BAR=false) only means there is no inline entry
         // point. It must not close a search the user opened via the pull-down or the lens menu, and
         // onResume re-runs this method.

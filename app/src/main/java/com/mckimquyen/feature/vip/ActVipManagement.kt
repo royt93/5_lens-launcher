@@ -47,6 +47,7 @@ class ActVipManagement : BaseActivity() {
 
     private companion object {
         const val REWARDED_VIP_DAYS = 3
+        const val LIGHT_BAR_LUMINANCE = 0.5
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,6 +56,10 @@ class ActVipManagement : BaseActivity() {
         com.mckimquyen.util.UIUtils.setupEdgeToEdge1(window)
         setContentView(binding.root)
         com.mckimquyen.util.UIUtils.setupEdgeToEdge2(binding.rootLayout, true, true)
+        // The bar is painted in colorPrimary, which is a light tone in dark mode, so its icons must go dark there.
+        val primary = com.google.android.material.color.MaterialColors.getColor(binding.rootLayout, androidx.appcompat.R.attr.colorPrimary)
+        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
+            androidx.core.graphics.ColorUtils.calculateLuminance(primary) > LIGHT_BAR_LUMINANCE
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -207,7 +212,7 @@ class ActVipManagement : BaseActivity() {
 
             binding.tvStatusTitle.text = getString(R.string.vip_active)
             binding.layoutStatusHeaderBg.setBackgroundResource(R.drawable.bg_vip_status_header_active)
-            binding.imgCrown.setColorFilter("#FFFFFF".toColorInt(), android.graphics.PorterDuff.Mode.SRC_IN)
+            binding.imgCrown.setColorFilter("#1C1C1E".toColorInt(), android.graphics.PorterDuff.Mode.SRC_IN)
             binding.tvStatusTitle.setTextColor("#1C1C1E".toColorInt())
             binding.tvStatusSubtitle.text = getString(R.string.vip_active_thank_you)
             binding.tvStatusSubtitle.setTextColor("#3A3A3C".toColorInt())

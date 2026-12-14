@@ -17,7 +17,6 @@
         android:layout_height="match_parent"
         android:background="?android:colorBackground"
         android:orientation="vertical"
-        android:clipChildren="false"
         android:clipToPadding="false">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -30,6 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
+            app:navigationIconTint="?attr/colorOnPrimary"
             app:popupTheme="@style/AppTheme.PopupOverlay" />
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -39,7 +39,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
-        android:clipChildren="false"
         android:clipToPadding="false">
 
         <LinearLayout
@@ -448,7 +447,7 @@
                         android:inputType="textCapCharacters"
                         android:importantForAutofill="no"
                         android:drawableStart="@drawable/ic_confirmation_number"
-                        android:drawableTint="?attr/colorOnSurfaceVariant"
+                        android:drawableTint="?attr/colorPrimary"
                         android:drawablePadding="12dp"
                         android:paddingStart="16dp"
                         android:paddingEnd="12dp"
@@ -497,10 +496,10 @@
                         app:icon="@drawable/ic_play_circle"
                         app:iconGravity="textStart"
                         app:iconPadding="12dp"
-                        app:iconTint="@android:color/white"
+                        app:iconTint="?attr/colorOnPrimary"
                         android:background="@drawable/bg_vip_button_green"
                         android:text="@string/vip_watch_ad_3d"
-                        android:textColor="@android:color/white"
+                        android:textColor="?attr/colorOnPrimary"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textStyle="bold"
                         android:paddingStart="24dp"
@@ -517,7 +516,7 @@
                     app:icon="@drawable/ic_card_giftcard"
                     app:iconGravity="textStart"
                     app:iconPadding="12dp"
-                    app:iconTint="?attr/colorOnSurfaceVariant"
+                    app:iconTint="?attr/colorPrimary"
                     android:textColor="?attr/colorOnSurface"
                     android:enabled="false"
                     android:layout_marginTop="12dp"
@@ -539,7 +538,7 @@
                     app:icon="@drawable/ic_card_giftcard"
                     app:iconGravity="textStart"
                     app:iconPadding="12dp"
-                    app:iconTint="?attr/colorOnSurfaceVariant"
+                    app:iconTint="?attr/colorPrimary"
                     android:textColor="?attr/colorOnSurface"
                     android:enabled="false"
                     app:cornerRadius="16dp"
@@ -561,7 +560,7 @@
                     app:icon="@drawable/ic_card_giftcard"
                     app:iconGravity="textStart"
                     app:iconPadding="12dp"
-                    app:iconTint="?attr/colorOnSurfaceVariant"
+                    app:iconTint="?attr/colorPrimary"
                     android:textColor="?attr/colorOnSurface"
                     android:enabled="false"
                     app:cornerRadius="16dp"
@@ -583,7 +582,7 @@
                     app:icon="@drawable/ic_card_giftcard"
                     app:iconGravity="textStart"
                     app:iconPadding="12dp"
-                    app:iconTint="?attr/colorOnSurfaceVariant"
+                    app:iconTint="?attr/colorPrimary"
                     android:textColor="?attr/colorOnSurface"
                     android:enabled="false"
                     app:cornerRadius="16dp"

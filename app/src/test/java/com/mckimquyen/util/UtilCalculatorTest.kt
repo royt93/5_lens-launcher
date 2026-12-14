@@ -208,4 +208,11 @@ class UtilCalculatorTest {
         // density = 2004px, under the 720dp (2160px at 3x) cap - must not clamp a normal phone.
         assertEquals(0, UtilCalculator.calculateContentMaxWidthMargin(2004, 2160))
     }
+
+    @Test
+    fun `calculateHomeColumnTopMargin reserves bar height and gap only while the bar is shown`() {
+        // base 8 + inset 100 + bar 140 + gap 24
+        assertEquals(272, UtilCalculator.calculateHomeColumnTopMargin(8, 100, 140, 24, true))
+        assertEquals(108, UtilCalculator.calculateHomeColumnTopMargin(8, 100, 140, 24, false))
+    }
 }

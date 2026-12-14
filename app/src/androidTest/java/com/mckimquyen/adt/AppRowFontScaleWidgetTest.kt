@@ -159,4 +159,34 @@ class AppRowFontScaleWidgetTest {
             }
         }
     }
+
+    @Test
+    fun compactRowActions_keepOnlyTheMenuAndMoveHideAndLockInsideIt() {
+        setSystemFontScale(1.0f)
+
+        ActivityScenario.launch(ActSettings::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                val recyclerView = RecyclerView(activity)
+                recyclerView.layoutManager = LinearLayoutManager(activity)
+
+                val adapter = AppAdapter(activity, mutableListOf(app("com.test.compact.app")))
+                adapter.setCompactRowActions(true)
+                recyclerView.adapter = adapter
+                recyclerView.measure(0, 0)
+                recyclerView.layout(0, 0, 1080, 2000)
+
+                val holder = adapter.createViewHolder(recyclerView, adapter.getItemViewType(0)) as AppAdapter.AppViewHolder
+                adapter.bindViewHolder(holder, 0)
+
+                assertEquals(View.GONE, holder.itemView.findViewById<ImageView>(R.id.ivAppHide).visibility)
+                assertEquals(View.GONE, holder.itemView.findViewById<ImageView>(R.id.btAppLock).visibility)
+                assertEquals(View.VISIBLE, holder.itemView.findViewById<ImageView>(R.id.ivAppMenu).visibility)
+
+                holder.itemView.findViewById<View>(R.id.ivAppMenu).performClick()
+                val hideItem = holder.appMenuForTest.menu.findItem(R.id.menuItemHide)
+                assertNotNull("Hide must stay reachable from the menu", hideItem)
+                assertTrue("Hide menu item must be visible in compact mode", hideItem.isVisible)
+            }
+        }
+    }
 }
