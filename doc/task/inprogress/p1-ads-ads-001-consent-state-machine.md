@@ -48,5 +48,7 @@ As a user, I want my consent choice respected before advertising SDKs request ad
 ## Update 2026-12-13
 
 - Wrapper 1.8.5 đã migrate. Bytecode: `AdManager.initialize` hoãn provider init (`WAITING_FOR_CONSENT`, log "DEFERRED — chờ consent decision"); `loadInterstitial` bỏ qua khi consent chưa cho phép.
-- Chạy thật trên TECNO (release ký `a584ebc6…c689`, dữ liệu app vừa xoá, mở lần đầu): hộp Terms hiện liên tục 2 phút, logcat không có dòng `Ads` request nào trong lúc đó.
+- ĐÍNH CHÍNH 2026-12-14: dòng "logcat không có request" ghi ngày 2026-12-13 trên TECNO KHÔNG hợp lệ, vì bộ lọc grep sai định dạng log (`-v time` dùng `I/Ads`, không phải ` I Ads `). Bỏ kết luận đó.
+- Chạy thật trên S24U `SM-S928B` (devDebug, cài mới, ngôn ngữ vi, Việt Nam): 11:37:51 `provider init DEFERRED`; 11:37:52.852 `consent canRequestAds=true` (UMP không yêu cầu ngoài EEA); 11:37:53 `onProviderInitComplete INITIALIZED (provider=AdMob, gaid=…)`; 11:37:57 `loadBanner`, banner test hiện phía sau hộp. Hộp "Điều khoản và Chính sách bảo mật" của app vẫn đang hiện lúc 11:38:49, chưa ai bấm Đồng ý.
+- Kết luận có bằng chứng: SDK chỉ chờ quyết định UMP, KHÔNG chờ hộp Terms của app. Ngoài EEA, khởi tạo AdMob, lấy GAID và request banner chạy trước khi người dùng đồng ý Terms. Chưa kiểm release ký trên S24U; code đường này giống nhau giữa debug và release.
 - Chưa chứng minh: luồng sau khi bấm đồng ý, và UMP cho người dùng EEA (máy ở Việt Nam). Mô tả cũ về `RApplication.setupAdmob()` và `ActSettings.checkShowAd()` ở trên là hành vi bản 1.1.5, chưa đối chiếu lại từng dòng với code hiện tại.

@@ -104,7 +104,8 @@ Không còn blocker code đã biết. Interstitial, App Open, banner, rewarded v
 
 - `AdManager.initialize` có trạng thái `ProviderInitState.WAITING_FOR_CONSENT`; log SDK ghi "provider init DEFERRED — chờ consent decision", không có ad nào cho tới khi có quyết định.
 - `AdManager.loadInterstitial` bỏ qua khi consent chưa cho phép (UMP), kèm bỏ qua khi VIP.
-- Kết luận: phía SDK có chặn ad trước consent. Doc ADS-001 trong `inprogress/` mô tả hành vi cũ của bản 1.1.5, đã lỗi thời so với 1.8.5.
+- ĐÍNH CHÍNH 2026-12-14: kết luận này chỉ đúng với UMP. Chạy thật trên S24U (Việt Nam): `consent canRequestAds=true` lúc 11:37:52, AdMob khởi tạo và `loadBanner` lúc 11:37:57 trong khi hộp Terms của app vẫn hiện (còn hiện lúc 11:38:49). Chi tiết ở ADS-001.
+- Kết luận cũ (đã sửa): phía SDK có chặn ad trước consent UMP. Doc ADS-001 trong `inprogress/` mô tả hành vi cũ của bản 1.1.5, đã lỗi thời so với 1.8.5.
 - Chưa chứng minh: chạy thật trên máy sạch, lần mở đầu, xác nhận không có request ad trước khi người dùng chọn consent. Thuộc test nâng cấp/cài mới trên TECNO.
 
 ## Điều tra 2 test lỗi suite connected (2026-12-13, TECNO KJ7)
