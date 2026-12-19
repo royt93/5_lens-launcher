@@ -55,3 +55,13 @@ Kết luận: GO có điều kiện. Chưa có lỗi làm crash.
 - Thấp: `VipKeysTest` cần `app.properties` riêng nên máy không có file đó sẽ chạy với mã rỗng; không ảnh hưởng bản phát hành.
 - Ghi nhận: nút "Watch ad" đổi từ xanh lá sang `colorPrimary` là chủ ý. `bg_vip_button_green.xml` không còn tham chiếu.
 - Chưa làm: full suite trên S24U sau 4 commit UI; A50s rớt khỏi adb giữa chừng (nghi cáp/sạc), Gradle không ghim serial nên đã thử cài nhầm lên Pixel `2B051FDH3006MU` và bị từ chối do chữ ký khác, không có thay đổi nào trên máy đó.
+
+## Rà soát code độc lập lần 2 (2026-12-19, dev `6211ccbb`, đọc code, không chạy máy)
+
+Một agent đọc độc lập; mỗi phát hiện đã đối chiếu lại với code hiện tại.
+
+- Mới, thấp: `ActHome` exported, `consumeAutoExportExtra` (`ActHome.java:458-470`) nhận `EXTRA_AUTO_EXPORT_LENS` từ bất kỳ app nào, không kiểm người gọi. Cờ chờ xuất được lưu bền (`setPendingAutoExportLens`), rồi `exportActiveLensImage()` mở share sheet ảnh Polaroid của lens đang mở. Tác động: app khác ép hiện share sheet; nội dung chỉ là bố cục icon. Chưa sửa; sửa thì bỏ extra khi không phải intent nội bộ hoặc chỉ tin cờ lưu từ `FrmLens`.
+- Bác bỏ: hằng khoá AppLovin cứng ở `RApplication.java:232` (không còn trong source; khoá đi qua `BuildConfig`). `allowBackup` thiếu luật loại trừ (manifest có `dataExtractionRules` và `fullBackupContent`, `BackupRulesTest` phủ).
+- Đã biết, owner chấp nhận: ads trước consent ngoài EEA, VIP-001 (mã VIP nằm client), khoá ký trong lịch sử (SEC-001), `BadgeCountReceiver` không xác thực người gửi.
+- Tin cậy thấp: cửa sổ bật/tắt `ActFakeLauncher` quanh `startActivity` (`UtilLauncher.kt:82-98`); chưa tái hiện, chỉ ảnh hưởng hộp chọn launcher.
+- Test: không có `@Ignore`/`@Disabled` trong `app/src/test` và `app/src/androidTest`.
