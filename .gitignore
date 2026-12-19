@@ -55,3 +55,6 @@ gradle.properties.bak
 
 # superpowers brainstorming companion (local scratch, never commit)
 .superpowers/
+
+# Real AdMob ids live in the private myKeyStore repo
+doc/ad/admob.MD
