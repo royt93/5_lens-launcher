@@ -60,7 +60,7 @@ Kết luận: GO có điều kiện. Chưa có lỗi làm crash.
 
 Một agent đọc độc lập; mỗi phát hiện đã đối chiếu lại với code hiện tại.
 
-- Mới, thấp: `ActHome` exported, `consumeAutoExportExtra` (`ActHome.java:458-470`) nhận `EXTRA_AUTO_EXPORT_LENS` từ bất kỳ app nào, không kiểm người gọi. Cờ chờ xuất được lưu bền (`setPendingAutoExportLens`), rồi `exportActiveLensImage()` mở share sheet ảnh Polaroid của lens đang mở. Tác động: app khác ép hiện share sheet; nội dung chỉ là bố cục icon. Chưa sửa; sửa thì bỏ extra khi không phải intent nội bộ hoặc chỉ tin cờ lưu từ `FrmLens`.
+- Mới, thấp, ĐÃ SỬA ở `8fd09c8b`: `ActHome` exported nhận `EXTRA_AUTO_EXPORT_LENS` từ app khác và mở share sheet ảnh Polaroid. Giờ chỉ cờ bền do `FrmLens` ghi mới kích hoạt (`ActHome.consumeAutoExportExtra`). Test `autoExportExtraFromAnotherAppDoesNotTriggerAnExport` đỏ trên code cũ (expected 0, was 1), xanh sau sửa; 4 lớp liên quan 17/17 xanh trên S24U.
 - Bác bỏ: hằng khoá AppLovin cứng ở `RApplication.java:232` (không còn trong source; khoá đi qua `BuildConfig`). `allowBackup` thiếu luật loại trừ (manifest có `dataExtractionRules` và `fullBackupContent`, `BackupRulesTest` phủ).
 - Đã biết, owner chấp nhận: ads trước consent ngoài EEA, VIP-001 (mã VIP nằm client), khoá ký trong lịch sử (SEC-001), `BadgeCountReceiver` không xác thực người gửi.
 - Tin cậy thấp: cửa sổ bật/tắt `ActFakeLauncher` quanh `startActivity` (`UtilLauncher.kt:82-98`); chưa tái hiện, chỉ ảnh hưởng hộp chọn launcher.
