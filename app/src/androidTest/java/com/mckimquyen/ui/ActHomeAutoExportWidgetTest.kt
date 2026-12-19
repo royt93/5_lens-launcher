@@ -9,9 +9,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mckimquyen.model.AppDatabase
 import com.mckimquyen.model.LensWorkspace
+import com.mckimquyen.util.UtilSettings
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -49,6 +51,8 @@ class ActHomeAutoExportWidgetTest {
     @After
     fun tearDown() = cleanDb()
 
+    private val settings get() = UtilSettings(context)
+
     private fun cleanDb(): Unit = runBlocking {
         AppDatabase.init(context)
         dao.getAll().filter { it.id != LensWorkspace.DEFAULT_LENS_ID }.forEach { dao.delete(it) }
@@ -79,6 +83,8 @@ class ActHomeAutoExportWidgetTest {
                 firstFireLatch.countDown()
             }
         }
+        // FrmLens persists this flag before it dispatches the intent; the extra alone is not trusted.
+        settings.setPendingAutoExportLens(true)
         InstrumentationRegistry.getInstrumentation().targetContext.startActivity(
             Intent(InstrumentationRegistry.getInstrumentation().targetContext, ActHome::class.java).apply {
                 putExtra(ActHome.EXTRA_AUTO_EXPORT_LENS, true)
@@ -150,6 +156,28 @@ class ActHomeAutoExportWidgetTest {
         // its intent (see the lifecycle workaround above), so close() blocks forever waiting for a
         // transition it deliberately ignores. Finish the real recreated Activity directly instead.
         InstrumentationRegistry.getInstrumentation().runOnMainSync { recreatedActivity.get()?.finish() }
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+    }
+
+    @Test
+    fun autoExportExtraFromAnotherAppDoesNotTriggerAnExport() {
+        settings.clearPendingAutoExportLens()
+        val scenario = ActivityScenario.launch(ActHome::class.java)
+        val exportCount = AtomicInteger(0)
+        scenario.onActivity { activity ->
+            activity.lensShareLauncher = ActHome.LensShareLauncher { exportCount.incrementAndGet() }
+        }
+        context.startActivity(
+            Intent(context, ActHome::class.java).apply {
+                putExtra(ActHome.EXTRA_AUTO_EXPORT_LENS, true)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        )
+
+        Thread.sleep(3_000)
+        assertEquals("an extra without the app's own pending flag must not start an export", 0, exportCount.get())
+        assertFalse(settings.hasPendingAutoExportLens())
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { scenario.onActivity { it.finish() } }
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
     }
 }

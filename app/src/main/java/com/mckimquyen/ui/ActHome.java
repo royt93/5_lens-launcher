@@ -456,15 +456,9 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
      *  at the moment of the tap) and read back on every entry point, cleared only once
      *  exportActiveLensImage() actually reaches a terminal outcome. */
     private void consumeAutoExportExtra(Intent intent) {
-        boolean fromIntent = com.mckimquyen.util.SafeIntentExtras.bool(intent, EXTRA_AUTO_EXPORT_LENS, false);
-        if (fromIntent) {
-            intent.removeExtra(EXTRA_AUTO_EXPORT_LENS);
-            if (utilSettings != null) {
-                utilSettings.setPendingAutoExportLens(true);
-            }
-        }
-        boolean fromDisk = utilSettings != null && utilSettings.hasPendingAutoExportLens();
-        if (fromIntent || fromDisk) {
+        // The component is exported, so the extra is never trusted; only the flag FrmLens persists counts.
+        intent.removeExtra(EXTRA_AUTO_EXPORT_LENS);
+        if (utilSettings != null && utilSettings.hasPendingAutoExportLens()) {
             pendingAutoExportLens = true;
         }
     }
