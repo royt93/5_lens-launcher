@@ -75,3 +75,5 @@ Release ký cert `dac2ea69…43dbff`, `versionCode 20261219`, không debuggable,
 - Có mạng (`pm clear`, Wi-Fi bật, `ActSettings`): hộp Terms hiện, không có quảng cáo che UI trong ảnh chụp. Log in lại gợi ý `setTestDeviceIds(["D07E…"])` như mục 2 ở trên. Dừng app ngay sau ảnh chụp đầu, không đo banner/interstitial; chưa kiểm nhãn "test ad" lần này.
 - Không đo: `ActHome` có mạng, consent offline EEA, luồng sau khi bấm Đồng ý.
 - Máy sau đo: gỡ app, Wi-Fi bật, data tắt, `font_scale` 1.08. Đo trong lúc `com.royt93.coloring.uitest` của dự án khác chạy nền, không chạm vào nó.
+
+Bổ sung smoke có mạng (2026-12-19, S24U, release ký, cài mới): sau khi chọn ngôn ngữ hiện quảng cáo toàn màn hình `AdActivity` (video rồi màn cài app), cả hai đều có nhãn "Quảng cáo thử nghiệm", kiểu "Tiếp tục đến ứng dụng"; đóng bằng nút đó, không bấm vào quảng cáo. Banner dưới `ActSettings` cũng mang nhãn "Quảng cáo thử nghiệm". Không crash. Một share sheet ảnh lens bật lên do lần chạm của tôi trúng nút "Chia sẻ ảnh lens" (luồng `FrmLens` bình thường), không phải lỗi app. Máy khôi phục: gỡ app, Wi-Fi bật, data tắt, `font_scale` 1.08.
