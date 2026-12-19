@@ -77,3 +77,14 @@ Release ký cert `dac2ea69…43dbff`, `versionCode 20261219`, không debuggable,
 - Máy sau đo: gỡ app, Wi-Fi bật, data tắt, `font_scale` 1.08. Đo trong lúc `com.royt93.coloring.uitest` của dự án khác chạy nền, không chạm vào nó.
 
 Bổ sung smoke có mạng (2026-12-19, S24U, release ký, cài mới): sau khi chọn ngôn ngữ hiện quảng cáo toàn màn hình `AdActivity` (video rồi màn cài app), cả hai đều có nhãn "Quảng cáo thử nghiệm", kiểu "Tiếp tục đến ứng dụng"; đóng bằng nút đó, không bấm vào quảng cáo. Banner dưới `ActSettings` cũng mang nhãn "Quảng cáo thử nghiệm". Không crash. Một share sheet ảnh lens bật lên do lần chạm của tôi trúng nút "Chia sẻ ảnh lens" (luồng `FrmLens` bình thường), không phải lỗi app. Máy khôi phục: gỡ app, Wi-Fi bật, data tắt, `font_scale` 1.08.
+
+## Consent offline cho người dùng EEA (2026-12-19, Pixel `2B051FDH3006MU`, devDebug, patch tạm hoàn nguyên)
+
+Dùng `umpDebugGeography="EEA"` với hash UMP riêng của Pixel. Cài mới (`pm clear`), tắt Wi-Fi và dữ liệu, mở `ActSettings`, rồi bật mạng lại KHÔNG khởi động lại app.
+
+- Offline: `provider init DEFERRED`, `consent info error (code=2)`, `canRequestAds=false`. Không quảng cáo, không crash.
+- Bật mạng lại: consent chạy lại ngay trong cùng phiên, form đồng ý UMP "Publisher Test Ads" hiện (Do not consent / Consent / Manage options). Chụp ở +8 s và +24 s vẫn là form.
+- Trước khi chọn: 0 request quảng cáo trong log.
+- Không bấm Consent. Kết luận: rủi ro "consent offline EEA" đã đóng ở mức bản debug; bản release dùng cùng đường mã (`onResume` chạy lại consent khi có mạng, commit 470b803e). Chưa đo bằng thiết bị đặt ở EEA thật.
+- Máy sau đo: gỡ app, Wi-Fi bật, `font_scale` 1.0, chỉ còn `bemytester`.
+- Còn tồn dư: TECNO KJ7 vẫn có app debug với patch EEA tạm (adb rớt lúc đo), cần gỡ khi cắm lại.
