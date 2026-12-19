@@ -65,3 +65,13 @@ Một agent đọc độc lập; mỗi phát hiện đã đối chiếu lại v�
 - Đã biết, owner chấp nhận: ads trước consent ngoài EEA, VIP-001 (mã VIP nằm client), khoá ký trong lịch sử (SEC-001), `BadgeCountReceiver` không xác thực người gửi.
 - Tin cậy thấp: cửa sổ bật/tắt `ActFakeLauncher` quanh `startActivity` (`UtilLauncher.kt:82-98`); chưa tái hiện, chỉ ảnh hưởng hộp chọn launcher.
 - Test: không có `@Ignore`/`@Disabled` trong `app/src/test` và `app/src/androidTest`.
+
+## Smoke release 2026.12.19 trên S24U (2026-12-19, dev `13a4b90c`)
+
+Release ký cert `dac2ea69…43dbff`, `versionCode 20261219`, không debuggable, `--user 0`, `ANDROID_SERIAL` ghim. Không crash, không `FATAL EXCEPTION`/`NoSuchMethodError` ở cả hai lượt.
+
+- Offline (Wi-Fi/data tắt): `ActSettings`, hộp Terms, chọn ngôn ngữ, `ActVipManagement` mở bình thường. `ActHome` hiện lưới icon và ô tìm kiếm; vuốt chéo không crash.
+- Fix `8fd09c8b` trên bản release: gửi `am start` kèm `EXTRA_AUTO_EXPORT_LENS=true` từ shell vào `ActHome` đang chạy, không hiện share sheet.
+- Có mạng (`pm clear`, Wi-Fi bật, `ActSettings`): hộp Terms hiện, không có quảng cáo che UI trong ảnh chụp. Log in lại gợi ý `setTestDeviceIds(["D07E…"])` như mục 2 ở trên. Dừng app ngay sau ảnh chụp đầu, không đo banner/interstitial; chưa kiểm nhãn "test ad" lần này.
+- Không đo: `ActHome` có mạng, consent offline EEA, luồng sau khi bấm Đồng ý.
+- Máy sau đo: gỡ app, Wi-Fi bật, data tắt, `font_scale` 1.08. Đo trong lúc `com.royt93.coloring.uitest` của dự án khác chạy nền, không chạm vào nó.
