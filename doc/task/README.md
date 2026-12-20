@@ -17,6 +17,7 @@ Owner chốt thứ tự: **(1) audit bug/risk/feature dang dở/todo → (2) mig
 - [DB-010 — bảo toàn bố cục theo lens khi import](done/p1-db-db-010-preserve-per-lens-import-rows.md): P1 đã sửa và commit trên `dev` (`26264418`, `411ab45d`, `4fadb834`): mất hàng lens `work`, rollback giữ hàng thừa, remap collision và va chạm khóa duy nhất khi đỗ app đã gỡ. Bằng chứng: [2026-12-06](evidence/db-010-pixel-2026-12-06.txt), [2026-12-08](evidence/db-010-pixel-2026-12-08.txt). Cổng 1 đã đạt (owner duyệt 2026-12-08).
 - CORE-010/UI-033: còn khoảng trống test tại call site/thiết bị gây lỗi.
 - TEST-006: file-level restore đã đọc; post-restore UI chưa chứng minh; không nâng trạng thái thành hoàn tất.
+- **UI-036 (2026-12-20):** Settings overflow + About/SuperWebView nav-bar contrast đã sửa; runtime six-screen contrast coverage pass. `testDevDebugUnitTest` 1938/0, lint 0 errors/20 warnings, build pass. S24U full connected 1196 tests, 1 pre-existing/out-of-scope failure: `ActHomeLensChromeInsetWidgetTest.nameAndDotsStayAboveATallNavigationBar` (`lensPageIndicator` 117px above bottom vs synthetic 144px nav inset). Evidence: [AUDIT_UI-036_2026-12-20.md](AUDIT_UI-036_2026-12-20.md).
 - Ý tưởng hoặc task đã decline/defer không tự động là điều kiện bắt buộc phải làm trước migration; chỉ rủi ro thực tế được phân loại.
 
 ## Working agreement

@@ -6,6 +6,10 @@ Source of truth for implementation choices in this session. Detailed acceptance 
 
 - **2026-12-11:** chưa chốt migration. Owner chọn kiểm mạng cùng Activity, đối chiếu SDK đúng tag, sinh lại baseline profile và cập nhật checklist; không commit/push/xóa key. Đã tái hiện mạng về nhưng không phát sinh ad request sau 120 giây nếu không resume Activity. Profile mới đã sinh và release build được, chưa đo tăng tốc. Chi tiết: `doc/task/AD_MIGRATION_RECHECK_2026-12-11.md`; trạng thái phát hành: `doc/task/GATE3_RELEASE_PLAN_2026-12-10.md`.
 
+## 🟡 In progress — UI-036 contrast audit (2026-12-20)
+
+- S24U verified: fixed Settings overflow and About/WebView navigation-bar icon contrast; six-screen light/dark runtime coverage green. Full connected suite has one unrelated Home inset failure. Landscape 200% font coverage limited to chrome tests because UI matrix process exited without stack trace. Evidence: `doc/task/AUDIT_UI-036_2026-12-20.md`.
+
 ## ✅ Implemented
 
 - ✅ **UI-027 — Tương phản overlay quảng cáo dark mode (done 2026-11-14, audit 9,1/10)**: spinner và disclosure text trong `flAdOpenApp` dùng `?attr/colorOnPrimary` thay vì trắng cố định; màu primary, chuỗi và hành vi quảng cáo không đổi. Đo thật: light 6,64:1, night 7,74:1; bản cũ night 1,69:1. Device widget RED 3/3, GREEN 3/3 ×10 trên A50s; `ui` 6 fail đều baseline. Audit `doc/task/AUDIT_UI-027_2026-11-14.md`.
