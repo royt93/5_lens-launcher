@@ -248,7 +248,11 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         inflater.inflate(R.menu.menu_settings, menu);
 
         // Tint all menu icons with colorOnPrimary
-        int tintColor = androidx.core.content.ContextCompat.getColor(this, R.color.colorOnPrimary);
+        int tintColor = com.google.android.material.color.MaterialColors.getColor(toolbar, com.google.android.material.R.attr.colorOnPrimary);
+        Drawable overflowIcon = toolbar.getOverflowIcon();
+        if (overflowIcon != null) {
+            overflowIcon.setTint(tintColor);
+        }
         for (int i = 0; i < menu.size(); i++) {
             MenuItem item = menu.getItem(i);
             Drawable icon = item.getIcon();
