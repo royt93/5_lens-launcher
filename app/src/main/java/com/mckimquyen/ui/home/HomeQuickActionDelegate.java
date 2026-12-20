@@ -280,8 +280,9 @@ public final class HomeQuickActionDelegate {
                 Toast.makeText(activity(), R.string.error_no_flashlight, Toast.LENGTH_SHORT).show();
                 return;
             }
-            flashlightOn = nextTorchState(flashlightOn);
-            cameraManager.setTorchMode(torchCameraId, flashlightOn);
+            boolean nextState = nextTorchState(flashlightOn);
+            cameraManager.setTorchMode(torchCameraId, nextState);
+            flashlightOn = nextState;
             updateQuickAction(host.searchText());
         } catch (CameraAccessException e) {
             Toast.makeText(activity(), R.string.error_no_flashlight, Toast.LENGTH_SHORT).show();
