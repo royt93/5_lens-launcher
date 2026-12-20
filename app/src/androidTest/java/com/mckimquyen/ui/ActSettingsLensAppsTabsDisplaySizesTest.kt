@@ -106,7 +106,8 @@ class ActSettingsLensAppsTabsDisplaySizesTest {
                     "content=${content.height}px (${"%.0f".format(content.height / dm.density)}dp) scrollMax=${content.height - scroll.height} scrollTop=$scrollTop scrollBottom=$scrollBottom " +
                     "lastTop=$lastTop lastBottom=$lastBottom gapToFrame=${"%.0f".format((frame.bottom - lastBottom) / dm.density)}dp overlayVisible=${activity.findViewById<View>(R.id.flAdOpenApp)?.visibility == View.VISIBLE}")
                 assertTrue("the last element of the Lens tab (bottom $lastBottom) must end above the system bar (${frame.bottom})", lastBottom <= frame.bottom + BAR_TOLERANCE_PX)
-                assertTrue("the last element must be inside the scroll viewport: top=$lastTop viewport=[$scrollTop,$scrollBottom]", lastTop >= scrollTop - BAR_TOLERANCE_PX && lastBottom <= scrollBottom + BAR_TOLERANCE_PX)
+                val fitsViewport = last.height <= scroll.height
+                assertTrue("the last element must be inside the scroll viewport: top=$lastTop viewport=[$scrollTop,$scrollBottom]", lastBottom <= scrollBottom + BAR_TOLERANCE_PX && (!fitsViewport || lastTop >= scrollTop - BAR_TOLERANCE_PX))
                 scroll.scrollTo(0, 0)
             }
         }
