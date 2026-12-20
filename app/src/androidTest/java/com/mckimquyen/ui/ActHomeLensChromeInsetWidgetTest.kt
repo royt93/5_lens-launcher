@@ -20,34 +20,43 @@ class ActHomeLensChromeInsetWidgetTest {
     private companion object {
         const val THREE_BUTTON_NAV_BAR_DP = 48
         const val STATUS_BAR_TOP_PX = 80
+        const val MAX_ATTEMPTS = 5
     }
 
+    // The system re-dispatches the real insets at unpredictable moments and they replace the synthetic ones,
+    // so an attempt that loses that race is repeated; a bar that is really not honoured fails every attempt.
     @Test
     fun nameAndDotsStayAboveATallNavigationBar() {
         ActivityScenario.launch(ActHome::class.java).use { scenario ->
-            InstrumentationRegistry.getInstrumentation().waitForIdleSync()
-            var navBarPx = 0
-            scenario.onActivity { activity ->
-                navBarPx = (THREE_BUTTON_NAV_BAR_DP * activity.resources.displayMetrics.density).toInt()
-                val root = activity.findViewById<View>(R.id.rootLayout)
-                activity.findViewById<View>(R.id.tvLensName).visibility = View.VISIBLE
-                activity.findViewById<View>(R.id.lensPageIndicator).visibility = View.VISIBLE
-                val tall = WindowInsetsCompat.Builder()
-                    .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(0, STATUS_BAR_TOP_PX, 0, navBarPx))
-                    .build()
-                ViewCompat.dispatchApplyWindowInsets(root, tall)
-            }
-            InstrumentationRegistry.getInstrumentation().waitForIdleSync()
-            scenario.onActivity { activity ->
-                listOf(R.id.tvLensName, R.id.lensPageIndicator).forEach { id ->
-                    val view = activity.findViewById<View>(id)
-                    val gapBelow = (view.parent as View).height - view.bottom
-                    assertTrue(
-                        "${activity.resources.getResourceEntryName(id)} sits $gapBelow px above the bottom, the navigation bar covers $navBarPx px",
-                        gapBelow >= navBarPx
-                    )
+            val instrumentation = InstrumentationRegistry.getInstrumentation()
+            instrumentation.waitForIdleSync()
+            var failure = ""
+            repeat(MAX_ATTEMPTS) {
+                if (failure.isNotEmpty() || it == 0) {
+                    failure = ""
+                    var navBarPx = 0
+                    scenario.onActivity { activity ->
+                        navBarPx = (THREE_BUTTON_NAV_BAR_DP * activity.resources.displayMetrics.density).toInt()
+                        val root = activity.findViewById<View>(R.id.rootLayout)
+                        activity.findViewById<View>(R.id.tvLensName).visibility = View.VISIBLE
+                        activity.findViewById<View>(R.id.lensPageIndicator).visibility = View.VISIBLE
+                        val tall = WindowInsetsCompat.Builder()
+                            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(0, STATUS_BAR_TOP_PX, 0, navBarPx))
+                            .build()
+                        ViewCompat.dispatchApplyWindowInsets(root, tall)
+                    }
+                    instrumentation.waitForIdleSync()
+                    scenario.onActivity { activity ->
+                        failure = listOf(R.id.tvLensName, R.id.lensPageIndicator).firstNotNullOfOrNull { id ->
+                            val view = activity.findViewById<View>(id)
+                            val gapBelow = (view.parent as View).height - view.bottom
+                            if (gapBelow >= navBarPx) null
+                            else "${activity.resources.getResourceEntryName(id)} sits $gapBelow px above the bottom, the navigation bar covers $navBarPx px"
+                        } ?: ""
+                    }
                 }
             }
+            assertTrue(failure, failure.isEmpty())
         }
     }
 }
