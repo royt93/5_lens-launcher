@@ -72,8 +72,10 @@ public class ActAbout extends ActBase {
 
     private void setupStatusBarIconTint() {
         boolean isNightMode = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-        androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(!isNightMode);
+        androidx.core.view.WindowInsetsControllerCompat bars = androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        bars.setAppearanceLightStatusBars(!isNightMode);
+        int surface = com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface, getClass().getSimpleName());
+        bars.setAppearanceLightNavigationBars(com.google.android.material.color.MaterialColors.isColorLight(surface));
     }
 
     private void findViews() {

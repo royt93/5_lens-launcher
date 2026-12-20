@@ -50,7 +50,12 @@ class SuperWebViewActivity : ActBase() {
 
         // Set status bar icons dynamically based on night mode
         val isNightMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !isNightMode
+        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !isNightMode
+            val surface = com.google.android.material.color.MaterialColors.getColor(this@SuperWebViewActivity,
+                com.google.android.material.R.attr.colorSurface, javaClass.simpleName)
+            isAppearanceLightNavigationBars = com.google.android.material.color.MaterialColors.isColorLight(surface)
+        }
 
         currentTitle = intent?.getStringExtra(KEY_TITLE) ?: ""
         currentWebsite = intent?.getStringExtra(KEY_URL) ?: ""
