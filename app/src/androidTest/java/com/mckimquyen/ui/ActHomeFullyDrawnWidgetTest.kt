@@ -3,6 +3,7 @@ package com.mckimquyen.ui
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.mckimquyen.app.RApplication
 import com.mckimquyen.app.RAppsSingleton
 import com.mckimquyen.model.App
 import org.junit.After
@@ -27,8 +28,10 @@ class ActHomeFullyDrawnWidgetTest {
 
     private var originalApps: ArrayList<App>? = null
 
+    // A background scan finishing mid-test replaces the empty snapshot and legitimately reports fully drawn.
     @Before
     fun setup() {
+        (InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as RApplication).appRefreshPipeline.cancel()
         originalApps = RAppsSingleton.instance.apps
     }
 
