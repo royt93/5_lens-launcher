@@ -1,84 +1,42 @@
 package com.mckimquyen.theme
 
-import android.graphics.Color
+import android.app.Application
+import android.content.res.Configuration
 import androidx.core.graphics.ColorUtils
+import androidx.test.core.app.ApplicationProvider
+import com.mckimquyen.R
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * Unit tests verifying Material You (Material 3) color roles and WCAG contrast compliance.
- */
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [28])
+@Config(sdk = [28], application = Application::class)
 class MaterialYouThemeUnitTest {
-
-    private fun assertWcagContrast(foreground: Int, background: Int, minRatio: Double = 4.5, context: String) {
-        val ratio = ColorUtils.calculateContrast(foreground, background)
-        assertTrue(
-            "WCAG contrast check failed for $context: ratio was $ratio (expected >= $minRatio)",
-            ratio >= minRatio
-        )
+    private fun assertContrast(nightMode: Int, backgrounds: List<Int>) {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val config = Configuration(context.resources.configuration).apply { uiMode = nightMode }
+        val resources = context.createConfigurationContext(config).resources
+        backgrounds.forEach { background ->
+            val foreground = if (background == R.color.colorPrimary) R.color.colorOnPrimary else R.color.colorOnSurface
+            val ratio = ColorUtils.calculateContrast(resources.getColor(foreground, null), resources.getColor(background, null))
+            assertTrue("mode=$nightMode ${resources.getResourceEntryName(background)} contrast=$ratio", ratio >= MIN_TEXT_CONTRAST)
+        }
     }
 
-    @Test
-    fun testLightModeTokensContrast() {
-        // Light mode colors from values/colors.xml
-        val lightPrimary = Color.parseColor("#1565C0")
-        val lightOnPrimary = Color.parseColor("#FFFFFF")
-        val lightSurface = Color.parseColor("#FCFCFF")
-        val lightOnSurface = Color.parseColor("#1A1C1E")
-        val lightSurfaceContainer = Color.parseColor("#EEF0F6")
-        val lightSurfaceContainerHigh = Color.parseColor("#E5E8EF")
+    @Test fun testLightModeTokensContrast() = assertContrast(Configuration.UI_MODE_NIGHT_NO, TEXT_BACKGROUNDS)
 
-        // 1. colorPrimary vs colorOnPrimary (WCAG AA >= 4.5)
-        assertWcagContrast(lightOnPrimary, lightPrimary, 4.5, "Light colorPrimary vs colorOnPrimary")
+    @Test fun testDarkModeTokensContrast() = assertContrast(Configuration.UI_MODE_NIGHT_YES, TEXT_BACKGROUNDS)
 
-        // 2. colorSurface vs colorOnSurface (WCAG AA >= 4.5)
-        assertWcagContrast(lightOnSurface, lightSurface, 4.5, "Light colorSurface vs colorOnSurface")
-
-        // 3. colorSurfaceContainer vs colorOnSurface (WCAG AA >= 4.5)
-        assertWcagContrast(lightOnSurface, lightSurfaceContainer, 4.5, "Light colorSurfaceContainer vs colorOnSurface")
-
-        // 4. colorSurfaceContainerHigh vs colorOnSurface (WCAG AA >= 4.5)
-        assertWcagContrast(lightOnSurface, lightSurfaceContainerHigh, 4.5, "Light colorSurfaceContainerHigh vs colorOnSurface")
+    @Test fun testPopupContrastWithOnSurface() {
+        listOf(Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES).forEach {
+            assertContrast(it, listOf(R.color.colorSurfaceContainerLow))
+        }
     }
 
-    @Test
-    fun testDarkModeTokensContrast() {
-        // Dark mode colors from values-night/colors.xml
-        val darkPrimary = Color.parseColor("#A8C7FA")
-        val darkOnPrimary = Color.parseColor("#062E6F")
-        val darkSurface = Color.parseColor("#111318")
-        val darkOnSurface = Color.parseColor("#E2E2E6")
-        val darkSurfaceContainer = Color.parseColor("#1E2025")
-        val darkSurfaceContainerHigh = Color.parseColor("#282A2F")
-
-        // 1. colorPrimary vs colorOnPrimary (WCAG AA >= 4.5)
-        assertWcagContrast(darkOnPrimary, darkPrimary, 4.5, "Dark colorPrimary vs colorOnPrimary")
-
-        // 2. colorSurface vs colorOnSurface (WCAG AA >= 4.5)
-        assertWcagContrast(darkOnSurface, darkSurface, 4.5, "Dark colorSurface vs colorOnSurface")
-
-        // 3. colorSurfaceContainer vs colorOnSurface (WCAG AA >= 4.5)
-        assertWcagContrast(darkOnSurface, darkSurfaceContainer, 4.5, "Dark colorSurfaceContainer vs colorOnSurface")
-
-        // 4. colorSurfaceContainerHigh vs colorOnSurface (WCAG AA >= 4.5)
-        assertWcagContrast(darkOnSurface, darkSurfaceContainerHigh, 4.5, "Dark colorSurfaceContainerHigh vs colorOnSurface")
-    }
-
-    @Test
-    fun testPopupContrastWithOnSurface() {
-        // Light popup surface vs onSurface
-        val lightPopupBg = Color.parseColor("#EEF0F6")
-        val lightText = Color.parseColor("#1A1C1E")
-        assertWcagContrast(lightText, lightPopupBg, 4.5, "Light Popup Menu Text")
-
-        // Dark popup surface vs onSurface
-        val darkPopupBg = Color.parseColor("#1E2025")
-        val darkText = Color.parseColor("#E2E2E6")
-        assertWcagContrast(darkText, darkPopupBg, 4.5, "Dark Popup Menu Text")
+    private companion object {
+        const val MIN_TEXT_CONTRAST = 4.5
+        val TEXT_BACKGROUNDS = listOf(R.color.colorPrimary, R.color.colorSurface, R.color.colorSurfaceContainer, R.color.colorSurfaceContainerHigh)
     }
 }
