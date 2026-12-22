@@ -15,6 +15,9 @@ import android.view.View
  *                        - 1000ms+ for critical actions (e.g., submit, purchase)
  * @param onSafeClick The callback to be invoked when a valid click is detected
  */
+/** Long enough that a second tap during an ad load is dropped, short enough not to feel stuck if the ad never shows. */
+const val AD_ACTION_CLICK_INTERVAL_MS = 1500
+
 class SafeClickListener(
     private var defaultInterval: Int = 600,
     private val onSafeClick: (View) -> Unit

@@ -101,4 +101,19 @@ class SafeClickListenerTest {
 
         assertEquals(1, clicks)
     }
+
+    @Test
+    fun `the ad action interval drops a second tap while the ad is still loading`() {
+        var clicks = 0
+        val listener = SafeClickListener(AD_ACTION_CLICK_INTERVAL_MS) { clicks++ }
+
+        listener.onClick(view)
+        ShadowSystemClock.advanceBy(Duration.ofMillis(1000))
+        listener.onClick(view)
+        assertEquals(1, clicks)
+
+        ShadowSystemClock.advanceBy(Duration.ofMillis(AD_ACTION_CLICK_INTERVAL_MS.toLong()))
+        listener.onClick(view)
+        assertEquals(2, clicks)
+    }
 }

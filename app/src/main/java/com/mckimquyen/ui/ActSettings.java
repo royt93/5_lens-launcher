@@ -51,6 +51,8 @@ import com.mckimquyen.app.RAppsSingleton;
 import com.mckimquyen.enums.BackgroundMode;
 import com.mckimquyen.enums.SortType;
 import com.mckimquyen.ext.ActivityKt;
+import com.mckimquyen.ext.SafeClickListener;
+import com.mckimquyen.ext.SafeClickListenerKt;
 import com.mckimquyen.itf.AppsInterface;
 import com.mckimquyen.itf.LensInterface;
 import com.mckimquyen.itf.SettingsInterface;
@@ -191,7 +193,10 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         fabSort = findViewById(R.id.fabSort);
 
         fabSort.setOnClickListener(view -> showSortTypeDialog());
-        findViewById(R.id.btStart).setOnClickListener(view -> launchApps());
+        findViewById(R.id.btStart).setOnClickListener(new SafeClickListener(SafeClickListenerKt.AD_ACTION_CLICK_INTERVAL_MS, view -> {
+            launchApps();
+            return Unit.INSTANCE;
+        }));
 
         fabSort.hide();
         setSupportActionBar(toolbar);

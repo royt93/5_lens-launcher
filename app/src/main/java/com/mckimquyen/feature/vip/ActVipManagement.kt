@@ -22,6 +22,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.mckimquyen.R
 import com.mckimquyen.adt.AppRowFontScalePolicy
 import com.mckimquyen.databinding.ActVipManagementBinding
+import com.mckimquyen.ext.AD_ACTION_CLICK_INTERVAL_MS
+import com.mckimquyen.ext.SafeClickListener
 import com.mckimquyen.ext.isGone
 import com.mckimquyen.ui.ActBase
 import com.roy.sdkadbmob.AdManager
@@ -138,10 +140,10 @@ class ActVipManagement : ActBase() {
             }
         }
 
-        binding.btnWatchAdVip.setOnClickListener {
+        binding.btnWatchAdVip.setOnClickListener(SafeClickListener(AD_ACTION_CLICK_INTERVAL_MS) {
             if (!isNetworkAvailable()) { // BUG-7: fail fast when offline
                 Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
+                return@SafeClickListener
             }
             AdManager.showRewarded(this) { earned ->
                 when (rewardedOutcome(earned, screenAlive = !isGone())) {
@@ -151,7 +153,7 @@ class ActVipManagement : ActBase() {
                     RewardedOutcome.IGNORE -> Unit
                 }
             }
-        }
+        })
 
         binding.btnRevokeVip.setOnClickListener {
             MaterialAlertDialogBuilder(this, R.style.MaterialYouDialogTheme) // BUG-9: theme overlay provides colorSurface
