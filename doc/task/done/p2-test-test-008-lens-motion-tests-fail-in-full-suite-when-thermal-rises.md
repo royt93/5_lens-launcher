@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | investigate — test environment dependency, cause not proven |
-| Status | inprogress — fix committed on dev (`d6d7c65d`, 2026-12-07), awaiting owner review; later S24U full suite 1196/1196 on 2026-12-22 |
+| Status | done — fix `d6d7c65d` (2026-12-07); owner closed the story 2026-12-22 |
 | Priority | P2 |
 | Evidence | `doc/task/evidence/test-008-thermal-full-suite-2026-12-07.txt` |
 | Risk | Full connected suite is not green on a warm device; product impact only if real users hit thermal 2 (lens effects switch off by design) |
@@ -36,5 +36,5 @@ Six more failures of run A (5 `ActHomeTiltWidgetTest`, 1 `BaseActivityRefreshRat
 
 - [x] Cause measured (thermal override A/B, 2026-12-07).
 - [x] Full suite green with the rule at natural thermal 0–2 (1170 OK, 0 fail, 2026-12-07).
-- [ ] Owner review; then move this file to `done/`.
+- [x] Owner review: owner asked to close it on 2026-12-22; file moved to `done/`.
 - Residual: 6 failures of run A (Tilt/RefreshRate) were never A/B-measured; they pass with the rule, cause assumed thermal.
