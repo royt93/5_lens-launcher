@@ -284,8 +284,8 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
                     }
                 }
             }
-            // A recreate (theme, language, rotation) is not a launch: no full-screen App Open ad.
-            if (showSplash) ads.startSplash(a, onSplashDone) else onSplashDone()
+            // A recreate (theme, language, rotation) is not a launch, and a VIP user gets no ads: no splash flow.
+            if (showSplash && !ads.isVip()) ads.startSplash(a, onSplashDone) else onSplashDone()
         }
     }
 }
