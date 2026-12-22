@@ -5,19 +5,28 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
+import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 import android.view.View;
+import android.widget.TextView;
+
+import com.mckimquyen.R;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
@@ -29,6 +38,15 @@ public class HomeFlashlightToggleCommitTest {
 
     public static class CameraStubActivity extends Activity {
         static CameraManager cameraManager;
+        static boolean cameraPermissionGranted;
+
+        @Override
+        public int checkPermission(String permission, int pid, int uid) {
+            if (Manifest.permission.CAMERA.equals(permission) && cameraPermissionGranted) {
+                return android.content.pm.PackageManager.PERMISSION_GRANTED;
+            }
+            return super.checkPermission(permission, pid, uid);
+        }
 
         @Override
         public Object getSystemService(String name) {
@@ -38,24 +56,43 @@ public class HomeFlashlightToggleCommitTest {
 
     private static class RecordingHost implements HomeQuickActionHost {
         private final Activity activity;
+        private final CharSequence searchText;
 
-        RecordingHost(Activity activity) {
+        RecordingHost(Activity activity, CharSequence searchText) {
             this.activity = activity;
+            this.searchText = searchText;
         }
 
         @Override public Activity activity() { return activity; }
-        @Override public CharSequence searchText() { return ""; }
+        @Override public CharSequence searchText() { return searchText; }
         @Override public void hideSearch() { }
         @Override public void refreshWebSearchFallback() { }
     }
 
     private HomeQuickActionDelegate newDelegate(CameraManager cameraManager) throws Exception {
+        return newDelegate(cameraManager, "");
+    }
+
+    private HomeQuickActionDelegate newDelegate(CameraManager cameraManager, CharSequence searchText) throws Exception {
         CameraStubActivity.cameraManager = cameraManager;
+        CameraStubActivity.cameraPermissionGranted = false;
         Activity activity = Robolectric.buildActivity(CameraStubActivity.class).setup().get();
-        HomeQuickActionDelegate delegate = new HomeQuickActionDelegate(new RecordingHost(activity));
+        HomeQuickActionDelegate delegate = new HomeQuickActionDelegate(new RecordingHost(activity, searchText));
         setField(delegate, "quickActionRow", new View(activity));
         setField(delegate, "quickActionDivider", new View(activity));
+        setField(delegate, "tvQuickActionLabel", new TextView(activity));
+        setField(delegate, "tvQuickActionValue", new TextView(activity));
         return delegate;
+    }
+
+    private static void setFlashlightOn(HomeQuickActionDelegate delegate, boolean on) throws Exception {
+        setField(delegate, "flashlightOn", on);
+    }
+
+    private static CharSequence valueLabel(HomeQuickActionDelegate delegate) throws Exception {
+        Field field = HomeQuickActionDelegate.class.getDeclaredField("tvQuickActionValue");
+        field.setAccessible(true);
+        return ((TextView) field.get(delegate)).getText();
     }
 
     private static void setField(HomeQuickActionDelegate delegate, String name, Object value) throws Exception {
@@ -98,5 +135,51 @@ public class HomeFlashlightToggleCommitTest {
         delegate.performFlashlightToggle();
 
         assertTrue("successful request must update the UI state", flashlightOn(delegate));
+    }
+
+    @Test
+    public void aFailedTurnOffKeepsTheTorchTrackedAsOn() throws Exception {
+        CameraManager cameraManager = cameraManagerWithFlashCamera();
+        doThrow(new CameraAccessException(CameraAccessException.CAMERA_IN_USE))
+                .when(cameraManager).setTorchMode(anyString(), anyBoolean());
+        HomeQuickActionDelegate delegate = newDelegate(cameraManager);
+        setFlashlightOn(delegate, true);
+
+        delegate.performFlashlightToggle();
+
+        assertTrue("turn-off failed; the torch is still on, so the tracked state must stay on", flashlightOn(delegate));
+    }
+
+    @Test
+    public void aRetryAfterAFailedRequestAsksForTheSameStateAndCommitsIt() throws Exception {
+        CameraManager cameraManager = cameraManagerWithFlashCamera();
+        doThrow(new CameraAccessException(CameraAccessException.CAMERA_IN_USE))
+                .doNothing()
+                .when(cameraManager).setTorchMode(anyString(), anyBoolean());
+        HomeQuickActionDelegate delegate = newDelegate(cameraManager);
+
+        delegate.performFlashlightToggle();
+        delegate.performFlashlightToggle();
+
+        verify(cameraManager, times(2)).setTorchMode("0", true);
+        assertTrue("the retry succeeded, so the torch is on", flashlightOn(delegate));
+    }
+
+    @Test
+    public void theRowLabelFollowsTheCommittedStateAfterAFailedTurnOff() throws Exception {
+        CameraManager cameraManager = cameraManagerWithFlashCamera();
+        doNothing().doThrow(new CameraAccessException(CameraAccessException.CAMERA_IN_USE))
+                .when(cameraManager).setTorchMode(anyString(), anyBoolean());
+        HomeQuickActionDelegate delegate = newDelegate(cameraManager, "flashlight");
+        CameraStubActivity.cameraPermissionGranted = true;
+        String on = RuntimeEnvironment.getApplication().getString(R.string.quick_action_flashlight_on);
+
+        delegate.performFlashlightToggle();
+        assertEquals("positive control: a successful turn-on shows On", on, valueLabel(delegate).toString());
+
+        delegate.performFlashlightToggle();
+        delegate.updateQuickAction("flashlight");
+
+        assertEquals("the turn-off failed, so a later refresh must still show On", on, valueLabel(delegate).toString());
     }
 }
