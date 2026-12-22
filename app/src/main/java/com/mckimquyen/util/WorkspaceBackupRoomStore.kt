@@ -1,14 +1,20 @@
 package com.mckimquyen.util
 
 import android.content.Context
+import com.mckimquyen.app.RApplication
 import com.mckimquyen.model.AppDatabase
 import com.mckimquyen.model.AppPersistent
 import com.mckimquyen.model.LayoutBackup
 import com.mckimquyen.model.LensWorkspace
+import com.mckimquyen.services.AppRefreshState
+import com.mckimquyen.services.TaskUpdateApps
 
 class WorkspaceBackupRoomSnapshot(val lenses: List<LensWorkspace>, val rows: List<AppPersistent>)
 
-class WorkspaceBackupRoomStore(context: Context) : WorkspaceBackupImportStore {
+class WorkspaceBackupRoomStore(
+    context: Context,
+    private val refreshPipeline: TaskUpdateApps? = (context.applicationContext as? RApplication)?.appRefreshPipeline
+) : WorkspaceBackupImportStore {
     private val appContext = context.applicationContext
     private val database = AppDatabase.getInstance()
     private val settings = UtilSettings(appContext)
@@ -116,11 +122,15 @@ class WorkspaceBackupRoomStore(context: Context) : WorkspaceBackupImportStore {
         // appsEdited only re-sorts the list already in memory. An import rewrote Room (favourites, folders, pins, order, hidden, lens ids), so the snapshot
         // is rebuilt from it first; otherwise the next drag writes the pre-import state back over the imported one. Same merge the lens switch uses, over
         // the apps already in memory: no PackageManager scan, and the version bump makes a sorter that is running re-sort from the new list.
+        // A scan already running read Room before the import and would commit that older state over this one. execute() starts a newer generation, which
+        // discards it, so the scan restarts from the imported rows.
+        val scanInFlight = refreshPipeline?.state?.value is AppRefreshState.Loading
         val shells = com.mckimquyen.app.RAppsSingleton.instance.apps.orEmpty()
         if (shells.isNotEmpty()) {
             val lensId = settings.getString(UtilSettings.KEY_ACTIVE_LENS_ID) ?: LensWorkspace.DEFAULT_LENS_ID
             com.mckimquyen.app.RAppsSingleton.instance.apps = UtilApp.mergeLensPersistence(shells, lensId, settings.sortType)
         }
+        if (scanInFlight) refreshPipeline?.execute()
         com.mckimquyen.services.AppEventManager.notifyAppsEdited()
         com.mckimquyen.services.AppEventManager.notifyLensScopeChanged()
         LensShortcuts.refresh(appContext, database.lensWorkspaceDao().getAll())
