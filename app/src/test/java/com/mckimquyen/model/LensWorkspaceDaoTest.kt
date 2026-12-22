@@ -3,6 +3,7 @@ package com.mckimquyen.model
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.fail
 import org.junit.Before
@@ -89,6 +90,34 @@ class LensWorkspaceDaoTest {
 
         assertEquals(0, created.copiedAppCount)
         assertEquals(0, apps.getAllForLens(created.lens.id).size)
+    }
+
+    @Test
+    fun `createLensNow leaves no lens behind when copying the layout fails`() = runBlocking {
+        dao.insertOrUpdate(LensWorkspace.createDefault())
+        apps.insertAll((0 until 3).map { index ->
+            AppPersistent(
+                packageName = "kept.$index",
+                name = "Activity$index",
+                identifier = "kept.$index-Activity$index",
+                lensId = LensWorkspace.DEFAULT_LENS_ID
+            )
+        })
+        db.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER fail_lens_copy BEFORE INSERT ON APP_PERSISTENT " +
+                "WHEN NEW.LENS_ID != '${LensWorkspace.DEFAULT_LENS_ID}' " +
+                "BEGIN SELECT RAISE(ABORT, 'copy failed'); END"
+        )
+
+        val failure = runCatching { LensWorkspace.createLensNow("Copy", LensWorkspace.DEFAULT_LENS_ID) }.exceptionOrNull()
+
+        assertNotNull("positive control: the copy really failed", failure)
+        assertEquals(
+            "a lens whose layout copy failed must not stay behind",
+            listOf(LensWorkspace.DEFAULT_LENS_ID),
+            dao.getAll().map { it.id }
+        )
+        assertEquals("the source layout is untouched", 3, apps.getAllForLens(LensWorkspace.DEFAULT_LENS_ID).size)
     }
 
     @Test

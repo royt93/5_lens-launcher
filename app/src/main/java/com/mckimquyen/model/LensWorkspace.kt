@@ -4,6 +4,7 @@ import androidx.annotation.Keep
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import androidx.room.withTransaction
 import com.mckimquyen.app.ApplicationScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -96,9 +97,12 @@ data class LensWorkspace(
                 // FISH-022: a copy joins its source's group (spec: duplicate copies group).
                 groupName = existing.firstOrNull { it.id == copyFromLensId }?.groupName
             )
-            dao().insertOrUpdate(newLens)
-            val copiedAppCount = AppDatabase.getInstance().appPersistentDao()
-                .duplicateLensLayout(copyFromLensId, newLens.id)
+            val database = AppDatabase.getInstance()
+            // One transaction: a copy that fails must not leave a lens with none of the source layout.
+            val copiedAppCount = database.withTransaction {
+                dao().insertOrUpdate(newLens)
+                database.appPersistentDao().duplicateLensLayout(copyFromLensId, newLens.id)
+            }
             return CreatedLens(newLens, copiedAppCount)
         }
 
