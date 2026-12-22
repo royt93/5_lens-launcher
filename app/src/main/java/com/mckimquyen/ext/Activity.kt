@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -155,6 +156,17 @@ internal const val REVIEW_ERROR_UNKNOWN = -100
 internal fun reviewErrorCodeOf(exception: Exception?): Int =
     (exception as? ReviewException)?.errorCode ?: REVIEW_ERROR_UNKNOWN
 
+internal const val REVIEW_PREFS_NAME = "app_preferences"
+internal const val KEY_LAST_REVIEW_TIME = "last_review_time"
+internal const val REVIEW_MIN_INTERVAL_DAYS = 7
+private const val MILLIS_PER_DAY = 24L * 60 * 60 * 1000
+
+/** A wrong-typed stored timestamp reads like a missing one, so the review is due instead of the caller throwing. */
+internal fun isReviewDue(prefs: SharedPreferences, nowMillis: Long, force: Boolean): Boolean {
+    val daysSinceLastReview = (nowMillis - prefs.safeGetLong(KEY_LAST_REVIEW_TIME, 0L)) / MILLIS_PER_DAY
+    return force || daysSinceLastReview >= REVIEW_MIN_INTERVAL_DAYS
+}
+
 @SuppressLint("ApplySharedPref") // commit() is intentional here — see comment below
 fun Activity.rateAppInApp(forceRateInApp: Boolean = false) {
     // Bypass in test environments to prevent Play Core review dialog from hanging instrumentation tests
@@ -167,15 +179,13 @@ fun Activity.rateAppInApp(forceRateInApp: Boolean = false) {
 //    implementation("com.google.android.play:review:2.0.2")
 //    implementation("com.google.android.play:review-ktx:2.0.2")
 
-    val sharedPreferences = getSharedPreferences("app_preferences", Context.MODE_PRIVATE)
+    val sharedPreferences = getSharedPreferences(REVIEW_PREFS_NAME, Context.MODE_PRIVATE)
 
     // Use synchronized block to prevent race condition when reading/writing last_review_time
     synchronized(sharedPreferences) {
-        val lastReviewTime = sharedPreferences.safeGetLong("last_review_time", 0L)
         val currentTime = Calendar.getInstance().timeInMillis
-        val daysSinceLastReview = (currentTime - lastReviewTime) / (1000 * 60 * 60 * 24)
 
-        if (daysSinceLastReview >= 7 || forceRateInApp) {
+        if (isReviewDue(sharedPreferences, currentTime, forceRateInApp)) {
             val reviewManager = ReviewManagerFactory.create(this)
             val request = reviewManager.requestReviewFlow()
             request.addOnCompleteListener { task ->
@@ -183,7 +193,7 @@ fun Activity.rateAppInApp(forceRateInApp: Boolean = false) {
                     val reviewInfo: ReviewInfo = task.result
                     reviewManager.launchReviewFlow(this, reviewInfo)
                     // Use commit() instead of apply() to ensure synchronous write
-                    sharedPreferences.edit(commit = true) { putLong("last_review_time", currentTime) }
+                    sharedPreferences.edit(commit = true) { putLong(KEY_LAST_REVIEW_TIME, currentTime) }
                 } else {
                     val reviewErrorCode = reviewErrorCodeOf(task.exception)
                     Log.e("rateAppInApp", "Review request error: $reviewErrorCode")
