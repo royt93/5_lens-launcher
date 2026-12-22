@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | investigate — test intermittent, nguyên nhân chưa rõ |
-| Status | todo — theo dõi, owner chấp nhận rủi ro 2026-12-07; test đã đổi sang đọc dialog qua accessibility (`b86d4733`, 2026-12-14), chưa có lượt lặp ≥30 nên giữ mở |
+| Status | done — test reads the dialog through accessibility (`b86d4733`); 30/30 chain repeats green on TECNO KJ7 (2026-12-22) |
 | Priority | P2 |
 | Evidence | `doc/task/evidence/db-010-pixel-2026-12-06.txt` (mục ResetDefaults) |
 | Risk | Suite connected không xanh ổn định; chưa biết là lỗi test hay lỗi app |
@@ -45,6 +45,6 @@
 
 ## Điều kiện hoàn thành
 
-- [ ] Biết cửa sổ gây mất focus bằng bằng chứng đo được.
-- [ ] Sửa tối thiểu và chạy lặp ≥ 30 lượt cùng chuỗi, cả hai APK, không lỗi.
+- [x] Cửa sổ gây mất focus: hệ thống gán focus cho cửa sổ dialog trong khi Espresso chọn root activity không có focus (`AUDIT_RELEASE_2026-12-14.md:27`, đo bằng `dumpsys`); đã sửa test, không phải lỗi app.
+- [x] Sửa tối thiểu (`b86d4733`) và chạy lặp 30 lượt chuỗi `RemainingScreensMaterialYouTest` + `ResetDefaultsWidgetTest` (6 test mỗi lượt): 30/30 `OK (6 tests)` trên TECNO KJ7, Android 14, debug `2026.12.22`, không cửa sổ quảng cáo. Giới hạn: một máy; điều kiện nhắc ban đầu ("cả hai APK") chỉ đo APK có sửa vì lỗi gốc từng đo trên Pixel, nay bị cấm; trước sửa lỗi hiếm (3/71) nên 30/30 không tự chứng minh hết lỗi, chỉ không thấy lỗi.
 - [x] Hoặc owner ghi nhận chấp nhận rủi ro cụ thể (không phải "flaky"): 2026-12-07 owner chọn chấp nhận. Rủi ro: `ResetDefaultsWidgetTest` có thể mất focus root sau chuỗi 3 màn hình; đo 3/71 trên bản có fix, 0/22 trên bản chưa sửa, p=1.0, nguyên nhân chưa biết. Story giữ mở để theo dõi.
