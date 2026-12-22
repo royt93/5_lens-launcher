@@ -50,6 +50,7 @@ import com.mckimquyen.adt.FragmentPagerAdapter;
 import com.mckimquyen.app.RAppsSingleton;
 import com.mckimquyen.enums.BackgroundMode;
 import com.mckimquyen.enums.SortType;
+import com.mckimquyen.ext.ActivityKt;
 import com.mckimquyen.itf.AppsInterface;
 import com.mckimquyen.itf.LensInterface;
 import com.mckimquyen.itf.SettingsInterface;
@@ -347,6 +348,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
 
         if (isDefaultLauncher) {
             AdManager.INSTANCE.showInterstitial(this, aBoolean -> {
+                if (ActivityKt.isGone(this)) return Unit.INSTANCE;
                 Intent homeIntent = SettingsIntentHelper.createHomeLauncherIntent();
                 startActivity(homeIntent);
                 finish();
@@ -370,6 +372,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
     @Override
     public void openAbout() {
         AdManager.INSTANCE.showInterstitial(this, aBoolean -> {
+            if (ActivityKt.isGone(this)) return Unit.INSTANCE;
             Intent aboutIntent = SettingsIntentHelper.createAboutIntent(ActSettings.this);
             startActivity(aboutIntent);
             overridePendingTransition(R.anim.a_slide_in_left, R.anim.a_slide_out_right);
