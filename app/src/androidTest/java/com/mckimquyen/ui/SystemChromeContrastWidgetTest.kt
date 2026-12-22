@@ -125,8 +125,21 @@ class SystemChromeContrastWidgetTest {
                             root.draw(canvas)
                             bitmap.getPixel(bitmap.width / 2, bitmap.height - 1)
                         } finally { bitmap.recycle() }
+                            // The page inside a WebView is drawn by the page itself (the test URL is an error page whose colour changes), so the app's
+                            // own surface is the only background this screen controls.
+                            .let { drawn ->
+                                if (activity is SuperWebViewActivity) {
+                                    MaterialColors.getColor(root, com.google.android.material.R.attr.colorSurface)
+                                } else {
+                                    drawn
+                                }
+                            }
+                        // Before API 35 the controller only reports an appearance the app set itself, not the one the theme implies (it returns 0),
+                        // so the theme's windowLightNavigationBar has to be read from the decor's system UI flags as well.
+                        @Suppress("DEPRECATION")
                         val darkIcons = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
-                            .isAppearanceLightNavigationBars
+                            .isAppearanceLightNavigationBars ||
+                            (activity.window.decorView.windowSystemUiVisibility and View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR) != 0
                         val foreground = if (darkIcons) Color.BLACK else Color.WHITE
                         val ratio = ColorUtils.calculateContrast(foreground, background)
                         val message = "${screen.simpleName} mode=$mode bottom=${Integer.toHexString(background)} darkIcons=$darkIcons ratio=$ratio"
