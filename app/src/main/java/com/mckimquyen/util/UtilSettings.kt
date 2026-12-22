@@ -288,7 +288,7 @@ class UtilSettings(context: Context) {
 
     @get:NightMode
     val nightMode: Int
-        get() = when (prefs.getInt(KEY_NIGHT_MODE, DEFAULT_NIGHT_MODE)) {
+        get() = when (runCatching { prefs.getInt(KEY_NIGHT_MODE, DEFAULT_NIGHT_MODE) }.getOrDefault(DEFAULT_NIGHT_MODE)) {
             AppCompatDelegate.MODE_NIGHT_NO -> AppCompatDelegate.MODE_NIGHT_NO
             AppCompatDelegate.MODE_NIGHT_YES -> AppCompatDelegate.MODE_NIGHT_YES
             else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
