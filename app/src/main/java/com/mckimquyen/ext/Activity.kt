@@ -156,6 +156,9 @@ internal const val REVIEW_ERROR_UNKNOWN = -100
 internal fun reviewErrorCodeOf(exception: Exception?): Int =
     (exception as? ReviewException)?.errorCode ?: REVIEW_ERROR_UNKNOWN
 
+/** True once the activity is finishing or destroyed, so a late ad callback must not touch it. */
+fun Activity.isGone(): Boolean = isFinishing || isDestroyed
+
 internal const val REVIEW_PREFS_NAME = "app_preferences"
 internal const val KEY_LAST_REVIEW_TIME = "last_review_time"
 internal const val REVIEW_MIN_INTERVAL_DAYS = 7

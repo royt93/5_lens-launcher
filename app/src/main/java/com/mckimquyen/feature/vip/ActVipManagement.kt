@@ -22,6 +22,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.mckimquyen.R
 import com.mckimquyen.adt.AppRowFontScalePolicy
 import com.mckimquyen.databinding.ActVipManagementBinding
+import com.mckimquyen.ext.isGone
 import com.mckimquyen.ui.ActBase
 import com.roy.sdkadbmob.AdManager
 import com.roy.sdkadbmob.AppPreferences
@@ -143,11 +144,11 @@ class ActVipManagement : ActBase() {
                 return@setOnClickListener
             }
             AdManager.showRewarded(this) { earned ->
-                if (isFinishing || isDestroyed) return@showRewarded
-                if (earned) {
-                    grantRewardedVip()
-                } else {
-                    showMaterialDialog(R.string.vip_failed_title, R.string.vip_ad_reward_failed_message)
+                when (rewardedOutcome(earned, screenAlive = !isGone())) {
+                    RewardedOutcome.GRANT_AND_SHOW -> grantRewardedVip(screenAlive = true)
+                    RewardedOutcome.GRANT_SILENTLY -> grantRewardedVip(screenAlive = false)
+                    RewardedOutcome.SHOW_FAILURE -> showMaterialDialog(R.string.vip_failed_title, R.string.vip_ad_reward_failed_message)
+                    RewardedOutcome.IGNORE -> Unit
                 }
             }
         }
@@ -175,23 +176,26 @@ class ActVipManagement : ActBase() {
         }
     }
 
-    private fun grantRewardedVip() {
-        if (AdManager.grantVipDays(this, REWARDED_VIP_DAYS)) {
-            showMaterialDialog(
-                getString(R.string.vip_success_title),
-                resources.getQuantityString(R.plurals.vip_activation_success_message, REWARDED_VIP_DAYS, REWARDED_VIP_DAYS),
-                R.drawable.ic_star_24dp
-            )
-            handleVipSuccess(REWARDED_VIP_DAYS)
-        } else {
+    private fun grantRewardedVip(screenAlive: Boolean) {
+        if (AdManager.grantVipDays(applicationContext, REWARDED_VIP_DAYS)) {
+            if (screenAlive) {
+                showMaterialDialog(
+                    getString(R.string.vip_success_title),
+                    resources.getQuantityString(R.plurals.vip_activation_success_message, REWARDED_VIP_DAYS, REWARDED_VIP_DAYS),
+                    R.drawable.ic_star_24dp
+                )
+            }
+            handleVipSuccess(REWARDED_VIP_DAYS, screenAlive)
+        } else if (screenAlive) {
             showMaterialDialog(R.string.vip_failed_title, R.string.vip_ad_reward_failed_message)
         }
     }
 
-    private fun handleVipSuccess(days: Int) {
+    private fun handleVipSuccess(days: Int, screenAlive: Boolean = true) {
         vipPrefs.saveGrantedAtMs(System.currentTimeMillis())
         vipPrefs.saveVipDays(days)
         vipPrefs.markUserRedeemed()
+        if (!screenAlive) return
         bindUi()
         playConfetti()
     }
