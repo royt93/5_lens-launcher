@@ -178,7 +178,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
 
         AppEventManager.INSTANCE.getNightModeChanged().observe(this, data -> updateNightMode());
 
-        checkShowAd();
+        checkShowAd(savedInstanceState == null);
     }
 
     private void setupViews() {
@@ -795,8 +795,8 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         }
     }
 
-    private void checkShowAd() {
+    private void checkShowAd(boolean showSplash) {
         boolean isNet = SettingsAdVipDelegate.isNetworkConnected(this);
-        adVipDelegate.checkShowAd(this, flAdOpenApp, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isNet, AdSdkInitializer.isStarted());
+        adVipDelegate.checkShowAd(this, flAdOpenApp, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isNet, AdSdkInitializer.isStarted(), showSplash);
     }
 }

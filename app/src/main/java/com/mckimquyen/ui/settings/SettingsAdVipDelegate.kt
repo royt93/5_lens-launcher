@@ -215,7 +215,8 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         bannerContainer: ViewGroup?,
         tvLabelAd: TextView?,
         isNetworkAvailable: Boolean,
-        consentFlowEnabled: Boolean = true
+        consentFlowEnabled: Boolean = true,
+        showSplash: Boolean = true
     ) {
         val activityRef = WeakReference(activity)
         val overlayRef = WeakReference(flAdOpenApp)
@@ -245,14 +246,15 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         }
 
         // Sent even while offline: the SDK retries consent when the network returns, but only after a request that failed.
-        runConsentFlow(activity, flAdOpenApp, bannerContainer, tvLabelAd)
+        runConsentFlow(activity, flAdOpenApp, bannerContainer, tvLabelAd, showSplash)
     }
 
     private fun runConsentFlow(
         activity: Activity,
         flAdOpenApp: ViewGroup?,
         bannerContainer: ViewGroup?,
-        tvLabelAd: TextView?
+        tvLabelAd: TextView?,
+        showSplash: Boolean
     ) {
         if (consentAsked) return
         consentAsked = true
@@ -263,24 +265,27 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         ads.requestConsent(activity) {
             val a = activityRef.get() ?: return@requestConsent
             if (destroyed || a.isFinishing || a.isDestroyed) return@requestConsent
-            ads.startSplash(a) {
-                val live = activityRef.get() ?: return@startSplash
-                if (destroyed || live.isFinishing || live.isDestroyed) return@startSplash
-                overlayRef.get()?.visibility = View.GONE
-                isConsentResolved = true
-                ads.loadInterstitial(live)
+            val onSplashDone = {
+                val live = activityRef.get()
+                if (live != null && !destroyed && !live.isFinishing && !live.isDestroyed) {
+                    overlayRef.get()?.visibility = View.GONE
+                    isConsentResolved = true
+                    ads.loadInterstitial(live)
 
-                val container = containerRef.get()
-                val label = labelRef.get()
-                if (!ads.isVip()) {
-                    if (bannerView == null && container != null && label != null) {
-                        bannerView = ads.loadBanner(live, container, label)
+                    val container = containerRef.get()
+                    val label = labelRef.get()
+                    if (!ads.isVip()) {
+                        if (bannerView == null && container != null && label != null) {
+                            bannerView = ads.loadBanner(live, container, label)
+                        }
+                    } else {
+                        container?.visibility = View.GONE
+                        label?.visibility = View.GONE
                     }
-                } else {
-                    container?.visibility = View.GONE
-                    label?.visibility = View.GONE
                 }
             }
+            // A recreate (theme, language, rotation) is not a launch: no full-screen App Open ad.
+            if (showSplash) ads.startSplash(a, onSplashDone) else onSplashDone()
         }
     }
 }
