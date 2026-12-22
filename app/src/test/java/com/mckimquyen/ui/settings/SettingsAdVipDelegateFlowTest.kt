@@ -24,6 +24,7 @@ private class FakeAds(var vip: Boolean = false) : AdGateway {
     var consentCallback: (() -> Unit)? = null
     var splashCallback: (() -> Unit)? = null
     var consentRequests = 0
+    var splashStarts = 0
     var interstitialLoads = 0
     var bannerLoads = 0
     var lastBanner: View? = null
@@ -34,6 +35,7 @@ private class FakeAds(var vip: Boolean = false) : AdGateway {
     }
 
     override fun startSplash(activity: Activity, onDone: () -> Unit) {
+        splashStarts++
         splashCallback = onDone
     }
 
@@ -76,6 +78,35 @@ class SettingsAdVipDelegateFlowTest {
     }
 
     private fun looper() = shadowOf(android.os.Looper.getMainLooper())
+
+    @Test
+    fun aRecreatedActivityResolvesConsentWithoutStartingTheAppOpenSplash() {
+        val ads = FakeAds()
+        val delegate = SettingsAdVipDelegate(ads)
+
+        delegate.checkShowAd(
+            activity, overlay, container, label,
+            isNetworkAvailable = true, consentFlowEnabled = true, showSplash = false
+        )
+        ads.consentCallback!!.invoke()
+
+        assertEquals("a theme or language recreate must not show a full-screen ad", 0, ads.splashStarts)
+        assertTrue("consent still resolves so the banner can load", delegate.isConsentResolved)
+        assertEquals(View.GONE, overlay.visibility)
+        assertEquals(1, ads.interstitialLoads)
+        assertEquals(1, ads.bannerLoads)
+    }
+
+    @Test
+    fun aFreshLaunchStillStartsTheAppOpenSplashOnce() {
+        val ads = FakeAds()
+        val delegate = SettingsAdVipDelegate(ads)
+
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
+        ads.consentCallback!!.invoke()
+
+        assertEquals(1, ads.splashStarts)
+    }
 
     @Test
     fun offlineStartDismissesTheOverlayAtOnceButStillSendsTheFirstConsentRequest() {
