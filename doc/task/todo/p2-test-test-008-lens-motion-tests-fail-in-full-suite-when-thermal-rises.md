@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | investigate — test environment dependency, cause not proven |
-| Status | inprogress — fix committed on dev, awaiting owner review |
+| Status | inprogress — fix committed on dev (`d6d7c65d`, 2026-12-07), awaiting owner review; later S24U full suite 1196/1196 on 2026-12-22 |
 | Priority | P2 |
 | Evidence | `doc/task/evidence/test-008-thermal-full-suite-2026-12-07.txt` |
 | Risk | Full connected suite is not green on a warm device; product impact only if real users hit thermal 2 (lens effects switch off by design) |

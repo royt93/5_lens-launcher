@@ -8,9 +8,11 @@ Source of truth for implementation choices in this session. Detailed acceptance 
 
 ## 🟡 In progress — UI-036 contrast audit (2026-12-20)
 
-- S24U verified: fixed Settings overflow and About/WebView navigation-bar icon contrast; six-screen light/dark runtime coverage green. Full connected suite has one unrelated Home inset failure. Landscape 200% font coverage limited to chrome tests because UI matrix process exited without stack trace. Evidence: `doc/task/AUDIT_UI-036_2026-12-20.md`.
+- S24U verified: fixed Settings overflow and About/WebView navigation-bar icon contrast; six-screen light/dark runtime coverage green. Full connected suite `OK (1196 tests)` on S24U after two test-only race fixes (Home inset `fa6ee081`, FullyDrawn `013be415`). Landscape 200% matrix measured 7/7 with `user_rotation`, one test assumption corrected (`98df626c`). Evidence: `doc/task/AUDIT_UI-036_2026-12-20.md`.
 
 ## ✅ Implemented
+
+- ✅ **SEARCH-004 follow-up — Trạng thái đèn pin khi bật/tắt thất bại (2026-12-22, commit `5aee7443`)**: `HomeQuickActionDelegate.performFlashlightToggle()` đổi `flashlightOn` trước khi `CameraManager.setTorchMode()` có thể ném `CameraAccessException`, nên nhãn On/Off và lần bấm kế tiếp lệch khỏi đèn thật. Nay chỉ ghi trạng thái sau khi lệnh thành công. 5 test host (`HomeFlashlightToggleCommitTest`): bật lỗi, bật thành công, tắt lỗi, thử lại sau lỗi, nhãn sau lỗi; mutation (hoàn lại thứ tự cũ) làm 4/5 đỏ, test chứng thực thành công vẫn xanh. Smoke TECNO KJ7 (debug `2026.12.22`, quyền CAMERA cấp một lần qua hộp thoại): nhãn Off → On → Off khớp hai sự kiện torch của camera service cùng PID. Giới hạn: lỗi `CAMERA_IN_USE` thật chưa tái hiện trên máy; metadata quyền `ONE_TIME` còn sót trên TECNO dù đã thu hồi.
 
 - ✅ **UI-027 — Tương phản overlay quảng cáo dark mode (done 2026-11-14, audit 9,1/10)**: spinner và disclosure text trong `flAdOpenApp` dùng `?attr/colorOnPrimary` thay vì trắng cố định; màu primary, chuỗi và hành vi quảng cáo không đổi. Đo thật: light 6,64:1, night 7,74:1; bản cũ night 1,69:1. Device widget RED 3/3, GREEN 3/3 ×10 trên A50s; `ui` 6 fail đều baseline. Audit `doc/task/AUDIT_UI-027_2026-11-14.md`.
 

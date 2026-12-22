@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | investigate — test intermittent, nguyên nhân chưa rõ |
-| Status | todo — theo dõi, owner chấp nhận rủi ro 2026-12-07, chưa sửa |
+| Status | todo — theo dõi, owner chấp nhận rủi ro 2026-12-07; test đã đổi sang đọc dialog qua accessibility (`b86d4733`, 2026-12-14), chưa có lượt lặp ≥30 nên giữ mở |
 | Priority | P2 |
 | Evidence | `doc/task/evidence/db-010-pixel-2026-12-06.txt` (mục ResetDefaults) |
 | Risk | Suite connected không xanh ổn định; chưa biết là lỗi test hay lỗi app |

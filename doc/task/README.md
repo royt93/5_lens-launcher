@@ -17,7 +17,7 @@ Owner chốt thứ tự: **(1) audit bug/risk/feature dang dở/todo → (2) mig
 - [DB-010 — bảo toàn bố cục theo lens khi import](done/p1-db-db-010-preserve-per-lens-import-rows.md): P1 đã sửa và commit trên `dev` (`26264418`, `411ab45d`, `4fadb834`): mất hàng lens `work`, rollback giữ hàng thừa, remap collision và va chạm khóa duy nhất khi đỗ app đã gỡ. Bằng chứng: [2026-12-06](evidence/db-010-pixel-2026-12-06.txt), [2026-12-08](evidence/db-010-pixel-2026-12-08.txt). Cổng 1 đã đạt (owner duyệt 2026-12-08).
 - CORE-010/UI-033: còn khoảng trống test tại call site/thiết bị gây lỗi.
 - TEST-006: file-level restore đã đọc; post-restore UI chưa chứng minh; không nâng trạng thái thành hoàn tất.
-- **UI-036 (2026-12-20):** Settings overflow + About/SuperWebView nav-bar contrast đã sửa; runtime six-screen contrast coverage pass. `testDevDebugUnitTest` 1938/0, lint 0 errors/20 warnings, build pass. S24U full connected 1196 tests, 1 pre-existing/out-of-scope failure: `ActHomeLensChromeInsetWidgetTest.nameAndDotsStayAboveATallNavigationBar` (`lensPageIndicator` 117px above bottom vs synthetic 144px nav inset). Evidence: [AUDIT_UI-036_2026-12-20.md](AUDIT_UI-036_2026-12-20.md).
+- **UI-036 (2026-12-20):** Settings overflow + About/SuperWebView nav-bar contrast đã sửa; runtime six-screen contrast coverage pass. `testDevDebugUnitTest` 1938/0, lint 0 errors/20 warnings, build pass. S24U full connected 1196 tests, 1 failure in the first run (`ActHomeLensChromeInsetWidgetTest`, test raced the real insets), fixed in the test (`fa6ee081`) and a later FullyDrawn test race (`013be415`); final S24U full suite `OK (1196 tests)`. App code unchanged by those fixes. Evidence: [AUDIT_UI-036_2026-12-20.md](AUDIT_UI-036_2026-12-20.md).
 - Ý tưởng hoặc task đã decline/defer không tự động là điều kiện bắt buộc phải làm trước migration; chỉ rủi ro thực tế được phân loại.
 
 ## Working agreement
@@ -177,7 +177,7 @@ Owner chốt thứ tự: **(1) audit bug/risk/feature dang dở/todo → (2) mig
 
 ## 🟡 In progress
 
-- FEAT-011 — Tạm ẩn app riêng theo lens (owner duyệt 2026-10-16, thực thi 2026-10-17): hidden IDs độc lập scope/global visibility, grid-only, multi-select restore + empty-state recovery và backup v2 additive/rollback. Target duy nhất hiện tại: TECNO BG6 `118743744X002560`. Source/tests đang kiểm chứng, chưa commit/push; xem `inprogress/p2-feat-feat-011-temporary-per-lens-app-hiding.md`.
+- FEAT-011 — Tạm ẩn app riêng theo lens: **đã xong** (commit `09fe1891` trên `dev`, audit 9,60/10), xem `done/p2-feat-feat-011-temporary-per-lens-app-hiding.md`.
 
 - SEC-001 — Local signing remediation is complete. Play Console rotation/revocation, CI secret replacement, non-production upload validation and coordinated Git-history cleanup require publisher-owner access.
 - ADS-001 — Consent-driven advertising state machine handed to the Ad SDK team (2026-09-06); excluded from this repo's code-loop until they deliver. VIP-001 stays blocked on this dependency.
@@ -316,7 +316,7 @@ Giới hạn: agent audit ui chưa đọc hết `LensView.kt`, `ActAbout.java`, 
 | `SEARCH-012` ✅ done 2026-10-24 | P2 | 3 | [T9 vô dụng với nhãn app không phải chữ Latin](done/p2-search-search-012-t9-non-latin-locales.md) |
 | `SEARCH-013` ✅ done 2026-10-23 | P2 | 3 | [Query toàn bảng Contacts đồng bộ trên main thread mỗi ký tự gõ](done/p2-search-search-013-contacts-query-main-thread.md) |
 | `SEARCH-014` ✅ done 2026-10-23 | P2 | 2 | [shortcutsByPackage giữ Drawable không giải phóng](done/p2-search-search-014-shortcut-drawable-cache-unbounded.md) |
-| `UI-027` | P2 | 1 | [Overlay quảng cáo dùng colorWhite cứng, tương phản 1.69:1 ở dark/dynamic color](todo/p2-ui-ui-027-ad-overlay-contrast-night.md) |
+| `UI-027` ✅ done 2026-11-14 | P2 | 1 | [Overlay quảng cáo dùng colorWhite cứng, tương phản 1.69:1 ở dark/dynamic color](done/p2-ui-ui-027-ad-overlay-contrast-night.md) |
 | `UI-028` ✅ done 2026-10-23 | P2 | 3 | [ActHome dùng một field lensDialog cho 5 dialog; vài dialog không dismiss khi destroy](done/p2-ui-ui-028-dialog-leaks-and-lifecycle.md) |
 | `UI-029` ✅ done 2026-10-25 | P2 | 2 | [Search bar bị Clean mode đè mà Settings vẫn hiện bật; chevron quick action cứng không RTL](done/p2-ui-ui-029-settings-conflict-and-rtl-chevron.md) |
 | `BUILD-003` ✅ done 2026-10-26 | P3 | 2 | [Dọn repo: untrack local.properties, tắt Jetifier, gate Logger.i/w; release artifact đã ký](done/p3-build-build-003-repo-hygiene-quick-wins.md) |
