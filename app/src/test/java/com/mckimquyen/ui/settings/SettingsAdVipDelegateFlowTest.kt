@@ -98,6 +98,20 @@ class SettingsAdVipDelegateFlowTest {
     }
 
     @Test
+    fun aVipUserResolvesConsentWithoutTheSplashOverlay() {
+        val ads = FakeAds(vip = true)
+        val delegate = SettingsAdVipDelegate(ads)
+
+        delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
+        ads.consentCallback!!.invoke()
+
+        assertEquals("a VIP user must not be put through the splash flow", 0, ads.splashStarts)
+        assertTrue(delegate.isConsentResolved)
+        assertEquals(View.GONE, overlay.visibility)
+        assertEquals(0, ads.bannerLoads)
+    }
+
+    @Test
     fun aFreshLaunchStillStartsTheAppOpenSplashOnce() {
         val ads = FakeAds()
         val delegate = SettingsAdVipDelegate(ads)
@@ -213,7 +227,6 @@ class SettingsAdVipDelegateFlowTest {
 
         delegate.checkShowAd(activity, overlay, container, label, isNetworkAvailable = true, consentFlowEnabled = true)
         ads.consentCallback!!.invoke()
-        ads.splashCallback!!.invoke()
 
         assertEquals(0, ads.bannerLoads)
         assertEquals(View.GONE, container.visibility)
