@@ -374,8 +374,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         return super.onOptionsItemSelected(item);
     }
 
-    @Override
-    public void openAbout() {
+    private final SafeClickListener aboutAdGate = new SafeClickListener(SafeClickListenerKt.AD_ACTION_CLICK_INTERVAL_MS, view -> {
         AdManager.INSTANCE.showInterstitial(this, aBoolean -> {
             if (ActivityKt.isGone(this)) return Unit.INSTANCE;
             Intent aboutIntent = SettingsIntentHelper.createAboutIntent(ActSettings.this);
@@ -383,6 +382,12 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
             overridePendingTransition(R.anim.a_slide_in_left, R.anim.a_slide_out_right);
             return Unit.INSTANCE;
         });
+        return Unit.INSTANCE;
+    });
+
+    @Override
+    public void openAbout() {
+        aboutAdGate.onClick(getWindow().getDecorView());
     }
 
     @Override
