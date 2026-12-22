@@ -260,15 +260,27 @@ class UtilSettings(context: Context) {
         prefs.edit { putString(name, value) }
     }
 
+    // A damaged preferences file can hold a value of another type under any key; a plain prefs.getX then throws ClassCastException,
+    // and most reads run in onCreate or onDraw. Each helper falls back to the call's own default, as if the key were missing.
+    private fun readBoolean(name: String?, default: Boolean): Boolean = runCatching { prefs.getBoolean(name, default) }.getOrDefault(default)
+
+    private fun readString(name: String?, default: String?): String? = runCatching { prefs.getString(name, default) }.getOrDefault(default)
+
+    private fun readFloat(name: String?, default: Float): Float = runCatching { prefs.getFloat(name, default) }.getOrDefault(default)
+
+    private fun readLong(name: String?, default: Long): Long = runCatching { prefs.getLong(name, default) }.getOrDefault(default)
+
+    private fun readInt(name: String?, default: Int): Int = runCatching { prefs.getInt(name, default) }.getOrDefault(default)
+
     fun saveIconPackPackageName(packageName: String) {
-        if (prefs.getString(KEY_ICON_PACK_PACKAGE_NAME, null) == packageName) return
+        if (readString(KEY_ICON_PACK_PACKAGE_NAME, null) == packageName) return
         save(KEY_ICON_PACK_PACKAGE_NAME, packageName)
         (appContext as? com.mckimquyen.app.RApplication)?.iconPackManager?.invalidate()
     }
 
     /** UI-034: the stored icon-pack package name, "" (default pack) when none is stored. */
     fun storedIconPackPackageName(): String =
-        prefs.getString(KEY_ICON_PACK_PACKAGE_NAME, DEFAULT_ICON_PACK_PACKAGE_NAME).orEmpty()
+        readString(KEY_ICON_PACK_PACKAGE_NAME, DEFAULT_ICON_PACK_PACKAGE_NAME).orEmpty()
 
     fun saveLegacyIconPackLabel(label: String) {
         save(KEY_ICON_PACK_LABEL_NAME, label)
@@ -309,12 +321,12 @@ class UtilSettings(context: Context) {
         KEY_ICON_SIZE -> getFloatWithValidation(name, autoDefaultIconSize, MIN_ICON_SIZE, MAX_ICON_SIZE.toFloat() + MIN_ICON_SIZE)
         KEY_DISTORTION_FACTOR -> getFloatWithValidation(name, DEFAULT_DISTORTION_FACTOR, MIN_DISTORTION_FACTOR, MAX_DISTORTION_FACTOR / 2f + MIN_DISTORTION_FACTOR)
         KEY_SCALE_FACTOR -> getFloatWithValidation(name, DEFAULT_SCALE_FACTOR, MIN_SCALE_FACTOR, MAX_SCALE_FACTOR / 2f + MIN_SCALE_FACTOR)
-        else -> prefs.getFloat(name, DEFAULT_FLOAT)
+        else -> readFloat(name, DEFAULT_FLOAT)
     }
 
     fun getLong(name: String): Long = when (name) {
         KEY_ANIMATION_TIME -> {
-            val value = prefs.getLong(name, DEFAULT_ANIMATION_TIME)
+            val value = readLong(name, DEFAULT_ANIMATION_TIME)
             when {
                 value < MIN_ANIMATION_TIME -> {
                     save(name, MIN_ANIMATION_TIME)
@@ -328,23 +340,23 @@ class UtilSettings(context: Context) {
                 else -> value
             }
         }
-        else -> prefs.getLong(name, DEFAULT_LONG)
+        else -> readLong(name, DEFAULT_LONG)
     }
 
     /** UI-026: highlight color as an Int; a missing or malformed pref yields the default highlight. */
     fun highlightColorInt(): Int =
-        SafeColor.parse(prefs.getString(KEY_HIGHLIGHT_COLOR, DEFAULT_HIGHLIGHT_COLOR), DEFAULT_HIGHLIGHT_COLOR_INT)
+        SafeColor.parse(readString(KEY_HIGHLIGHT_COLOR, DEFAULT_HIGHLIGHT_COLOR), DEFAULT_HIGHLIGHT_COLOR_INT)
 
     /** UI-026: background color as an Int; a missing or malformed pref yields the default background. */
     fun backgroundColorInt(): Int =
-        SafeColor.parse(prefs.getString(KEY_BACKGROUND_COLOR, DEFAULT_BACKGROUND_COLOR), DEFAULT_BACKGROUND_COLOR_INT)
+        SafeColor.parse(readString(KEY_BACKGROUND_COLOR, DEFAULT_BACKGROUND_COLOR), DEFAULT_BACKGROUND_COLOR_INT)
 
     /** Resolves stable icon-pack identity, migrating a uniquely matched legacy label once. */
     fun iconPackPackageName(iconPacks: List<UtilIconPackManager.IconPack>): String {
-        val storedPackageName = prefs.getString(KEY_ICON_PACK_PACKAGE_NAME, null)
+        val storedPackageName = readString(KEY_ICON_PACK_PACKAGE_NAME, null)
         if (storedPackageName != null) return storedPackageName
 
-        val legacyLabel = prefs.getString(KEY_ICON_PACK_LABEL_NAME, DEFAULT_ICON_PACK_LABEL_NAME)
+        val legacyLabel = readString(KEY_ICON_PACK_LABEL_NAME, DEFAULT_ICON_PACK_LABEL_NAME)
         if (legacyLabel == DEFAULT_ICON_PACK_LABEL_NAME) {
             saveIconPackPackageName(DEFAULT_ICON_PACK_PACKAGE_NAME)
             return DEFAULT_ICON_PACK_PACKAGE_NAME
@@ -359,47 +371,47 @@ class UtilSettings(context: Context) {
     }
 
     fun getString(name: String?): String? = when (name) {
-        KEY_BACKGROUND -> prefs.getString(name, DEFAULT_BACKGROUND)
-        KEY_BACKGROUND_COLOR -> prefs.getString(name, DEFAULT_BACKGROUND_COLOR)
-        KEY_HIGHLIGHT_COLOR -> prefs.getString(name, DEFAULT_HIGHLIGHT_COLOR)
-        KEY_ICON_PACK_LABEL_NAME -> prefs.getString(name, DEFAULT_ICON_PACK_LABEL_NAME)
-        KEY_ACTIVE_LENS_ID -> prefs.getString(name, LensWorkspace.DEFAULT_LENS_ID)
-        else -> prefs.getString(name, DEFAULT_STRING)
+        KEY_BACKGROUND -> readString(name, DEFAULT_BACKGROUND)
+        KEY_BACKGROUND_COLOR -> readString(name, DEFAULT_BACKGROUND_COLOR)
+        KEY_HIGHLIGHT_COLOR -> readString(name, DEFAULT_HIGHLIGHT_COLOR)
+        KEY_ICON_PACK_LABEL_NAME -> readString(name, DEFAULT_ICON_PACK_LABEL_NAME)
+        KEY_ACTIVE_LENS_ID -> readString(name, LensWorkspace.DEFAULT_LENS_ID)
+        else -> readString(name, DEFAULT_STRING)
     }
 
     fun getBoolean(name: String?): Boolean = when (name) {
-        KEY_VIBRATE_APP_HOVER -> prefs.getBoolean(name, DEFAULT_VIBRATE_APP_HOVER)
-        KEY_VIBRATE_APP_LAUNCH -> prefs.getBoolean(name, DEFAULT_VIBRATE_APP_LAUNCH)
-        KEY_SHOW_NAME_APP_HOVER -> prefs.getBoolean(name, DEFAULT_SHOW_NAME_APP_HOVER)
-        KEY_SHOW_TOUCH_SELECTION -> prefs.getBoolean(name, DEFAULT_SHOW_TOUCH_SELECTION)
-        KEY_SHOW_NEW_APP_TAG -> prefs.getBoolean(name, DEFAULT_SHOW_NEW_APP_TAG)
-        KEY_SHOW_NOTIFICATION_BADGES -> prefs.getBoolean(name, DEFAULT_SHOW_NOTIFICATION_BADGES)
-        KEY_SHOW_SEARCH_BAR -> prefs.getBoolean(name, DEFAULT_SHOW_SEARCH_BAR)
-        KEY_KEEP_SCREEN_ON -> prefs.getBoolean(name, DEFAULT_KEEP_SCREEN_ON)
-        KEY_DEPTH_OF_FIELD -> prefs.getBoolean(name, DEFAULT_DEPTH_OF_FIELD)
-        KEY_LENS_VIGNETTE -> prefs.getBoolean(name, DEFAULT_LENS_VIGNETTE)
-        KEY_FOCUS_PEAKING -> prefs.getBoolean(name, DEFAULT_FOCUS_PEAKING)
-        KEY_CHROMATIC_ABERRATION -> prefs.getBoolean(name, DEFAULT_CHROMATIC_ABERRATION)
-        KEY_LENS_INERTIA -> prefs.getBoolean(name, DEFAULT_LENS_INERTIA)
-        KEY_FOCUS_SNAP -> prefs.getBoolean(name, DEFAULT_FOCUS_SNAP)
-        KEY_FOCUS_MAGNIFY -> prefs.getBoolean(name, DEFAULT_FOCUS_MAGNIFY)
-        KEY_NEIGHBOUR_LABELS -> prefs.getBoolean(name, DEFAULT_NEIGHBOUR_LABELS)
-        KEY_RECENT_DOTS -> prefs.getBoolean(name, DEFAULT_RECENT_DOTS)
-        KEY_LENS_ELASTIC_OVERSCROLL -> prefs.getBoolean(name, DEFAULT_LENS_ELASTIC_OVERSCROLL)
-        KEY_TILT_PARALLAX -> prefs.getBoolean(name, DEFAULT_TILT_PARALLAX)
-        KEY_SMART_FOCUS_BIAS -> prefs.getBoolean(name, DEFAULT_SMART_FOCUS_BIAS)
-        KEY_CLEAN_LENS_MODE -> prefs.getBoolean(name, DEFAULT_CLEAN_LENS_MODE)
-        KEY_SHOW_FOCUS_HALO -> prefs.getBoolean(name, DEFAULT_SHOW_FOCUS_HALO)
-        KEY_ENABLE_T9_SEARCH_KEYPAD -> prefs.getBoolean(name, DEFAULT_ENABLE_T9_SEARCH_KEYPAD)
-        KEY_RECENT_APPS_QUICK_PANEL_ENABLED -> prefs.getBoolean(name, DEFAULT_RECENT_APPS_QUICK_PANEL_ENABLED)
+        KEY_VIBRATE_APP_HOVER -> readBoolean(name, DEFAULT_VIBRATE_APP_HOVER)
+        KEY_VIBRATE_APP_LAUNCH -> readBoolean(name, DEFAULT_VIBRATE_APP_LAUNCH)
+        KEY_SHOW_NAME_APP_HOVER -> readBoolean(name, DEFAULT_SHOW_NAME_APP_HOVER)
+        KEY_SHOW_TOUCH_SELECTION -> readBoolean(name, DEFAULT_SHOW_TOUCH_SELECTION)
+        KEY_SHOW_NEW_APP_TAG -> readBoolean(name, DEFAULT_SHOW_NEW_APP_TAG)
+        KEY_SHOW_NOTIFICATION_BADGES -> readBoolean(name, DEFAULT_SHOW_NOTIFICATION_BADGES)
+        KEY_SHOW_SEARCH_BAR -> readBoolean(name, DEFAULT_SHOW_SEARCH_BAR)
+        KEY_KEEP_SCREEN_ON -> readBoolean(name, DEFAULT_KEEP_SCREEN_ON)
+        KEY_DEPTH_OF_FIELD -> readBoolean(name, DEFAULT_DEPTH_OF_FIELD)
+        KEY_LENS_VIGNETTE -> readBoolean(name, DEFAULT_LENS_VIGNETTE)
+        KEY_FOCUS_PEAKING -> readBoolean(name, DEFAULT_FOCUS_PEAKING)
+        KEY_CHROMATIC_ABERRATION -> readBoolean(name, DEFAULT_CHROMATIC_ABERRATION)
+        KEY_LENS_INERTIA -> readBoolean(name, DEFAULT_LENS_INERTIA)
+        KEY_FOCUS_SNAP -> readBoolean(name, DEFAULT_FOCUS_SNAP)
+        KEY_FOCUS_MAGNIFY -> readBoolean(name, DEFAULT_FOCUS_MAGNIFY)
+        KEY_NEIGHBOUR_LABELS -> readBoolean(name, DEFAULT_NEIGHBOUR_LABELS)
+        KEY_RECENT_DOTS -> readBoolean(name, DEFAULT_RECENT_DOTS)
+        KEY_LENS_ELASTIC_OVERSCROLL -> readBoolean(name, DEFAULT_LENS_ELASTIC_OVERSCROLL)
+        KEY_TILT_PARALLAX -> readBoolean(name, DEFAULT_TILT_PARALLAX)
+        KEY_SMART_FOCUS_BIAS -> readBoolean(name, DEFAULT_SMART_FOCUS_BIAS)
+        KEY_CLEAN_LENS_MODE -> readBoolean(name, DEFAULT_CLEAN_LENS_MODE)
+        KEY_SHOW_FOCUS_HALO -> readBoolean(name, DEFAULT_SHOW_FOCUS_HALO)
+        KEY_ENABLE_T9_SEARCH_KEYPAD -> readBoolean(name, DEFAULT_ENABLE_T9_SEARCH_KEYPAD)
+        KEY_RECENT_APPS_QUICK_PANEL_ENABLED -> readBoolean(name, DEFAULT_RECENT_APPS_QUICK_PANEL_ENABLED)
         KEY_QUICK_ACTION_CALCULATOR, KEY_QUICK_ACTION_UNIT, KEY_QUICK_ACTION_TIMER,
         KEY_QUICK_ACTION_BATTERY, KEY_QUICK_ACTION_SETTINGS,
         KEY_QUICK_ACTION_FLASHLIGHT, KEY_QUICK_ACTION_WIFI_SSID, KEY_QUICK_ACTION_DND,
         KEY_QUICK_ACTION_SCAN ->
-            prefs.getBoolean(name, DEFAULT_QUICK_ACTION_ENABLED)
+            readBoolean(name, DEFAULT_QUICK_ACTION_ENABLED)
         // KEY_FLASHLIGHT_PERMISSION_REQUESTED / KEY_WIFI_SSID_PERMISSION_REQUESTED fall through
         // to the else branch below - default false is exactly DEFAULT_BOOLEAN already.
-        else -> prefs.getBoolean(name, DEFAULT_BOOLEAN)
+        else -> readBoolean(name, DEFAULT_BOOLEAN)
     }
 
     fun getHapticIntensity(): HapticIntensity =
@@ -414,13 +426,13 @@ class UtilSettings(context: Context) {
 
     val sortType: SortType
         get() {
-            val storedName = prefs.getString(KEY_SORT_TYPE_NAME, null)
+            val storedName = readString(KEY_SORT_TYPE_NAME, null)
             if (storedName != null) {
                 return runCatching { SortType.valueOf(storedName) }.getOrDefault(DEFAULT_SORT_TYPE_ENUM)
             }
             // Legacy migration: old installs stored SortType.ordinal as a raw Int, which breaks
             // (wrong value, or ArrayIndexOutOfBounds) if the enum is ever reordered/resized.
-            val legacyOrdinal = prefs.getInt(KEY_SORT_TYPE, DEFAULT_SORT_TYPE)
+            val legacyOrdinal = readInt(KEY_SORT_TYPE, DEFAULT_SORT_TYPE)
             val migrated = SortType.entries.getOrNull(legacyOrdinal) ?: DEFAULT_SORT_TYPE_ENUM
             save(migrated)
             return migrated
@@ -428,14 +440,14 @@ class UtilSettings(context: Context) {
 
     val backgroundMode: BackgroundMode
         get() {
-            val storedName = prefs.getString(KEY_BACKGROUND_MODE, null)
+            val storedName = readString(KEY_BACKGROUND_MODE, null)
             if (storedName != null) {
                 return runCatching { BackgroundMode.valueOf(storedName) }.getOrDefault(DEFAULT_BACKGROUND_MODE)
             }
             // Legacy migration: old installs stored the dialog's displayed English item text
             // ("Wallpaper"/"Color") as the domain value itself - fragile the moment that text is
             // ever localized. Unknown/corrupt legacy values fall back to the default, never crash.
-            val legacy = prefs.getString(KEY_BACKGROUND, null)
+            val legacy = readString(KEY_BACKGROUND, null)
             val migrated = when (legacy) {
                 "Color" -> BackgroundMode.COLOR
                 "Wallpaper" -> BackgroundMode.WALLPAPER
@@ -446,7 +458,7 @@ class UtilSettings(context: Context) {
         }
 
     fun getLauncherMode(): LauncherMode {
-        val storedName = prefs.getString(KEY_LAUNCHER_MODE, null)
+        val storedName = readString(KEY_LAUNCHER_MODE, null)
         return LauncherMode.fromPrefValue(storedName)
     }
 
@@ -486,7 +498,7 @@ class UtilSettings(context: Context) {
 
     fun isListMode(): Boolean = getLauncherMode() == LauncherMode.LIST
 
-    fun isA11ySuggestionDismissed(): Boolean = prefs.getBoolean(KEY_A11Y_SUGGESTION_DISMISSED, false)
+    fun isA11ySuggestionDismissed(): Boolean = readBoolean(KEY_A11Y_SUGGESTION_DISMISSED, false)
 
     fun dismissA11ySuggestion() {
         save(KEY_A11Y_SUGGESTION_DISMISSED, true)
@@ -600,7 +612,7 @@ class UtilSettings(context: Context) {
         val appState = prefs.all.filterKeys { isWorkspacePreferenceKey(it) || isLensPhysicsKey(it) }.mapNotNull { (key, value) -> value?.let { key to it } }.toMap()
         return WorkspacePreferencesSnapshot(
             appState,
-            prefs.getString(KEY_ACTIVE_LENS_ID, null),
+            readString(KEY_ACTIVE_LENS_ID, null),
             getCollapsedLensGroups()
         )
     }
@@ -644,7 +656,7 @@ class UtilSettings(context: Context) {
     ): Boolean = if (schemaVersion == 1) true else replaceWorkspacePreferences(lensSettings, activeLensId)
 
     fun reconcileActiveLens(validLensIds: Set<String>): Boolean {
-        val activeLensId = prefs.getString(KEY_ACTIVE_LENS_ID, LensWorkspace.DEFAULT_LENS_ID)
+        val activeLensId = readString(KEY_ACTIVE_LENS_ID, LensWorkspace.DEFAULT_LENS_ID)
         if (activeLensId in validLensIds) return true
         @Suppress("UseKtx") // commit() result is the contract; KTX apply() returns nothing
         return prefs.edit().putString(KEY_ACTIVE_LENS_ID, LensWorkspace.DEFAULT_LENS_ID).commit()
@@ -695,13 +707,13 @@ class UtilSettings(context: Context) {
     /** DB-007: raw per-lens physics, only keys that exist (never the clamped/inherited getter value). */
     fun getLensPhysicsBackup(lensId: String): LensPhysicsBackup {
         fun rawFloat(baseKey: String): Float? =
-            lensKey(baseKey, lensId).takeIf(prefs::contains)?.let { prefs.getFloat(it, 0f) }
+            lensKey(baseKey, lensId).takeIf(prefs::contains)?.let { runCatching { prefs.getFloat(it, 0f) }.getOrNull() }
         return LensPhysicsBackup(
             distortionFactor = rawFloat(KEY_DISTORTION_FACTOR),
             iconSize = rawFloat(KEY_ICON_SIZE),
             customDistortionFactor = rawFloat(KEY_CUSTOM_DISTORTION_FACTOR),
             smartFocusBias = lensKey(KEY_SMART_FOCUS_BIAS, lensId).takeIf(prefs::contains)
-                ?.let { prefs.getBoolean(it, false) },
+                ?.let { runCatching { prefs.getBoolean(it, false) }.getOrNull() },
             lensProfile = lensKey(KEY_LENS_PROFILE, lensId).takeIf(prefs::contains)
                 ?.let { runCatching { prefs.getString(it, null) }.getOrNull() },
             lensHood = lensKey(KEY_LENS_HOOD, lensId).takeIf(prefs::contains)
@@ -748,7 +760,7 @@ class UtilSettings(context: Context) {
     /** FISH-012: null means no pinch was left unresolved for this lens. */
     fun getPendingDistortionFactor(lensId: String?): Float? {
         val key = lensKey(KEY_PENDING_DISTORTION_FACTOR, lensId)
-        return if (prefs.contains(key)) prefs.getFloat(key, 0f) else null
+        return if (prefs.contains(key)) runCatching { prefs.getFloat(key, 0f) }.getOrNull() else null
     }
 
     fun savePendingDistortionFactor(lensId: String?, value: Float) {
@@ -764,7 +776,7 @@ class UtilSettings(context: Context) {
      *  key - which Android flushes on a normal app-stop/process-death sequence, but not against a
      *  raw SIGKILL landing in the narrow pre-flush window. Accepted precedent, not a regression. */
     fun hasPendingAutoExportLens(): Boolean {
-        return prefs.getBoolean(KEY_PENDING_AUTO_EXPORT_LENS, false)
+        return readBoolean(KEY_PENDING_AUTO_EXPORT_LENS, false)
     }
 
     fun setPendingAutoExportLens(value: Boolean) {
@@ -788,7 +800,7 @@ class UtilSettings(context: Context) {
     fun isSmartFocusBias(lensId: String?): Boolean {
         val key = lensKey(KEY_SMART_FOCUS_BIAS, lensId)
         return if (prefs.contains(key)) {
-            prefs.getBoolean(key, DEFAULT_SMART_FOCUS_BIAS)
+            readBoolean(key, DEFAULT_SMART_FOCUS_BIAS)
         } else {
             getBoolean(KEY_SMART_FOCUS_BIAS)
         }
@@ -1014,7 +1026,7 @@ class UtilSettings(context: Context) {
     }
 
     fun getCustomAnimationTime(): Long {
-        val value = prefs.getLong(KEY_CUSTOM_ANIMATION_TIME, DEFAULT_ANIMATION_TIME)
+        val value = readLong(KEY_CUSTOM_ANIMATION_TIME, DEFAULT_ANIMATION_TIME)
         val max = MAX_ANIMATION_TIME / 2L + MIN_ANIMATION_TIME
         return value.coerceIn(MIN_ANIMATION_TIME, max)
     }
@@ -1027,7 +1039,7 @@ class UtilSettings(context: Context) {
     fun hasCustomPreset(): Boolean = prefs.contains(KEY_CUSTOM_SCALE_FACTOR)
 
     private fun getFloatWithValidation(name: String?, defaultValue: Float, minValue: Float, maxValue: Float): Float {
-        val value = prefs.getFloat(name, defaultValue)
+        val value = readFloat(name, defaultValue)
         return when {
             value < minValue -> {
                 save(name, minValue)
