@@ -3,6 +3,7 @@ package com.mckimquyen.search
 import android.content.Context
 import androidx.core.content.edit
 import java.util.concurrent.TimeUnit
+import com.mckimquyen.util.safeGetString
 
 /**
  * Small local-only MRU list. No usage data leaves the device.
@@ -52,12 +53,12 @@ class SearchHistoryStore @JvmOverloads constructor(
 
     /** Keys paired with their last-launch time, expired ones dropped (and removed from disk). */
     private fun liveEntries(): List<Pair<String, Long>> {
-        val keys = preferences.getString(KEY_RECENT, null)
+        val keys = preferences.safeGetString(KEY_RECENT, null)
             ?.split(SEPARATOR)
             ?.filter(String::isNotBlank)
             .orEmpty()
         if (keys.isEmpty()) return emptyList()
-        val times = preferences.getString(KEY_TIMES, null)?.split(SEPARATOR).orEmpty()
+        val times = preferences.safeGetString(KEY_TIMES, null)?.split(SEPARATOR).orEmpty()
         val now = clock()
         var stampedLegacy = false
         val entries = keys.mapIndexed { index, key ->

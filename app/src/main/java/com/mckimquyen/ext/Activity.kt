@@ -25,6 +25,7 @@ import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.android.play.core.review.model.ReviewErrorCode
 import com.mckimquyen.R
 import java.util.Calendar
+import com.mckimquyen.util.safeGetLong
 
 //mo hop thoai de select launcher default
 fun Context.chooseLauncher(cls: Class<*>) {
@@ -170,7 +171,7 @@ fun Activity.rateAppInApp(forceRateInApp: Boolean = false) {
 
     // Use synchronized block to prevent race condition when reading/writing last_review_time
     synchronized(sharedPreferences) {
-        val lastReviewTime = sharedPreferences.getLong("last_review_time", 0L)
+        val lastReviewTime = sharedPreferences.safeGetLong("last_review_time", 0L)
         val currentTime = Calendar.getInstance().timeInMillis
         val daysSinceLastReview = (currentTime - lastReviewTime) / (1000 * 60 * 60 * 24)
 

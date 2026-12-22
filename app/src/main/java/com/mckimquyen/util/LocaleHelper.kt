@@ -59,16 +59,16 @@ object LocaleHelper {
                 return resourceLanguageForAndroidTag(appLocales.get(0).toLanguageTag())
             }
             val preferences = PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
-            val oldValue = preferences.getString(SELECTED_LANGUAGE, null)
+            val oldValue = preferences.safeGetString(SELECTED_LANGUAGE, null)
             val systemLanguage = context.applicationContext.resources.configuration.locales[0].language
-            return if (preferences.getBoolean(FRAMEWORK_LOCALE_MIGRATED, false)) {
+            return if (preferences.safeGetBoolean(FRAMEWORK_LOCALE_MIGRATED, false)) {
                 resourceLanguageForAndroidTag(systemLanguage)
             } else {
                 oldValue ?: resourceLanguageForAndroidTag(systemLanguage)
             }
         }
         val preferences = PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
-        return preferences.getString(SELECTED_LANGUAGE, Locale.getDefault().language) ?: "en"
+        return preferences.safeGetString(SELECTED_LANGUAGE, Locale.getDefault().language) ?: "en"
     }
 
     internal fun toAndroidLanguageTag(resourceCode: String): String =
@@ -93,8 +93,8 @@ object LocaleHelper {
         if (Build.VERSION.SDK_INT < 33) return frameworkTag
         val applicationContext = context.applicationContext
         val preferences = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-        val migrationComplete = preferences.getBoolean(FRAMEWORK_LOCALE_MIGRATED, false)
-        val legacy = preferences.getString(SELECTED_LANGUAGE, null)
+        val migrationComplete = preferences.safeGetBoolean(FRAMEWORK_LOCALE_MIGRATED, false)
+        val legacy = preferences.safeGetString(SELECTED_LANGUAGE, null)
         val selected = resolveFrameworkLanguage(
             frameworkTag,
             migrationComplete,
@@ -114,7 +114,7 @@ object LocaleHelper {
 
     fun isLanguageSelected(context: Context): Boolean {
         val preferences = PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
-        return preferences.getBoolean(IS_LANGUAGE_SELECTED, false)
+        return preferences.safeGetBoolean(IS_LANGUAGE_SELECTED, false)
     }
 
     fun setLanguageSelected(context: Context) {

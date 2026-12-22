@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.content.edit
 import com.mckimquyen.util.UtilSettings
+import com.mckimquyen.util.safeGetBoolean
 
 /**
  * SEARCH-015: the "already asked" flags only exist to stop re-prompting after a real denial. They used to be
@@ -26,7 +27,7 @@ object PermissionAskedFlags {
     /** Whether [key] was really set by a denial on this install. A flag without a local marker (restored from a backup) is not "asked". */
     @JvmStatic
     fun isAsked(context: Context, key: String): Boolean =
-        UtilSettings(context).getBoolean(key) && markers(context).getBoolean(DEVICE_MARKER_PREFIX + key, false)
+        UtilSettings(context).getBoolean(key) && markers(context).safeGetBoolean(DEVICE_MARKER_PREFIX + key, false)
 
     /** Sets [key] and the local marker together; the single way a denial is recorded. */
     @JvmStatic
