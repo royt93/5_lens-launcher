@@ -72,6 +72,13 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - Rewarded configuration-change during an ad was retried three times on TECNO (once after a 75 s wait); the SDK answered "Could not load video advertisement" every time, so the branch stays unproven on a device. Font scale was never changed and is back at the 1.15 baseline.
 - `InFlightGate` (`6a5e55c8`, wired in `936aeb20`): Start, About and Watch ad refuse a second request until the ad callback releases the gate, with a 60 s expiry. SDK bytecode shows `showInterstitial` invokes its callback on the VIP, consent and cooldown branches too, so the gate is released on those paths. `InFlightGateTest` 5 tests; replacing the hold check with `false` made 2 of them fail. Not exercised on a device.
 
+### Gate smoke on TECNO (release built from `db80c26f`, upgraded in place)
+
+- Same signing certificate as the installed build, `adb install -r`, no data cleared. Cold start showed the App Open Test Ad, closed with Back; Settings opened normally.
+- About tapped twice 1.7 s apart (past the 1.5 s debounce): exactly one `ActAbout` start, no extra `AdActivity`. A later About tap opened normally, so the gate is released.
+- NOT proven: no interstitial was shown in either run (SDK cooldown or no fill), so the SDK callback ran at once and the gate was never held across a real ad load. The second tap also landed on the About screen, not the button. Start and rewarded not re-run in this step.
+- Font 1.15 unchanged, crash buffer 0 lines for the app.
+
 ### Fresh host verification, 2026-12-23
 
 - `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.
