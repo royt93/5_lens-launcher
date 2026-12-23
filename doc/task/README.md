@@ -18,6 +18,7 @@ Owner chốt thứ tự: **(1) audit bug/risk/feature dang dở/todo → (2) mig
 - CORE-010/UI-033: còn khoảng trống test tại call site/thiết bị gây lỗi.
 - TEST-006: file-level restore đã đọc; post-restore UI chưa chứng minh; không nâng trạng thái thành hoàn tất.
 - **UI-036 (2026-12-20):** Settings overflow + About/SuperWebView nav-bar contrast đã sửa; runtime six-screen contrast coverage pass. `testDevDebugUnitTest` 1938/0, lint 0 errors/20 warnings, build pass. S24U full connected 1196 tests, 1 failure in the first run (`ActHomeLensChromeInsetWidgetTest`, test raced the real insets), fixed in the test (`fa6ee081`) and a later FullyDrawn test race (`013be415`); final S24U full suite `OK (1196 tests)`. App code unchanged by those fixes. Evidence: [AUDIT_UI-036_2026-12-20.md](AUDIT_UI-036_2026-12-20.md).
+- ADS-001 (2026-12-23): [device proof of the in-flight ad gate](todo/p3-ads-ads-001-device-proof-of-in-flight-gate.md): gate, rewarded-recreate and late-callback guard have unit tests, not device proof.
 - Ý tưởng hoặc task đã decline/defer không tự động là điều kiện bắt buộc phải làm trước migration; chỉ rủi ro thực tế được phân loại.
 
 ## Working agreement

@@ -1,0 +1,8 @@
+# ADS-001: device proof that the in-flight gate holds across a real ad load
+
+- Priority: P3. Status: todo. Evidence: `confirmed` (gap), not a known defect.
+- Context: `InFlightGate` (`6a5e55c8`, wired in `936aeb20`) makes Start, About and Watch ad refuse a second request until the ad callback returns. Unit tests prove the gate; TECNO runs on 2026-12-23 proved no regression and a normal release, not the case it exists for.
+- Gap: a tap more than 1.5 s after the first, while the SDK is still loading the ad, was never produced on a device. The SDK showed no interstitial in most runs (hourly fullscreen cap, no fill).
+- Also unproven on a device: rewarded when the activity is recreated during the ad (the rewarded ad failed to load in 4 attempts), and the late-interstitial `isGone` guard.
+- Acceptance: on the owner's TECNO, with the SDK allowed to show an interstitial, one tap at about 2 s after the first while the ad loads gives one `AdActivity`; a rewarded ad finished across a font-scale or night-mode change still grants VIP; revoke VIP afterwards and restore device settings.
+- Not planned unless a store report shows duplicate ads or a lost reward.

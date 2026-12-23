@@ -81,6 +81,12 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - Retry at 11:22 (device clock) and a Start run with Fisheye temporarily set as the default home (owner approved; HiOS Launcher restored afterwards and verified with `cmd role get-role-holders`): each double tap again produced exactly one `ActAbout` / one `ActHome` start and no `AdActivity`. The SDK showed no interstitial (likely the hourly fullscreen cap of 3 after the App Open, interstitial and rewarded shown earlier that hour). The second tap landed on the already opened screen, so the gate was still not held across a real ad load.
 - Conclusion: the gate causes no regression and releases correctly; "holds during a real interstitial load" stays unproven on a device and rests on `InFlightGateTest`.
 
+### Gate smoke with the network cut mid-tap (TECNO, owner approved)
+
+- About tapped, Wi-Fi and mobile data disabled with `svc`, About tapped again within about 1 s, network re-enabled afterwards (Wi-Fi 1, data 1, connectivity verified).
+- Result: one real interstitial `AdActivity` and one `ActAbout` start. The second tap did not produce a second ad request. Closed with Back, About opened once, font 1.15, crash buffer 0 lines.
+- Limit: the second tap fell inside the 1.5 s debounce, so this run proves the debounce plus a normal release of the gate, not the gate alone. The gate alone (tap after 1.5 s while the ad is still loading) remains covered by `InFlightGateTest` only.
+
 ### Fresh host verification, 2026-12-23
 
 - `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.
