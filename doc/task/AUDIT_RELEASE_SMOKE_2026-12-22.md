@@ -34,6 +34,68 @@ Scope: `productionRelease` APK 2026.12.22 (code 20261222) built from `67f51154`,
 - `SharedPreferences` reads outside `UtilSettings` (`VipPrefs`, `LocaleHelper`, `SearchHistoryStore`, `PermissionAskedFlags`, `rateAppInApp`) now go through `util/SafePrefs.kt`, so a wrong-typed value reads like a missing key instead of throwing (the locale read runs in `attachBaseContext`). Commits `b9165f9f`, `a6a6b3ac`, `381026da`.
 - Left as is: `LensLockStore` (already guarded) and `ResetStore` (reads `.all`, no typed getter).
 
+## Follow-up, 2026-12-23
+
+Owner picked: document follow-up findings, smoke current HEAD, and investigate offline consent plus splash/interstitial spacing. Device policy switched to TECNO KJ7 `115333744A005844` for all sessions; Pixel is off-limits.
+
+### Recent changes and evidence limits
+
+- `fc2f67a4`: extracted the review interval check and added `ReviewDueTest`. A wrong-typed timestamp falls back rather than throwing. The earlier mutation check failed one of five tests when the safe read was replaced with a raw getter; this does not exercise the real Play Review UI.
+- `ab18c814`: an earned rewarded callback no longer returns before granting VIP solely because the old activity is finishing/destroyed. Grant uses application context; dialogs and animations require a live activity. `RewardedOutcomeTest` covers four routing cases. It does not prove SDK callback delivery after recreation, process-death recovery, exactly-once entitlement persistence, or real rewarded playback. Those remain unverified.
+- `605478c7`: late interstitial callbacks skip Home/About navigation when Settings is finishing/destroyed. Existing generic tests are not direct regression proof for either callback; device reproduction is pending.
+- `77664243`, `6ad53148`: Start, Watch ad and About use a 1.5-second click debounce. This is a short tap-suppression window, NOT an in-flight ad-request lock. Requests lasting longer than that window, cross-action taps, and menu paths that bypass the Start button remain outside this guarantee. The generic listener test does not verify all real call sites.
+- Earlier host runs reported related unit tests and `lintDevDebug` successful, plus clean diff/secret checks. These are historical results, not a fresh end-to-end pass for the follow-up.
+
+### Current signed release smoke
+
+- Source HEAD: `6ad53148`. `assembleProductionRelease`: BUILD SUCCESSFUL (1m 21s).
+- Saved the installed release APK locally before upgrade. Its signing certificate matches the new artifact; `adb install --user 0 -r` succeeded, without uninstall or data clearing.
+- Artifact SHA-256: `39c69ee909a6c55e84286437593db940b82cc5d09c218abdb9d5947016228396`.
+- Baseline: system night mode off, font scale 1.15, auto-rotate on, user rotation 0; Transsion launcher was in foreground. No system settings changed.
+- Fresh launch reached `com.google.android.gms.ads.AdActivity`. Screenshot showed an App Open ad marked Test Ad covering the app; testing stopped under R4, pending owner `done`.
+- Local evidence: `/tmp/lens-tecno-smoke-20261223/01-launch.png`, `02-settings.png` (the latter contains the fullscreen ad), and `baseline-release.apk`.
+- Not yet covered in this run: Settings navigation after ad dismissal, Start/About/rewarded double-taps, late interstitial callbacks, rewarded recreation, and VIP state. Do not mark these as device-verified.
+
+### TECNO smoke result, 2026-12-23 (signed release `6ad53148`, upgraded in place)
+
+- Fresh launch showed a fullscreen App Open Test Ad; testing stopped (R4), the owner confirmed, ads were then closed with Back or the observed close control only.
+- About: interstitial shown, closed, `ActAbout` opened. No crash.
+- Start: opened the system default-home chooser. Nothing was selected, HiOS Launcher stayed the Home role holder.
+- Rewarded (owner approved the VIP write): the ad showed "Reward granted", the app reported VIP 3 days, VIP stayed Active after `force-stop` and relaunch with no banner and no App Open. Revoked afterwards with the owner's permission.
+- A second rewarded attempt got "Could not load video advertisement" (no `AdActivity`), so the configuration change during an ad was NOT exercised; that branch is covered by `RewardedOutcomeTest` only.
+- Debounce and the late-interstitial guard were not reproduced on the device; the 1.5 s debounce does not cover an ad that loads longer.
+- Device baseline after the run: font 1.15, auto-rotate on, night off, HiOS default. Crash buffer: no entries for the app.
+- Local evidence: `/tmp/lens-tecno-smoke-20261223/` (screenshots 01-24).
+
+### Fresh host verification, 2026-12-23
+
+- `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.
+- `lintDevDebug`: 0 errors, 20 warnings; BUILD SUCCESSFUL. No full connected suite run.
+- `git diff --check`: clean. `scripts/check-secrets.sh`: exit 0.
+
+### SDK-dependent claims: initial triage
+
+- Offline branch in `SettingsAdVipDelegate.checkShowAd` hides the overlay, sets `isConsentResolved = true`, and calls `loadInterstitial` before the consent callback. This is confirmed app-side ordering, not yet proof that Google receives an ad request without UMP permission. Check the actual SDK consent gate before assigning severity or changing behavior.
+- No app-side splash-to-interstitial interval is apparent in Settings. Actual exposure depends on SDK safety defaults and whether both formats share a fullscreen timestamp. Inspect the installed SDK implementation before adding a redundant cap.
+- Investigation is read-only until the SDK evidence supports a concrete fix and the owner approves its behavior. No dependency, manifest, signing, version, or permission change is authorized by this audit.
+
+### SDK consent gate: verified after initial triage
+
+- SDK 1.8.5 bytecode: `AdSdkConfigBuilder` defaults `blockLoadUntilConsent` to true. The app initializer does not override that flag.
+- `AdManager.getConsentAllowsAds()` requires provider initialization AND `getConsentDecisionAllowsAds()`. With the default flag, the latter invokes `consentChecker`, backed by Google's `ConsentInformation.canRequestAds()`.
+- SDK interstitial/fullscreen load/show paths check that SDK gate independently of the app's `isConsentResolved` field. Therefore the offline app flag alone does not bypass UMP. The earlier wording suggesting a confirmed pre-consent ad-serving defect was too strong.
+- App flag naming/visibility can still misrepresent consent completion; this is distinct from a demonstrated unauthorized SDK request. No consent-policy code changed.
+- Local bytecode evidence: `/tmp/sdkaudit/AdSdkConfigBuilder.javap.txt` (constructor), `/tmp/sdkaudit/AdManager.javap.txt` (`getConsentAllowsAds`, `getConsentDecisionAllowsAds`). Cross-format spacing still needs verification of the actual App Open display callback, not only the safety-helper bodies.
+
+### SDK fullscreen spacing: confirmed shared cooldown
+
+- Artifact: `com.github.royt93:AdmobApplovinWrapper:1.8.5`; SHA-256 `b58ce3fc5c87118d83b0efb31fb14a581777b4d02ad5e43b138d01b88eaa04f1`, matching the pinned checksum in `gradle/verification-metadata.xml`.
+- Production initializer uses `AdSafetyLimits()`; its fullscreen interval defaults to 60,000 ms. Debug uses `AdSafetyLimits.TEST`, so debug timing is not evidence for production spacing.
+- Crucial caller trace: `AdMobProvider$showAppOpen$1$1.onAdShowedFullScreenContent()` calls `recordFullscreenAdShown()` followed by `recordAppOpenAdShown()`. `AppLovinProvider$loadAppOpen$7.onAdDisplayed$lambda$13` does the same.
+- `recordFullscreenAdShown()` updates the shared fullscreen timestamp; subsequent interstitial display checks that timestamp through `canShowFullscreenAd`. App Open therefore DOES start the production cooldown. Looking only at the body of `recordAppOpenAdShown()` falsely suggests one-directional spacing; that interpretation is withdrawn.
+- Local evidence: `/tmp/sdkaudit/AdMobProvider$showAppOpen$1$1.javap.txt`, `/tmp/sdkaudit/AppLovinProvider$loadAppOpen$7.javap.txt`, `AdSafetyConfig.javap.txt`, `AdSafetyLimits.javap.txt`.
+- Resolution of both claims: SDK already provides the consent gate and shared fullscreen cooldown in the inspected configuration. No redundant app-side cap or consent-policy change added. This is static implementation verification, not a completed runtime ad-timing test; device smoke remains paused pending owner `done`.
+
 ## Verification
 
 - `testDevDebugUnitTest` on the touched classes (`SettingsAdVip*`, `ActSettings*`, `SafePrefsWrongTypeTest`, `Locale*`, `SearchHistory*`, `PermissionAsked*`, `Vip*`, `UtilSettings*`): BUILD SUCCESSFUL. `lintDevDebug`: BUILD SUCCESSFUL. `git diff --check`: clean.

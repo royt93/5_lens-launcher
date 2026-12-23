@@ -1,5 +1,9 @@
 # Feature tracker
 
+## 🟡 In progress — AdMob follow-up audit (2026-12-23)
+
+- Owner picked: document recent ad fixes, verify current HEAD on TECNO KJ7 `115333744A005844`, investigate offline consent and splash/interstitial spacing. SDK 1.8.5 bytecode confirms independent UMP gating and a shared 60-second production fullscreen cooldown; no redundant app-side policy change needed. Signed HEAD upgrade succeeded with matching certificate and no data clear. Related host tests: 42/42; lint: 0 errors, 20 warnings. TECNO smoke done: About interstitial, Start chooser, rewarded VIP 3 days persisted across restart then revoked. Rewarded configuration-change during an ad, debounce and late-callback guard are not proven on device. No full connected suite. Pixel is off-limits. Evidence: `doc/task/AUDIT_RELEASE_SMOKE_2026-12-22.md`.
+
 Source of truth for implementation choices in this session. Detailed acceptance criteria and evidence remain in `doc/task/`.
 
 ## 🟡 In progress — Ad SDK migration 1.8.5
