@@ -78,6 +78,8 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - About tapped twice 1.7 s apart (past the 1.5 s debounce): exactly one `ActAbout` start, no extra `AdActivity`. A later About tap opened normally, so the gate is released.
 - NOT proven: no interstitial was shown in either run (SDK cooldown or no fill), so the SDK callback ran at once and the gate was never held across a real ad load. The second tap also landed on the About screen, not the button. Start and rewarded not re-run in this step.
 - Font 1.15 unchanged, crash buffer 0 lines for the app.
+- Retry at 11:22 (device clock) and a Start run with Fisheye temporarily set as the default home (owner approved; HiOS Launcher restored afterwards and verified with `cmd role get-role-holders`): each double tap again produced exactly one `ActAbout` / one `ActHome` start and no `AdActivity`. The SDK showed no interstitial (likely the hourly fullscreen cap of 3 after the App Open, interstitial and rewarded shown earlier that hour). The second tap landed on the already opened screen, so the gate was still not held across a real ad load.
+- Conclusion: the gate causes no regression and releases correctly; "holds during a real interstitial load" stays unproven on a device and rests on `InFlightGateTest`.
 
 ### Fresh host verification, 2026-12-23
 
