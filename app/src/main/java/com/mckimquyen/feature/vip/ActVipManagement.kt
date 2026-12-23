@@ -23,6 +23,7 @@ import com.mckimquyen.R
 import com.mckimquyen.adt.AppRowFontScalePolicy
 import com.mckimquyen.databinding.ActVipManagementBinding
 import com.mckimquyen.ext.AD_ACTION_CLICK_INTERVAL_MS
+import com.mckimquyen.ext.InFlightGate
 import com.mckimquyen.ext.SafeClickListener
 import com.mckimquyen.ext.isGone
 import com.mckimquyen.ui.ActBase
@@ -51,6 +52,7 @@ class ActVipManagement : ActBase() {
     // redeem/revoke paths) is registered or called after that assignment.
     private lateinit var vipPrefs: VipPrefs
     private var lastMinute: Int? = null
+    private val rewardedGate = InFlightGate()
 
     private companion object {
         const val REWARDED_VIP_DAYS = 3
@@ -145,7 +147,9 @@ class ActVipManagement : ActBase() {
                 Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 return@SafeClickListener
             }
+            if (!rewardedGate.tryAcquire()) return@SafeClickListener
             AdManager.showRewarded(this) { earned ->
+                rewardedGate.release()
                 when (rewardedOutcome(earned, screenAlive = !isGone())) {
                     RewardedOutcome.GRANT_AND_SHOW -> grantRewardedVip(screenAlive = true)
                     RewardedOutcome.GRANT_SILENTLY -> grantRewardedVip(screenAlive = false)

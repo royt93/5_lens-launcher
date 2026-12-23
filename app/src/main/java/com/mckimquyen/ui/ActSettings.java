@@ -51,6 +51,7 @@ import com.mckimquyen.app.RAppsSingleton;
 import com.mckimquyen.enums.BackgroundMode;
 import com.mckimquyen.enums.SortType;
 import com.mckimquyen.ext.ActivityKt;
+import com.mckimquyen.ext.InFlightGate;
 import com.mckimquyen.ext.SafeClickListener;
 import com.mckimquyen.ext.SafeClickListenerKt;
 import com.mckimquyen.itf.AppsInterface;
@@ -352,7 +353,9 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         Logger.d("ActSettings", "launchApps - isDefaultLauncher: " + isDefaultLauncher);
 
         if (isDefaultLauncher) {
+            if (!interstitialGate.tryAcquire()) return;
             AdManager.INSTANCE.showInterstitial(this, aBoolean -> {
+                interstitialGate.release();
                 if (ActivityKt.isGone(this)) return Unit.INSTANCE;
                 Intent homeIntent = SettingsIntentHelper.createHomeLauncherIntent();
                 startActivity(homeIntent);
@@ -374,8 +377,12 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         return super.onOptionsItemSelected(item);
     }
 
+    private final InFlightGate interstitialGate = new InFlightGate();
+
     private final SafeClickListener aboutAdGate = new SafeClickListener(SafeClickListenerKt.AD_ACTION_CLICK_INTERVAL_MS, view -> {
+        if (!interstitialGate.tryAcquire()) return Unit.INSTANCE;
         AdManager.INSTANCE.showInterstitial(this, aBoolean -> {
+            interstitialGate.release();
             if (ActivityKt.isGone(this)) return Unit.INSTANCE;
             Intent aboutIntent = SettingsIntentHelper.createAboutIntent(ActSettings.this);
             startActivity(aboutIntent);
