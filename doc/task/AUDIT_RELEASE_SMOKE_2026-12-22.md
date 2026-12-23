@@ -87,6 +87,13 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - Result: one real interstitial `AdActivity` and one `ActAbout` start. The second tap did not produce a second ad request. Closed with Back, About opened once, font 1.15, crash buffer 0 lines.
 - Limit: the second tap fell inside the 1.5 s debounce, so this run proves the debounce plus a normal release of the gate, not the gate alone. The gate alone (tap after 1.5 s while the ad is still loading) remains covered by `InFlightGateTest` only.
 
+### Final read-only audit on `e96d5aef` (version 2026.12.24)
+
+- No confirmed user-reachable defect. Owner bumped the version himself; no ad code changed in that commit.
+- Late App Open (code path confirmed, ad display unproven): after the 8 s consent timeout or an offline start the overlay is already hidden, and a consent callback arriving later still runs `startSplash` (`SettingsAdVipDelegate.kt:288`). Owner decision 2026-12-23: not fixed for this release; SDK frequency caps and the 60 s fullscreen cooldown remain the only limit.
+- Low, not changed: Start and About share one gate; a synchronous throw from `showInterstitial` would hold the gate up to 60 s; offline marks consent resolved but the SDK still blocks on UMP.
+- Open for the owner: revoke VIP passes the device advertising ID to the SDK (`ActVipManagement.kt`); the SDK network target was not traced, so check Data Safety for device-ID collection.
+
 ### Fresh host verification, 2026-12-23
 
 - `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.
