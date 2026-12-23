@@ -67,6 +67,11 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - Device baseline after the run: font 1.15, auto-rotate on, night off, HiOS default. Crash buffer: no entries for the app.
 - Local evidence: `/tmp/lens-tecno-smoke-20261223/` (screenshots 01-24).
 
+### Follow-up after the smoke
+
+- Rewarded configuration-change during an ad was retried three times on TECNO (once after a 75 s wait); the SDK answered "Could not load video advertisement" every time, so the branch stays unproven on a device. Font scale was never changed and is back at the 1.15 baseline.
+- `InFlightGate` (`6a5e55c8`, wired in `936aeb20`): Start, About and Watch ad refuse a second request until the ad callback releases the gate, with a 60 s expiry. SDK bytecode shows `showInterstitial` invokes its callback on the VIP, consent and cooldown branches too, so the gate is released on those paths. `InFlightGateTest` 5 tests; replacing the hold check with `false` made 2 of them fail. Not exercised on a device.
+
 ### Fresh host verification, 2026-12-23
 
 - `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.
