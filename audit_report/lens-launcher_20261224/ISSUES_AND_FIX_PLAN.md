@@ -14,7 +14,7 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 ## [MED-01] Lens-choice dialogs can show the launcher mark after a memory trim
 - Place: `adt/LensAppChoiceAdapter.kt:21`, used by `ui/LensSettingsActivity.kt:253` and `ui/home/LensMenuCoordinator.java:629,666`.
 - Root cause: reads `RAppsSingleton.getAppIcon(key) ?: app.icon`. `services/TaskUpdateApps.kt:47` stores `app.copy(icon = null)`, so the fallback is null once `BitmapCache` is trimmed, then `R.mipmap.ic_launcher` is drawn. Same class as the list-mode bug fixed in `a9afad13`.
-- Status: from code only. Not reproduced on a device, so CHUA XAC MINH.
+- Status: from code only. Home-menu path NOT reproduced on the Pixel (icons correct after trim, see ICON-004 update); `LensSettingsActivity` path untested. CHUA XAC MINH.
 - Fix: reuse `AppIconReloader` (`adt/AppIconReloader.kt`) in `getView` and refresh the row's drawable on load.
 - Check: Robolectric test with an empty cache, like `AppIconReloaderTest`; then device: `am send-trim-memory ... BACKGROUND`, open the dialog.
 

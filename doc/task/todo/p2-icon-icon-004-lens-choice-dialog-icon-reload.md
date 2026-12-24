@@ -29,3 +29,11 @@ Loop until the End Loop Criteria hold:
 2. Unit, widget and integration tests exist for every case in this story (or a stated reason why a layer does not apply), and the related ones pass.
 3. Smoke test on the Pixel with evidence (screenshot or log path) and no real ad.
 4. Only when the feature works and the score is above 9/10: commit and push, and move this file from `todo/` to `done/`.
+
+## Update 2026-12-24: not reproduced from Home
+
+- Pixel `2B051FDH3006MU`, debug build. App backgrounded, `onTrimMemory` ran at 14:55:54 and evicted Maps, Messenger and Mock Locations from `BitmapCache` (logcat `BitmapCache: Trimmed cache to 50%`).
+- Dialog opened from the Home long-press menu ("Chọn ứng dụng cho thấu kính này"), list scrolled to those rows: all three showed their real icons. Screenshots `icon004_03..05` in `audit_report/lens-launcher_20261224/evidence/` (also in myKeyStore `audits/lens-launcher/20261224/`).
+- Likely reason (not proven): `LensView` on Home reloads missing icons while drawing, so the cache was refilled before the dialog opened.
+- Still open: the second entry, `LensSettingsActivity` (opened from `LensManagementActivity`, no Home drawing in between). Reproduce there with a trim while that screen is visible, or close the story as not reachable.
+- No code was changed. Per the loop rules, no fix without a failing reproduction.
