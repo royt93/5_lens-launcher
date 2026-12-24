@@ -15,7 +15,7 @@ Two product flavors (dimension `type`): `dev` and `production` (app name differs
 ./gradlew assembleProductionRelease     # release build — fails fast if signing isn't configured (see below)
 
 ./gradlew testDevDebugUnitTest          # JVM unit tests (Robolectric + JUnit4 + Mockito)
-./gradlew createDevDebugUnitTestCoverageReport  # same tests plus JaCoCo, one JVM per class (~6.5 min); report in app/build/reports/coverage/test/dev/debug/
+./gradlew createDevDebugUnitTestCoverageReport  # same tests plus JaCoCo (~80 s); report in app/build/reports/coverage/test/dev/debug/
 ./gradlew test --tests BitmapCacheTest  # single test class
 ./run_tests.sh                          # wrapper: runs `./gradlew clean` first, then `./gradlew test`, tees to test_output.log
 

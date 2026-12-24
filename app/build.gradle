@@ -94,11 +94,6 @@ android {
     testOptions {
         unitTests.includeAndroidResources = true
         unitTests.all {
-            // Without a fresh JVM per class the recorded coverage depends on test order (LensView 0 or 233 lines).
-            // Only the coverage task pays for it: a plain test run is about 7x faster without it.
-            if (gradle.startParameter.taskNames.any { it.toLowerCase(Locale.ROOT).contains('coverage') }) {
-                forkEvery = 1
-            }
             // Robolectric loads app classes through its own loader; without this JaCoCo reports them as 0%.
             jacoco {
                 includeNoLocationClasses = true
