@@ -38,7 +38,7 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 
 ## Follow-up notes 2026-12-24 (late)
 - BUILD-006 done: `app/build.gradle` reads `lenslauncher.privateConfigDir` from the untracked `local.properties` between the env var and the two fixed paths; an explicit setting without `app.properties` still fails the build.
-- Coverage raised from 39.2% to 39.6% lines by `UtilLauncherTest` and `UtilAppSorterTest` (the 41.8% seen in two runs is not reproducible). `LensView` (1668 lines), `FrmSettings`, `LensMenuCoordinator` and the Activities stay near 0% on the host; they are covered only by androidTest. Big gains would need many Robolectric UI tests; not started.
+- Coverage raised from 39.2% to 39.6% lines by `UtilLauncherTest` and `UtilAppSorterTest` (the 41.8% seen in two runs depends on test order, see TEST-010). `LensView` (1668 lines), `FrmSettings`, `LensMenuCoordinator` and the Activities stay near 0% on the host; they are covered only by androidTest. Big gains would need many Robolectric UI tests; not started.
 - CRIT-01 is unchanged and still the only critical item (owner side).
 
 ## [LOW-04] `ext/View.kt` is dead code

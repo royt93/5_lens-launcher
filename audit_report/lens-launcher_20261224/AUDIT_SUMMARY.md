@@ -8,7 +8,7 @@ Source HEAD `96137125` on `dev` (updated after the follow-up work; first written
 - Release security 14/30: HEAD and signing are clean, but a 2023 key and passwords stay in public history (CRIT-01).
 - Ads and test devices 18/20: 34 owner hashes kept in every build type; the ad seen on the Pixel was labelled Test Ad.
 - Runtime 13/20: Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
-- Coverage (host tests only): 39.6% lines stable (7011/17687). Full-suite runs sometimes also record `LensView` (232 lines) and reach 41.8% (7387 lines); 3 identical runs gave 7387, 7387 and 7011, cause not found, so quote 39.6%. `evidence/coverage_report.xml` is the earlier 39.2% run. Not measured: device coverage, release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
+- Coverage (host tests only): 39.6% lines stable (7011/17687). Full-suite runs sometimes also record `LensView` (232 lines) and reach 41.8% (7387 lines); 3 identical runs gave 7387, 7387 and 7011. Narrowed down: with `ActHomeSoftKeyboardFocusHookTest` plus `ActAboutNavigationContrastTest`, `LensView` was 0 in 5 of 5 runs where the About test ran first. Mechanism not found, so quote 39.6%. `evidence/coverage_report.xml` is the earlier 39.2% run. Not measured: device coverage, release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
 
 ## Keystore, config, test devices
 

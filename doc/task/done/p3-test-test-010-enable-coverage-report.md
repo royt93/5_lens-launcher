@@ -54,3 +54,13 @@ Loop until the End Loop Criteria hold:
 - Two traps found on the way: (1) a first run reported 8.3% lines because Robolectric loads classes through its own loader (UtilSettings showed 0 of 484 lines despite 33 test classes); `includeNoLocationClasses = true` fixed it (465/484). (2) Verification failed twice, on the `org.jacoco.agent` jar and then on `org.jacoco.build` pom, because both carry signatures from a key that was not trusted; the first success was a cached UP-TO-DATE run that hid the second failure.
 - Changes: `app/build.gradle` (+8: `enableUnitTestCoverage` on debug, jacoco options), `gradle/verification-metadata.xml` (+43: 5 jacoco components, `asm-bom` 9.8 pom, one trusted key scoped to group org.jacoco 0.8.13). All 7 new SHA-256 values equal Maven Central's; the key belongs to Evgeny Mandrikov, jacoco/jacoco's second-largest contributor (983 commits). Gradle's own rewrite of the AppLovin trusted-key block was reverted to keep the diff minimal. Release builds untouched.
 - Self-score 9/10. Not measured: how much slower a coverage run is than before (only the 31 s cached-build figure is known).
+
+## Addendum 2026-12-24: the coverage figure depends on test order
+
+- Three identical full runs gave 7387, 7387 and 7011 covered lines (41.8% vs 39.6%). The difference is `views/LensView` (232 lines recorded or 0) plus related classes.
+- Narrowed with filtered runs (`--tests` must sit on `testDevDebugUnitTest`; on the coverage task it is rejected and a stale report is left behind, which misled two of my earlier readings, now withdrawn):
+  - `ActHomeSoftKeyboardFocusHookTest` alone: `LensView` 233.
+  - plus the three tests of `ui.settings.*`, `ui.dialog.*`, `ui.home.*`, `AllActivitiesExtendBaseActivityTest`, `ActSettingsOverflowContrastTest`, `SuperWebViewNavigationContrastTest`: still 233.
+  - plus `ActAboutNavigationContrastTest`: 0 in 5 of 5 runs where it ran first; one earlier repeat gave 232 (order not logged).
+- Not established: why. The About test uses `qualifiers = "night"` and `application = Application::class`; a Robolectric sandbox/JaCoCo interaction is plausible but unproven. Candidate fixes (not tried, they change test configuration and runtime): `forkEvery = 1`, or running that class in its own fork.
+- Use 39.6% lines (7011/17687) as the stable number until this is resolved; do not use coverage as a gate.
