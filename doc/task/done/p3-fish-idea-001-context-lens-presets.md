@@ -29,3 +29,7 @@ Loop until the End Loop Criteria hold:
 2. Unit, widget and integration tests exist for every case in this story (or a stated reason why a layer does not apply), and the related ones pass.
 3. Smoke test on the Pixel with evidence (screenshot or log path) and no real ad.
 4. Only when the feature works and the score is above 9/10: commit and push, and move this file from `todo/` to `done/`.
+
+## Closed 2026-12-24 without implementation
+
+Owner chose to clear the leftover backlog items. No demand evidence and no design, so nothing was built. Reasons and the reopen condition are recorded in `doc/feature.md` under Deferred.

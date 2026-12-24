@@ -24,3 +24,7 @@ Work on ADS-001 in the lens-launcher repo, branch dev only, Pixel 2B051FDH3006MU
 2. Unit, widget and integration tests cover every case, or a stated reason why a layer does not apply.
 3. Smoke test on the Pixel with evidence and no real ad.
 4. Only when it works and the score is above 9/10: commit and push, and move this file from `todo/` to `done/`.
+
+## Closed 2026-12-24 without implementation
+
+Owner chose to clear the leftover backlog items. The slow-load case is unreachable by SDK design and the other cases were proven on the Pixel (see the updates above). Reasons and the reopen condition are recorded in `doc/feature.md` under Deferred.
