@@ -1,6 +1,6 @@
 # AUDIT_SUMMARY, lens-launcher (`com.mckimquyen.lenslauncher`), 2026-12-24
 
-Source HEAD `96137125` on `dev` (updated after the follow-up work; first written at `a9afad13`). Version 2026.12.24 (20261224). Judged only from source and commands; logs in `evidence/`.
+Source HEAD `15dd811d` on `dev` (updated after the follow-up work; first written at `a9afad13`). Version 2026.12.24 (20261224). Judged only from source and commands; logs in `evidence/`.
 
 ## Readiness score: 78/100
 
@@ -44,7 +44,7 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 ## Numbers
 
 - Host unit tests: 2018 run, 0 fail, 0 skip on the last commit of this session (earlier run in `evidence/`: 1984 on `a9afad13`).
-- androidTest: 1198 `@Test` in source, NOT run this session. Earlier record: S24U 1194/0 with 9 skips on `b86d4733`, historical.
+- androidTest: 1198 `@Test` in source. Run this session only as 7 related classes on the A50s (`ANDROIDTEST_A50S.md`): 73 passed; `ThermalNormalRuleTest` fails there (device animation scales are 0.0) and a UiAutomation crash is unexplained (LOW-05). The TEST-011 cleanup and `DeviceStateGuardTest` passed on the TECNO (API 34, 10 tests); the API 30 loading fix is checked by bytecode only. Earlier record: S24U 1194/0 with 9 skips on `b86d4733`, historical.
 - Lint: 0 errors, 9 warnings (20 before LINT-010; `evidence/lint-results-devDebug.xml` is the first run). Signing contract script: 8/8. Secret scan: exit 0.
 - Smoke on the Samsung A50s `R58MA6WYRPE` (owner switched device; Pixel was no longer attached), debug build with all fixes: cold start OK, Terms accepted with the owner's OK, banner Test Ad only, no fullscreen ad, crash buffer 0. Screens `evidence/a50s_01_launch.png`, `a50s_02_after_terms.png`.
 - Smoke (Pixel `2B051FDH3006MU`, debug build 2026.12.24): ActSettings 767 ms; App Open ad with "Quảng cáo thử nghiệm" label closed by Back; Home screen shown; crash buffer 0.

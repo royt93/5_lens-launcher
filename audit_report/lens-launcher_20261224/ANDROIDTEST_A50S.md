@@ -35,3 +35,13 @@ Practical rule for this device: reset the thermal override after a killed run; d
 (Fixed afterwards, see TEST-011.) `LensSettingsActivityWidgetTest` leaves a lens `ui033-widget` ("Work") and two `APP_PERSISTENT` rows (`com.ui033.seed-Main`, `pkg.folder.test-pkg.folder.testActivity`) in the app database; the class has no teardown that removes them. On a device used for real, that is visible as an extra lens. With the owner's approval these three rows were deleted from the device database (pulled, edited with SQLite, integrity check ok, pushed back); afterwards `LENS_WORKSPACE` and `APP_PERSISTENT` match the backup row for row.
 
 `com.royt93.coloring.uitest` and `.uitest.test` appeared on the device after the backup; they are not part of this repository and were left alone.
+
+## TECNO KJ7 run of the TEST-011 and API 30 loading fixes, 2026-12-24 (API 34)
+
+Debug build 2026.12.24 plus test APK, `am instrument` per class (no Gradle `connected*`). Logs: `evidence/androidtest/tecno_*.log`.
+
+- `DeviceStateGuardRoomRowsTest`: OK (1).
+- `DeviceStateGuardTest`: OK (9), including the per-app locale test through `AppLocaleProbe`.
+- After both classes the app database holds only lens `default`, 73 app rows, none added by a test.
+
+Limits: API 34 loads `LocaleManager`, so this does not prove the API 30 loading fix; that stays checked by bytecode only. The TECNO release build (2026.12.22) had to be uninstalled because the debug build has a different signature; the same signed APK was reinstalled afterwards (sha256 checked, copy in `~/lens-launcher-device-backups/tecno-20261224-pre-androidtest/`). Its app data (not debuggable, not backed up by `run-as`) was lost with the owner's approval.

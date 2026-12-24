@@ -1,6 +1,6 @@
 # Issues and fix plan, lens-launcher 2026-12-24
 
-Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced by a command; logs are in `evidence/`.
+Source: first written at `a9afad13`, updated at `15dd811d` on `dev`. Every row below was read in source or produced by a command; logs are in `evidence/`.
 
 ## [CRIT-01] Old release keystore and signing passwords sit in public git history
 - Place: commit `67e7f810` (2023-03-21) added `app/keystore.jks`; `KS_PW`/`KS_ALIAS` appear in 2 commits touching `gradle.properties`. Reachable from `origin/dev`, `origin/master` and 8 `origin/release*` branches. Repo `royt93/5_lens-launcher` is PUBLIC.
@@ -47,6 +47,13 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 - Fix: delete the file in its own commit after owner approval, then rerun the compile tasks and the full host suite.
 - Also noted, not changed: the "Icon Color (Light to Dark)" sort orders by hue, not lightness (`UtilAppSorter.sortByIconColor*`); `UtilAppSorterTest` pins the current hue order.
 
-## [LOW-05] androidTest classes leave data on the device, and one class cannot start on the A50s
-- `LensSettingsActivityWidgetTest` (no `@After`) leaves lens `ui033-widget` and two `APP_PERSISTENT` rows in the app database. Found by diffing the A50s database against a backup; the three rows were removed with owner approval. Story TEST-011.
-- `LensManagementActivityWidgetTest` crashed on its first A50s run (`UiAutomationService already registered`, from `ThermalNormalRule`), but passed all 40 tests after `cmd thermalservice reset`; the cause was a thermal override left locked, see `ANDROIDTEST_A50S.md`. `ThermalNormalRuleTest` itself still fails on this device (not investigated).
+## [LOW-05] androidTest classes leave data on the device: FIXED; a UiAutomation crash on the A50s is open
+- `LensSettingsActivityWidgetTest` (no `@After`) left lens `ui033-widget` and two `APP_PERSISTENT` rows in the app database. Found by diffing the A50s database against a backup; the three rows were removed with owner approval. Fixed in `DeviceStateGuard` (rows and lenses added during a test are removed afterwards), proven by a mutation check and a 0-row database diff on the A50s. Story TEST-011.
+- `UiAutomationService ... already registered` crashed `ThermalNormalRule` and `AppAdapterFolderDialogWidgetTest` on the A50s, 6 of 6 runs in the later session, with no thermal override locked. The earlier "thermal override" reading is withdrawn (`ANDROIDTEST_A50S.md`). Cause unknown; NOT VERIFIED whether a reboot clears it. The A50s is off-limits now, so this stays open in TEST-011.
+- `ThermalNormalRuleTest` fails on the A50s because the device has all three animation scales at 0.0 (a standing setting), not because of the rule.
+
+## [LOW-06] ActHome reads the lens list once, with no retry if the default lens is not seeded yet
+- Place: `RApplication.java:163` seeds the default lens on `Dispatchers.IO` (`LayoutBackupIo.bootstrapWorkspace`); `ActHome.onCreate` calls `refreshLensList()` (`ActHome.java:314`), which reads once through `LensWorkspace.loadAll`. An empty list binds no page and nothing reloads it (the only other caller is `onNewIntent`, line 447).
+- Proven in a test, not on a device: `ActHomeSoftKeyboardFocusHookTest` hit exactly this order, so a lens page did not bind in some runs (cause of the coverage swing, TEST-010).
+- User path judged by reading the code: NOT VERIFIED on a device. The window needs a first-ever process whose first activity is `ActHome` before the seed finishes. A Play install opens `ActSettings` first, a restored backup already carries the lens rows, and a later start finds the row in Room. No such path was found; a fresh-install run on a phone was not done, because it needs a data wipe.
+- Fix if wanted (production change, not made during the audit): reload the list when `loadAll` returns empty. Needs a failing Robolectric test first.
