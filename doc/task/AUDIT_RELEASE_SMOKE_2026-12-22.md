@@ -110,6 +110,14 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - Not covered on release in this step: rewarded, Start with Fisheye as default home. Rewarded and the configuration-change case were run on the debug build earlier the same day.
 - Pixel now carries the release build (fresh data); the debug build and its data were not restored.
 
+### Rewarded on the signed release 2026.12.24, Pixel (2026-12-24)
+
+- Release build (not debuggable), fresh Free account. Watch ad tapped at 13:44:57, `AdActivity` at 13:44:59. Font scale 1.0 to 1.30 at 13:45:01; the system logged `wm_relaunch_activity` for `ActVipManagement` at 13:45:01.283, so the screen that owns the callback was destroyed 8 s before the reward.
+- 13:45:07 screenshot: the ad still said "reward in 1 second" (not earned yet). 13:45:17: "Reward granted". So the reward arrived after the relaunch, which is the case the old `isFinishing || isDestroyed` early return dropped.
+- After Back the new instance showed VIP 3 days active (activated 24/12/2026 13:45). After `force-stop` and relaunch the chip read "Activated", with no banner and no App Open.
+- Revoked afterwards through the in-app Revoke VIP (owner allowed it for tests); the screen shows the Free account. Font 1.0, auto-rotate on, night off, crash buffer 0, `FATAL EXCEPTION` 0.
+- This closes the rewarded part of ADS-001 on a release build. The slow-load gate case and the late-interstitial guard stay unproven.
+
 ### Fresh host verification, 2026-12-23
 
 - `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.

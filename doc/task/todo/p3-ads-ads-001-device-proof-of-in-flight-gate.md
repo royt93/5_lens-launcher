@@ -8,3 +8,5 @@
 - Not planned unless a store report shows duplicate ads or a lost reward.
 
 - Update 2026-12-24: rewarded across a font-scale change was run on the Pixel (debug) and the VIP grant survived; the destroy-before-earn order is inferred, not logged. The slow-load gate case and the late-interstitial guard are still unproven.
+
+- Update 2026-12-24 (later): rewarded across a font-scale change is now proven on the signed release 2026.12.24 with full timestamps (relaunch 13:45:01, reward after 13:45:07). Remaining: slow-load gate case and the late-interstitial `isGone` guard.
