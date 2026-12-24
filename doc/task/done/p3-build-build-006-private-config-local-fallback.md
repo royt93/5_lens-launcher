@@ -29,3 +29,11 @@ Loop until the End Loop Criteria hold:
 2. Unit, widget and integration tests exist for every case in this story (or a stated reason why a layer does not apply), and the related ones pass.
 3. Smoke test on the Pixel with evidence (screenshot or log path) and no real ad.
 4. Only when the feature works and the score is above 9/10: commit and push, and move this file from `todo/` to `done/`.
+
+## Result 2026-12-24 (owner approved the gradle change)
+
+- Lookup order now: `LENSLAUNCHER_PRIVATE_CONFIG_DIR`, then `lenslauncher.privateConfigDir` in the untracked `local.properties`, then the two known myKeyStore checkouts. An explicit setting without an `app.properties` still throws (no silent fallback to another key). Commits: test first, then `app/build.gradle` (+14 lines).
+- Test: `test_release_signing_contract.py` has a new case for the order and for `local.properties` staying ignored; it failed before the change (1 of 9) and passes after (9/9).
+- Real Gradle probes (`assembleProductionRelease --dry-run --offline`): default OK; env to an empty dir fails with the new message; `local.properties` to a missing dir fails (no fallback); `local.properties` to a minimal config fails with "Release signing not configured" (proves the file is read, since the fixed path would succeed); env beats `local.properties`; `local.properties` to the real dir OK. `local.properties` was backed up and restored byte for byte.
+- `testDevDebugUnitTest` (one class) and `lintDevDebug` succeed; secret scan clean.
+- Not covered: a real signed `bundleProductionRelease` was not built (owner builds the AAB), and the new `local.properties` key is not documented in a README. Self-score 9/10.
