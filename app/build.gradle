@@ -17,15 +17,25 @@ kapt {
 
 // Private release material (signing, ad IDs, test devices, VIP secret) lives outside this repo in
 // myKeyStore/com.mckimquyen.lenslauncher/app.properties. Environment variables win for signing.
+// Directory lookup order: LENSLAUNCHER_PRIVATE_CONFIG_DIR, then lenslauncher.privateConfigDir in the untracked
+// local.properties, then the two known myKeyStore checkouts.
 def privateConfigOverride = System.getenv('LENSLAUNCHER_PRIVATE_CONFIG_DIR')?.trim()
-def privateConfigCandidates = privateConfigOverride ? [privateConfigOverride] : [
+def localPropertiesFile = rootProject.file('local.properties')
+def privateConfigFromLocal = null
+if (!privateConfigOverride && localPropertiesFile.isFile()) {
+    def localProperties = new Properties()
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+    privateConfigFromLocal = localProperties.getProperty('lenslauncher.privateConfigDir')?.trim()
+}
+def privateConfigExplicit = privateConfigOverride ?: (privateConfigFromLocal ?: null)
+def privateConfigCandidates = privateConfigExplicit ? [privateConfigExplicit] : [
         '/Users/loitran/AndroidStudioProjects/@mckimquyen/myKeyStore/com.mckimquyen.lenslauncher',
         '/Users/LoiTP/StudioProjects/roy/myKeyStore/com.mckimquyen.lenslauncher'
 ]
 def privateConfigDir = privateConfigCandidates.collect { new File(it) }.find { new File(it, 'app.properties').isFile() }
-if (privateConfigOverride && privateConfigDir == null) {
-    // An explicit override must never silently fall back to another key.
-    throw new GradleException("LENSLAUNCHER_PRIVATE_CONFIG_DIR has no app.properties: ${privateConfigOverride}")
+if (privateConfigExplicit && privateConfigDir == null) {
+    // An explicit setting must never silently fall back to another key.
+    throw new GradleException("Private config dir has no app.properties: ${privateConfigExplicit}")
 }
 def privateConfig = new Properties()
 if (privateConfigDir != null) {
