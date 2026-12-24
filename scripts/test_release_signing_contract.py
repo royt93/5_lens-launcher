@@ -50,6 +50,19 @@ class ReleaseSigningContractTest(unittest.TestCase):
         self.assertNotIn("KS_PW", build_script)
         self.assertNotIn("findProperty", build_script, "signing must not read tracked gradle properties")
 
+    def test_private_config_dir_can_come_from_untracked_local_properties(self) -> None:
+        build_script = (ROOT / "app" / "build.gradle").read_text()
+        self.assertIn("lenslauncher.privateConfigDir", build_script)
+        self.assertIn("local.properties", build_script)
+        env_pos = build_script.index("LENSLAUNCHER_PRIVATE_CONFIG_DIR")
+        local_pos = build_script.index("lenslauncher.privateConfigDir")
+        fixed_pos = build_script.index("/Users/loitran/AndroidStudioProjects/@mckimquyen/myKeyStore")
+        self.assertLess(env_pos, local_pos, "environment variable must win over local.properties")
+        self.assertLess(local_pos, fixed_pos, "local.properties must win over the built-in paths")
+        self.assertIn("has no app.properties", build_script)
+        ignored = (ROOT / ".gitignore").read_text().splitlines()
+        self.assertIn("local.properties", ignored, "local.properties must stay untracked")
+
     def test_signing_guard_still_matches_real_release_tasks_but_not_benchmark_ones(self) -> None:
         """PERF-004: the guard was narrowed to let the baseline-profile plugin's synthetic
         benchmarkRelease/nonMinifiedRelease build types run without a production keystore
