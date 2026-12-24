@@ -84,6 +84,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
     // UI-024: one instance reused by every row bind instead of `new UtilSettings(...)` per bind
     // (RecyclerView re-binds continuously while scrolling).
     private final com.mckimquyen.util.UtilSettings mUtilSettings;
+    private final AppIconReloader mIconReloader = new AppIconReloader();
 
     /**
      * UI-028: a row's Set-folder dialog belongs to its ViewHolder; once the holder is recycled (or
@@ -529,6 +530,17 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
          *
          * @param app App object cần hiển thị
          */
+        private void reloadMissingIcon(App app) {
+            if (!(mContext instanceof android.app.Application)) return;
+            final String key = app.getIconCacheKey();
+            mAdapter.mIconReloader.request((android.app.Application) mContext, app, icon -> {
+                // The holder may have been rebound to another app while the icon loaded.
+                if (mApp != null && key.equals(mApp.getIconCacheKey())) {
+                    ivAppIcon.setImageBitmap(icon);
+                }
+            });
+        }
+
         public void setAppElement(App app) {
             this.mApp = app;
 
@@ -547,6 +559,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
                 ivAppIcon.setImageBitmap(cachedIcon);
             } else {
                 ivAppIcon.setImageResource(com.mckimquyen.R.mipmap.ic_launcher);
+                reloadMissingIcon(app);
             }
 
             boolean showBadges = mAdapter.mUtilSettings.getBoolean(com.mckimquyen.util.UtilSettings.KEY_SHOW_NOTIFICATION_BADGES);
