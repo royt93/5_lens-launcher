@@ -72,3 +72,17 @@ Loop until the End Loop Criteria hold:
 - Totals are 17571 lines now, not 17687: `ext/View.kt` was deleted (nothing referenced it).
 - Limit: the mechanism is still unknown; the fix works around shared state between test classes in one JVM. The IDE does not pass task names this way, so a coverage run started from Android Studio keeps the shared JVM.
 - Evidence: `evidence/coverage_report_stable.xml`.
+
+## Mechanism search 2026-12-24 (narrowed, not solved)
+
+Read the JaCoCo exec file directly (`org.jacoco.core` 0.8.13 `ExecutionDataReader`, tool kept out of the repo) after plain `testDevDebugUnitTest --tests ...` runs, same JVM, class `views/LensView`:
+
+| Classes in the run | `LensView` in exec |
+|---|---|
+| `ActHomeSoftKeyboardFocusHookTest` alone | present, 174 of 2008 probes hit; `ActHome` 165 hit |
+| `ActAboutNavigationContrastTest` then `ActHomeSoftKeyboardFocusHookTest` | absent; `ActHome` only 150 hit |
+| `ActAboutNavigationContrastTest` + `LensViewFreezeTest` | 1 probe hit (class init only) |
+
+- Class id in the exec equals the CRC64 of the compiled `LensView.class` on disk (`ed3afe96681fffa2`), so it is not an instrumentation or id mismatch: the code really did not run.
+- The ActAbout test (qualifier `night`, writes `KEY_NIGHT_MODE`) leaves something in the shared JVM that changes what the later ActHome test executes (15 fewer `ActHome` probes, no `LensView` built). Calling `AppCompatDelegate.setDefaultNightMode(FOLLOW_SYSTEM)` after it did not restore `LensView` (tried, reverted).
+- So the 0 is a test-isolation effect, not a JaCoCo defect. Still unknown which static state; `forkEvery = 1` stays as the workaround. Next step if wanted: diff `ActHome` probe hits between the two orders with a report to see which branch is skipped.
