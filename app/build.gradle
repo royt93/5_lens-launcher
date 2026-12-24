@@ -83,6 +83,13 @@ android {
 
     testOptions {
         unitTests.includeAndroidResources = true
+        unitTests.all {
+            // Robolectric loads app classes through its own loader; without this JaCoCo reports them as 0%.
+            jacoco {
+                includeNoLocationClasses = true
+                excludes = ['jdk.internal.*']
+            }
+        }
     }
 
     defaultConfig {
@@ -176,6 +183,7 @@ android {
         }
 
         debug {
+            enableUnitTestCoverage true
             buildConfigField "Boolean", "IS_ENABLE_ADMOB", "true"
             manifestPlaceholders = [admobAppId: googleSampleAdMobAppId]
             buildConfigField "String", "PRIVACY_POLICY_URL", buildConfigString(privateValue('PRIVACY_POLICY_URL'))
