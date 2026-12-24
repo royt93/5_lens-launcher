@@ -5,8 +5,12 @@ import android.os.Looper
 import android.view.inputmethod.InputMethodManager
 import com.google.android.material.search.SearchView
 import com.mckimquyen.R
+import com.mckimquyen.model.AppDatabase
+import com.mckimquyen.model.LensWorkspace
 import com.mckimquyen.util.UtilSettings
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,6 +33,8 @@ class ActHomeSoftKeyboardFocusHookTest {
     private companion object {
         const val SHORT_QUALIFIERS = "w411dp-h400dp"
         const val TALL_QUALIFIERS = "w411dp-h891dp"
+        const val LENS_BIND_TIMEOUT_NANOS = 5_000_000_000L
+        const val LENS_BIND_POLL_MS = 20L
     }
 
     private class Rig(val activity: ActHome, val search: SearchView, val ime: ShadowInputMethodManager) {
@@ -42,7 +48,15 @@ class ActHomeSoftKeyboardFocusHookTest {
 
     private fun rig(t9Switch: Boolean, openSearch: Boolean): Rig {
         UtilSettings(org.robolectric.RuntimeEnvironment.getApplication()).saveEnableT9SearchKeypad(t9Switch)
+        // The app seeds the default lens on a background thread; ActHome binds no page if it reads the list first.
+        runBlocking { AppDatabase.getInstance().lensWorkspaceDao().insertIfAbsent(LensWorkspace.createDefault()) }
         val activity = Robolectric.buildActivity(ActHome::class.java).create().start().postCreate(null).visible().get()
+        val deadline = System.nanoTime() + LENS_BIND_TIMEOUT_NANOS
+        while (activity.activeLensView() == null && System.nanoTime() < deadline) {
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(LENS_BIND_POLL_MS)
+        }
+        assertNotNull("positive control: a lens page must be bound", activity.activeLensView())
         val search = activity.findViewById<SearchView>(R.id.searchView)
         val r = Rig(activity, search, shadowOf(activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager))
         if (openSearch) {
