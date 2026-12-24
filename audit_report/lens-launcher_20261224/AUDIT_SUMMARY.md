@@ -28,7 +28,7 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 | Multi-lens workspaces | MOT PHAN | LOW | `LensWorkspaceDaoTest` pass; pager test is androidTest, not run |
 | App list and ActHome | ON DINH | LOW | `AppAdapter*Test` pass; Home rendered with all icons (`smoke_pixel_03_after_ad_close.png`) |
 | List icon reload | ON DINH | LOW | `AppIconReloaderTest` 6/6, `AppAdapterIconReloadTest` 2/2 with mutation check; device proof in an earlier session |
-| Lens app-choice dialog icons | MOT PHAN | LOW | MED-01 reproduced and fixed in `LensSettingsActivity`; device proof `evidence/icon004_18..19`; the Home-menu entry of the same adapter not re-run |
+| Lens app-choice dialog icons | MOT PHAN | LOW | MED-01 reproduced and fixed in `LensSettingsActivity`; device proof `evidence/icon004_18..19`; the Home-menu entry re-run after a trim, icons correct (`evidence/home_dialog_after_trim_3s.png`) |
 | Search (engine, T9, contacts, quick actions) | ON DINH | LOW | `AppSearchEngineTest`, `T9SearchEngineTest`, `ContactSearchEngineTest`, `QuickActionEngine*Test` pass |
 | Settings tabs and reset | MOT PHAN | LOW | `ResetFlowTest`, `ResetPlanTest` pass; ActSettings opened on the Pixel; tab widget tests not run |
 | Room persistence and migrations | ON DINH | LOW | `AppPersistentRoomTest`, `AppDatabaseMigration13To14Test` pass |

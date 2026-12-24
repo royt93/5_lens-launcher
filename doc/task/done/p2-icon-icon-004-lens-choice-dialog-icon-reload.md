@@ -60,3 +60,7 @@ Loop until the End Loop Criteria hold:
 - Device run, debug build installed at 15:52 (APK 15:52, source 15:51): Home long-press, "Quản lý nhóm", lens options, "Cài đặt", `RUNNING_CRITICAL` while `LensSettingsActivity` was on top (55 apps evicted), open "Chọn ứng dụng cho thấu kính này". All visible rows show real icons: top of list `icon004_18_fixed_top.png`, Life360 to Máy ảnh including Maps, Messenger, Mock Locations and Lịch in `icon004_19_fixed_scrolled.png`. Crash buffer 0, no ad on top.
 - Earlier mistake, recorded: one device run used a stale APK because a combined Gradle command failed at lint and the build step was skipped; the install timestamp (15:29) exposed it.
 - Host: 1990 tests, 0 failures, 0 skipped; `lintDevDebug` 0 errors, 9 warnings; `git diff --check` and `scripts/check-secrets.sh` clean. Self-score 9/10 (other entry, `LensMenuCoordinator` dialog, shares the adapter but was not run on the device).
+
+## Addendum 2026-12-24: Home-menu entry checked
+
+- Pixel, fixed debug build, fresh process: Home long-press, trim `RUNNING_CRITICAL` with the menu open (55 apps evicted), then "Chọn ứng dụng cho thấu kính này". Rows show real icons (`home_dialog_after_trim_3s.png`). That path did not reproduce before the fix either (Home redraws and refills the cache), so this shows no regression rather than a fix. Closes the "not re-run" note above.

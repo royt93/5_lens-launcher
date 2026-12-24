@@ -17,7 +17,7 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 - Reproduced on the Pixel from `LensSettingsActivity` after `RUNNING_CRITICAL` (7 rows on the cat mark, `evidence/icon004_07_lenssettings_picker.png`). The Home-menu entry did not show it because `LensView` refills the cache.
 - Fix: `AppIconReloader` plus `notifyDataSetChanged()` after a load. The first attempt (patch the requesting row) passed unit tests and failed on the device because `ListView` reuses row views; recorded in the story.
 - Proof: `LensAppChoiceAdapterIconReloadTest` (2, mutation checked) and device screenshots `evidence/icon004_18..19`. Story moved to `done/`.
-- Left unproven: the Home-menu entry of the same adapter was not re-run.
+- Home-menu entry of the same adapter re-run after a trim: icons correct (`evidence/home_dialog_after_trim_3s.png`).
 
 ## [MED-02] Icon-reload wiring in `AppAdapter` had no adapter-level test: FIXED
 - `AppAdapterIconReloadTest` (2 tests); removing the key check fails the first. Story TEST-009 in `done/`.
