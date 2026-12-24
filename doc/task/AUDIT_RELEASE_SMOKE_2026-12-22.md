@@ -101,6 +101,15 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - Limit: the first relaunches (right after the font change, before the earn) were cleared from the event log by my own command, so the order "activity destroyed, then earn callback" is inferred, not logged. A clean rerun failed because the SDK then answered "could not load video" (frequency limits). The screen was restored to Free with Revoke; font 1.0, auto-rotate on, night off, crash buffer 0.
 - Gate across a slow interstitial load: still unproven; it needs a load slower than 1.5 s, which the SDK did not give.
 
+### Signed release 2026.12.24 smoke on Pixel (2026-12-24)
+
+- Artifact: `assembleProductionRelease` from `e96d5aef`+docs, signer SHA-256 `dac2ea69...3dbff`, not debuggable, versionCode 20261224. Installed after uninstalling the Pixel debug build (owner approved). App data of the debug build was saved first to `~/lens-launcher-device-backups/pixel-20261224-pre-release-smoke/` (tar via `run-as`, 380 entries, plus package list); the test APK and bemytester stayed installed.
+- Fresh install showed the Terms dialog; the owner authorised accepting it. Settings opened, banner shown (Pixel is an owner test device, "Test Ad").
+- Dark then Light night-mode change (activity recreate): no `AdActivity`, no crash.
+- About: one interstitial `AdActivity` and one `ActAbout` start; closed with Back. Crash buffer 0 lines, `FATAL EXCEPTION` 0, font 1.0, auto-rotate on, night off.
+- Not covered on release in this step: rewarded, Start with Fisheye as default home. Rewarded and the configuration-change case were run on the debug build earlier the same day.
+- Pixel now carries the release build (fresh data); the debug build and its data were not restored.
+
 ### Fresh host verification, 2026-12-23
 
 - `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.
