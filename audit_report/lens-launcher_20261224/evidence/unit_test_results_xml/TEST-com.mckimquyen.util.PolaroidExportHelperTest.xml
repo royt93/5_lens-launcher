@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.PolaroidExportHelperTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.083Z" hostname="MacBook-Pro-5.local" time="0.035">
+  <properties/>
+  <testcase name="sanitizeFileName collides for differently-punctuated lens names with the same letters" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.004"/>
+  <testcase name="buildCaptionLine1 truncates a very long lens name with an ellipsis" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.003"/>
+  <testcase name="two caption lines keep the old height and have no line three" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="without optical text the old two line caption is kept" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="buildCaptionLine1 uses the lens name when present" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="caption puts optical on line two and via on line three" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="sanitizeFileName falls back to a default for an all-emoji name" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.001"/>
+  <testcase name="buildCaptionLine1 falls back to the given name for a blank lens name" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="sanitizeFileName keeps a simple name unchanged" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="calculatePolaroidLayout adds a border and a caption band around the content" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="buildShareIntent targets an image share with the given uri and read permission" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="a blank optical text counts as no optical text" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="calculatePolaroidLayout coerces non-positive content size to at least 1px" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="the layout leaves room for three caption lines" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="buildCaptionLine1 keeps Vietnamese diacritics intact" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.001"/>
+  <testcase name="sanitizeFileName replaces unsafe characters with underscores" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <testcase name="sanitizeFileName falls back to a default for a blank name" classname="com.mckimquyen.util.PolaroidExportHelperTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

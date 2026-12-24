@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.RecentDotsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.628Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="theRadiusNeverExceedsHalfTheIconSoTheDotCannotCoverIt" classname="com.mckimquyen.views.RecentDotsTest" time="0.001"/>
+  <testcase name="aBigIconIsCappedAtTheMaximumRadius" classname="com.mckimquyen.views.RecentDotsTest" time="0.0"/>
+  <testcase name="theTwoBoundsAreReachedExactlyAtTheCrossoverWidths" classname="com.mckimquyen.views.RecentDotsTest" time="0.0"/>
+  <testcase name="nonFiniteOrNonPositiveInputsGiveNoDot" classname="com.mckimquyen.views.RecentDotsTest" time="0.0"/>
+  <testcase name="aSmallIconGetsTheMinimumRadius" classname="com.mckimquyen.views.RecentDotsTest" time="0.0"/>
+  <testcase name="theEffectNeedsTheSwitchNotCleanModeARealDragAndTheAppsLens" classname="com.mckimquyen.views.RecentDotsTest" time="0.0"/>
+  <testcase name="aMidIconScalesWithItsWidth" classname="com.mckimquyen.views.RecentDotsTest" time="0.0"/>
+  <testcase name="theConstantsAreTheDesignedValues" classname="com.mckimquyen.views.RecentDotsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

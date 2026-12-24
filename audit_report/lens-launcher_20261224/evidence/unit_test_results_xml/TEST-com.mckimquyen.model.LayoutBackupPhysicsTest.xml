@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.LayoutBackupPhysicsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:22.065Z" hostname="MacBook-Pro-5.local" time="0.045">
+  <properties/>
+  <testcase name="boundaryValuesAreAccepted" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.005"/>
+  <testcase name="malformedPhysicsContainerRejectsEntireLens" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.004"/>
+  <testcase name="pincushionProfileRoundTripsWithoutChangingPositiveDistortionBounds" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.003"/>
+  <testcase name="lensWithoutPhysicsOmitsTheKeyAndParsesBackAsNull" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.003"/>
+  <testcase name="oldFisheyePhysicsWithoutProfileStillRoundTrips" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.002"/>
+  <testcase name="legacyV2WithoutPhysicsFieldParsesWithNullPhysics" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.003"/>
+  <testcase name="jsonNullFieldInsidePhysicsMeansNoOverride" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.004"/>
+  <testcase name="oneMalformedLensPhysicsRejectsWholeV2File" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.003"/>
+  <testcase name="outOfRangeOrWrongTypeFieldsRejectEntireLens" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.003"/>
+  <testcase name="roundTripSerializesAndParsesAllFourPhysicsFields" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.003"/>
+  <testcase name="emptyPhysicsObjectRoundTripsAsEmptyNotNull" classname="com.mckimquyen.model.LayoutBackupPhysicsTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

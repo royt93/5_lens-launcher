@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.249Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="dispatch MoreApps invokes host openMoreApps" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.001"/>
+  <testcase name="dispatch RateApp invokes host rateApp" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <testcase name="dispatch ResetDefaults invokes host resetTabDefaults with tab index" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <testcase name="dispatch About invokes host openAbout" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <testcase name="dispatch Feedback invokes host sendFeedback" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <testcase name="dispatch ShareApp invokes host shareApp" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <testcase name="dispatch OpenWeb invokes host openWebUrl" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <testcase name="dispatch ShowApps invokes host launchApps" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <testcase name="dispatch FacebookFanPage invokes host openFacebookFanPage" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <testcase name="dispatch Unhandled returns false without invoking host" classname="com.mckimquyen.ui.settings.SettingsMenuDispatcherTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

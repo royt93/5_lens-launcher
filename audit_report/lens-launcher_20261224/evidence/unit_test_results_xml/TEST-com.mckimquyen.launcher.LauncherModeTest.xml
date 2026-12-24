@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.launcher.LauncherModeTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.075Z" hostname="MacBook-Pro-5.local" time="0.042">
+  <properties/>
+  <testcase name="testLauncherModeEnum_resourceIds_areValid" classname="com.mckimquyen.launcher.LauncherModeTest" time="0.005"/>
+  <testcase name="testSetLauncherMode_toAccessibleList_persistsAndUpdatesState" classname="com.mckimquyen.launcher.LauncherModeTest" time="0.006"/>
+  <testcase name="testSwitchingBetweenModes_roundTripsCorrectly" classname="com.mckimquyen.launcher.LauncherModeTest" time="0.007"/>
+  <testcase name="testLauncherModeEnum_fromPrefValue_mapsCorrectly" classname="com.mckimquyen.launcher.LauncherModeTest" time="0.004"/>
+  <testcase name="testShouldSuggestAccessibleListMode_whenDismissed_returnsFalse" classname="com.mckimquyen.launcher.LauncherModeTest" time="0.006"/>
+  <testcase name="testShouldSuggestAccessibleListMode_whenAlreadyInListMode_returnsFalse" classname="com.mckimquyen.launcher.LauncherModeTest" time="0.005"/>
+  <testcase name="testA11ySuggestion_dismissalState_persists" classname="com.mckimquyen.launcher.LauncherModeTest" time="0.005"/>
+  <testcase name="testDefaultLauncherMode_isFisheye" classname="com.mckimquyen.launcher.LauncherModeTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

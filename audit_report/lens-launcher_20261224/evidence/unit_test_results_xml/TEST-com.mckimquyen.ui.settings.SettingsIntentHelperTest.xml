@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.SettingsIntentHelperTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.207Z" hostname="MacBook-Pro-5.local" time="0.041">
+  <properties/>
+  <testcase name="createVipIntent targets ActVipManagement component" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.003"/>
+  <testcase name="createAboutIntent targets ActAbout component" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.005"/>
+  <testcase name="launchSystemSetting reports false when no settings app resolves the intent" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.004"/>
+  <testcase name="createHomeLauncherIntent targets main home category with new task flag" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.002"/>
+  <testcase name="startIfResolvable opens the mail app when one exists" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.006"/>
+  <testcase name="startSafely returns false instead of crashing when the handler refuses" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.002"/>
+  <testcase name="startSafely returns false and starts nothing when no handler exists" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.003"/>
+  <testcase name="createFeedbackEmailIntent constructs correct mailto intent and extras" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.003"/>
+  <testcase name="createWallpaperPickerChooserIntent creates valid chooser for set wallpaper" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.002"/>
+  <testcase name="startSafely opens the intent when a handler exists" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.002"/>
+  <testcase name="startIfResolvable reports false and starts nothing when no mail app exists" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.005"/>
+  <testcase name="startIfResolvable reports false when the mail app refuses the start" classname="com.mckimquyen.ui.settings.SettingsIntentHelperTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

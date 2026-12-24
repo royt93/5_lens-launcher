@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.SafePrefsWrongTypeTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:33.183Z" hostname="MacBook-Pro-5.local" time="0.065">
+  <properties/>
+  <testcase name="positive control - the harness really stores a wrong type" classname="com.mckimquyen.util.SafePrefsWrongTypeTest" time="0.01"/>
+  <testcase name="language reads fall back instead of throwing" classname="com.mckimquyen.util.SafePrefsWrongTypeTest" time="0.01"/>
+  <testcase name="vip prefs read the missing key value on a wrong type" classname="com.mckimquyen.util.SafePrefsWrongTypeTest" time="0.014"/>
+  <testcase name="search history ignores wrong typed lists" classname="com.mckimquyen.util.SafePrefsWrongTypeTest" time="0.011"/>
+  <testcase name="a wrong typed device marker means not asked" classname="com.mckimquyen.util.SafePrefsWrongTypeTest" time="0.013"/>
+  <testcase name="helpers fall back to the given default on a wrong type" classname="com.mckimquyen.util.SafePrefsWrongTypeTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

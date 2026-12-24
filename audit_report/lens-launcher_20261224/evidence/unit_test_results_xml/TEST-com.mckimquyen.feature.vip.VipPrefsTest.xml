@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.feature.vip.VipPrefsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.028Z" hostname="MacBook-Pro-5.local" time="0.044">
+  <properties/>
+  <testcase name="testInitialGrantedMsIsZero" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.004"/>
+  <testcase name="BUG8 - grace entry detected when userRedeemed is false" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.007"/>
+  <testcase name="BUG8 - grace entry not detected after user redeems a key" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.004"/>
+  <testcase name="testMarkUserRedeemed" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.005"/>
+  <testcase name="testSaveVipDays3DayGrant" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.005"/>
+  <testcase name="testVipDays" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.004"/>
+  <testcase name="testClearGrantedAtMs" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.004"/>
+  <testcase name="testSaveGrantedAtMs" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.004"/>
+  <testcase name="BUG5 - full revoke clears all VIP prefs atomically" classname="com.mckimquyen.feature.vip.VipPrefsTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

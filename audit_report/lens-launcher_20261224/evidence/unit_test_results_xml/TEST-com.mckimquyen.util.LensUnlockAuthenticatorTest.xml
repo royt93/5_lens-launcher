@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensUnlockAuthenticatorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.898Z" hostname="MacBook-Pro-5.local" time="0.019">
+  <properties/>
+  <testcase name="aCredentialResultThatArrivesAtANewAuthenticatorInstanceIsDroppedSilently" classname="com.mckimquyen.util.LensUnlockAuthenticatorTest" time="0.004"/>
+  <testcase name="api29UsesStrongBiometricOnlyAndCancelDoesNotUnlock" classname="com.mckimquyen.util.LensUnlockAuthenticatorTest" time="0.002"/>
+  <testcase name="api30UsesCombinedAuthenticatorsWithoutNegativeAction" classname="com.mckimquyen.util.LensUnlockAuthenticatorTest" time="0.002"/>
+  <testcase name="api28UsesStrongBiometricAndNegativeActionLaunchesDeviceCredential" classname="com.mckimquyen.util.LensUnlockAuthenticatorTest" time="0.002"/>
+  <testcase name="unavailableAndPromptErrorsNeverReportSuccess" classname="com.mckimquyen.util.LensUnlockAuthenticatorTest" time="0.003"/>
+  <testcase name="secureCredentialIsUsedDirectlyWhenBiometricUnavailable" classname="com.mckimquyen.util.LensUnlockAuthenticatorTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

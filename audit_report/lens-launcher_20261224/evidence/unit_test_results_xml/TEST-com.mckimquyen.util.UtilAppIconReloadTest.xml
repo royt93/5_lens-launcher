@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilAppIconReloadTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:33.835Z" hostname="MacBook-Pro-5.local" time="0.05">
+  <properties/>
+  <testcase name="loadSingleAppIcon returns null for an unknown package instead of throwing" classname="com.mckimquyen.util.UtilAppIconReloadTest" time="0.003"/>
+  <testcase name="packageNameToBitmap does not throw when getApplicationIcon returns null" classname="com.mckimquyen.util.UtilAppIconReloadTest" time="0.016"/>
+  <testcase name="loadSingleAppIcon does not throw for an installed package" classname="com.mckimquyen.util.UtilAppIconReloadTest" time="0.031"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[android.content.pm.PackageManager$NameNotFoundException: com.example.definitely.not.installed
+	at org.robolectric.shadows.ShadowApplicationPackageManager.getPackageInfo(ShadowApplicationPackageManager.java:495)
+	at org.robolectric.shadows.ShadowApplicationPackageManager.getPackageInfo(ShadowApplicationPackageManager.java:474)
+	at org.robolectric.shadows.ShadowApplicationPackageManager.getApplicationInfo(ShadowApplicationPackageManager.java:1432)
+	at android.app.ApplicationPackageManager.getApplicationInfo(ApplicationPackageManager.java)
+	at com.mckimquyen.util.UtilBitmap.packageNameToBitmap(UtilBitmap.kt:73)
+	at com.mckimquyen.util.UtilApp$loadSingleAppIcon$2.invokeSuspend(UtilApp.kt:325)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.ReadableOnColorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.177Z" hostname="MacBook-Pro-5.local" time="0.025">
+  <properties/>
+  <testcase name="the S24U pair is below 4_5 and the helper repairs it" classname="com.mckimquyen.util.ReadableOnColorTest" time="0.005"/>
+  <testcase name="every result over a sweep of backgrounds reaches the best contrast available" classname="com.mckimquyen.util.ReadableOnColorTest" time="0.013"/>
+  <testcase name="a preferred colour that already reads well is kept" classname="com.mckimquyen.util.ReadableOnColorTest" time="0.003"/>
+  <testcase name="translucent backgrounds are treated as opaque" classname="com.mckimquyen.util.ReadableOnColorTest" time="0.002"/>
+  <testcase name="a light primary gets dark text and a dark primary gets light text" classname="com.mckimquyen.util.ReadableOnColorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

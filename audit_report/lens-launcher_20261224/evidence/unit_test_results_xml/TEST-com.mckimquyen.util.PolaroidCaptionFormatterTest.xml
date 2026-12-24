@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.PolaroidCaptionFormatterTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.078Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="formatsProfileAndThreeSettings" classname="com.mckimquyen.util.PolaroidCaptionFormatterTest" time="0.0"/>
+  <testcase name="blankProfileFallsBackToADash" classname="com.mckimquyen.util.PolaroidCaptionFormatterTest" time="0.0"/>
+  <testcase name="usesTheLocalesDecimalSeparator" classname="com.mckimquyen.util.PolaroidCaptionFormatterTest" time="0.001"/>
+  <testcase name="nonFiniteNumbersShowADashNotNaN" classname="com.mckimquyen.util.PolaroidCaptionFormatterTest" time="0.0"/>
+  <testcase name="roundsDistortionAndScaleToOneDecimalAndHoodToWholePercent" classname="com.mckimquyen.util.PolaroidCaptionFormatterTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

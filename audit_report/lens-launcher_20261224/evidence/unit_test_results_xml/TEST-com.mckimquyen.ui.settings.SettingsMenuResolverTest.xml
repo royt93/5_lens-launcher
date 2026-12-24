@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.SettingsMenuResolverTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.250Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="resolve returns OpenWeb with Notion URL for menuPolicy" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns MoreApps for menuMoreApp" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns Feedback for menuFeedback" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns About for menuItemAbout" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns OpenWeb for GitHub original repository" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns OpenWeb for License URL" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns OpenWeb for GitHub fork repository" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns ShareApp for menuShareApp" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns OpenWeb for Changelog URL" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns RateApp for menuRateApp" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns ShowApps for menuItemShowApps" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns FacebookFanPage for menuFacebookFanPage" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns Unhandled for unknown menu ID" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <testcase name="resolve returns ResetDefaults with correct currentTab" classname="com.mckimquyen.ui.settings.SettingsMenuResolverTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

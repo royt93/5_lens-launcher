@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppDatabaseMigration11To12Test" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.310Z" hostname="MacBook-Pro-5.local" time="0.009">
+  <properties/>
+  <testcase name="v11 database migrates losslessly to v12 with notification count defaulted to zero" classname="com.mckimquyen.model.AppDatabaseMigration11To12Test" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

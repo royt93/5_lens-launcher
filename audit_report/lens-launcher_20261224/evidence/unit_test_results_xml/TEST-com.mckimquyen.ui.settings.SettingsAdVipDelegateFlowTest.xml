@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.992Z" hostname="MacBook-Pro-5.local" time="0.157">
+  <properties/>
+  <testcase name="timeoutDismissesTheOverlayButNeverFakesAConsentDecision" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.009"/>
+  <testcase name="pauseDoesNotForwardLifecycleToTheSdkBanner" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.01"/>
+  <testcase name="destroyedDelegateNeverLoadsAnotherBanner" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.006"/>
+  <testcase name="offlineStartDismissesTheOverlayAtOnceButStillSendsTheFirstConsentRequest" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.005"/>
+  <testcase name="aFreshLaunchStillStartsTheAppOpenSplashOnce" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.007"/>
+  <testcase name="resumeReloadsABannerThatWasDetachedByTheSdk" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.005"/>
+  <testcase name="consentArrivingAfterTheActivityIsFinishedDoesNotTouchIt" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.006"/>
+  <testcase name="onlineWaitsForTheConsentDecisionBeforeResolving" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.006"/>
+  <testcase name="offlineConsentRequestIsNotRepeatedByLaterResumes" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.008"/>
+  <testcase name="destroyBeforeConsentCancelsTheTimeoutAndIgnoresLateCallbacks" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.009"/>
+  <testcase name="aVipUserResolvesConsentWithoutTheSplashOverlay" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.006"/>
+  <testcase name="becomingVipRemovesTheBannerAndHidesTheSlot" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.011"/>
+  <testcase name="vipUserNeverGetsABannerAndTheContainerIsHidden" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.007"/>
+  <testcase name="withoutAStartedSdkTheOverlayIsDismissedAndNoConsentIsEverRequested" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.006"/>
+  <testcase name="offlineStartThatEndsWithTheSdkAnswerLoadsTheBannerOnceAndOnlyOnce" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.008"/>
+  <testcase name="resumeNeverStacksASecondBannerOnTheSameContainer" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.008"/>
+  <testcase name="callbacksHeldByTheSdkReferenceTheActivityAndViewsOnlyWeakly" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.008"/>
+  <testcase name="aRecreatedActivityResolvesConsentWithoutStartingTheAppOpenSplash" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.021"/>
+  <testcase name="lateConsentAfterTimeoutStillResolvesNormally" classname="com.mckimquyen.ui.settings.SettingsAdVipDelegateFlowTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

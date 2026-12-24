@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensViewFocusSnapSourceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.543Z" hostname="MacBook-Pro-5.local" time="0.004">
+  <properties/>
+  <testcase name="theGateUsesTheSettingRealPanAndReducedMotion" classname="com.mckimquyen.views.LensViewFocusSnapSourceTest" time="0.0"/>
+  <testcase name="snapIsAppliedBeforeInertiaSoInertiaFollowsTheSnappedTarget" classname="com.mckimquyen.views.LensViewFocusSnapSourceTest" time="0.0"/>
+  <testcase name="speedComesFromTheRawFingerBeforeTheOverscrollMapping" classname="com.mckimquyen.views.LensViewFocusSnapSourceTest" time="0.0"/>
+  <testcase name="theSettingIsSampledWhereTheOtherLensEffectsAre" classname="com.mckimquyen.views.LensViewFocusSnapSourceTest" time="0.001"/>
+  <testcase name="selectionAndTheTouchCentreNeverReadTheSnapOffset" classname="com.mckimquyen.views.LensViewFocusSnapSourceTest" time="0.002"/>
+  <testcase name="theFrameStepAndTheMathAllocateNothing" classname="com.mckimquyen.views.LensViewFocusSnapSourceTest" time="0.001"/>
+  <testcase name="downUpAndCancelResetTheSpeedTracker" classname="com.mckimquyen.views.LensViewFocusSnapSourceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

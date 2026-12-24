@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilCalculatorTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:33.987Z" hostname="MacBook-Pro-5.local" time="0.043">
+  <properties/>
+  <testcase name="shouldReportFullyDrawn_alreadyReportedAndEmpty_doesNotReport" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.003"/>
+  <testcase name="testShiftPointInvalidLensPosition" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.004"/>
+  <testcase name="calculateContentMaxWidthMargin splits the excess evenly on a wider screen" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="shouldReportFullyDrawn_alreadyReported_doesNotReportAgain" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="testCalculateRectInPlaceReusedAcrossCalls" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="shouldReportFullyDrawn_firstNonEmptyContent_reports" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="calculateHomeColumnTopMargin reserves bar height and gap only while the bar is shown" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="testScalePointInsideFisheyeLens" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="testOptimalSquareSizeCalculation" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="shouldReportFullyDrawn_emptyColdStartFrame_doesNotReport" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="testScalePointNegativeLensPosition_preservesBoundedBaseScaleForOverscroll" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.004"/>
+  <testcase name="calculateContentMaxWidthMargin returns zero when screen is narrower than the cap" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.003"/>
+  <testcase name="calculateContentMaxWidthMargin returns zero when screen exactly equals the cap" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="calculateContentMaxWidthMargin matches the observed S24 Ultra landscape width (no clamp)" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.003"/>
+  <testcase name="testCalculateRectInPlaceMatchesAllocatingOverload" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <testcase name="testCalculateGridBasic" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.003"/>
+  <testcase name="testShiftPointInsideFisheyeLens" classname="com.mckimquyen.util.UtilCalculatorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

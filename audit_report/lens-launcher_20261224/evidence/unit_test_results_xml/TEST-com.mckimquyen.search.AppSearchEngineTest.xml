@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.AppSearchEngineTest" tests="42" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:22.872Z" hostname="MacBook-Pro-5.local" time="0.044">
+  <properties/>
+  <testcase name="an app without pinyin data is not matched and the provider never breaks search" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.003"/>
+  <testcase name="fuzzy search does not match near miss Chinese Japanese or Korean labels" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="pinyin initials and full syllables match Han labels by prefix" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.001"/>
+  <testcase name="hidden apps and unmatched multi-token queries are excluded" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="search matches labels and package aliases" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="component key includes package and component" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="text search shared result limit is twenty four" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="an app installed exactly seven days ago is recent and one millisecond older is not" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="pinyin only matches the start of the initials or of the full pinyin" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="fuzzy matching preserves accent and case insensitivity" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="empty query returns only local favorites and recents" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.001"/>
+  <testcase name="fuzzy match ranks below every exact and substring match" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="recent installs are newest first with deterministic ties" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="search stays within startup budget for more than 300 apps" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.032"/>
+  <testcase name="ranking is deterministic and favors stronger text matches" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="the pinyin provider is only asked about Han labels and letter tokens" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="recent installs are capped and a non-positive limit is empty" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="non-positive limit returns no results" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="latin typo tolerance remains enabled" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="normalize ignores case accents and extra whitespace" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.001"/>
+  <testcase name="hidden apps and apps without an install date are excluded" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="every searchable field has deterministic match precedence" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="empty apps and whitespace query are safe" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="an unknown install date is never recent even when the clock itself is near zero" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="a keyword query does not return old apps and ignores history and favorites" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="blank and unrelated queries behave exactly as before" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.004"/>
+  <testcase name="an install date in the future counts as recent" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="each keyword and its accent or case variants list the recent installs" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="a work profile copy installed recently is listed separately from the personal copy" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="empty query excludes hidden history and respects custom limit" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="default and custom limits bound results" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.001"/>
+  <testcase name="two-character typo on a long word still fuzzy matches" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="keyword queries respect hidden apps and the explicit limit" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="short token never fuzzy matches to avoid noisy results" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="pinyin does not apply to non-Han labels or non-letter queries" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="edit distance beyond threshold is rejected not fuzzy matched" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="the cjk fuzzy gate also applies when only the label or only the token is cjk" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="ranking tie breakers favor favorite first recent position open count label and component" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="pinyin match ranks between label contains and package alias" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="a longer query that merely contains a keyword uses normal search" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.001"/>
+  <testcase name="recent install window is seven days" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <testcase name="single-character typo still finds the app via fuzzy fallback" classname="com.mckimquyen.search.AppSearchEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

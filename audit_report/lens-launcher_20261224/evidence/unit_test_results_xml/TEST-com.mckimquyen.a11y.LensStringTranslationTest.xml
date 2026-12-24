@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.a11y.LensStringTranslationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:16.847Z" hostname="MacBook-Pro-5.local" time="0.034">
+  <properties/>
+  <testcase name="the share limit message formats the maximum lens count in every locale" classname="com.mckimquyen.a11y.LensStringTranslationTest" time="0.008"/>
+  <testcase name="every locale translates every lens string" classname="com.mckimquyen.a11y.LensStringTranslationTest" time="0.008"/>
+  <testcase name="the base lens strings no longer suppress MissingTranslation" classname="com.mckimquyen.a11y.LensStringTranslationTest" time="0.001"/>
+  <testcase name="translations are not left as the untranslated English text" classname="com.mckimquyen.a11y.LensStringTranslationTest" time="0.009"/>
+  <testcase name="translations keep the exact format placeholders of the base string" classname="com.mckimquyen.a11y.LensStringTranslationTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

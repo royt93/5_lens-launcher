@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppPersistentRoomTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.863Z" hostname="MacBook-Pro-5.local" time="0.133">
+  <properties/>
+  <testcase name="targeted upserts preserve independent state" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.01"/>
+  <testcase name="mergeLensPersistence restores notification count after process-style snapshot rebuild" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.01"/>
+  <testcase name="setNotificationCount is global across lenses, not scoped to one" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.007"/>
+  <testcase name="setNotificationCount creates a row if none exists yet" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.005"/>
+  <testcase name="batch reorder commits every position without replacing app state" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.005"/>
+  <testcase name="incrementAtomic on a non-default lens never jumps back to the default lens count" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.007"/>
+  <testcase name="a lens row created later starts from the global count instead of zero" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.006"/>
+  <testcase name="component metadata survives uninstall and reinstall rediscovery" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.007"/>
+  <testcase name="version 8 duplicate component rows migrate by keeping newest state" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.008"/>
+  <testcase name="setNotificationCount writes and reads back the exact value" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.005"/>
+  <testcase name="Sugar version 7 migrates through version 10" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.01"/>
+  <testcase name="mergeLensPersistence gives the same open count for the same app on every lens" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.005"/>
+  <testcase name="room insert and lookup use stable component identity" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.011"/>
+  <testcase name="concurrent increments are atomic" classname="com.mckimquyen.model.AppPersistentRoomTest" time="0.037"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.ResetValueLabelsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.985Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="backgroundModeUsesTheLabelOfTheStoredEnumName" classname="com.mckimquyen.ui.settings.ResetValueLabelsTest" time="0.001"/>
+  <testcase name="hapticIntensityUsesTheTranslatedWordForItsOrdinal" classname="com.mckimquyen.ui.settings.ResetValueLabelsTest" time="0.0"/>
+  <testcase name="theFormatterPrefersTheLabelAndKeepsItsOldBehaviourWhenThereIsNone" classname="com.mckimquyen.ui.settings.ResetValueLabelsTest" time="0.0"/>
+  <testcase name="sortTypeUsesTheLabelOfTheStoredEnumName" classname="com.mckimquyen.ui.settings.ResetValueLabelsTest" time="0.0"/>
+  <testcase name="otherKeysAreNotTouched" classname="com.mckimquyen.ui.settings.ResetValueLabelsTest" time="0.0"/>
+  <testcase name="anUnknownStoredNameOrNumberFallsThroughSoTheFormatterKeepsItsOwnText" classname="com.mckimquyen.ui.settings.ResetValueLabelsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

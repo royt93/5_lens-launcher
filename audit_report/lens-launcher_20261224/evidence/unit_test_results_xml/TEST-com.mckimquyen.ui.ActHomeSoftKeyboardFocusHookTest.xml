@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.ActHomeSoftKeyboardFocusHookTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:26.040Z" hostname="MacBook-Pro-5.local" time="1.064">
+  <properties/>
+  <testcase name="focusGainHidesTheSoftKeyboardWhileTheKeypadStandsInForIt" classname="com.mckimquyen.ui.ActHomeSoftKeyboardFocusHookTest" time="0.638"/>
+  <testcase name="focusGainLeavesAKeyboardTheUserWantsAtFullHeight" classname="com.mckimquyen.ui.ActHomeSoftKeyboardFocusHookTest" time="0.151"/>
+  <testcase name="focusGainHidesTheSoftKeyboardWhenTheUserTurnedT9On" classname="com.mckimquyen.ui.ActHomeSoftKeyboardFocusHookTest" time="0.145"/>
+  <testcase name="focusGainDoesNothingWhileTheSearchIsNotShowing" classname="com.mckimquyen.ui.ActHomeSoftKeyboardFocusHookTest" time="0.13"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

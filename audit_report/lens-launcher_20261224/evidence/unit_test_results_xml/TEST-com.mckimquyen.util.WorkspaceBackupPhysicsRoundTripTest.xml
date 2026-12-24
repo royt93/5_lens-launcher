@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.WorkspaceBackupPhysicsRoundTripTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.204Z" hostname="MacBook-Pro-5.local" time="0.013">
+  <properties/>
+  <testcase name="legacyPlanV2WithoutPhysicsHasNullPhysicsOnAppSettings" classname="com.mckimquyen.util.WorkspaceBackupPhysicsRoundTripTest" time="0.003"/>
+  <testcase name="rawExportExtractsOnlyKeysPresentInPrefsWithoutClampingOrInheriting" classname="com.mckimquyen.util.WorkspaceBackupPhysicsRoundTripTest" time="0.005"/>
+  <testcase name="importApplierPlanV2PassesPhysicsThroughToAppSettingsBackup" classname="com.mckimquyen.util.WorkspaceBackupPhysicsRoundTripTest" time="0.003"/>
+  <testcase name="snapshotFactoryTransfersPhysicsFromSettingsToBackupLenses" classname="com.mckimquyen.util.WorkspaceBackupPhysicsRoundTripTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

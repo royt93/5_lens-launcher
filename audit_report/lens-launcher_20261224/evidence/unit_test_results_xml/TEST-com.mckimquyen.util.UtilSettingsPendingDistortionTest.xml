@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsPendingDistortionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.626Z" hostname="MacBook-Pro-5.local" time="0.026">
+  <properties/>
+  <testcase name="the default lens uses the unsuffixed key, same convention as the real distortion key" classname="com.mckimquyen.util.UtilSettingsPendingDistortionTest" time="0.004"/>
+  <testcase name="deleteLensSettings also clears a lens's pending key" classname="com.mckimquyen.util.UtilSettingsPendingDistortionTest" time="0.004"/>
+  <testcase name="saved pending distortion reads back for that lens" classname="com.mckimquyen.util.UtilSettingsPendingDistortionTest" time="0.006"/>
+  <testcase name="pending distortion is independent per lens" classname="com.mckimquyen.util.UtilSettingsPendingDistortionTest" time="0.004"/>
+  <testcase name="clearing pending distortion removes only that lens's key" classname="com.mckimquyen.util.UtilSettingsPendingDistortionTest" time="0.003"/>
+  <testcase name="pending distortion is null when never set" classname="com.mckimquyen.util.UtilSettingsPendingDistortionTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.dialog.LensNameRulesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.763Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="surrounding whitespace is trimmed" classname="com.mckimquyen.ui.dialog.LensNameRulesTest" time="0.0"/>
+  <testcase name="max length is the documented 64" classname="com.mckimquyen.ui.dialog.LensNameRulesTest" time="0.0"/>
+  <testcase name="the maximum length is accepted and one more is rejected" classname="com.mckimquyen.ui.dialog.LensNameRulesTest" time="0.0"/>
+  <testcase name="a zero width character is kept because the rule stays simple" classname="com.mckimquyen.ui.dialog.LensNameRulesTest" time="0.0"/>
+  <testcase name="length is measured after trimming" classname="com.mckimquyen.ui.dialog.LensNameRulesTest" time="0.0"/>
+  <testcase name="interior spaces are kept" classname="com.mckimquyen.ui.dialog.LensNameRulesTest" time="0.0"/>
+  <testcase name="null and blank names are rejected" classname="com.mckimquyen.ui.dialog.LensNameRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

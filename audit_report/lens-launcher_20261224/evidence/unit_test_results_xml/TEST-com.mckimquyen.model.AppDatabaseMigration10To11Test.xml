@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppDatabaseMigration10To11Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.278Z" hostname="MacBook-Pro-5.local" time="0.027">
+  <properties/>
+  <testcase name="incrementExisting updates open count across all workspaces" classname="com.mckimquyen.model.AppDatabaseMigration10To11Test" time="0.008"/>
+  <testcase name="v10 database migrates losslessly to v11 with default workspace" classname="com.mckimquyen.model.AppDatabaseMigration10To11Test" time="0.01"/>
+  <testcase name="multi-lens workspace data isolation" classname="com.mckimquyen.model.AppDatabaseMigration10To11Test" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

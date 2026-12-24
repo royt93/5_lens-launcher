@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.HapticIntensityTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.543Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="amplitudes strictly increase" classname="com.mckimquyen.util.HapticIntensityTest" time="0.0"/>
+  <testcase name="strong has duration 70ms and amplitude 200" classname="com.mckimquyen.util.HapticIntensityTest" time="0.0"/>
+  <testcase name="from falls back to default for negative and out of range ordinals" classname="com.mckimquyen.util.HapticIntensityTest" time="0.0"/>
+  <testcase name="from decodes every valid ordinal" classname="com.mckimquyen.util.HapticIntensityTest" time="0.0"/>
+  <testcase name="default is medium" classname="com.mckimquyen.util.HapticIntensityTest" time="0.0"/>
+  <testcase name="durations strictly increase" classname="com.mckimquyen.util.HapticIntensityTest" time="0.0"/>
+  <testcase name="light has duration 20ms and amplitude 80" classname="com.mckimquyen.util.HapticIntensityTest" time="0.0"/>
+  <testcase name="medium has duration 40ms and amplitude 128" classname="com.mckimquyen.util.HapticIntensityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

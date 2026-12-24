@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsHapticIntensityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.263Z" hostname="MacBook-Pro-5.local" time="0.02">
+  <properties/>
+  <testcase name="corrupt stored ordinal reads the default" classname="com.mckimquyen.util.UtilSettingsHapticIntensityTest" time="0.004"/>
+  <testcase name="saving does not touch the hover and launch switches" classname="com.mckimquyen.util.UtilSettingsHapticIntensityTest" time="0.004"/>
+  <testcase name="the key is stable and carries no lens suffix" classname="com.mckimquyen.util.UtilSettingsHapticIntensityTest" time="0.002"/>
+  <testcase name="every level round trips" classname="com.mckimquyen.util.UtilSettingsHapticIntensityTest" time="0.003"/>
+  <testcase name="wrong typed stored value reads the default" classname="com.mckimquyen.util.UtilSettingsHapticIntensityTest" time="0.004"/>
+  <testcase name="never saved reads medium" classname="com.mckimquyen.util.UtilSettingsHapticIntensityTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

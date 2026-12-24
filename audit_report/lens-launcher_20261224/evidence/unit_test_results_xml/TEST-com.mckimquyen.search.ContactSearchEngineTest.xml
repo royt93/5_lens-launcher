@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.ContactSearchEngineTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:23.174Z" hostname="MacBook-Pro-5.local" time="0.021">
+  <properties/>
+  <testcase name="permission request is not shown when contacts permission is granted" classname="com.mckimquyen.search.ContactSearchEngineTest" time="0.004"/>
+  <testcase name="contact intents use standard non-sensitive dial and message actions" classname="com.mckimquyen.search.ContactSearchEngineTest" time="0.004"/>
+  <testcase name="permission request is offered once for explicit contact search only" classname="com.mckimquyen.search.ContactSearchEngineTest" time="0.006"/>
+  <testcase name="rank rows rejects blank short and non-positive limits" classname="com.mckimquyen.search.ContactSearchEngineTest" time="0.003"/>
+  <testcase name="only explicit contact prefixes are contact queries" classname="com.mckimquyen.search.ContactSearchEngineTest" time="0.002"/>
+  <testcase name="rank rows matches names phone digits and stays deterministic" classname="com.mckimquyen.search.ContactSearchEngineTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

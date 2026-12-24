@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LayoutBackupProfileTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.466Z" hostname="MacBook-Pro-5.local" time="0.014">
+  <properties/>
+  <testcase name="a primary user row still produces its entry" classname="com.mckimquyen.util.LayoutBackupProfileTest" time="0.004"/>
+  <testcase name="the exported file round trips and never contains a user suffix" classname="com.mckimquyen.util.LayoutBackupProfileTest" time="0.002"/>
+  <testcase name="exporting the same app from both profiles keeps only the personal copy and does not fail" classname="com.mckimquyen.util.LayoutBackupProfileTest" time="0.003"/>
+  <testcase name="a work profile row produces no backup entry" classname="com.mckimquyen.util.LayoutBackupProfileTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LocaleHelperTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.959Z" hostname="MacBook-Pro-5.local" time="0.087">
+  <properties/>
+  <testcase name="testLanguageSelectionFlag" classname="com.mckimquyen.util.LocaleHelperTest" time="0.003"/>
+  <testcase name="allSupportedLocalesProvideLocalizedNoInternetMessage" classname="com.mckimquyen.util.LocaleHelperTest" time="0.007"/>
+  <testcase name="testSupportedLanguagesList" classname="com.mckimquyen.util.LocaleHelperTest" time="0.002"/>
+  <testcase name="testSetLocaleWithNewLanguageNotifiesAppsUpdated" classname="com.mckimquyen.util.LocaleHelperTest" time="0.05"/>
+  <testcase name="testPersistLanguage" classname="com.mckimquyen.util.LocaleHelperTest" time="0.005"/>
+  <testcase name="explicitFrameworkLocaleWinsOverLegacyPreference" classname="com.mckimquyen.util.LocaleHelperTest" time="0.003"/>
+  <testcase name="testSetLocaleWithSameLanguageDoesNotNotifyAppsUpdated" classname="com.mckimquyen.util.LocaleHelperTest" time="0.003"/>
+  <testcase name="mapsLegacyIndonesianResourceCodeToAndroidLanguageTag" classname="com.mckimquyen.util.LocaleHelperTest" time="0.003"/>
+  <testcase name="emptyFrameworkLocaleAfterMigrationIgnoresStaleLegacyPreference" classname="com.mckimquyen.util.LocaleHelperTest" time="0.003"/>
+  <testcase name="testDefaultLanguage" classname="com.mckimquyen.util.LocaleHelperTest" time="0.002"/>
+  <testcase name="emptyFrameworkLocaleUsesSystemDefaultAfterMigration" classname="com.mckimquyen.util.LocaleHelperTest" time="0.003"/>
+  <testcase name="localeConfigExactlyMatchesAllSupportedLanguagesAfterBcp47Mapping" classname="com.mckimquyen.util.LocaleHelperTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

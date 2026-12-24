@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.DebugStrictModeAndThemedIconTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.506Z" hostname="MacBook-Pro-5.local" time="0.024">
+  <properties/>
+  <testcase name="wasInstalledThisProcess starts false and only flips true after a debug install" classname="com.mckimquyen.util.DebugStrictModeAndThemedIconTest" time="0.009"/>
+  <testcase name="release build leaves StrictMode untouched" classname="com.mckimquyen.util.DebugStrictModeAndThemedIconTest" time="0.005"/>
+  <testcase name="both adaptive launcher icons declare the monochrome layer" classname="com.mckimquyen.util.DebugStrictModeAndThemedIconTest" time="0.007"/>
+  <testcase name="debug build installs thread and vm policies" classname="com.mckimquyen.util.DebugStrictModeAndThemedIconTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.theme.MaterialYouColorRolesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:25.427Z" hostname="MacBook-Pro-5.local" time="0.02">
+  <properties/>
+  <testcase name="testContainerOnContainerContrast" classname="com.mckimquyen.theme.MaterialYouColorRolesTest" time="0.009"/>
+  <testcase name="testLightModeContainerHierarchy" classname="com.mckimquyen.theme.MaterialYouColorRolesTest" time="0.005"/>
+  <testcase name="testDarkModeContainerHierarchy" classname="com.mckimquyen.theme.MaterialYouColorRolesTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

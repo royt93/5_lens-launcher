@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.SearchHistoryStoreTtlTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.689Z" hostname="MacBook-Pro-5.local" time="0.044">
+  <properties/>
+  <testcase name="only the expired entries are dropped and order is preserved" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.005"/>
+  <testcase name="history stays bounded to the most recent entries" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.009"/>
+  <testcase name="relaunching an entry refreshes its timestamp" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.006"/>
+  <testcase name="expired entries are physically removed from storage on read" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.003"/>
+  <testcase name="entry just inside the window is kept" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.004"/>
+  <testcase name="data saved before timestamps existed is kept and starts its clock on first read" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.003"/>
+  <testcase name="removeKey and clear keep keys and timestamps consistent" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.007"/>
+  <testcase name="corrupt timestamps are treated as legacy not as a crash" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.003"/>
+  <testcase name="entry exactly at the ttl boundary is kept and one millisecond later is dropped" classname="com.mckimquyen.search.SearchHistoryStoreTtlTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

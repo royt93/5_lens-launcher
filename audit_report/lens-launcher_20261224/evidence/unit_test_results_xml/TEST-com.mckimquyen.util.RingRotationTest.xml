@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.RingRotationTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.209Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="rotateIsSafeForEmptyAndSingleAndNeverMutates" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="rotateByGroupLeavesSingletonGroupsAndFullTurnsUnchanged" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="groupKeyFollowsTheSorterMajorAndMinorOrder" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="wholeStepsTruncateTowardZeroAndRejectNonFinite" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="angleOfMatchesAtan2" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="shortestAngleDeltaWrapsAcrossPiAndRejectsNonFinite" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="rotateByGroupRotatesEachGroupAndNeverCrossesABoundary" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="rotateByGroupOrdersGroupsByAscendingKeyLikeTheSorter" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="rotateForwardMovesTheFirstItemToTheEnd" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="aRotatedOrderSurvivesTheRealSorterAfterAReload" classname="com.mckimquyen.util.RingRotationTest" time="0.001"/>
+  <testcase name="rotateBackMovesTheLastItemToTheFront" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <testcase name="rotateWrapsAndIgnoresFullTurns" classname="com.mckimquyen.util.RingRotationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

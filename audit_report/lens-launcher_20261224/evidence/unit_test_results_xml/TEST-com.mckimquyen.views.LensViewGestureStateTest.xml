@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensViewGestureStateTest" tests="46" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.548Z" hostname="MacBook-Pro-5.local" time="0.002">
+  <properties/>
+  <testcase name="a flat horizontal drag is a page swipe" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerUp from PANNING with 1 remaining pointer stays PANNING" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="badge does not draw when count is zero" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="calculatePinchDistortion ignores invalid scale factors" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="top twenty percent is the search activation zone" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="the two long-press predicates are mutually exclusive for every input" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.001"/>
+  <testcase name="calculatePinchDistortion clamps to maximum bound 5_0f" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerDown from PINCHING with 2 or more pointers stays PINCHING" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="a vertical drag is never a page swipe" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="armed, stationary, no icon under the touch - triggers the empty-space press" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="a pan over empty space must not open the lens menu" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="a diagonal drag stays with the lens pan" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="over an icon - the empty-space press must not trigger (the icon menu owns that)" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="visual focus resolver does not mutate real touch coordinates" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="distance beyond touch slop is a pan" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="distance under touch slop is not a pan" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="visual focus centre prefers live touch then pinned focus then idle" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="diagonal movement combines both axes" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerUp from PINCH_RELEASE with 1 remaining pointer stays PINCH_RELEASE" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerDown from IDLE with 1 pointer stays IDLE" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="badge does not draw when count is negative" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerUp from PANNING with 0 remaining pointers returns to IDLE" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerUp from PINCHING with 1 remaining pointer enters PINCH_RELEASE" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="started as pan (never armed) - must not trigger" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="direction does not matter, only magnitude" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="no icon under the touch point - must not trigger" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="badge does not draw when the setting is off" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="horizontal travel under touch slop is not yet a page swipe" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="every combination is enumerated and exactly one is true" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="an unarmed press over empty space must not open the lens menu" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerDown from IDLE with 2 pointers transitions to PINCHING" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerUp from PINCH_RELEASE with 0 remaining pointers returns to IDLE" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="calculatePinchDistortion scales curvature proportionally" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerUp from PINCHING with 0 remaining pointers returns to IDLE" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="already cancelled (up or cancel arrived first) - must not trigger" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="armed, stationary, over an icon - triggers (the normal long-press case)" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="badge draws when setting is on and count is positive" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerDown from PINCH_RELEASE with 2 pointers re-enters PINCHING" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="pull-down search rejects wrong start direction distance dominance and repeats" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="top-zone downward vertical swipe at exact threshold opens search" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="distance exactly at touch slop is not yet a pan" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="held past pan threshold - must not trigger even if still armed" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="calculatePinchDistortion clamps to minimum bound 0_5f" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="exactly one empty-space combination triggers" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="a pan that already exceeds slop diagonally is not stolen by the pager" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.0"/>
+  <testcase name="resolvePointerDown from PANNING with 2 pointers stays PANNING (pan precedence)" classname="com.mckimquyen.views.LensViewGestureStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

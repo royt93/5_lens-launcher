@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsDepthOfFieldTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.191Z" hostname="MacBook-Pro-5.local" time="0.013">
+  <properties/>
+  <testcase name="depth of field is off by default" classname="com.mckimquyen.util.UtilSettingsDepthOfFieldTest" time="0.003"/>
+  <testcase name="enabling depth of field persists and reads back true" classname="com.mckimquyen.util.UtilSettingsDepthOfFieldTest" time="0.004"/>
+  <testcase name="disabling depth of field persists and reads back false" classname="com.mckimquyen.util.UtilSettingsDepthOfFieldTest" time="0.003"/>
+  <testcase name="the key is stable and distinct from other boolean settings" classname="com.mckimquyen.util.UtilSettingsDepthOfFieldTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

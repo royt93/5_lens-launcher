@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.home.HomeFlashlightToggleCommitTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.633Z" hostname="MacBook-Pro-5.local" time="0.191">
+  <properties/>
+  <testcase name="aRetryAfterAFailedRequestAsksForTheSameStateAndCommitsIt" classname="com.mckimquyen.ui.home.HomeFlashlightToggleCommitTest" time="0.131"/>
+  <testcase name="theRowLabelFollowsTheCommittedStateAfterAFailedTurnOff" classname="com.mckimquyen.ui.home.HomeFlashlightToggleCommitTest" time="0.016"/>
+  <testcase name="aFailedTurnOffKeepsTheTorchTrackedAsOn" classname="com.mckimquyen.ui.home.HomeFlashlightToggleCommitTest" time="0.01"/>
+  <testcase name="aFailedSetTorchModeLeavesTheStateUnchanged" classname="com.mckimquyen.ui.home.HomeFlashlightToggleCommitTest" time="0.013"/>
+  <testcase name="aSuccessfulSetTorchModeCommitsTheNewState" classname="com.mckimquyen.ui.home.HomeFlashlightToggleCommitTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

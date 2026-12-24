@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ext.ReviewErrorCodeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.851Z" hostname="MacBook-Pro-5.local" time="0.003">
+  <properties/>
+  <testcase name="anotherCodeIsNotConfusedWithTheFirst" classname="com.mckimquyen.ext.ReviewErrorCodeTest" time="0.003"/>
+  <testcase name="aReviewExceptionGivesItsOwnCode" classname="com.mckimquyen.ext.ReviewErrorCodeTest" time="0.0"/>
+  <testcase name="aNullExceptionGivesTheUnknownCodeInsteadOfThrowing" classname="com.mckimquyen.ext.ReviewErrorCodeTest" time="0.0"/>
+  <testcase name="anExceptionOfAnotherTypeGivesTheUnknownCodeInsteadOfThrowing" classname="com.mckimquyen.ext.ReviewErrorCodeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

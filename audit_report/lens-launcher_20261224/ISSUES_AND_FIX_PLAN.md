@@ -38,7 +38,7 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 
 ## Follow-up notes 2026-12-24 (late)
 - BUILD-006 done: `app/build.gradle` reads `lenslauncher.privateConfigDir` from the untracked `local.properties` between the env var and the two fixed paths; an explicit setting without `app.properties` still fails the build.
-- Coverage went from 39.2% to 42.04% lines (7386/17571) with `UtilLauncherTest`, `UtilAppSorterTest` and a stable measurement (`forkEvery = 1` for the coverage task only; the figure depended on test order before, see TEST-010). `LensView` (1668 lines), `FrmSettings`, `LensMenuCoordinator` and the Activities stay near 0% on the host; they are covered only by androidTest. Big gains would need many Robolectric UI tests; not started.
+- Coverage went from 39.2% to 42.24% lines (7422/17571) with `UtilLauncherTest`, `UtilAppSorterTest` and a stable measurement (`forkEvery = 1` for the coverage task only; the figure depended on test order before, see TEST-010). `LensView` (1668 lines), `FrmSettings`, `LensMenuCoordinator` and the Activities stay near 0% on the host; they are covered only by androidTest. Big gains would need many Robolectric UI tests; not started.
 - CRIT-01 is unchanged and still the only critical item (owner side).
 
 ## [LOW-04] `ext/View.kt` is dead code
@@ -46,3 +46,7 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 - Impact: none at runtime; it only inflates the uncovered-line count and APK-adjacent maintenance. `ext/SafeClickListener.kt`: 1 of 1 function also has no outside reference.
 - Fix: delete the file in its own commit after owner approval, then rerun the compile tasks and the full host suite.
 - Also noted, not changed: the "Icon Color (Light to Dark)" sort orders by hue, not lightness (`UtilAppSorter.sortByIconColor*`); `UtilAppSorterTest` pins the current hue order.
+
+## [LOW-05] androidTest classes leave data on the device, and one class cannot start on the A50s
+- `LensSettingsActivityWidgetTest` (no `@After`) leaves lens `ui033-widget` and two `APP_PERSISTENT` rows in the app database. Found by diffing the A50s database against a backup; the three rows were removed with owner approval. Story TEST-011.
+- `LensManagementActivityWidgetTest` crashes in `setUp` on the A50s (`UiAutomationService already registered`), 3 of 3 runs, so its 54 tests have no result there. Cause not established. Details in `ANDROIDTEST_A50S.md`.

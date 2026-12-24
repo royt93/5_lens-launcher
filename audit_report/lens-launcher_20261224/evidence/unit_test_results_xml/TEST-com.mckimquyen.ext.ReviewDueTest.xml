@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ext.ReviewDueTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.821Z" hostname="MacBook-Pro-5.local" time="0.03">
+  <properties/>
+  <testcase name="a review asked exactly the minimum interval ago is due" classname="com.mckimquyen.ext.ReviewDueTest" time="0.011"/>
+  <testcase name="a wrong-typed timestamp reads as missing instead of throwing" classname="com.mckimquyen.ext.ReviewDueTest" time="0.005"/>
+  <testcase name="a review asked yesterday is not due" classname="com.mckimquyen.ext.ReviewDueTest" time="0.004"/>
+  <testcase name="force wins over a recent review" classname="com.mckimquyen.ext.ReviewDueTest" time="0.005"/>
+  <testcase name="a missing timestamp is due" classname="com.mckimquyen.ext.ReviewDueTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.adt.AppAdapterLockStateTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:19.782Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="locked state describes the unlock action available" classname="com.mckimquyen.adt.AppAdapterLockStateTest" time="0.0"/>
+  <testcase name="unlocked state shows the open lock icon" classname="com.mckimquyen.adt.AppAdapterLockStateTest" time="0.0"/>
+  <testcase name="the two states never share the same content description" classname="com.mckimquyen.adt.AppAdapterLockStateTest" time="0.0"/>
+  <testcase name="the two states never share the same icon" classname="com.mckimquyen.adt.AppAdapterLockStateTest" time="0.0"/>
+  <testcase name="locked state shows the closed lock icon" classname="com.mckimquyen.adt.AppAdapterLockStateTest" time="0.0"/>
+  <testcase name="unlocked state describes the lock action available" classname="com.mckimquyen.adt.AppAdapterLockStateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.BitmapCacheKeyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.329Z" hostname="MacBook-Pro-5.local" time="0.018">
+  <properties/>
+  <testcase name="buildKey differs for different component in same package" classname="com.mckimquyen.util.BitmapCacheKeyTest" time="0.003"/>
+  <testcase name="retainKeys evicts stale key after a simulated package upgrade" classname="com.mckimquyen.util.BitmapCacheKeyTest" time="0.002"/>
+  <testcase name="retainKeys evicts entries not in the valid set" classname="com.mckimquyen.util.BitmapCacheKeyTest" time="0.002"/>
+  <testcase name="buildKey is stable for identical inputs" classname="com.mckimquyen.util.BitmapCacheKeyTest" time="0.002"/>
+  <testcase name="retainKeys with empty valid set clears the cache" classname="com.mckimquyen.util.BitmapCacheKeyTest" time="0.002"/>
+  <testcase name="buildKey differs after icon pack changes" classname="com.mckimquyen.util.BitmapCacheKeyTest" time="0.002"/>
+  <testcase name="buildKey differs after package version token changes" classname="com.mckimquyen.util.BitmapCacheKeyTest" time="0.003"/>
+  <testcase name="retainKeys is a no-op when cache is empty" classname="com.mckimquyen.util.BitmapCacheKeyTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

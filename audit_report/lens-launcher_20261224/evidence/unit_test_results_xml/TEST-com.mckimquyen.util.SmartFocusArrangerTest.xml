@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.SmartFocusArrangerTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:33.556Z" hostname="MacBook-Pro-5.local" time="0.003">
+  <properties/>
+  <testcase name="disabled smart focus returns exact original order" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <testcase name="partial last row uses center of occupied rows instead of empty grid area" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <testcase name="unopened apps preserve stable source order in remaining slots" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <testcase name="single most used app lands at the center slot of 3x3 grid" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <testcase name="all identical open counts degrades to exact original list" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <testcase name="all zero open counts degrades to exact original list" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <testcase name="empty app list returns empty" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <testcase name="large inventory of 300 apps arranges efficiently under 5ms" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.001"/>
+  <testcase name="monotonicity - apps with higher open counts are closer to center than unopened apps" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <testcase name="top 2 used apps occupy the closest slots to center" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.001"/>
+  <testcase name="invalid grid dimensions return exact original order" classname="com.mckimquyen.util.SmartFocusArrangerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

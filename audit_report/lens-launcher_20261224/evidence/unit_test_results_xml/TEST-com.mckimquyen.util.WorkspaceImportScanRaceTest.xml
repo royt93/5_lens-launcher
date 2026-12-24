@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.WorkspaceImportScanRaceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.296Z" hostname="MacBook-Pro-5.local" time="0.042">
+  <properties/>
+  <testcase name="a scan that starts after the import keeps the imported favourite" classname="com.mckimquyen.util.WorkspaceImportScanRaceTest" time="0.031"/>
+  <testcase name="a scan that read Room before the import must not undo it when it commits afterwards" classname="com.mckimquyen.util.WorkspaceImportScanRaceTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+]]></system-err>
+</testsuite>

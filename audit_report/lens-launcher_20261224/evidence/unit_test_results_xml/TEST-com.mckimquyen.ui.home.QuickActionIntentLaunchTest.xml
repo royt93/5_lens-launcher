@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.home.QuickActionIntentLaunchTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.842Z" hostname="MacBook-Pro-5.local" time="0.17">
+  <properties/>
+  <testcase name="anIntentNobodyHandlesReturnsFalseInsteadOfThrowing" classname="com.mckimquyen.ui.home.QuickActionIntentLaunchTest" time="0.154"/>
+  <testcase name="aHandledIntentIsStartedOnce" classname="com.mckimquyen.ui.home.QuickActionIntentLaunchTest" time="0.005"/>
+  <testcase name="aRefusedIntentThatIsNotATimerReturnsFalseWithoutAFallback" classname="com.mckimquyen.ui.home.QuickActionIntentLaunchTest" time="0.004"/>
+  <testcase name="aRefusedSettimerFallsBackToTheTimersScreen" classname="com.mckimquyen.ui.home.QuickActionIntentLaunchTest" time="0.004"/>
+  <testcase name="whenEvenTheFallbackIsRefusedTheResultIsFalseAndNothingThrows" classname="com.mckimquyen.ui.home.QuickActionIntentLaunchTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

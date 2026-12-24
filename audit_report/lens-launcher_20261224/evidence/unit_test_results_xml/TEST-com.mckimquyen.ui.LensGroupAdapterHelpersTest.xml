@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.LensGroupAdapterHelpersTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.189Z" hostname="MacBook-Pro-5.local" time="0.427">
+  <properties/>
+  <testcase name="haptic is delegated to the view when motion is allowed" classname="com.mckimquyen.ui.LensGroupAdapterHelpersTest" time="0.41"/>
+  <testcase name="two different lenses have different stable keys" classname="com.mckimquyen.ui.LensGroupAdapterHelpersTest" time="0.006"/>
+  <testcase name="a header and a lens never share a key even when the names match" classname="com.mckimquyen.ui.LensGroupAdapterHelpersTest" time="0.003"/>
+  <testcase name="the same lens keeps its key whatever its active or selected state" classname="com.mckimquyen.ui.LensGroupAdapterHelpersTest" time="0.002"/>
+  <testcase name="headers of different groups differ and the ungrouped header has its own key" classname="com.mckimquyen.ui.LensGroupAdapterHelpersTest" time="0.003"/>
+  <testcase name="haptic is skipped and never reaches the view under reduced motion" classname="com.mckimquyen.ui.LensGroupAdapterHelpersTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

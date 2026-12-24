@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.adt.AppAdapterSelectionStateTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:19.784Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="toggle never mutates the set it was given" classname="com.mckimquyen.adt.AppAdapterSelectionStateTest" time="0.0"/>
+  <testcase name="clearing means removing every identifier" classname="com.mckimquyen.adt.AppAdapterSelectionStateTest" time="0.0"/>
+  <testcase name="selectAllIdentifiers de-duplicates repeated identity" classname="com.mckimquyen.adt.AppAdapterSelectionStateTest" time="0.0"/>
+  <testcase name="toggling an unselected identifier adds it" classname="com.mckimquyen.adt.AppAdapterSelectionStateTest" time="0.0"/>
+  <testcase name="selectAllIdentifiers returns every app's identifier" classname="com.mckimquyen.adt.AppAdapterSelectionStateTest" time="0.0"/>
+  <testcase name="toggling an already-selected identifier removes it" classname="com.mckimquyen.adt.AppAdapterSelectionStateTest" time="0.0"/>
+  <testcase name="identifierFor matches AppPersistent's identity convention" classname="com.mckimquyen.adt.AppAdapterSelectionStateTest" time="0.0"/>
+  <testcase name="selectAllIdentifiers of an empty list is empty" classname="com.mckimquyen.adt.AppAdapterSelectionStateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

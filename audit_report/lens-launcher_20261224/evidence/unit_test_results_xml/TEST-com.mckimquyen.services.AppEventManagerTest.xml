@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.services.AppEventManagerTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.780Z" hostname="MacBook-Pro-5.local" time="0.164">
+  <properties/>
+  <testcase name="test notify apps loaded triggers observer" classname="com.mckimquyen.services.AppEventManagerTest" time="0.16"/>
+  <testcase name="test notify lock changed triggers observer" classname="com.mckimquyen.services.AppEventManagerTest" time="0.001"/>
+  <testcase name="test notify apps updated triggers observer" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test thread safety - concurrent notifications" classname="com.mckimquyen.services.AppEventManagerTest" time="0.001"/>
+  <testcase name="notifyLensScopeChanged delivers the lens id to observers" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test AppEventManager is singleton" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test multiple observers receive notifications" classname="com.mckimquyen.services.AppEventManagerTest" time="0.001"/>
+  <testcase name="notifyLensScopeChanged does not fire the other app events" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test removed observer does not receive notifications" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test different events do not interfere with each other" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test all event LiveData instances are not null" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test notify background changed triggers observer" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test notify visibility changed triggers observer" classname="com.mckimquyen.services.AppEventManagerTest" time="0.001"/>
+  <testcase name="test notify apps edited triggers observer" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test notify night mode changed triggers observer" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <testcase name="test notify apps loaded with data triggers observer with data" classname="com.mckimquyen.services.AppEventManagerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

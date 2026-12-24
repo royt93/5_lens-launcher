@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.503Z" hostname="MacBook-Pro-5.local" time="0.023">
+  <properties/>
+  <testcase name="planV1 rejects schema v2 rather than dropping its lens payload" classname="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" time="0.002"/>
+  <testcase name="previewCounts reports one default lens and every v1 entry" classname="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" time="0.003"/>
+  <testcase name="planV1 targets only the default lens id and carries entries" classname="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" time="0.004"/>
+  <testcase name="planV2 rejects schema v1 rather than dropping its flat entries" classname="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" time="0.003"/>
+  <testcase name="planV2 preserves hidden ids without requiring installed apps or selection membership" classname="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" time="0.003"/>
+  <testcase name="planV2 preserves lens settings entries and uninstalled selections" classname="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" time="0.004"/>
+  <testcase name="previewCounts deterministically totals lens entries" classname="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" time="0.002"/>
+  <testcase name="previewCounts rejects duplicate lens IDs instead of undercounting" classname="com.mckimquyen.util.LayoutWorkspaceImportPlanTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

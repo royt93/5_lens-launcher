@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensGroupPolicyTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.638Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="canonicalizeBackup_inputIndexBreaksOrderTie" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="normalizeName_trimsAndRejectsBlank" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="canonicalKey_isIndependentOfDefaultLocale" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="sections_omitUngroupedSectionWhenEveryLensHasAGroup" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="sections_dropGroupOnceItsLastLensIsUngrouped" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="canonicalizeBackup_usesFirstSpellingByOrderIndexThenInputIndexAndPreservesOtherFields" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="canonicalize_usesFirstSpellingByRoomOrderAndPreservesInputOrder" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="sections_ofNoLensesIsEmpty" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="canonicalizeCollapsedNames_mapsToCanonicalSpellingAndDropsUnknownGroups" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="sections_putUngroupedFirstThenGroupsByFirstAppearanceInSortedOrder" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="canonicalizeCollapsedNames_ofEmptyInputIsEmpty" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="canonicalKey_trimsAndCaseFoldsWithRootLocale" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <testcase name="canonicalize_createdAtBreaksOrderIndexTieForDisplaySpelling" classname="com.mckimquyen.util.LensGroupPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.NotificationBadgeFormatterTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.077Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="counts above ninety-nine cap to the display ceiling" classname="com.mckimquyen.util.NotificationBadgeFormatterTest" time="0.0"/>
+  <testcase name="counts one through ninety-nine format as the exact number" classname="com.mckimquyen.util.NotificationBadgeFormatterTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

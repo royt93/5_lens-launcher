@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.734Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="a negative keypad height is treated as no keypad and does not grow the list" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="without the keypad the same column keeps the row" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="a negative minimum is treated as zero, not as permission to hide a list that is just empty" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="exactly the minimum list height still shows the row" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="the measured phone landscape case hides the row" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="one pixel under the minimum list height hides the row" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="a zero column hides the row even when nothing else would take space" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="hiding the row is what makes the phone landscape list usable" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="a zero or negative column hides the row and does not throw" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="the measured phone portrait case shows the row" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <testcase name="a non empty query never shows the row" classname="com.mckimquyen.search.SearchQuickActionsRowPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

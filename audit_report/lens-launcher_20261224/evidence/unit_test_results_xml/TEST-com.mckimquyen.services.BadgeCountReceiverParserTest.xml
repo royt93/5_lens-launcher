@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.services.BadgeCountReceiverParserTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.946Z" hostname="MacBook-Pro-5.local" time="0.015">
+  <properties/>
+  <testcase name="valid count passes through unchanged" classname="com.mckimquyen.services.BadgeCountReceiverParserTest" time="0.005"/>
+  <testcase name="missing extra defaults to zero" classname="com.mckimquyen.services.BadgeCountReceiverParserTest" time="0.003"/>
+  <testcase name="negative count clamps to zero" classname="com.mckimquyen.services.BadgeCountReceiverParserTest" time="0.002"/>
+  <testcase name="count above the spam guard clamps to the ceiling" classname="com.mckimquyen.services.BadgeCountReceiverParserTest" time="0.003"/>
+  <testcase name="null extras defaults to zero" classname="com.mckimquyen.services.BadgeCountReceiverParserTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

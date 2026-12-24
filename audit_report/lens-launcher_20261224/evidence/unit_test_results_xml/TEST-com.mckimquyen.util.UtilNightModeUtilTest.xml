@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilNightModeUtilTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.096Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="getNightModeFromDisplayName maps every known display name correctly" classname="com.mckimquyen.util.UtilNightModeUtilTest" time="0.0"/>
+  <testcase name="getNightModeDisplayName maps every known mode correctly" classname="com.mckimquyen.util.UtilNightModeUtilTest" time="0.0"/>
+  <testcase name="getNightModeDisplayName falls back to Follow System for unmapped modes" classname="com.mckimquyen.util.UtilNightModeUtilTest" time="0.0"/>
+  <testcase name="display name round-trips back to the same mode for every known mode" classname="com.mckimquyen.util.UtilNightModeUtilTest" time="0.0"/>
+  <testcase name="getNightModeFromDisplayName falls back to Follow System for unknown or null names" classname="com.mckimquyen.util.UtilNightModeUtilTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

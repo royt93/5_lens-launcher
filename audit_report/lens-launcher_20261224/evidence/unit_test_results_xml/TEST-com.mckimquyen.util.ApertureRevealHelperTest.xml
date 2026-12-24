@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.ApertureRevealHelperTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.264Z" hostname="MacBook-Pro-5.local" time="0.018">
+  <properties/>
+  <testcase name="anchor at bottom-right sets radius to top-left corner" classname="com.mckimquyen.util.ApertureRevealHelperTest" time="0.004"/>
+  <testcase name="zero or negative container dimensions are handled gracefully" classname="com.mckimquyen.util.ApertureRevealHelperTest" time="0.004"/>
+  <testcase name="empty anchor rect defaults to container center" classname="com.mckimquyen.util.ApertureRevealHelperTest" time="0.002"/>
+  <testcase name="anchor outside container bounds is clamped to container" classname="com.mckimquyen.util.ApertureRevealHelperTest" time="0.002"/>
+  <testcase name="anchor at top-left sets center to anchor center and radius to opposite corner" classname="com.mckimquyen.util.ApertureRevealHelperTest" time="0.002"/>
+  <testcase name="shouldAnimate requires all three conditions" classname="com.mckimquyen.util.ApertureRevealHelperTest" time="0.002"/>
+  <testcase name="null anchor defaults to container center" classname="com.mckimquyen.util.ApertureRevealHelperTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

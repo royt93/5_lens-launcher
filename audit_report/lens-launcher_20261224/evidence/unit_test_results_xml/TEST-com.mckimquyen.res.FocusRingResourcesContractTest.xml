@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.res.FocusRingResourcesContractTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:22.844Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="chip colours exist for day and night and differ" classname="com.mckimquyen.res.FocusRingResourcesContractTest" time="0.001"/>
+  <testcase name="ring dimensions are declared and positive" classname="com.mckimquyen.res.FocusRingResourcesContractTest" time="0.0"/>
+  <testcase name="ring gap is smaller than the chip diameter so chips stay attached to the icon" classname="com.mckimquyen.res.FocusRingResourcesContractTest" time="0.0"/>
+  <testcase name="active chip is distinguishable from the idle chip" classname="com.mckimquyen.res.FocusRingResourcesContractTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

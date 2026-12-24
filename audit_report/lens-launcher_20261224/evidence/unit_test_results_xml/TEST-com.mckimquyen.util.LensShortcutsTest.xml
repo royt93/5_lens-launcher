@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensShortcutsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.897Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="a limit at or below the static count yields nothing" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <testcase name="fewer lenses than room returns them all" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <testcase name="leaves room for the static shortcuts" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <testcase name="no lenses yields no shortcuts" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <testcase name="the id round trips through the shortcut id" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <testcase name="STATIC_SHORTCUT_COUNT matches shortcuts xml" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <testcase name="keeps lens order and ignores input order" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <testcase name="locked lenses are omitted before shortcut limit is applied" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <testcase name="an id that is not ours is not a lens shortcut id" classname="com.mckimquyen.util.LensShortcutsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

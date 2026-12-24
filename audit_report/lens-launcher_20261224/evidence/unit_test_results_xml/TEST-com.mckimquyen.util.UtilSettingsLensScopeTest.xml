@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsLensScopeTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.420Z" hostname="MacBook-Pro-5.local" time="0.077">
+  <properties/>
+  <testcase name="a wrong-typed stored value degrades to the defaults instead of crashing" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.005"/>
+  <testcase name="hidden ids join workspace replacement and rollback including orphans" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.004"/>
+  <testcase name="mutating the set passed in later does not change what was stored" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.003"/>
+  <testcase name="the default lens uses the unsuffixed keys and others the suffixed ones" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.003"/>
+  <testcase name="a fresh lens is ALL, empty and not frozen" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.005"/>
+  <testcase name="workspace snapshot preserves exactly app scope selection frozen and active lens values" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.005"/>
+  <testcase name="v1 replacement leaves preferences unchanged" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.003"/>
+  <testcase name="a non-default lens never inherits the default lens values" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.007"/>
+  <testcase name="hidden ids are isolated copied and survive scope changes" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.005"/>
+  <testcase name="workspace snapshot restores collapsed groups and v2 replacement replaces them" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.004"/>
+  <testcase name="duplicate copies scope selection and frozen flag" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.004"/>
+  <testcase name="saving for one lens does not change another" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.003"/>
+  <testcase name="wrong typed hidden ids fall back to empty" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.004"/>
+  <testcase name="delete removes all three keys so a reused id starts clean" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.003"/>
+  <testcase name="reconcileActiveLens repairs missing id to default without touching lens settings" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.004"/>
+  <testcase name="keys are stable" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.004"/>
+  <testcase name="deleting default lens settings clears its hidden ids" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.004"/>
+  <testcase name="replaceWorkspacePreferences clears only app-state keys" classname="com.mckimquyen.util.UtilSettingsLensScopeTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

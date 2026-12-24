@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.T9SearchEngineTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.770Z" hostname="MacBook-Pro-5.local" time="0.003">
+  <properties/>
+  <testcase name="search_matchesPrefixBeforeWordPrefixBeforeSubstring" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.002"/>
+  <testcase name="search_blankQueryReturnsEmptyList" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="favorite outranks recency and stronger match tier outranks recent history" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="results are capped after ranking and a non-positive limit returns empty" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="work profile history does not rank the personal copy as recent" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="toT9Digits_mapsStandardLatinAndVietnamese" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="queryOneMatchesOnlyAnActualDigitOneNotUnsupportedCharacters" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="default limit is the shared text search limit" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="an earlier recent position beats a later one" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="unsupportedScriptsDoNotCollapseToDigitOne" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="empty history keeps the existing t9 ordering" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="nonLatinLabelsFallBackToLatinPackageAliases" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="alias matches are capped by the same shared result limit" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="latinLabelMatchRanksBeforePackageAliasMatch" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <testcase name="recent history orders apps within the same t9 match tier" classname="com.mckimquyen.search.T9SearchEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensViewRemoveFromLensTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.570Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="not offered on a lens that shows every app" classname="com.mckimquyen.views.LensViewRemoveFromLensTest" time="0.0"/>
+  <testcase name="not offered when the scope is unknown" classname="com.mckimquyen.views.LensViewRemoveFromLensTest" time="0.0"/>
+  <testcase name="offered on a lens that shows only selected apps" classname="com.mckimquyen.views.LensViewRemoveFromLensTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.ProguardRulesContractTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.176Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="release logging strip still covers the levels Logger relies on" classname="com.mckimquyen.util.ProguardRulesContractTest" time="0.0"/>
+  <testcase name="room entities and daos are still kept" classname="com.mckimquyen.util.ProguardRulesContractTest" time="0.0"/>
+  <testcase name="no legacy ProGuard-only flags that R8 ignores" classname="com.mckimquyen.util.ProguardRulesContractTest" time="0.0"/>
+  <testcase name="header does not claim a full-mode flag that does not exist" classname="com.mckimquyen.util.ProguardRulesContractTest" time="0.0"/>
+  <testcase name="model package is not kept wholesale" classname="com.mckimquyen.util.ProguardRulesContractTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

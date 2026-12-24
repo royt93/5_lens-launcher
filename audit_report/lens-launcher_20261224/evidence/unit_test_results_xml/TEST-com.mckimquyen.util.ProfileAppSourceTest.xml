@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.ProfileAppSourceTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.121Z" hostname="MacBook-Pro-5.local" time="0.054">
+  <properties/>
+  <testcase name="an app whose component name is blank is dropped" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.003"/>
+  <testcase name="a locked or failing work profile is skipped without losing the primary apps" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.003"/>
+  <testcase name="ids continue after the primary user's apps so they never repeat" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="with no profile information a primary user app still launches" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.004"/>
+  <testcase name="a device with only the primary user returns exactly its own apps and no work apps" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.003"/>
+  <testcase name="an app of a profile that was removed is not launchable anywhere" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="rows of a profile that no longer exists are the orphans to clean up" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="a work app launches through LauncherApps into its own profile" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="profile change decides refresh only when the set of profiles actually changed" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="an app whose icon cannot be loaded is still listed without a bitmap" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.003"/>
+  <testcase name="shells for work apps carry the user, the work flag and a user specific identity" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="a stopped work profile that is not unlocked contributes nothing" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="launch target resolves to the profile of the app and falls back to the primary user when it is gone" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.003"/>
+  <testcase name="a primary user app launches through the plain intent path" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="the same app in both profiles yields two entries with different identities" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="apps from every profile are merged with the primary user first" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.003"/>
+  <testcase name="the work copy's icon cache key never equals the personal copy's" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="a work app's install date reaches its shell so it can be listed as recently installed" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="only apps from a managed profile are flagged for a badge" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.002"/>
+  <testcase name="an entry without an install date keeps the unknown value zero" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.004"/>
+  <testcase name="no profiles at all falls back to an empty list instead of throwing" classname="com.mckimquyen.util.ProfileAppSourceTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensViewCleanLensModeTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.540Z" hostname="MacBook-Pro-5.local" time="0.002">
+  <properties/>
+  <testcase name="hover label does not draw when finger is not moving" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.002"/>
+  <testcase name="new tag draws when setting on and clean mode off" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="badges hidden when setting off" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="badges hidden in clean mode even with setting on" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="badges shown when setting on and clean mode off" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="new tag does not draw when setting off" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="clean mode suppresses the badge draw decision end to end" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="hover label does not draw when setting off" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="new tag never draws in clean mode even with setting on" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="hover label never draws in clean mode even with setting on and finger moving" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <testcase name="hover label draws when setting on, finger moving, clean mode off" classname="com.mckimquyen.views.LensViewCleanLensModeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsResetSnapshotTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.849Z" hostname="MacBook-Pro-5.local" time="0.016">
+  <properties/>
+  <testcase name="restore brings back int long and string set values" classname="com.mckimquyen.util.UtilSettingsResetSnapshotTest" time="0.003"/>
+  <testcase name="restore leaves every key outside the snapshot alone" classname="com.mckimquyen.util.UtilSettingsResetSnapshotTest" time="0.004"/>
+  <testcase name="restoring an empty snapshot changes nothing" classname="com.mckimquyen.util.UtilSettingsResetSnapshotTest" time="0.003"/>
+  <testcase name="snapshot records present values by type and absent keys as null" classname="com.mckimquyen.util.UtilSettingsResetSnapshotTest" time="0.003"/>
+  <testcase name="restore puts back old values and removes keys that were absent" classname="com.mckimquyen.util.UtilSettingsResetSnapshotTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

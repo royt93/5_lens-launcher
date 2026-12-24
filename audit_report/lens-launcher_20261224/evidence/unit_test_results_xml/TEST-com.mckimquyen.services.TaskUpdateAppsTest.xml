@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.services.TaskUpdateAppsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:25.198Z" hostname="MacBook-Pro-5.local" time="0.076">
+  <properties/>
+  <testcase name="fromLoaded keeps every app even when some have no icon" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.007"/>
+  <testcase name="cancel invalidates generation and prevents commit" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.008"/>
+  <testcase name="completed refresh commits an immutable ready snapshot" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.007"/>
+  <testcase name="debounce burst invokes loader once for the newest generation" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.006"/>
+  <testcase name="fromLoaded on an empty list is empty not a crash" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.005"/>
+  <testcase name="loader failure exposes error and preserves last good snapshot" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.008"/>
+  <testcase name="a newer refresh recovers from an error state" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.008"/>
+  <testcase name="fromLoaded caches the bitmap only for apps that have one" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.005"/>
+  <testcase name="cancelled scan cannot publish shells while replacement scan waits" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.009"/>
+  <testcase name="new request cancels old generation and only newest result commits" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.006"/>
+  <testcase name="execute drops cached shells immediately so a racing switchLens cannot recommit stale ones" classname="com.mckimquyen.services.TaskUpdateAppsTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+]]></system-err>
+</testsuite>

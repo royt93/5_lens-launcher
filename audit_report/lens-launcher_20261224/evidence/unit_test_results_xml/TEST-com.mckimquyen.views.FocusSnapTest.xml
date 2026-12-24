@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.FocusSnapTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.479Z" hostname="MacBook-Pro-5.local" time="0.035">
+  <properties/>
+  <testcase name="pullIsZeroForNonFiniteInput" classname="com.mckimquyen.views.FocusSnapTest" time="0.003"/>
+  <testcase name="theEffectAppliesOnlyToAnEnabledRealPanWithoutReducedMotion" classname="com.mckimquyen.views.FocusSnapTest" time="0.002"/>
+  <testcase name="gainFallsLinearlyFromOneAtRestToZeroAtTheThreshold" classname="com.mckimquyen.views.FocusSnapTest" time="0.001"/>
+  <testcase name="pullStopsOnTheTargetWhenItIsCloserThanTheCap" classname="com.mckimquyen.views.FocusSnapTest" time="0.002"/>
+  <testcase name="aPausedFingerSlowsDownBecauseTimeSinceTheLastSampleCounts" classname="com.mckimquyen.views.FocusSnapTest" time="0.001"/>
+  <testcase name="theRedrawWindowIsTheDesignedValue" classname="com.mckimquyen.views.FocusSnapTest" time="0.004"/>
+  <testcase name="trackerAsksForFramesOnlyForTheWindowAfterTheLastMove" classname="com.mckimquyen.views.FocusSnapTest" time="0.001"/>
+  <testcase name="nearestAppIsTheClosestCentreAndTiesGoToTheLowestIndex" classname="com.mckimquyen.views.FocusSnapTest" time="0.002"/>
+  <testcase name="nonFiniteSamplesFailClosedAndNeverPoisonLaterOnes" classname="com.mckimquyen.views.FocusSnapTest" time="0.002"/>
+  <testcase name="pullMovesTowardTheTargetAndNeverExceedsTheCap" classname="com.mckimquyen.views.FocusSnapTest" time="0.001"/>
+  <testcase name="aNonPositiveDensityFailsClosed" classname="com.mckimquyen.views.FocusSnapTest" time="0.002"/>
+  <testcase name="trackerReportsDistanceInDpOverElapsedSeconds" classname="com.mckimquyen.views.FocusSnapTest" time="0.001"/>
+  <testcase name="nearestAppIgnoresCellsBeyondTheAppCountAndNonFiniteInput" classname="com.mckimquyen.views.FocusSnapTest" time="0.002"/>
+  <testcase name="gainIsZeroForNonFiniteOrNegativeInput" classname="com.mckimquyen.views.FocusSnapTest" time="0.001"/>
+  <testcase name="trackerHasNoSpeedUntilTwoSamplesExist" classname="com.mckimquyen.views.FocusSnapTest" time="0.002"/>
+  <testcase name="nonPositiveElapsedTimeFailsClosedThenRecoversOnTheNextGoodSample" classname="com.mckimquyen.views.FocusSnapTest" time="0.001"/>
+  <testcase name="pullScalesWithGainAndIsZeroWithoutGainOrDistance" classname="com.mckimquyen.views.FocusSnapTest" time="0.001"/>
+  <testcase name="resetForgetsEverySample" classname="com.mckimquyen.views.FocusSnapTest" time="0.003"/>
+  <testcase name="theConstantsAreTheDesignedValues" classname="com.mckimquyen.views.FocusSnapTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

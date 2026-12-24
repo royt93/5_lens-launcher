@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.FocusPeakingTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.415Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="anIconJustOutsideTheZoneOrFarAwayIsNotSharp" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <testcase name="theTouchAlphaNeverFallsAsTheTransitionRises" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <testcase name="anIconAtTheFocusPointAndOnTheZoneEdgeIsSharp" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <testcase name="aPinnedFocusWithoutATouchIsFullyOpaqueWhateverTheTransition" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <testcase name="theOutlineAppliesOnlyWhenEnabledWithAFocusCentreOnTheAppsLens" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <testcase name="nonFiniteDistanceIsNeverSharp" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <testcase name="strokeIsFourDp" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <testcase name="theTransitionIsClampedAndNonFiniteHidesTheOutline" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <testcase name="aLiveTouchFollowsTheLensTransition" classname="com.mckimquyen.views.FocusPeakingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

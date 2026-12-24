@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.TiltParallaxTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:33.586Z" hostname="MacBook-Pro-5.local" time="0.037">
+  <properties/>
+  <testcase name="tiltBeyondMaxAngleClampsAtMaxOffset" classname="com.mckimquyen.util.TiltParallaxTest" time="0.004"/>
+  <testcase name="smoothingApproachesTheTargetWithoutOvershoot" classname="com.mckimquyen.util.TiltParallaxTest" time="0.003"/>
+  <testcase name="nonFiniteInputKeepsStateAndNeverProducesNaN" classname="com.mckimquyen.util.TiltParallaxTest" time="0.003"/>
+  <testcase name="verticalTiltMovesOnlyTheVerticalOffset" classname="com.mckimquyen.util.TiltParallaxTest" time="0.004"/>
+  <testcase name="theFirstStepTowardsANewPoseIsOnlyAFractionOfTheTarget" classname="com.mckimquyen.util.TiltParallaxTest" time="0.002"/>
+  <testcase name="updateReportsAChangeOnlyBeyondTheThreshold" classname="com.mckimquyen.util.TiltParallaxTest" time="0.003"/>
+  <testcase name="resetReturnsToCenterAndTakesANewReference" classname="com.mckimquyen.util.TiltParallaxTest" time="0.002"/>
+  <testcase name="identityQuaternionGivesZeroOffset" classname="com.mckimquyen.util.TiltParallaxTest" time="0.002"/>
+  <testcase name="screenRotationSwapsTheDominantAxis" classname="com.mckimquyen.util.TiltParallaxTest" time="0.002"/>
+  <testcase name="oppositeTiltMovesTheOffsetTheOtherWay" classname="com.mckimquyen.util.TiltParallaxTest" time="0.003"/>
+  <testcase name="firstSampleBecomesTheReferencePose" classname="com.mckimquyen.util.TiltParallaxTest" time="0.002"/>
+  <testcase name="tinyShakeInsideTheDeadZoneDoesNotMove" classname="com.mckimquyen.util.TiltParallaxTest" time="0.004"/>
+  <testcase name="tiltingTheDeviceToTheRightMovesTheCenterRightAndUpMovesItUp" classname="com.mckimquyen.util.TiltParallaxTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensInertiaTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.538Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="aSettledCentreCostsNothingExtra" classname="com.mckimquyen.views.LensInertiaTest" time="0.001"/>
+  <testcase name="settledMeansBothAxesWithinEpsilon" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="theEffectAppliesOnlyToAnEnabledRealPanWithoutReducedMotion" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="theTimeConstantCoversSixtyThreePercentOfTheGapAcrossFramesOfTheSameTotalTime" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="stepConvergesMonotonicallyAndNeverOvershoots" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="stepConvergesFromAboveToo" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="nonFiniteInputNeverPoisonsTheCentre" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="stepIsFrameRateIndependent" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="aZeroOrNegativeOrNonFiniteDtKeepsTheValue" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="theConstantsAreTheDesignedValues" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="aHitchIsClampedSoTheCentreCannotTeleport" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <testcase name="sameCentreIsTighterThanSettled" classname="com.mckimquyen.views.LensInertiaTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

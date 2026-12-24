@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.home.HomeSearchLogicTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.825Z" hostname="MacBook-Pro-5.local" time="0.005">
+  <properties/>
+  <testcase name="sortByLabelIsStableForEqualNormalizedLabels" classname="com.mckimquyen.ui.home.HomeSearchLogicTest" time="0.004"/>
+  <testcase name="headersFollowTheOriginalPredicates" classname="com.mckimquyen.ui.home.HomeSearchLogicTest" time="0.0"/>
+  <testcase name="allAppsFallbackNeedsEmptyQueryNoEngineResultsAndCandidates" classname="com.mckimquyen.ui.home.HomeSearchLogicTest" time="0.0"/>
+  <testcase name="sortByLabelUsesNormalizedTextAndKeepsTheSourceUntouched" classname="com.mckimquyen.ui.home.HomeSearchLogicTest" time="0.001"/>
+  <testcase name="t9QueryMustContainADigitAndOnlyDigitsOrWhitespace" classname="com.mckimquyen.ui.home.HomeSearchLogicTest" time="0.0"/>
+  <testcase name="webFallbackNeedsAQueryNoResultsAndNoOtherRows" classname="com.mckimquyen.ui.home.HomeSearchLogicTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

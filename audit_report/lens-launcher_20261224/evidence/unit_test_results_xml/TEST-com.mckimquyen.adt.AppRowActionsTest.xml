@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.adt.AppRowActionsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:19.888Z" hostname="MacBook-Pro-5.local" time="0.037">
+  <properties/>
+  <testcase name="cancelledAuthenticationDoesNotWriteOrNotify" classname="com.mckimquyen.adt.AppRowActionsTest" time="0.01"/>
+  <testcase name="visibilityNotifiesOnlyAfterSnapshotChangesAndPersistsToOriginalLens" classname="com.mckimquyen.adt.AppRowActionsTest" time="0.009"/>
+  <testcase name="successfulAuthenticationUpdatesSnapshotUiAndEventThenPersistsCapturedLens" classname="com.mckimquyen.adt.AppRowActionsTest" time="0.008"/>
+  <testcase name="organizationNormalizesFolderAndNotifiesAfterSnapshotChanges" classname="com.mckimquyen.adt.AppRowActionsTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

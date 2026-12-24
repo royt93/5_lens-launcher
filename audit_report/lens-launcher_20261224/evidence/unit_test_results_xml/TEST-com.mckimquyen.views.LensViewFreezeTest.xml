@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensViewFreezeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.547Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="smart focus runs when enabled and the lens is not frozen" classname="com.mckimquyen.views.LensViewFreezeTest" time="0.0"/>
+  <testcase name="smart focus off never arranges" classname="com.mckimquyen.views.LensViewFreezeTest" time="0.0"/>
+  <testcase name="a frozen lens is never rearranged even with smart focus on" classname="com.mckimquyen.views.LensViewFreezeTest" time="0.0"/>
+  <testcase name="an unmeasured grid never arranges" classname="com.mckimquyen.views.LensViewFreezeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

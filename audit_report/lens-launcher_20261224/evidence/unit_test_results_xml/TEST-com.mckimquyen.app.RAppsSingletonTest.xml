@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.app.RAppsSingletonTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.594Z" hostname="MacBook-Pro-5.local" time="0.053">
+  <properties/>
+  <testcase name="a mutation that matches no app leaves the snapshot version alone" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.004"/>
+  <testcase name="test thread safety - concurrent reads and writes" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.005"/>
+  <testcase name="targeted mutations advance the snapshot version so a stale sorter cannot overwrite them" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.003"/>
+  <testcase name="test thread safety - concurrent getInstance calls" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.007"/>
+  <testcase name="test singleton returns same instance" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.003"/>
+  <testcase name="test updateAppState applies notification count" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.004"/>
+  <testcase name="test set and get apps" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.003"/>
+  <testcase name="test get apps returns empty list when null" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.004"/>
+  <testcase name="test thread safety - concurrent apps modifications" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.005"/>
+  <testcase name="test null assignment clears apps" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.004"/>
+  <testcase name="test set and get app icon cache" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.003"/>
+  <testcase name="test replacing apps list works correctly" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.004"/>
+  <testcase name="test get apps returns defensive copies" classname="com.mckimquyen.app.RAppsSingletonTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

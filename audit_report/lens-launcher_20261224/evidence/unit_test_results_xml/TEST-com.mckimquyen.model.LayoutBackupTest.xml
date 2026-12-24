@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.LayoutBackupTest" tests="48" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:22.116Z" hostname="MacBook-Pro-5.local" time="0.218">
+  <properties/>
+  <testcase name="a future schema version is rejected explicitly, not silently best-effort read" classname="com.mckimquyen.model.LayoutBackupTest" time="0.004"/>
+  <testcase name="v2 backup round-trips through toJson-parse with lenses, scope, selection and frozen state" classname="com.mckimquyen.model.LayoutBackupTest" time="0.004"/>
+  <testcase name="hidden ids reject wrong type blank duplicate and null" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 lens rejects wrong-typed identity and numeric fields" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="import accepts the largest allowed lens count and rejects one more" classname="com.mckimquyen.model.LayoutBackupTest" time="0.005"/>
+  <testcase name="v2 with an invalid scope value is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="import accepts the largest allowed entry count per lens and rejects one more" classname="com.mckimquyen.model.LayoutBackupTest" time="0.089"/>
+  <testcase name="v2 lens with non-array entries is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.004"/>
+  <testcase name="v2 rejects duplicate app identities within one lens" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 requires activeLensId string referencing an existing lens" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 lens with non-array selectedAppIds is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 complete lens with complete entry parses" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 rejects active lens id not present in lenses" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="missing optional fields fall back to safe defaults, not crash" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 lens rejects missing or non-boolean frozen" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 with a negative order index is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 with a blank selected id is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 lens missing entries is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="import accepts the longest allowed text and rejects one more character" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="hidden ids round trip including orphans and legacy defaults empty" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 preserves selected ids for an app that has no matching entry, such as an uninstalled app" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 group labels and collapsed groups canonicalize by lens order" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 with no default lens is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="older v2 backup without group fields defaults to ungrouped and expanded" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="entry with null folder round-trips as null, not the string 'null'" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 lens group name round trips and trims" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 round trips active lens id" classname="com.mckimquyen.model.LayoutBackupTest" time="0.004"/>
+  <testcase name="missing required top-level keys is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 lens missing selectedAppIds is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 collapsed group names rejects non-array and invalid names" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="malformed JSON is rejected, never throws" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="fromPersistent skips rows with a blank identity instead of crashing" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 with duplicate order indices is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="a known v1 JSON parses as version 1 with entries and no lenses" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 permits empty selected ids only when scope is all" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 with missing lenses is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 entry rejects missing and wrong-typed required fields" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v1 backup round-trips through toJson-parse with schema version and all entries" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 selected scope with empty selected ids is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="v2 with duplicate selected ids is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 with duplicate lens ids is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 collapsed group names map to canonical lens names and ignore unknowns" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 with a malformed entry inside a lens is malformed, not silently skipped" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="one malformed entry inside an otherwise valid v1 file is skipped, not fatal" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 with an unrecognized pinnedZone enum value on an entry is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 lens group name wrong type or blank is malformed" classname="com.mckimquyen.model.LayoutBackupTest" time="0.003"/>
+  <testcase name="v2 tolerates unknown additive fields at root and lens level" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <testcase name="entry round-trips through JSON with every field intact" classname="com.mckimquyen.model.LayoutBackupTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

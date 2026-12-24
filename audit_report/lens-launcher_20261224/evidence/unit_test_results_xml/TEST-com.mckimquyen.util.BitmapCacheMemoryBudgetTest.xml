@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.BitmapCacheMemoryBudgetTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.348Z" hostname="MacBook-Pro-5.local" time="0.058">
+  <properties/>
+  <testcase name="trimToFraction reduces occupancy proportionally" classname="com.mckimquyen.util.BitmapCacheMemoryBudgetTest" time="0.005"/>
+  <testcase name="init sizes the cache as one-eighth of the standard memory class" classname="com.mckimquyen.util.BitmapCacheMemoryBudgetTest" time="0.003"/>
+  <testcase name="init caps the budget at the icon-based ceiling regardless of an implausibly large memory class" classname="com.mckimquyen.util.BitmapCacheMemoryBudgetTest" time="0.002"/>
+  <testcase name="init floors the budget on a very low memory-class device instead of near-zero" classname="com.mckimquyen.util.BitmapCacheMemoryBudgetTest" time="0.002"/>
+  <testcase name="trimToFraction of 0 evicts everything, same as clear" classname="com.mckimquyen.util.BitmapCacheMemoryBudgetTest" time="0.002"/>
+  <testcase name="trimToFraction of 1 is a no-op and never grows the cache" classname="com.mckimquyen.util.BitmapCacheMemoryBudgetTest" time="0.003"/>
+  <testcase name="a 346-app device on a flagship memory class caches every icon with none evicted" classname="com.mckimquyen.util.BitmapCacheMemoryBudgetTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

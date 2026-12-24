@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.342Z" hostname="MacBook-Pro-5.local" time="0.056">
+  <properties/>
+  <testcase name="a horizontal parent offers the height to every child so nothing is subtracted" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.014"/>
+  <testcase name="rows taller than the column leave the keypad no height instead of a negative one" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.006"/>
+  <testcase name="the keypad can grow again after it was measured small, the stale list height does not ratchet it down" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.004"/>
+  <testcase name="an unspecified height is not bounded" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.003"/>
+  <testcase name="short content keeps its natural height below the cap" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.003"/>
+  <testcase name="a weighted child after the keypad does not change what the keypad is offered" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.002"/>
+  <testcase name="margins of the rows above count as taken space" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.003"/>
+  <testcase name="the cap follows the parent height, so a low landscape window gets a lower cap" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.002"/>
+  <testcase name="tall content is capped at forty percent of an at-most parent" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.002"/>
+  <testcase name="with little above the keypad still gets its full forty percent" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.003"/>
+  <testcase name="rows above a weighted list shrink the keypad so the column does not overflow" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.002"/>
+  <testcase name="a gone row above takes no space from the keypad" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.003"/>
+  <testcase name="tall content is capped even when the parent forces an exact height" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.004"/>
+  <testcase name="a row that was visible and is now gone leaves neither its stale height nor its margins behind" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.003"/>
+  <testcase name="without any weighted child LinearLayout already subtracts the rows above, so they are not subtracted twice" classname="com.mckimquyen.views.BoundedHeightNestedScrollViewTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

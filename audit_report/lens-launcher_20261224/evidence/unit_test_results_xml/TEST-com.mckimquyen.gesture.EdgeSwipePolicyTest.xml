@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.gesture.EdgeSwipePolicyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.073Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="verticalOrDiagonalSwipe_returnsNone" classname="com.mckimquyen.gesture.EdgeSwipePolicyTest" time="0.001"/>
+  <testcase name="topSearchActivationZone_returnsNone" classname="com.mckimquyen.gesture.EdgeSwipePolicyTest" time="0.0"/>
+  <testcase name="disabledOrWrongEdgeMode_returnsNone" classname="com.mckimquyen.gesture.EdgeSwipePolicyTest" time="0.0"/>
+  <testcase name="centerSwipe_returnsNone" classname="com.mckimquyen.gesture.EdgeSwipePolicyTest" time="0.0"/>
+  <testcase name="outOfBoundsAndZeroSize_returnsNone" classname="com.mckimquyen.gesture.EdgeSwipePolicyTest" time="0.0"/>
+  <testcase name="movementAtThreshold_returnsNone" classname="com.mckimquyen.gesture.EdgeSwipePolicyTest" time="0.0"/>
+  <testcase name="rightEdgeSwipeLeft_returnsNext_inBothAndRightOnlyModes" classname="com.mckimquyen.gesture.EdgeSwipePolicyTest" time="0.0"/>
+  <testcase name="leftEdgeSwipeRight_returnsPrevious_inBothAndLeftOnlyModes" classname="com.mckimquyen.gesture.EdgeSwipePolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

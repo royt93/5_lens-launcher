@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LocalWorkspaceBackupsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.921Z" hostname="MacBook-Pro-5.local" time="0.036">
+  <properties/>
+  <testcase name="rotation never touches files it does not own" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.005"/>
+  <testcase name="the default keeps a small bounded number of snapshots" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.002"/>
+  <testcase name="latest skips a corrupt newest file and returns the next valid one" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.007"/>
+  <testcase name="names sort chronologically across clock magnitudes" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.003"/>
+  <testcase name="an interrupted write leaves no visible snapshot and is cleaned up on the next save" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.003"/>
+  <testcase name="a saved snapshot is the latest and parses back" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.002"/>
+  <testcase name="a clock that moves backwards still produces a strictly newer snapshot" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.003"/>
+  <testcase name="nothing saved means no latest and a missing directory is not an error" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.002"/>
+  <testcase name="saves in the same millisecond never overwrite each other and keep their order" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.003"/>
+  <testcase name="only the newest max backups are kept, newest first" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.004"/>
+  <testcase name="a failing save returns null instead of throwing" classname="com.mckimquyen.util.LocalWorkspaceBackupsTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

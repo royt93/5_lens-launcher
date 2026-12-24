@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.theme.MaterialYouThemeUnitTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:25.448Z" hostname="MacBook-Pro-5.local" time="0.02">
+  <properties/>
+  <testcase name="testDarkModeTokensContrast" classname="com.mckimquyen.theme.MaterialYouThemeUnitTest" time="0.007"/>
+  <testcase name="testPopupContrastWithOnSurface" classname="com.mckimquyen.theme.MaterialYouThemeUnitTest" time="0.006"/>
+  <testcase name="testLightModeTokensContrast" classname="com.mckimquyen.theme.MaterialYouThemeUnitTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

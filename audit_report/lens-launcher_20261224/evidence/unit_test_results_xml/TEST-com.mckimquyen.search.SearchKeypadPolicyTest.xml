@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.SearchKeypadPolicyTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.733Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="userChoiceOnAlwaysWinsEvenOnATallScreen" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="aKeyboardTheUserWantsIsLeftAlone" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="theThresholdSitsBetweenTheMeasuredPhoneAndTabletLandscape" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.001"/>
+  <testcase name="nothingIsHiddenWhenTheSearchIsNotShowing" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="userChoiceOffIsOverriddenOnAShortScreen" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="aTallMeasuredWindowDoesNotForceTheKeypadEvenIfTheConfigurationIsShort" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="theSoftKeyboardIsHiddenOnlyWhileTheSearchShowsAndTheKeypadIsInUse" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="theBoundaryIsExclusive" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="theBoundaryHeightDoesNotHideTheKeyboardButOnePixelBelowDoes" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="anUnknownHeightDoesNotForceTheKeypad" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="anUnknownHeightDoesNotHideTheKeyboard" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="userChoiceOffStaysOffOnTallScreens" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="aBadDensityFallsBackToTheConfiguration" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="theConfigurationIsUsedUntilTheWindowIsMeasured" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <testcase name="theMeasuredWindowHeightBeatsAStaleConfiguration" classname="com.mckimquyen.search.SearchKeypadPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

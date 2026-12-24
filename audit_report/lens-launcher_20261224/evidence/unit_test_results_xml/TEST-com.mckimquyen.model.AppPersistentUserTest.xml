@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppPersistentUserTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.998Z" hostname="MacBook-Pro-5.local" time="0.065">
+  <properties/>
+  <testcase name="the same app in two profiles stores two independent rows" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.01"/>
+  <testcase name="rows of a removed profile are deleted and the others survive" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.008"/>
+  <testcase name="incrementing the work copy leaves the personal copy alone" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.008"/>
+  <testcase name="pruning with only the primary user alive keeps every unsuffixed row even with odd names" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.01"/>
+  <testcase name="an unsuffixed row written before work profiles existed still resolves as the primary user" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.006"/>
+  <testcase name="pruning removes only rows of profiles that no longer exist and reports how many" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.008"/>
+  <testcase name="pruning never runs when the live profile list is empty so a failed lookup cannot wipe data" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.006"/>
+  <testcase name="defaults for a work profile carry the user suffix but keep package and component clean" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.004"/>
+  <testcase name="defaults for the primary user keep the legacy identifier" classname="com.mckimquyen.model.AppPersistentUserTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

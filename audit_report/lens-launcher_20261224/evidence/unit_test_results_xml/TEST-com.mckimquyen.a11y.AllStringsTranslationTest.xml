@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.a11y.AllStringsTranslationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:14.210Z" hostname="MacBook-Pro-5.local" time="0.104">
+  <properties/>
+  <testcase name="translated plural 'other' quantity keeps the exact format placeholders of the base plural" classname="com.mckimquyen.a11y.AllStringsTranslationTest" time="0.06"/>
+  <testcase name="translated strings keep the exact format placeholders of the base string" classname="com.mckimquyen.a11y.AllStringsTranslationTest" time="0.024"/>
+  <testcase name="no base string or plural still suppresses MissingTranslation" classname="com.mckimquyen.a11y.AllStringsTranslationTest" time="0.002"/>
+  <testcase name="every locale translates every string" classname="com.mckimquyen.a11y.AllStringsTranslationTest" time="0.009"/>
+  <testcase name="every locale translates every plural and every quantity the base defines" classname="com.mckimquyen.a11y.AllStringsTranslationTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

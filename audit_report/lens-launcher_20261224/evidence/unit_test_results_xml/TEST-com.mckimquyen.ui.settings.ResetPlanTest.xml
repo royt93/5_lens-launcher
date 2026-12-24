@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.ResetPlanTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.983Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="a companion entry is snapshotted but never previewed" classname="com.mckimquyen.ui.settings.ResetPlanTest" time="0.0"/>
+  <testcase name="per lens keys are independent entries" classname="com.mckimquyen.ui.settings.ResetPlanTest" time="0.0"/>
+  <testcase name="only a hidden companion that differs does not trigger a reset" classname="com.mckimquyen.ui.settings.ResetPlanTest" time="0.0"/>
+  <testcase name="preview lists only entries whose visible value differs and the snapshot keeps every key the reset writes" classname="com.mckimquyen.ui.settings.ResetPlanTest" time="0.0"/>
+  <testcase name="an absent key whose visible value differs is previewed and remembered as absent" classname="com.mckimquyen.ui.settings.ResetPlanTest" time="0.0"/>
+  <testcase name="entries already at their default produce an empty plan" classname="com.mckimquyen.ui.settings.ResetPlanTest" time="0.0"/>
+  <testcase name="an absent key that already shows the default is not previewed" classname="com.mckimquyen.ui.settings.ResetPlanTest" time="0.0"/>
+  <testcase name="rows carry label current and default values" classname="com.mckimquyen.ui.settings.ResetPlanTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

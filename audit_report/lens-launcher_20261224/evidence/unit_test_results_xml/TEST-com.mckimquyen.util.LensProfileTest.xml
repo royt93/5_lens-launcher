@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensProfileTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.896Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="fisheyeIsExactlyTheLegacyFormulaOnBothAxes" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="storedNamesParseAndUnknownOrMissingFallBackToFisheye" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="squareSizeUsesOnlyTheWarpedAxisWhenTheOtherIsPinned" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="idleSentinelLeavesEveryProfileUntouched" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="cylindricalWarpsOnlyTheVerticalAxis" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="anIdleAnimationMultiplierLeavesEveryProfileUntouched" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="pincushionWithZeroMultiplierLeavesEveryItemInPlace" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="anamorphicWarpsOnlyTheHorizontalAxis" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="storedNameParsesPincushion" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="pincushionReflectsFisheyeDisplacementAboutLensCenterOnBothAxes" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="pincushionPreservesFisheyeSquareScaledSize" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="scaledPointKeepsTheUnwarpedAxisAtItsBaseCentre" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <testcase name="fisheyeSizeIsExactlyTheLegacySquareSize" classname="com.mckimquyen.util.LensProfileTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

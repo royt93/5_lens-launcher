@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.IconPackCacheInvalidationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.359Z" hostname="MacBook-Pro-5.local" time="0.041">
+  <properties/>
+  <testcase name="selectionChangesInvalidateLazilyButSameValueDoesNot" classname="com.mckimquyen.util.IconPackCacheInvalidationTest" time="0.016"/>
+  <testcase name="selectedPackageReplacementInvalidatesButUnrelatedPackageDoesNot" classname="com.mckimquyen.util.IconPackCacheInvalidationTest" time="0.01"/>
+  <testcase name="replacementRemovalWaitsForReplacementButFinalRemovalInvalidates" classname="com.mckimquyen.util.IconPackCacheInvalidationTest" time="0.008"/>
+  <testcase name="selectedPackReinstallAndChangedEventsRefreshCatalog" classname="com.mckimquyen.util.IconPackCacheInvalidationTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

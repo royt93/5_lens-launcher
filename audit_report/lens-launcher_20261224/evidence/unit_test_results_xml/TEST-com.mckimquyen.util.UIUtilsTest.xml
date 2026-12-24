@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UIUtilsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:33.774Z" hostname="MacBook-Pro-5.local" time="0.024">
+  <properties/>
+  <testcase name="setupEdgeToEdge2 zeroes top padding when paddingTop is false" classname="com.mckimquyen.util.UIUtilsTest" time="0.01"/>
+  <testcase name="setupEdgeToEdge2 applies system bar insets as padding on all sides by default" classname="com.mckimquyen.util.UIUtilsTest" time="0.005"/>
+  <testcase name="setupEdgeToEdge1 makes the window not fit system windows" classname="com.mckimquyen.util.UIUtilsTest" time="0.005"/>
+  <testcase name="setupEdgeToEdge2 zeroes bottom padding when paddingBottom is false" classname="com.mckimquyen.util.UIUtilsTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

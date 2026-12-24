@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.195Z" hostname="MacBook-Pro-5.local" time="0.008">
+  <properties/>
+  <testcase name="database replacement failure skips preference write and refresh" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.004"/>
+  <testcase name="applies database before preferences then refreshes" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.001"/>
+  <testcase name="plan preserves group labels and collapsed state" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.0"/>
+  <testcase name="preference failure restores both snapshots and reports failed" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.001"/>
+  <testcase name="cancellation after database replacement compensates then propagates" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.0"/>
+  <testcase name="failed compensation reports recovery required" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.001"/>
+  <testcase name="failed compensation after refresh failure reports recovery required" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.001"/>
+  <testcase name="v1 cancellation propagates without converting to an import result" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.0"/>
+  <testcase name="refresh failure rolls database and preferences back" classname="com.mckimquyen.util.WorkspaceBackupImportCoordinatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

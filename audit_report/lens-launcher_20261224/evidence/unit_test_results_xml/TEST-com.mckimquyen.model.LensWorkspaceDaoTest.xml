@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.LensWorkspaceDaoTest" tests="32" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:22.393Z" hostname="MacBook-Pro-5.local" time="0.45">
+  <properties/>
+  <testcase name="replaceWorkspace does not collide when an uninstalled app is parked into a lens the backup already lists it for" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.009"/>
+  <testcase name="insertIfAbsent seeds the default lens once and is a no-op afterwards" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="createLensNow returns the created lens and exact copied app row count" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.009"/>
+  <testcase name="legacy duplicate orderIndex rows are normalized to a strict order" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.008"/>
+  <testcase name="assignGroup rejects noncanonical group labels" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.007"/>
+  <testcase name="createLensNow leaves no lens behind when copying the layout fails" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.008"/>
+  <testcase name="assignGroup rejects a blank group name" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="replaceWorkspace with an unknown installed set hides nothing" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="createLensNow returns zero copied rows for an empty source layout" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="export after create and delete churn parses back as a valid backup" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.01"/>
+  <testcase name="assignGroup rejects missing lens atomically" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.007"/>
+  <testcase name="replaceWorkspace keeps an installed app's row in a retained lens the backup does not list it for" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.007"/>
+  <testcase name="deleting the last lens of a group removes that group from the derived sections" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="assignGroup rejects an empty selection and leaves rows untouched" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="replaceWorkspace transaction rolls back when an insert fails" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="creating a lens after deleting a middle one never reuses an orderIndex" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.011"/>
+  <testcase name="replaceWorkspace restores lenses and rows while preserving non-layout data" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.007"/>
+  <testcase name="deleteLens refuses to remove the only remaining lens" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.077"/>
+  <testcase name="replaceWorkspace keeps installed apps absent from the backup visible and parks only the uninstalled ones" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.008"/>
+  <testcase name="getAll orders by orderIndex then createdAt" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.008"/>
+  <testcase name="normalizeOrderIndices leaves a healthy non-contiguous order untouched in relative order" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="createLens copies the source lens group so Add lens keeps the user's grouping" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.074"/>
+  <testcase name="replaceWorkspace with an empty installed set parks every absent app as before" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.007"/>
+  <testcase name="assignGroup null removes group from selected lenses" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="update keeps the group when a lens is renamed" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.014"/>
+  <testcase name="replaceWorkspace moves an installed absent app out of a lens the import removed instead of leaving an orphan row" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.009"/>
+  <testcase name="deleteLens removes a lens when another remains" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.079"/>
+  <testcase name="deleteById removes only that lens" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.007"/>
+  <testcase name="assignGroup updates selected lens labels without changing lens order" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="deleteLensIfMoreThanOne refuses the default lens even when other lenses exist" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.008"/>
+  <testcase name="rename updates only the targeted lens" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.006"/>
+  <testcase name="duplicateLensLayout returns exactly the number of copied rows" classname="com.mckimquyen.model.LensWorkspaceDaoTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

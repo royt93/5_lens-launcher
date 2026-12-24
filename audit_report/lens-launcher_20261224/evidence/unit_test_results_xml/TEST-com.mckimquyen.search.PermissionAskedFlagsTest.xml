@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.PermissionAskedFlagsTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.405Z" hostname="MacBook-Pro-5.local" time="0.079">
+  <properties/>
+  <testcase name="wifi row shows for a restored flag and hides only after a real denial on this install" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.007"/>
+  <testcase name="reset leaves unrelated settings alone" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.005"/>
+  <testcase name="a marker without the flag does not count as asked" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.006"/>
+  <testcase name="reset clears the markers too so a fresh denial is recorded again" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.005"/>
+  <testcase name="a grant clears a flag left by an earlier denial" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.005"/>
+  <testcase name="an interrupted request with no results does not count as asked" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.004"/>
+  <testcase name="deny then reset then ask again is possible for contacts" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.008"/>
+  <testcase name="a real denial on this install counts as asked" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.004"/>
+  <testcase name="a grant result records nothing" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.004"/>
+  <testcase name="grant then revoke in system settings brings the contact row back" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.003"/>
+  <testcase name="a denial result records the flag" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.003"/>
+  <testcase name="wifi counts as denied when only coarse location was granted" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.004"/>
+  <testcase name="reset clears all four flags and reports whether anything changed" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.006"/>
+  <testcase name="a later grant clears the flag and the marker" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.004"/>
+  <testcase name="a flag restored from a backup without this installs marker does not count as asked" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.003"/>
+  <testcase name="the engines show a permission row again for a flag restored without a marker" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.005"/>
+  <testcase name="a result that does not mention the deciding permission is ignored" classname="com.mckimquyen.search.PermissionAskedFlagsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

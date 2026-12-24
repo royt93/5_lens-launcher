@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.TiltSensorSourceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:33.625Z" hostname="MacBook-Pro-5.local" time="0.132">
+  <properties/>
+  <testcase name="canRestartAfterStop" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.078"/>
+  <testcase name="failedRegistrationLeavesItNotRunning" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.004"/>
+  <testcase name="startRegistersOnceWithUiDelayEvenWhenCalledTwice" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.002"/>
+  <testcase name="isUnavailableWithoutAManagerOrWithoutTheSensor" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.002"/>
+  <testcase name="stopUnregistersOnceAndIsIdempotent" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.003"/>
+  <testcase name="derivesTheMissingFourthComponentFromAThreeValueSample" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.029"/>
+  <testcase name="deliversTheFourComponentsOfASample" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.004"/>
+  <testcase name="dropsSamplesThatAreNotUsable" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.003"/>
+  <testcase name="deliversNothingAfterStop" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.004"/>
+  <testcase name="anInvalidThreeValueSampleWhoseNormExceedsOneIsClampedNotNaN" classname="com.mckimquyen.util.TiltSensorSourceTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.ResetFlowTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.981Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="confirm applies defaults and undo restores values including absent keys" classname="com.mckimquyen.ui.settings.ResetFlowTest" time="0.001"/>
+  <testcase name="nothing to reset reports already default and writes nothing" classname="com.mckimquyen.ui.settings.ResetFlowTest" time="0.0"/>
+  <testcase name="undo works only once" classname="com.mckimquyen.ui.settings.ResetFlowTest" time="0.0"/>
+  <testcase name="a failed restore keeps the undo available" classname="com.mckimquyen.ui.settings.ResetFlowTest" time="0.0"/>
+  <testcase name="clear drops the pending undo" classname="com.mckimquyen.ui.settings.ResetFlowTest" time="0.0"/>
+  <testcase name="a new reset replaces the previous undo" classname="com.mckimquyen.ui.settings.ResetFlowTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.FocusRingLayoutTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.417Z" hostname="MacBook-Pro-5.local" time="0.056">
+  <properties/>
+  <testcase name="nearSideEdgesChipsAreClampedInsideTheViewport" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.003"/>
+  <testcase name="realDimensionChipsDoNotStealEachOthersCornerTouches" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.003"/>
+  <testcase name="chipsSitAboveTheIconWhenThereIsRoom" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.002"/>
+  <testcase name="narrowViewportKeepsChipRectsValidAndClamped" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.001"/>
+  <testcase name="zeroChipsGiveNoSlots" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.002"/>
+  <testcase name="aTouchAtTheCentreOfEachChipSelectsThatChip" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.002"/>
+  <testcase name="threeChipsDoNotOverlapEachOther" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.002"/>
+  <testcase name="aShortViewportSlidesTheWholeArcUpAndKeepsItsSpacing" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.002"/>
+  <testcase name="nearTheTopEdgeTheArcFlipsBelowTheIconAndStaysOnScreen" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.002"/>
+  <testcase name="chipAtReturnsTheSlotUnderTheFingerOrMinusOne" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.001"/>
+  <testcase name="threeChipCirclesNeverOverlapAnywhereOnARealViewport" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.028"/>
+  <testcase name="oneTwoAndThreeChipsGiveThatManySlotsWithSequentialIndexes" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.003"/>
+  <testcase name="everyChipIsASquareOfTwiceTheRadius" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.002"/>
+  <testcase name="slotsHaveFiniteCoordinates" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.001"/>
+  <testcase name="threeChipAnglesAreOrderedLeftToRightAcrossUpperArc" classname="com.mckimquyen.views.FocusRingLayoutTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensVignetteTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.574Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="opaqueInsideTheFocusZone" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <testcase name="alphaNeverFallsBelowTheFloorAndNeverRisesWithDistance" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <testcase name="opaqueWheneverTheTransitionIsZero" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <testcase name="alphaClampsOutOfRangeIntensity" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <testcase name="floorAtTheFarthestPointIsHalfOpacity" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <testcase name="gateRequiresBothTheSettingAndALiveLens" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <testcase name="combineTakesTheLowerAlphaAndIsSymmetric" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <testcase name="nonFiniteInputsFailVisible" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <testcase name="combineNeverMultipliesTheTwoEffects" classname="com.mckimquyen.views.LensVignetteTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

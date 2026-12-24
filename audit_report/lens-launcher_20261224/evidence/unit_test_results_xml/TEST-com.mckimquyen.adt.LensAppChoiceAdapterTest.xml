@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.adt.LensAppChoiceAdapterTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.344Z" hostname="MacBook-Pro-5.local" time="0.176">
+  <properties/>
+  <testcase name="iconUsesNamedFortyDpSizeAndLabelRemainsAdapterItem" classname="com.mckimquyen.adt.LensAppChoiceAdapterTest" time="0.136"/>
+  <testcase name="recycledRowNeverKeepsThePreviousAppsIcon" classname="com.mckimquyen.adt.LensAppChoiceAdapterTest" time="0.013"/>
+  <testcase name="cachedIconForTheComponentWinsOverAppBitmap" classname="com.mckimquyen.adt.LensAppChoiceAdapterTest" time="0.016"/>
+  <testcase name="appBitmapIsShownWhenCacheMisses" classname="com.mckimquyen.adt.LensAppChoiceAdapterTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

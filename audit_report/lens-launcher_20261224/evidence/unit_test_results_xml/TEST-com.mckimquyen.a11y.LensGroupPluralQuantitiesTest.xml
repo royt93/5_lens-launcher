@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.a11y.LensGroupPluralQuantitiesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:16.796Z" hostname="MacBook-Pro-5.local" time="0.051">
+  <properties/>
+  <testcase name="romanceLanguagesDefineManyForMillionsWithDeForm" classname="com.mckimquyen.a11y.LensGroupPluralQuantitiesTest" time="0.007"/>
+  <testcase name="headerDescriptionTakesPreformattedPluralCountInEveryLocale" classname="com.mckimquyen.a11y.LensGroupPluralQuantitiesTest" time="0.04"/>
+  <testcase name="languagesWithoutPluralFormsOnlyDefineOther" classname="com.mckimquyen.a11y.LensGroupPluralQuantitiesTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

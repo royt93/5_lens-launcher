@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.services.TaskSortAppsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:25.137Z" hostname="MacBook-Pro-5.local" time="0.056">
+  <properties/>
+  <testcase name="sort gives up after bounded retries when snapshot keeps moving and keeps the newest list" classname="com.mckimquyen.services.TaskSortAppsTest" time="0.017"/>
+  <testcase name="failed sort preserves the last committed snapshot" classname="com.mckimquyen.services.TaskSortAppsTest" time="0.009"/>
+  <testcase name="new edit cancels old sort and only newest snapshot commits" classname="com.mckimquyen.services.TaskSortAppsTest" time="0.009"/>
+  <testcase name="replaceAppsIfUnchanged rejects a stale version and accepts the current one" classname="com.mckimquyen.services.TaskSortAppsTest" time="0.006"/>
+  <testcase name="explicit cancel prevents a pending sort commit" classname="com.mckimquyen.services.TaskSortAppsTest" time="0.007"/>
+  <testcase name="sort never overwrites a snapshot committed by a refresh while it was loading" classname="com.mckimquyen.services.TaskSortAppsTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+Intent = Intent { cmp=com.mckimquyen.lenslauncher/com.mckimquyen.services.BroadcastReceivers$AppsLoadedReceiver }; Matching wrappers: []
+]]></system-err>
+</testsuite>

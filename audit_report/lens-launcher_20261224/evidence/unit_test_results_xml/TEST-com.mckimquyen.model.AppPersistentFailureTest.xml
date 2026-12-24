@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppPersistentFailureTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.331Z" hostname="MacBook-Pro-5.local" time="0.155">
+  <properties/>
+  <testcase name="failed visibility write rolls memory back to the previous value" classname="com.mckimquyen.model.AppPersistentFailureTest" time="0.034"/>
+  <testcase name="runGuarded reports a real failure once and does not rethrow it" classname="com.mckimquyen.model.AppPersistentFailureTest" time="0.006"/>
+  <testcase name="runGuarded rethrows cancellation instead of swallowing it" classname="com.mckimquyen.model.AppPersistentFailureTest" time="0.004"/>
+  <testcase name="successful write keeps the new value and publishes no failure" classname="com.mckimquyen.model.AppPersistentFailureTest" time="0.005"/>
+  <testcase name="failed write publishes a failure event for the UI" classname="com.mckimquyen.model.AppPersistentFailureTest" time="0.033"/>
+  <testcase name="failed organization write restores favorite folder and zone" classname="com.mckimquyen.model.AppPersistentFailureTest" time="0.035"/>
+  <testcase name="runGuarded does nothing extra when the operation succeeds" classname="com.mckimquyen.model.AppPersistentFailureTest" time="0.006"/>
+  <testcase name="failed order write restores every app's previous order" classname="com.mckimquyen.model.AppPersistentFailureTest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ext.InFlightGateTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.820Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="releasing a gate that is not held does nothing" classname="com.mckimquyen.ext.InFlightGateTest" time="0.0"/>
+  <testcase name="release lets the next request through" classname="com.mckimquyen.ext.InFlightGateTest" time="0.0"/>
+  <testcase name="the first request is let through" classname="com.mckimquyen.ext.InFlightGateTest" time="0.0"/>
+  <testcase name="a second request while the first is pending is refused however late it comes" classname="com.mckimquyen.ext.InFlightGateTest" time="0.0"/>
+  <testcase name="a callback that never comes back frees the gate after the hold time" classname="com.mckimquyen.ext.InFlightGateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

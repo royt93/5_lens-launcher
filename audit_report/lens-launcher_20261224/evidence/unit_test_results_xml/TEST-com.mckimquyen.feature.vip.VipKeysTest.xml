@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.feature.vip.VipKeysTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.930Z" hostname="MacBook-Pro-5.local" time="0.041">
+  <properties/>
+  <testcase name="BUG4 - lowercase key normalized at call site returns correct days" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.004"/>
+  <testcase name="testCaseInsensitiveKey" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.004"/>
+  <testcase name="testKeyWithWhitespaces" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.004"/>
+  <testcase name="BUG4 - mixed case key normalizes correctly" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.004"/>
+  <testcase name="testValidVip30DaysKey" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.004"/>
+  <testcase name="BUG4 - lowercase 3-day key normalized at call site returns 3 days" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.004"/>
+  <testcase name="BUG4 - normalized key equals VIP_30D_KEY uppercase" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.003"/>
+  <testcase name="BUG4 - key with leading and trailing spaces normalizes correctly" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.003"/>
+  <testcase name="testValidVip3DaysKey" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.004"/>
+  <testcase name="testInvalidKey" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.004"/>
+  <testcase name="testEmptyKey" classname="com.mckimquyen.feature.vip.VipKeysTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

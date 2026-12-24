@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.a11y.BaseActivityFontScaleTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:14.314Z" hostname="MacBook-Pro-5.local" time="0.007">
+  <properties/>
+  <testcase name="clampFontScale - min supported boundary 85 percent is preserved" classname="com.mckimquyen.a11y.BaseActivityFontScaleTest" time="0.006"/>
+  <testcase name="clampFontScale - maximum accessibility 200 percent scale is preserved" classname="com.mckimquyen.a11y.BaseActivityFontScaleTest" time="0.0"/>
+  <testcase name="clampFontScale - large 130 percent scale is preserved" classname="com.mckimquyen.a11y.BaseActivityFontScaleTest" time="0.0"/>
+  <testcase name="clampFontScale - extreme high scale above 200 percent is capped at 2_0f" classname="com.mckimquyen.a11y.BaseActivityFontScaleTest" time="0.0"/>
+  <testcase name="clampFontScale - extra large 150 percent scale is preserved" classname="com.mckimquyen.a11y.BaseActivityFontScaleTest" time="0.0"/>
+  <testcase name="clampFontScale - standard 100 percent scale is preserved" classname="com.mckimquyen.a11y.BaseActivityFontScaleTest" time="0.0"/>
+  <testcase name="clampFontScale - extreme small scale below 85 percent is clamped to 0_85f" classname="com.mckimquyen.a11y.BaseActivityFontScaleTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

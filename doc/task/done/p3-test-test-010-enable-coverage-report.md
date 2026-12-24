@@ -68,7 +68,7 @@ Loop until the End Loop Criteria hold:
 ## Fix 2026-12-24: one JVM per test class for the coverage task
 
 - `forkEvery = 1` inside `unitTests.all`, applied only when a requested task name contains "coverage" (`gradle.startParameter.taskNames`). A plain `testDevDebugUnitTest` stays at about 31 s; the coverage task takes about 388 s (6.5 min).
-- Result: the failing pair (`ActHomeSoftKeyboardFocusHookTest` + `ActAboutNavigationContrastTest`) gave `LensView` 233 in 3 of 3 runs (was 0 in 5 of 5); two full runs gave 7386/17571 lines (42.04%), branches 39.6%, identical; the conditional version gave the same figures again. 2009 tests, 0 failures. `LensView` 0 to 233 lines is the only large change.
+- Result: the failing pair (`ActHomeSoftKeyboardFocusHookTest` + `ActAboutNavigationContrastTest`) gave `LensView` 233 in 3 of 3 runs (was 0 in 5 of 5); two full runs gave 7386/17571 lines (42.04%; 42.24% after the later `LayoutBackupIo` tests), branches 39.6%, identical; the conditional version gave the same figures again. 2009 tests, 0 failures. `LensView` 0 to 233 lines is the only large change.
 - Totals are 17571 lines now, not 17687: `ext/View.kt` was deleted (nothing referenced it).
 - Limit: the mechanism is still unknown; the fix works around shared state between test classes in one JVM. The IDE does not pass task names this way, so a coverage run started from Android Studio keeps the shared JVM.
 - Evidence: `evidence/coverage_report_stable.xml`.

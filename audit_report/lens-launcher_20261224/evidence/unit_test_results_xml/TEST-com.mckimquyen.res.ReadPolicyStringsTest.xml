@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.res.ReadPolicyStringsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:22.855Z" hostname="MacBook-Pro-5.local" time="0.016">
+  <properties/>
+  <testcase name="theDefaultShareMessageIsNotVietnamese" classname="com.mckimquyen.res.ReadPolicyStringsTest" time="0.001"/>
+  <testcase name="theFrenchRecoveryMessageIsAGrammaticalSentence" classname="com.mckimquyen.res.ReadPolicyStringsTest" time="0.001"/>
+  <testcase name="theDefaultShareChooserTitleIsNotVietnamese" classname="com.mckimquyen.res.ReadPolicyStringsTest" time="0.001"/>
+  <testcase name="everyLocaleHasANonBlankReadPolicy" classname="com.mckimquyen.res.ReadPolicyStringsTest" time="0.005"/>
+  <testcase name="theDetectorSeesALeakInAMixedSentenceAndNotInACleanOne" classname="com.mckimquyen.res.ReadPolicyStringsTest" time="0.0"/>
+  <testcase name="theVietnameseEdgeSwipeLabelUsesTheVietnameseWordForLensLikeTheRestOfTheFile" classname="com.mckimquyen.res.ReadPolicyStringsTest" time="0.001"/>
+  <testcase name="noTranslatedLocaleKeepsARunOfEnglishWords" classname="com.mckimquyen.res.ReadPolicyStringsTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

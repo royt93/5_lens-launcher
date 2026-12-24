@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.DepthOfFieldTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.407Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="band maps intensity to sharp plus quantized blur levels" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.001"/>
+  <testcase name="distance is monotonic moving away from focus" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="zero-size view does not divide by zero" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="focus point itself has zero distance" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="blur radius is zero when sharp and max at the top band" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="farthest corner clamps to one" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="fallback alpha is opaque at focus and floored far away" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="inside focus zone is fully sharp" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="distance is normalized by the farther edge like the warp" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="max distance is max intensity and clamps beyond" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="transition scales intensity and zero transition means no blur" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="normal motion follows the lens animation" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="reduced motion snaps - no intermediate blur values" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="below API 31 falls back to alpha, never silently OFF" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="intensity is monotonic in distance" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="renderMode covers every enabled-visible-api-hardware case" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <testcase name="downsampled layer rounds up so scaled-back layer always covers the view" classname="com.mckimquyen.views.DepthOfFieldTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

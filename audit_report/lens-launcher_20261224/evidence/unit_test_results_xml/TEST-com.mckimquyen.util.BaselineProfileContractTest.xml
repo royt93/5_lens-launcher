@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.BaselineProfileContractTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.282Z" hostname="MacBook-Pro-5.local" time="0.021">
+  <properties/>
+  <testcase name="startup profile is narrower than the baseline profile" classname="com.mckimquyen.util.BaselineProfileContractTest" time="0.008"/>
+  <testcase name="baseline profile still carries the full set including ad sdk" classname="com.mckimquyen.util.BaselineProfileContractTest" time="0.002"/>
+  <testcase name="startup profile excludes ad sdk code but keeps the app launch path" classname="com.mckimquyen.util.BaselineProfileContractTest" time="0.004"/>
+  <testcase name="every startup rule is also in the baseline profile" classname="com.mckimquyen.util.BaselineProfileContractTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

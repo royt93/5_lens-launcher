@@ -4,11 +4,11 @@ Source HEAD `96137125` on `dev` (updated after the follow-up work; first written
 
 ## Readiness score: 78/100
 
-- Test health 26/30: 2009 host tests, 0 fail, 0 skip; androidTest not run this session.
+- Test health 26/30: 2018 host tests, 0 fail, 0 skip; related androidTest run on the A50s: 33 passed, 1 class (54 tests) could not start (`ANDROIDTEST_A50S.md`).
 - Release security 14/30: HEAD and signing are clean, but a 2023 key and passwords stay in public history (CRIT-01).
 - Ads and test devices 18/20: 34 owner hashes kept in every build type; the ad seen on the Pixel was labelled Test Ad.
 - Runtime 13/20: Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
-- Coverage (host tests only): 42.04% lines (7386/17571), 39.6% branches, stable in 4 of 4 runs of the coverage task (`evidence/coverage_report_stable.xml`; it forks one JVM per test class, about 388 s). Without that setting a plain shared-JVM run gives 39.6% or 41.8% depending on test order. Full-suite runs sometimes also record `LensView` (232 lines) and reach 41.8% (7387 lines); 3 identical runs gave 7387, 7387 and 7011. Narrowed down: with `ActHomeSoftKeyboardFocusHookTest` plus `ActAboutNavigationContrastTest`, `LensView` was 0 in 5 of 5 runs where the About test ran first. Mechanism not found. `evidence/coverage_report.xml` is the first 39.2% run. Not measured: device coverage, release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
+- Coverage (host tests only): 42.24% lines (7422/17571), 39.7% branches, stable in 4 of 4 runs of the coverage task (`evidence/coverage_report_stable.xml`; it forks one JVM per test class, about 388 s). Without that setting a plain shared-JVM run gives 39.6% or 41.8% depending on test order. Full-suite runs sometimes also record `LensView` (232 lines) and reach 41.8% (7387 lines); 3 identical runs gave 7387, 7387 and 7011. Narrowed down: with `ActHomeSoftKeyboardFocusHookTest` plus `ActAboutNavigationContrastTest`, `LensView` was 0 in 5 of 5 runs where the About test ran first. Mechanism not found. `evidence/coverage_report.xml` is the first 39.2% run. Not measured: device coverage, release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
 
 ## Keystore, config, test devices
 
@@ -43,7 +43,7 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 
 ## Numbers
 
-- Host unit tests: 2009 run, 0 fail, 0 skip on the last commit of this session (earlier run in `evidence/`: 1984 on `a9afad13`).
+- Host unit tests: 2018 run, 0 fail, 0 skip on the last commit of this session (earlier run in `evidence/`: 1984 on `a9afad13`).
 - androidTest: 1198 `@Test` in source, NOT run this session. Earlier record: S24U 1194/0 with 9 skips on `b86d4733`, historical.
 - Lint: 0 errors, 9 warnings (20 before LINT-010; `evidence/lint-results-devDebug.xml` is the first run). Signing contract script: 8/8. Secret scan: exit 0.
 - Smoke on the Samsung A50s `R58MA6WYRPE` (owner switched device; Pixel was no longer attached), debug build with all fixes: cold start OK, Terms accepted with the owner's OK, banner Test Ad only, no fullscreen ad, crash buffer 0. Screens `evidence/a50s_01_launch.png`, `a50s_02_after_terms.png`.
@@ -61,7 +61,7 @@ Done in the follow-up (moved to `done/`, commits on `dev`, pushed):
 
 - TEST-010 JaCoCo coverage (owner approved the gradle and verification changes).
 - BUILD-006 `local.properties` fallback for the private config dir (owner approved; 6 real Gradle probes, contract test 9/9).
-- Extra coverage: `UtilLauncherTest` (7 tests, 0 to 48 of 51 lines, two mutation checks) and `UtilAppSorterTest` (12 tests, 17 to 47 of 48 lines, three mutation checks).
+- Extra coverage: `UtilLauncherTest` (7 tests, 0 to 48 of 51 lines, two mutation checks) `UtilAppSorterTest` (12 tests, 17 to 47 of 48 lines, three mutation checks) and `LayoutBackupIoWorkspaceTest` (9 tests, 0 to 40 of 48 lines; two of three mutations survived because they are behaviour-equivalent, see the test commit).
 
 Still in `todo/`: IDEA-001 context lens presets (idea only), ADS-001 (loop prompt added, still unproven on a device). 20 older stories were not touched.
 

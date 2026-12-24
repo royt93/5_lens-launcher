@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppPersistentPaletteBatchTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.831Z" hostname="MacBook-Pro-5.local" time="0.029">
+  <properties/>
+  <testcase name="batchDoesNotOverwriteRowExclusivelyOnSecondaryLens" classname="com.mckimquyen.model.AppPersistentPaletteBatchTest" time="0.01"/>
+  <testcase name="batchOnlyChangesPaletteAndSeedsMissingDefaults" classname="com.mckimquyen.model.AppPersistentPaletteBatchTest" time="0.011"/>
+  <testcase name="batchFailureRollsBackAllRowsInTransaction" classname="com.mckimquyen.model.AppPersistentPaletteBatchTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.RingGestureTrackerTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.203Z" hostname="MacBook-Pro-5.local" time="0.005">
+  <properties/>
+  <testcase name="resetAllowsAFreshGesture" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.001"/>
+  <testcase name="aStartInsideTheMinimumRadiusIsPanImmediately" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="aSlowCircleExpiresTheWindowAsPan" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="aSpiralThatDriftsOutsideTheRadiusBandIsPan" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="aCounterClockwiseArcRotatesNegatively" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="arcsAcrossRadiiAndJitterStillRotate" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.002"/>
+  <testcase name="sweepKeepsAccumulatingAfterTheDecisionAcrossThePiBoundary" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="aStraightRadialOrThroughCentreDragNeverRotates" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="invalidDensityOrCentreMakesEverythingPan" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="aStraightTangentDragNeverRotates" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.002"/>
+  <testcase name="moveBeforeBeginIsHarmlessAndUndecided" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="theDecisionIsStickyAndLaterSamplesCannotChangeIt" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="nonFiniteSamplesAreIgnoredAndNeverRotate" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <testcase name="aClockwiseArcAtNormalSpeedRotatesPositively" classname="com.mckimquyen.util.RingGestureTrackerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

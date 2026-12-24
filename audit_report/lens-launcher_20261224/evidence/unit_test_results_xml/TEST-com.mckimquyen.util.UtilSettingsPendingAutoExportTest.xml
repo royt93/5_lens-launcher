@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsPendingAutoExportTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.613Z" hostname="MacBook-Pro-5.local" time="0.012">
+  <properties/>
+  <testcase name="pending auto-export defaults to false when unset" classname="com.mckimquyen.util.UtilSettingsPendingAutoExportTest" time="0.004"/>
+  <testcase name="clearing pending auto-export reverts to false" classname="com.mckimquyen.util.UtilSettingsPendingAutoExportTest" time="0.003"/>
+  <testcase name="saving pending auto-export reads back true" classname="com.mckimquyen.util.UtilSettingsPendingAutoExportTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

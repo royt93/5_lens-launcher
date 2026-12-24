@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensProfileSettingsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.860Z" hostname="MacBook-Pro-5.local" time="0.035">
+  <properties/>
+  <testcase name="duplicatingALensCopiesItsProfile" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.005"/>
+  <testcase name="theDefaultLensUsesTheUnsuffixedKeyAndOthersAreSuffixed" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.003"/>
+  <testcase name="importingALegacyBackupWithoutPhysicsKeepsTheProfile" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.004"/>
+  <testcase name="aWrongTypedStoredValueFallsBackToFisheye" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.003"/>
+  <testcase name="anUntouchedLensIsFisheyeAndWritesNothing" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.002"/>
+  <testcase name="importingABackupWithoutTheFieldClearsASecondaryLensProfile" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.004"/>
+  <testcase name="importingABackupWritesTheProfile" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.003"/>
+  <testcase name="aLensDoesNotInheritAnotherLensProfile" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.003"/>
+  <testcase name="backupExportsOnlyAStoredProfile" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.003"/>
+  <testcase name="backupJsonRoundTripsAndRejectsUnknownNames" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.002"/>
+  <testcase name="deletingALensRemovesItsProfileKey" classname="com.mckimquyen.util.LensProfileSettingsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

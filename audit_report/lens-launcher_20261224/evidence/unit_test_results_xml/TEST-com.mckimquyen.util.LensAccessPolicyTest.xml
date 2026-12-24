@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensAccessPolicyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.528Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="canLockAllowsLockingWhenAnotherLensRemainsUnlocked" classname="com.mckimquyen.util.LensAccessPolicyTest" time="0.0"/>
+  <testcase name="resolveTargetAllowsOpenBlocksLockedAndRejectsUnknown" classname="com.mckimquyen.util.LensAccessPolicyTest" time="0.0"/>
+  <testcase name="canLockRefusesUnknownAlreadyLockedAndLastUnlockedLens" classname="com.mckimquyen.util.LensAccessPolicyTest" time="0.0"/>
+  <testcase name="canDeleteRefusesLastUnlockedLensButAllowsDeletingLockedLens" classname="com.mckimquyen.util.LensAccessPolicyTest" time="0.0"/>
+  <testcase name="emptyWorkspaceAndAllLockedWorkspaceFailClosed" classname="com.mckimquyen.util.LensAccessPolicyTest" time="0.0"/>
+  <testcase name="firstUnlockedUsesWorkspaceOrderAndIgnoresStaleLockIds" classname="com.mckimquyen.util.LensAccessPolicyTest" time="0.0"/>
+  <testcase name="resolveActivePreservesUnlockedSavedLensOrFallsBackToFirstUnlocked" classname="com.mckimquyen.util.LensAccessPolicyTest" time="0.0"/>
+  <testcase name="policyDoesNotMutateWorkspaceOrLockSet" classname="com.mckimquyen.util.LensAccessPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

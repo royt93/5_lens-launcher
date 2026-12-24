@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.adt.AppIconReloaderTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:19.788Z" hostname="MacBook-Pro-5.local" time="0.098">
+  <properties/>
+  <testcase name="a failed load is swallowed, delivers nothing and frees the key" classname="com.mckimquyen.adt.AppIconReloaderTest" time="0.057"/>
+  <testcase name="the key is free again after the load finishes" classname="com.mckimquyen.adt.AppIconReloaderTest" time="0.009"/>
+  <testcase name="an app with a blank cache key is never loaded" classname="com.mckimquyen.adt.AppIconReloaderTest" time="0.008"/>
+  <testcase name="a second request for the same key while one is loading does not load again" classname="com.mckimquyen.adt.AppIconReloaderTest" time="0.009"/>
+  <testcase name="an app without a loadable icon delivers nothing" classname="com.mckimquyen.adt.AppIconReloaderTest" time="0.007"/>
+  <testcase name="a loaded icon is stored under the app key and handed to the row" classname="com.mckimquyen.adt.AppIconReloaderTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.WebViewSecurityTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.159Z" hostname="MacBook-Pro-5.local" time="0.035">
+  <properties/>
+  <testcase name="rejects whitespace and control-character prefixed scheme trick" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.003"/>
+  <testcase name="allows the exact allowlisted https host" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects subdomain and lookalike host tricks" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects backslash-authority trick" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects IPv6 literal host" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="scheme match is case-insensitive" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects host that only starts with the allowlisted host" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects trailing-dot FQDN host trick" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.003"/>
+  <testcase name="rejects triple-slash authority trick" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects http scheme" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.001"/>
+  <testcase name="rejects malformed url" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects dangerous schemes" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.001"/>
+  <testcase name="host match is case-insensitive" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="explicit default port 443 is allowed" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects non-standard port" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="rejects null or blank url" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.001"/>
+  <testcase name="rejects embedded credentials userinfo trick" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <testcase name="percent-encoded dot in host decodes to the same trusted host, not a bypass" classname="com.mckimquyen.util.WebViewSecurityTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

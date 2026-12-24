@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.SharpClusterTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.630Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="aPulseExactly120MsAfterTheLastIsAllowed" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="aCellBetweenTheTwoThresholdsKeepsItsPreviousState" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="aResizeKeepsTheHysteresisMemoryOfCellsThatStillExist" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="aClockResetStartsANewThrottleWindow" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="anEmptyFrameHasAZeroCluster" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="resetMakesTheNextFrameANewBaseline" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="theFirstFrameIsAlwaysABaselineAndNeverPulses" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="everyVisibleSizeChangeHappensAtMostOncePerFrame" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="growingTheGridKeepsTheStateWithoutAPulse" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="theBoundaryPulseIsAlwaysLightWhateverTheUserChoseForOrdinaryHaptics" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="aClusterThatShrinksPulsesOnce" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="anUnchangedClusterNeverPulses" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="twoPulsesCloserThan120MsAreMergedIntoOne" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="aMarkOutsideTheGridIsIgnoredNotACrash" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="resetAlsoForgetsThePulseClockSoANewGestureIsNotThrottledByTheOldOne" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="severalCellsChangingInOneFrameGiveExactlyOnePulse" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="aChangeDroppedInsideTheWindowMovesTheBaselineSoNoLatePulseAppears" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="nonFiniteDistancesAreIgnoredAndNeverCountedAsInside" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="theConstantsAreTheDesignedValues" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <testcase name="aClusterThatGrowsPulsesOnce" classname="com.mckimquyen.views.SharpClusterTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

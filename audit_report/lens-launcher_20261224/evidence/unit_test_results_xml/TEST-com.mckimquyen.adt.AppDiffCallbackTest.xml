@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.adt.AppDiffCallbackTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:19.785Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="reordering apps is reported as a move, not remove-and-insert" classname="com.mckimquyen.adt.AppDiffCallbackTest" time="0.001"/>
+  <testcase name="appending a new app only inserts the new item" classname="com.mckimquyen.adt.AppDiffCallbackTest" time="0.0"/>
+  <testcase name="emptying a list only removes every item" classname="com.mckimquyen.adt.AppDiffCallbackTest" time="0.0"/>
+  <testcase name="areItemsTheSame matches by packageName and name, ignoring other fields" classname="com.mckimquyen.adt.AppDiffCallbackTest" time="0.0"/>
+  <testcase name="areItemsTheSame is false for a different package or a different activity name" classname="com.mckimquyen.adt.AppDiffCallbackTest" time="0.0"/>
+  <testcase name="removing an app only removes that item" classname="com.mckimquyen.adt.AppDiffCallbackTest" time="0.0"/>
+  <testcase name="identical lists produce no changes" classname="com.mckimquyen.adt.AppDiffCallbackTest" time="0.0"/>
+  <testcase name="same identity but different content is reported as a change, not remove-and-insert" classname="com.mckimquyen.adt.AppDiffCallbackTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

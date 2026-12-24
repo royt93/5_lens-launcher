@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsPerLensTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.654Z" hostname="MacBook-Pro-5.local" time="0.083">
+  <properties/>
+  <testcase name="duplicate gives the new lens the aperture for its copied app count and copies Smart Focus" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.007"/>
+  <testcase name="default lens smart focus writes the legacy global key" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.009"/>
+  <testcase name="duplicating from a lens that only inherits still materializes the app-count aperture as its own value" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.005"/>
+  <testcase name="a lens with no override inherits the global distortion, not the constant" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.004"/>
+  <testcase name="a per-lens distortion override is clamped to the same range as the global one" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.003"/>
+  <testcase name="delete removes only that lens's keys" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.005"/>
+  <testcase name="a lens with no override falls back to the documented defaults on a fresh install" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.003"/>
+  <testcase name="a lens with no override inherits the global smart focus flag" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.003"/>
+  <testcase name="default lens distortion writes the legacy global key" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.004"/>
+  <testcase name="smart focus can differ per lens" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.005"/>
+  <testcase name="a lens override wins over the global value and leaves other lenses alone" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.005"/>
+  <testcase name="duplicate still copies every other lens setting from the source" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.008"/>
+  <testcase name="duplicate maps each app-count band to its aperture" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.008"/>
+  <testcase name="a duplicate keeps the user's later pinch value and leaves existing lenses untouched" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.007"/>
+  <testcase name="delete refuses to wipe the default lens's shared settings" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.004"/>
+  <testcase name="null and empty lens ids behave exactly like the default lens" classname="com.mckimquyen.util.UtilSettingsPerLensTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

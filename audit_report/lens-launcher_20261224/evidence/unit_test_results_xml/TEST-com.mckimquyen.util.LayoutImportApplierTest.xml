@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LayoutImportApplierTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.487Z" hostname="MacBook-Pro-5.local" time="0.014">
+  <properties/>
+  <testcase name="matches entries against installed apps by component identity, not display label" classname="com.mckimquyen.util.LayoutImportApplierTest" time="0.005"/>
+  <testcase name="same package different component are not conflated" classname="com.mckimquyen.util.LayoutImportApplierTest" time="0.002"/>
+  <testcase name="empty installed list skips every entry" classname="com.mckimquyen.util.LayoutImportApplierTest" time="0.003"/>
+  <testcase name="empty backup produces an empty plan, not a crash" classname="com.mckimquyen.util.LayoutImportApplierTest" time="0.002"/>
+  <testcase name="skips entries for apps not currently installed instead of erroring" classname="com.mckimquyen.util.LayoutImportApplierTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

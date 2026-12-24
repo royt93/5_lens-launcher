@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.121Z" hostname="MacBook-Pro-5.local" time="0.156">
+  <properties/>
+  <testcase name="v8 rows with empty identifier and no package or name collapse to one and never touch real apps" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.017"/>
+  <testcase name="unrecognised legacy table is preserved as a backup table instead of being dropped" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.014"/>
+  <testcase name="v8 duplicate identifiers keep only the newest row and leave other rows alone" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.011"/>
+  <testcase name="sugar database at a legacy version opens and keeps its rows" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.012"/>
+  <testcase name="legacy database with an unrecognised table shape opens instead of crashing" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.012"/>
+  <testcase name="v8 rows with empty identifier but known package and name keep their data under a rebuilt identifier" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.012"/>
+  <testcase name="legacy database without the table opens with an empty table" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.011"/>
+  <testcase name="v7 room table without palette column gains it and keeps rows" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.011"/>
+  <testcase name="sugar table from an older release missing some columns still migrates" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.011"/>
+  <testcase name="every legacy version below 7 opens instead of throwing" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.034"/>
+  <testcase name="v7 sugar table migrates with null columns coalesced" classname="com.mckimquyen.model.AppDatabaseLegacyMigrationTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

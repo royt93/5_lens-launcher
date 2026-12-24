@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.BitmapCacheBug06Test" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.305Z" hostname="MacBook-Pro-5.local" time="0.023">
+  <properties/>
+  <testcase name="cache info reports correctly" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.003"/>
+  <testcase name="BUG06 - recycled bitmap is rejected at put time" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.002"/>
+  <testcase name="BUG06 - get returns null for internally recycled bitmap" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.002"/>
+  <testcase name="BUG06 - oversized bitmap input is not recycled after cache scaling" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.003"/>
+  <testcase name="BUG06 - put does not overwrite existing valid bitmap" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.003"/>
+  <testcase name="BUG06 - bitmap in cache is not recycled by eviction" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.002"/>
+  <testcase name="icon flow - put icon from TaskUpdateApps then get from LensView" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.002"/>
+  <testcase name="BUG06 - bitmap remains drawable after cache eviction" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.002"/>
+  <testcase name="cache clear - all icons gone after clearAllData" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.002"/>
+  <testcase name="icon flow - App object has null icon after BUG07 fix, BitmapCache provides icon" classname="com.mckimquyen.util.BitmapCacheBug06Test" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

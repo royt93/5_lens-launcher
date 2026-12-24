@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.SearchEnterKeyPolicyTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.648Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="a second gesture after a consumed up launches again" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="numpad enter behaves exactly like enter" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="holding enter down repeats are consumed without relaunching, preserving an already-handled down" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="enter up alone still launches as a defensive branch" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="a full down then up gesture launches exactly once" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="other keys and unspecified actions are ignored" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="ime action next is ignored" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="an ignored event keeps the down flag untouched" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="supported ime actions launch and clear any stale down flag" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="holding enter down repeats after a no-result down are ignored so no up is replayed" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="numpad enter held after a no-result down is ignored like enter" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="enter down launches and remembers it" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="holding enter with no results launches only on the first down, never on a repeat" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <testcase name="enter up right after a handled down is consumed without a second launch" classname="com.mckimquyen.search.SearchEnterKeyPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

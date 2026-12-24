@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.BitmapCacheTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.412Z" hostname="MacBook-Pro-5.local" time="0.045">
+  <properties/>
+  <testcase name="test get returns null for non-existent key" classname="com.mckimquyen.util.BitmapCacheTest" time="0.006"/>
+  <testcase name="test get returns null for recycled bitmap" classname="com.mckimquyen.util.BitmapCacheTest" time="0.003"/>
+  <testcase name="test thread safety - concurrent get operations" classname="com.mckimquyen.util.BitmapCacheTest" time="0.003"/>
+  <testcase name="test put and get bitmap from cache" classname="com.mckimquyen.util.BitmapCacheTest" time="0.003"/>
+  <testcase name="test put does not add recycled bitmap" classname="com.mckimquyen.util.BitmapCacheTest" time="0.002"/>
+  <testcase name="test put with same key does not replace existing bitmap" classname="com.mckimquyen.util.BitmapCacheTest" time="0.004"/>
+  <testcase name="test cache info returns valid string" classname="com.mckimquyen.util.BitmapCacheTest" time="0.004"/>
+  <testcase name="test null safety - put with empty key" classname="com.mckimquyen.util.BitmapCacheTest" time="0.01"/>
+  <testcase name="test thread safety - concurrent put operations" classname="com.mckimquyen.util.BitmapCacheTest" time="0.007"/>
+  <testcase name="test clear removes all bitmaps from cache" classname="com.mckimquyen.util.BitmapCacheTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

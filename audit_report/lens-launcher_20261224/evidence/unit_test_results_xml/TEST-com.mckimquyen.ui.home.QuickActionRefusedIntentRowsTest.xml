@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.home.QuickActionRefusedIntentRowsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:36.014Z" hostname="MacBook-Pro-5.local" time="0.051">
+  <properties/>
+  <testcase name="aRefusedContactIntentDoesNotThrowAndKeepsTheSearchOpen" classname="com.mckimquyen.ui.home.QuickActionRefusedIntentRowsTest" time="0.013"/>
+  <testcase name="anAcceptedDndAccessScreenIsStartedOnce" classname="com.mckimquyen.ui.home.QuickActionRefusedIntentRowsTest" time="0.01"/>
+  <testcase name="aRefusedDndAccessScreenDoesNotThrow" classname="com.mckimquyen.ui.home.QuickActionRefusedIntentRowsTest" time="0.017"/>
+  <testcase name="anAcceptedContactIntentClosesTheSearch" classname="com.mckimquyen.ui.home.QuickActionRefusedIntentRowsTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

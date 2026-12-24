@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.SafeIntentExtrasTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.232Z" hostname="MacBook-Pro-5.local" time="0.948">
+  <properties/>
+  <testcase name="aSafeStringReadOfTheHostileIntentReturnsNullInsteadOfThrowing" classname="com.mckimquyen.util.SafeIntentExtrasTest" time="0.877"/>
+  <testcase name="theBadgeReceiverStillAcceptsACleanIntent" classname="com.mckimquyen.util.SafeIntentExtrasTest" time="0.013"/>
+  <testcase name="aSafeExtrasReadOfTheHostileIntentReturnsNull" classname="com.mckimquyen.util.SafeIntentExtrasTest" time="0.011"/>
+  <testcase name="nullIntentsAndMissingKeysAreHarmless" classname="com.mckimquyen.util.SafeIntentExtrasTest" time="0.009"/>
+  <testcase name="aCleanIntentIsReadExactlyAsBefore" classname="com.mckimquyen.util.SafeIntentExtrasTest" time="0.01"/>
+  <testcase name="theRawReadReallyThrowsForTheHostileIntent" classname="com.mckimquyen.util.SafeIntentExtrasTest" time="0.008"/>
+  <testcase name="theExportedBadgeReceiverSurvivesTheHostileIntent" classname="com.mckimquyen.util.SafeIntentExtrasTest" time="0.01"/>
+  <testcase name="aSafeBooleanReadOfTheHostileIntentReturnsTheDefault" classname="com.mckimquyen.util.SafeIntentExtrasTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

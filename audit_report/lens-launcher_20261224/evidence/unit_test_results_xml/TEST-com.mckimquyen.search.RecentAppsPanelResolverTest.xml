@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.RecentAppsPanelResolverTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.647Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="hiddenApp_isDroppedEvenWhenItsKeyIsRecent" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.0"/>
+  <testcase name="keyMissingFromSnapshot_isDroppedNotCrashed" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.0"/>
+  <testcase name="everyRecentAppHidden_returnsEmptyList" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.0"/>
+  <testcase name="emptySnapshot_returnsEmptyListRegardlessOfKeys" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.0"/>
+  <testcase name="resolvesInRecentKeysOrder_notSnapshotOrder" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.0"/>
+  <testcase name="emptyRecentKeys_returnsEmptyList" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.0"/>
+  <testcase name="unhidingAnApp_bringsItBackInItsOriginalRecentPosition" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.001"/>
+  <testcase name="visibleAppsKeepTheirIdentity_noCopyIsMadeForThem" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.0"/>
+  <testcase name="hidingAnAppRemovesOnlyThatRow_orderOfTheRestIsKept" classname="com.mckimquyen.search.RecentAppsPanelResolverTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

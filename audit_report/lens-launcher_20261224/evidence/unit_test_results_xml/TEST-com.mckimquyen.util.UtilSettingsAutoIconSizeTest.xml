@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsAutoIconSizeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.099Z" hostname="MacBook-Pro-5.local" time="0.02">
+  <properties/>
+  <testcase name="first construction materializes the auto default in preferences" classname="com.mckimquyen.util.UtilSettingsAutoIconSizeTest" time="0.005"/>
+  <testcase name="baseline 360dp width keeps the original phone default" classname="com.mckimquyen.util.UtilSettingsAutoIconSizeTest" time="0.003"/>
+  <testcase name="first run with no saved value reads back the auto default" classname="com.mckimquyen.util.UtilSettingsAutoIconSizeTest" time="0.003"/>
+  <testcase name="once the user saves an explicit value it wins regardless of device size" classname="com.mckimquyen.util.UtilSettingsAutoIconSizeTest" time="0.003"/>
+  <testcase name="wider device scales the default up proportionally" classname="com.mckimquyen.util.UtilSettingsAutoIconSizeTest" time="0.002"/>
+  <testcase name="tiny screen width never goes below MIN_ICON_SIZE" classname="com.mckimquyen.util.UtilSettingsAutoIconSizeTest" time="0.002"/>
+  <testcase name="huge screen width never exceeds the max" classname="com.mckimquyen.util.UtilSettingsAutoIconSizeTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

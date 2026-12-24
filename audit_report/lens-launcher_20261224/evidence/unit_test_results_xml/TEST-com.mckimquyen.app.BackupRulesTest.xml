@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.app.BackupRulesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.521Z" hostname="MacBook-Pro-5.local" time="0.007">
+  <properties/>
+  <testcase name="android 12 rules exclude sensitive prefs from cloud backup and device transfer" classname="com.mckimquyen.app.BackupRulesTest" time="0.001"/>
+  <testcase name="local workspace snapshots stay in noBackupFilesDir and out of the file provider" classname="com.mckimquyen.app.BackupRulesTest" time="0.003"/>
+  <testcase name="legacy full backup rules exclude sensitive prefs" classname="com.mckimquyen.app.BackupRulesTest" time="0.001"/>
+  <testcase name="manifest wires both backup rule files" classname="com.mckimquyen.app.BackupRulesTest" time="0.001"/>
+  <testcase name="manifest declares the ads attribution tag required by the ad SDK on Android 12 plus" classname="com.mckimquyen.app.BackupRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

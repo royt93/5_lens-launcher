@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensPhysicsPolicyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.859Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="STANDARD preset matches today's existing defaults exactly" classname="com.mckimquyen.util.LensPhysicsPolicyTest" time="0.0"/>
+  <testcase name="every preset stays within the sliders' real XML-declared bounds" classname="com.mckimquyen.util.LensPhysicsPolicyTest" time="0.0"/>
+  <testcase name="reduces when reduced motion alone is enabled" classname="com.mckimquyen.util.LensPhysicsPolicyTest" time="0.0"/>
+  <testcase name="does not reduce below the moderate thermal threshold" classname="com.mckimquyen.util.LensPhysicsPolicyTest" time="0.0"/>
+  <testcase name="reduces when every condition is active at once" classname="com.mckimquyen.util.LensPhysicsPolicyTest" time="0.0"/>
+  <testcase name="reduces at moderate thermal status and above" classname="com.mckimquyen.util.LensPhysicsPolicyTest" time="0.0"/>
+  <testcase name="reduces when battery saver alone is on" classname="com.mckimquyen.util.LensPhysicsPolicyTest" time="0.0"/>
+  <testcase name="no reduction when nothing is active" classname="com.mckimquyen.util.LensPhysicsPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

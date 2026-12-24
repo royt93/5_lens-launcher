@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.IcuPinyinProviderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:23.196Z" hostname="MacBook-Pro-5.local" time="1.206">
+  <properties/>
+  <testcase name="non Han label has no pinyin" classname="com.mckimquyen.search.IcuPinyinProviderTest" time="0.838"/>
+  <testcase name="Han labels produce normalized pinyin syllables" classname="com.mckimquyen.search.IcuPinyinProviderTest" time="0.362"/>
+  <testcase name="below API 29 there is no ICU transliterator so there is no pinyin" classname="com.mckimquyen.search.IcuPinyinProviderTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

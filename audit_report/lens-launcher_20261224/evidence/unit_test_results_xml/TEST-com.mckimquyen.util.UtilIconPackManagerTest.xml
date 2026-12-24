@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilIconPackManagerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.048Z" hostname="MacBook-Pro-5.local" time="0.048">
+  <properties/>
+  <testcase name="getMostAppropriateBackImage returns the sole image when only one exists" classname="com.mckimquyen.util.UtilIconPackManagerTest" time="0.003"/>
+  <testcase name="parseScale reads a well-formed factor" classname="com.mckimquyen.util.UtilIconPackManagerTest" time="0.008"/>
+  <testcase name="getMostAppropriateBackImage picks the closest hue match among multiple candidates" classname="com.mckimquyen.util.UtilIconPackManagerTest" time="0.003"/>
+  <testcase name="calculateDestRect with the default 1_0 factor exactly fills the back image bounds" classname="com.mckimquyen.util.UtilIconPackManagerTest" time="0.003"/>
+  <testcase name="parseScale falls back to 1_0 on a malformed factor instead of crashing" classname="com.mckimquyen.util.UtilIconPackManagerTest" time="0.005"/>
+  <testcase name="calculateDestRect shrinks and centers the rect for a smaller factor" classname="com.mckimquyen.util.UtilIconPackManagerTest" time="0.026"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

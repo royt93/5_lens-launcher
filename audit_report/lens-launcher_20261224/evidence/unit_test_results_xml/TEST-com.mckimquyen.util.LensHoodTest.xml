@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensHoodTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.692Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="anIconAtTheLensCentreIsMagnifiedByTheFullScaleFactor" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="snappingKeepsTheSliderOnItsStep" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="aSmallerHoodNeverMovesAnIconFurtherThanALargerOne" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="theFalloffIsASmoothstepNotALinearRamp" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="aFullHoodIsExactlyTheLegacyFormula" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="theFalloffIsOneAtTheLensZeroAtTheEdgeAndFlatBeyond" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="theWarpIsContinuousAcrossTheHoodEdge" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="anIconExactlyOnTheHoodEdgeDoesNotMove" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="theFalloffOfAFullHoodIsOneEverywhere" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="anIdleLensOrIdleAnimationLeavesEveryHoodUntouched" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="theStoredValueIsClampedAndNonFiniteFallsBackToFull" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="anIconBeyondTheHoodDoesNotMove" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="theIconSizeIsContinuousAcrossTheHoodEdge" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="theMovementKeepsItsSideOfTheLens" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="anIconOutsideTheHoodKeepsItsOwnSizeEvenWithAScaleFactor" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="theFalloffNeverIncreasesWithDistance" classname="com.mckimquyen.util.LensHoodTest" time="0.001"/>
+  <testcase name="anIconInsideTheHoodStillMovesAwayFromTheLens" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <testcase name="aFullHoodKeepsTheLegacyScaleOnEveryItem" classname="com.mckimquyen.util.LensHoodTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

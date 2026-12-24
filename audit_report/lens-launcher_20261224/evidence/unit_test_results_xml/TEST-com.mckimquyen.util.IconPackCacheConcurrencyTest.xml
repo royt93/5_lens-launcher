@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.IconPackCacheConcurrencyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.544Z" hostname="MacBook-Pro-5.local" time="0.811">
+  <properties/>
+  <testcase name="cleanupDoesNotRecycleResourcesOwnedBitmap" classname="com.mckimquyen.util.IconPackCacheConcurrencyTest" time="0.003"/>
+  <testcase name="concurrentIconLookupsLoadPackResourcesOnlyOnce" classname="com.mckimquyen.util.IconPackCacheConcurrencyTest" time="0.491"/>
+  <testcase name="invalidationDoesNotWaitForBlockedQueryOrLoseItsGeneration" classname="com.mckimquyen.util.IconPackCacheConcurrencyTest" time="0.007"/>
+  <testcase name="concurrentColdLookupsShareOneDiscoveryBatch" classname="com.mckimquyen.util.IconPackCacheConcurrencyTest" time="0.31"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

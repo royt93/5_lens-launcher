@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppPersistentOrderOutcomeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.488Z" hostname="MacBook-Pro-5.local" time="0.337">
+  <properties/>
+  <testcase name="theCallbackRunsExactlyOnceOnTheMainThread" classname="com.mckimquyen.model.AppPersistentOrderOutcomeTest" time="0.143"/>
+  <testcase name="anOlderWriteThatLosesTheRaceReportsSupersededAndOnlyTheNewestIsStored" classname="com.mckimquyen.model.AppPersistentOrderOutcomeTest" time="0.038"/>
+  <testcase name="aMissingLensReportsFailedAndWritesNothing" classname="com.mckimquyen.model.AppPersistentOrderOutcomeTest" time="0.035"/>
+  <testcase name="aSuccessfulWriteReportsCommittedStoresTheOrderAndUpdatesMemory" classname="com.mckimquyen.model.AppPersistentOrderOutcomeTest" time="0.036"/>
+  <testcase name="aBrokenDatabaseReportsFailedAndLeavesMemoryUntouched" classname="com.mckimquyen.model.AppPersistentOrderOutcomeTest" time="0.037"/>
+  <testcase name="theLegacyFireAndForgetApiStillWorksUnchanged" classname="com.mckimquyen.model.AppPersistentOrderOutcomeTest" time="0.036"/>
+  <testcase name="anEmptyOrUnusableListReportsFailed" classname="com.mckimquyen.model.AppPersistentOrderOutcomeTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

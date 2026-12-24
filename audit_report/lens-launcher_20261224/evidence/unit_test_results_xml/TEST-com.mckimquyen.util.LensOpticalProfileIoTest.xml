@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensOpticalProfileIoTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.755Z" hostname="MacBook-Pro-5.local" time="0.103">
+  <properties/>
+  <testcase name="writesUtf8JsonAndClosesOutput" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.06"/>
+  <testcase name="rejectsInputOneByteOverLimitWithoutReadingPastLimitPlusOne" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.004"/>
+  <testcase name="acceptsInputAtExactByteLimit" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.003"/>
+  <testcase name="closeFailureDoesNotReportSuccessfulWriteOrRead" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.004"/>
+  <testcase name="invalidTypedProfileDoesNotOpenDestination" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.003"/>
+  <testcase name="writeFailureClosesStreamAndDoesNotReportSuccess" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.004"/>
+  <testcase name="zeroLengthReadDoesNotSpinAndCallerOwnsStream" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.003"/>
+  <testcase name="resolverReadClosesStreamAndPreservesUnsupportedVersion" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.004"/>
+  <testcase name="nullResolverStreamsReportFailure" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.005"/>
+  <testcase name="rejectsIoFailureDuringRead" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.003"/>
+  <testcase name="cancellationIsNotConvertedToIoFailure" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.005"/>
+  <testcase name="rejectsMalformedUtf8InsteadOfReplacingBytes" classname="com.mckimquyen.util.LensOpticalProfileIoTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

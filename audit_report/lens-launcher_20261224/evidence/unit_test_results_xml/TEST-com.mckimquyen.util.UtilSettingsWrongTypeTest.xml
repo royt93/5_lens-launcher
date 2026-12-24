@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsWrongTypeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.919Z" hostname="MacBook-Pro-5.local" time="0.238">
+  <properties/>
+  <testcase name="a wrong typed value reads the same as a missing key" classname="com.mckimquyen.util.UtilSettingsWrongTypeTest" time="0.214"/>
+  <testcase name="the harness really stores a value of the wrong type" classname="com.mckimquyen.util.UtilSettingsWrongTypeTest" time="0.004"/>
+  <testcase name="no reader throws for any key holding any wrong type" classname="com.mckimquyen.util.UtilSettingsWrongTypeTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

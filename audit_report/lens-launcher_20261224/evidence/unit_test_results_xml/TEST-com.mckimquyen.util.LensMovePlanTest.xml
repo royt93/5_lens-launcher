@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensMovePlanTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.753Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="selected source left empty becomes all so the lens is never blank" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <testcase name="selected to selected moves the id" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <testcase name="all source hides the app and stays all" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <testcase name="a blank app id is a no-op" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <testcase name="an id already in the target selection is not duplicated" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <testcase name="source hidden entries and other ids are preserved" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <testcase name="moving clears the id from a selected target hidden set too" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <testcase name="all target keeps its scope and selection" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <testcase name="moving clears the id from the target hidden set" classname="com.mckimquyen.util.LensMovePlanTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

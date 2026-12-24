@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.AppIdentityTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:21.329Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="identity with only a user id suffix and no component is not a valid identity" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="a work profile gets a suffix so the same app in two profiles never collides" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="different work profiles are different identities" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="blank package or name stays blank for every user" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="a primary user app whose class name ends like a suffix is still told apart from a profile app" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="an at sign inside a class name is not mistaken for a user suffix" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="search history component key is the same shape as the identifier minus the dash" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="icon cache keys differ per user and stay unchanged for the primary user" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="userIdOf reads the suffix back and treats an unsuffixed identifier as the primary user" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <testcase name="the primary user keeps the exact legacy identifier so existing Room rows and backups still match" classname="com.mckimquyen.model.AppIdentityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

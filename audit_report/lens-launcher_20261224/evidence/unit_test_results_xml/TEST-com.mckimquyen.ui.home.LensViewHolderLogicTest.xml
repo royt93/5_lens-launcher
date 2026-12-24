@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.home.LensViewHolderLogicTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.842Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="edgeSwipeTargetIsRefusedWhenThePagerAndTheLensListDisagree" classname="com.mckimquyen.ui.home.LensViewHolderLogicTest" time="0.0"/>
+  <testcase name="chromeIsHiddenForASingleLens" classname="com.mckimquyen.ui.home.LensViewHolderLogicTest" time="0.0"/>
+  <testcase name="aPositionIsValidOnlyInsideTheList" classname="com.mckimquyen.ui.home.LensViewHolderLogicTest" time="0.0"/>
+  <testcase name="everyCombinationMatchesTheRule" classname="com.mckimquyen.ui.home.LensViewHolderLogicTest" time="0.0"/>
+  <testcase name="chromeIsHiddenInCleanModeListModeOrWhileSearching" classname="com.mckimquyen.ui.home.LensViewHolderLogicTest" time="0.0"/>
+  <testcase name="chromeIsShownOnlyForPlainMultiLensHome" classname="com.mckimquyen.ui.home.LensViewHolderLogicTest" time="0.0"/>
+  <testcase name="edgeSwipeTargetStaysInsideTheListAndNeverWraps" classname="com.mckimquyen.ui.home.LensViewHolderLogicTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

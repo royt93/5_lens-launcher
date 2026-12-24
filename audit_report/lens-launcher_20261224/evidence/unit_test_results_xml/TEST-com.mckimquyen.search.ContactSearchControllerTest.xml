@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.ContactSearchControllerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:22.917Z" hostname="MacBook-Pro-5.local" time="0.256">
+  <properties/>
+  <testcase name="olderSlowSearchCannotOverwriteNewerQueryResult" classname="com.mckimquyen.search.ContactSearchControllerTest" time="0.212"/>
+  <testcase name="permissionRequestStateIsDeliveredImmediatelyWithoutDebounce" classname="com.mckimquyen.search.ContactSearchControllerTest" time="0.013"/>
+  <testcase name="searchRunsOnWorkerThreadNotCallerThread" classname="com.mckimquyen.search.ContactSearchControllerTest" time="0.006"/>
+  <testcase name="closeCancelsScopeAndIgnoresSubsequentQueries" classname="com.mckimquyen.search.ContactSearchControllerTest" time="0.005"/>
+  <testcase name="rapidKeystrokesDebounceAndOnlyExecuteSearchForFinalQuery" classname="com.mckimquyen.search.ContactSearchControllerTest" time="0.006"/>
+  <testcase name="workerFailureDeliversHiddenState" classname="com.mckimquyen.search.ContactSearchControllerTest" time="0.005"/>
+  <testcase name="nonContactQueryDoesNotTriggerSearchAndDeliversEmptyState" classname="com.mckimquyen.search.ContactSearchControllerTest" time="0.004"/>
+  <testcase name="cancellingJobPreventsStaleResultFromPublishing" classname="com.mckimquyen.search.ContactSearchControllerTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

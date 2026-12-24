@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.model.LensOpticalProfileTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:22.337Z" hostname="MacBook-Pro-5.local" time="0.051">
+  <properties/>
+  <testcase name="rejectsMalformedJsonAndTrailingData" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.008"/>
+  <testcase name="rejectsWrongTypesWithoutCoercion" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.004"/>
+  <testcase name="rejectsDuplicateFieldsEvenIfValuesMatch" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="rejectsUnknownFieldsAtEveryLevel" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="acceptsRangeBoundariesWithoutSliderSnapping" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="rejectsNonFiniteAndOverflowNumbers" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.004"/>
+  <testcase name="distinguishesUnsupportedVersionFromInvalidHeader" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="roundTripIncludesEveryFieldAndCustom" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="rejectsNumbersOutsideRangeBeforeFloatRounding" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="absentCustomStaysAbsent" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="rejectsMissingRequiredFields" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="serializerRejectsInvalidTypedPayload" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="outputContainsOnlyPublicOpticalFields" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.002"/>
+  <testcase name="customObjectMustBeCompleteAndValid" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <testcase name="supportsEveryKnownProfile" classname="com.mckimquyen.model.LensOpticalProfileTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

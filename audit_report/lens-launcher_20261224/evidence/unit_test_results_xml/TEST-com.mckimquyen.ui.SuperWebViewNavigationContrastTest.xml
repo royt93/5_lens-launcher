@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.SuperWebViewNavigationContrastTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.703Z" hostname="MacBook-Pro-5.local" time="0.059">
+  <properties/>
+  <testcase name="navigationIconsRemainVisibleOnTheNightSurface" classname="com.mckimquyen.ui.SuperWebViewNavigationContrastTest" time="0.059"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

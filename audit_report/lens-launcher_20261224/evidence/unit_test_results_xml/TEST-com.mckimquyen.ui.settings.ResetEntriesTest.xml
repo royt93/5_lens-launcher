@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.ResetEntriesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.922Z" hostname="MacBook-Pro-5.local" time="0.059">
+  <properties/>
+  <testcase name="settings tab writes exactly the keys the old reset wrote" classname="com.mckimquyen.ui.settings.ResetEntriesTest" time="0.006"/>
+  <testcase name="apps tab writes exactly the sort type" classname="com.mckimquyen.ui.settings.ResetEntriesTest" time="0.004"/>
+  <testcase name="lens tab writes exactly its six keys using the active lens suffix" classname="com.mckimquyen.ui.settings.ResetEntriesTest" time="0.003"/>
+  <testcase name="applying every entry default leaves the app showing every default" classname="com.mckimquyen.ui.settings.ResetEntriesTest" time="0.013"/>
+  <testcase name="a fresh install is already at every default so nothing would be previewed" classname="com.mckimquyen.ui.settings.ResetEntriesTest" time="0.004"/>
+  <testcase name="applying defaults writes every key of the entry list" classname="com.mckimquyen.ui.settings.ResetEntriesTest" time="0.012"/>
+  <testcase name="changed values show up as preview rows" classname="com.mckimquyen.ui.settings.ResetEntriesTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

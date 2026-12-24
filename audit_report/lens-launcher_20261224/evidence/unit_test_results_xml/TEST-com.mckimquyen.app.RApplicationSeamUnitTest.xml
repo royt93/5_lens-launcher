@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.app.RApplicationSeamUnitTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.528Z" hostname="MacBook-Pro-5.local" time="0.002">
+  <properties/>
+  <testcase name="sDisableAutoAppRefresh_canBeToggled" classname="com.mckimquyen.app.RApplicationSeamUnitTest" time="0.0"/>
+  <testcase name="isTestEnvironment_returnsBooleanWithoutCrashing" classname="com.mckimquyen.app.RApplicationSeamUnitTest" time="0.0"/>
+  <testcase name="localeReceiver_getterIsExposed" classname="com.mckimquyen.app.RApplicationSeamUnitTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

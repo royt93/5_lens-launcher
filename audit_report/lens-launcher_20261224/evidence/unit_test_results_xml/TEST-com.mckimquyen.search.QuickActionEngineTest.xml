@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.QuickActionEngineTest" tests="32" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.542Z" hostname="MacBook-Pro-5.local" time="0.104">
+  <properties/>
+  <testcase name="malformed conversion syntax is rejected" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="wifi ssid asks for permission the first time it is denied" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="timer intent never shows extra UI it just sets it silently" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="unmatched query never resolves as a flashlight toggle" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="flashlight toggle still resolves the first time permission is denied - so it can be requested" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="non-expression text is rejected" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="unmatched query never resolves as a wifi ssid lookup" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="unknown unit is rejected" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="invalid timer phrase is rejected" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="mismatched unit categories are rejected" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="negative numbers and subtraction both work" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="every mapped settings keyword resolves to its action" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.004"/>
+  <testcase name="wifi ssid silently stops offering itself once permission was already denied once" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.005"/>
+  <testcase name="timer with seconds unit" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.004"/>
+  <testcase name="vietnamese timer phrase resolves to a set-timer intent in seconds" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="unmapped settings keyword is rejected" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="expression with parentheses and decimals" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.004"/>
+  <testcase name="valid weight conversion" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.014"/>
+  <testcase name="valid expression returns the computed result" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.004"/>
+  <testcase name="settings keyword matching is accent and case insensitive" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="valid temperature conversion" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="valid length conversion" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="bare number is not treated as an expression" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="vietnamese sang keyword also works" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="flashlight toggle resolves when camera permission is granted" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.003"/>
+  <testcase name="flashlight toggle silently stops offering itself once permission was already denied once" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.004"/>
+  <testcase name="timer with no unit defaults to minutes" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="division by zero is rejected not crashed" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.004"/>
+  <testcase name="resolve tries calculator before other sub-actions" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="settings keyword must match exactly not just contain the word" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.001"/>
+  <testcase name="english timer phrase with hours unit" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <testcase name="incomplete expression is rejected" classname="com.mckimquyen.search.QuickActionEngineTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

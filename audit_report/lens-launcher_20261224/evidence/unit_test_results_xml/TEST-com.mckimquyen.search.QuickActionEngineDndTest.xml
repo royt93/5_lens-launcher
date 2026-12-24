@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.QuickActionEngineDndTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.486Z" hostname="MacBook-Pro-5.local" time="0.033">
+  <properties/>
+  <testcase name="vietnamese keyword without diacritics matches" classname="com.mckimquyen.search.QuickActionEngineDndTest" time="0.01"/>
+  <testcase name="a requested flag restored from a backup without this installs marker reads as not requested" classname="com.mckimquyen.search.QuickActionEngineDndTest" time="0.003"/>
+  <testcase name="access granted, dnd currently off, returns toggle in off state" classname="com.mckimquyen.search.QuickActionEngineDndTest" time="0.003"/>
+  <testcase name="access granted, dnd currently on, returns toggle in on state" classname="com.mckimquyen.search.QuickActionEngineDndTest" time="0.003"/>
+  <testcase name="access not granted, never asked before, returns first-time request" classname="com.mckimquyen.search.QuickActionEngineDndTest" time="0.003"/>
+  <testcase name="non-matching query returns null" classname="com.mckimquyen.search.QuickActionEngineDndTest" time="0.003"/>
+  <testcase name="access not granted, previously requested, returns denied-state request" classname="com.mckimquyen.search.QuickActionEngineDndTest" time="0.004"/>
+  <testcase name="disabled via settings toggle is gated at the resolve() level" classname="com.mckimquyen.search.QuickActionEngineDndTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

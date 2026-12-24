@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.app.RAppsSingletonUserTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.649Z" hostname="MacBook-Pro-5.local" time="0.027">
+  <properties/>
+  <testcase name="updating the work copy never touches the personal copy" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.004"/>
+  <testcase name="updating without a user still only changes the personal copy" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.003"/>
+  <testcase name="organization and order updates are per user" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.002"/>
+  <testcase name="open count and palette getters read the requested users copy" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.003"/>
+  <testcase name="a default app is a primary user app so old call sites are unaffected" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.003"/>
+  <testcase name="an app exposes its identity key including the user" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.003"/>
+  <testcase name="findApp with a user returns that profile's copy" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.003"/>
+  <testcase name="visibility getter reads the requested users copy" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.003"/>
+  <testcase name="findApp without a user keeps meaning the primary user" classname="com.mckimquyen.app.RAppsSingletonUserTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

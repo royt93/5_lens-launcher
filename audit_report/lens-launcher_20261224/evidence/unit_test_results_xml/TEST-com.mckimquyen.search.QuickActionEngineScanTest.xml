@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.search.QuickActionEngineScanTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.520Z" hostname="MacBook-Pro-5.local" time="0.019">
+  <properties/>
+  <testcase name="vietnamese keyword without diacritics matches" classname="com.mckimquyen.search.QuickActionEngineScanTest" time="0.003"/>
+  <testcase name="non-matching query returns null" classname="com.mckimquyen.search.QuickActionEngineScanTest" time="0.003"/>
+  <testcase name="disabled via settings toggle is gated at the resolve() level" classname="com.mckimquyen.search.QuickActionEngineScanTest" time="0.003"/>
+  <testcase name="no scanner app installed falls back to Play Store search" classname="com.mckimquyen.search.QuickActionEngineScanTest" time="0.004"/>
+  <testcase name="scanner app installed resolves directly to the SCAN intent" classname="com.mckimquyen.search.QuickActionEngineScanTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

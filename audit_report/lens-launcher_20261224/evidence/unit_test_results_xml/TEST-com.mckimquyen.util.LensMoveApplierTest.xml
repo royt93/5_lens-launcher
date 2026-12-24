@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensMoveApplierTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.715Z" hostname="MacBook-Pro-5.local" time="0.037">
+  <properties/>
+  <testcase name="moving to the same lens writes nothing" classname="com.mckimquyen.util.LensMoveApplierTest" time="0.002"/>
+  <testcase name="an unrelated key is untouched by move and undo" classname="com.mckimquyen.util.LensMoveApplierTest" time="0.005"/>
+  <testcase name="an all source hides the app and stays all" classname="com.mckimquyen.util.LensMoveApplierTest" time="0.003"/>
+  <testcase name="selected source and selected target swap the id" classname="com.mckimquyen.util.LensMoveApplierTest" time="0.007"/>
+  <testcase name="undo restores all six keys and removes keys that were absent" classname="com.mckimquyen.util.LensMoveApplierTest" time="0.006"/>
+  <testcase name="an all target with a stale selection stays all and keeps its selection" classname="com.mckimquyen.util.LensMoveApplierTest" time="0.004"/>
+  <testcase name="a non default lens uses its suffixed keys" classname="com.mckimquyen.util.LensMoveApplierTest" time="0.005"/>
+  <testcase name="move notifies both lenses and undo notifies a refresh" classname="com.mckimquyen.util.LensMoveApplierTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

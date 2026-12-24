@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.AllActivitiesExtendBaseActivityTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:29.179Z" hostname="MacBook-Pro-5.local" time="0.008">
+  <properties/>
+  <testcase name="every declared activity extends BaseActivity" classname="com.mckimquyen.ui.AllActivitiesExtendBaseActivityTest" time="0.007"/>
+  <testcase name="manifest declares activities" classname="com.mckimquyen.ui.AllActivitiesExtendBaseActivityTest" time="0.001"/>
+  <testcase name="ActVipManagement extends BaseActivity" classname="com.mckimquyen.ui.AllActivitiesExtendBaseActivityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

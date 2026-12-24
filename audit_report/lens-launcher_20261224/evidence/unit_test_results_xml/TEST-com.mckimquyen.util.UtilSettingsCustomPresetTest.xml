@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsCustomPresetTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.132Z" hostname="MacBook-Pro-5.local" time="0.058">
+  <properties/>
+  <testcase name="hasCustomPreset is false before any save" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.003"/>
+  <testcase name="custom animation time round trips and is global" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.003"/>
+  <testcase name="duplicateLensSettings copies the effective custom distortion onto the new lens" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.005"/>
+  <testcase name="custom animation time before any save falls back to the documented default" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.004"/>
+  <testcase name="a lens with no override inherits the base custom distortion once one exists" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.003"/>
+  <testcase name="duplicating from a lens that only inherits materializes the inherited custom value" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.004"/>
+  <testcase name="deleteLensSettings removes that lens's custom distortion override" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.004"/>
+  <testcase name="saving custom distortion for one lens does not affect another" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.004"/>
+  <testcase name="custom scale factor round trips and is global" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.003"/>
+  <testcase name="custom distortion is clamped to the same range as the regular distortion key" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.004"/>
+  <testcase name="a pre-custom duplicate does not go stale once a real custom preset is saved afterward" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.009"/>
+  <testcase name="duplicating before any custom preset has ever been saved does not fabricate one" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.005"/>
+  <testcase name="hasCustomPreset is true once the custom scale is saved" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.003"/>
+  <testcase name="custom distortion before any save matches the live effective distortion for that lens" classname="com.mckimquyen.util.UtilSettingsCustomPresetTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

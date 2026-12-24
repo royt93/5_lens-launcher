@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilColorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.031Z" hostname="MacBook-Pro-5.local" time="0.015">
+  <properties/>
+  <testcase name="getHueColorFromColor matches known HSV hue angles" classname="com.mckimquyen.util.UtilColorTest" time="0.003"/>
+  <testcase name="getHueColorFromApp reads the app's own stored paletteColor" classname="com.mckimquyen.util.UtilColorTest" time="0.002"/>
+  <testcase name="getPaletteColorFromBitmap returns a real color for a solid-fill bitmap" classname="com.mckimquyen.util.UtilColorTest" time="0.005"/>
+  <testcase name="getPaletteColorFromApp delegates to the app's own icon bitmap" classname="com.mckimquyen.util.UtilColorTest" time="0.003"/>
+  <testcase name="getPaletteColorFromBitmap returns black for a null bitmap" classname="com.mckimquyen.util.UtilColorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

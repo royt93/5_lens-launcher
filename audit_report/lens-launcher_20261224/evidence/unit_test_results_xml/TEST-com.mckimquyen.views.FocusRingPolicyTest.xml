@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.FocusRingPolicyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.475Z" hostname="MacBook-Pro-5.local" time="0.001">
+  <properties/>
+  <testcase name="releaseOnAChipRunsThatShortcut" classname="com.mckimquyen.views.FocusRingPolicyTest" time="0.001"/>
+  <testcase name="releaseOffAChipOpensTheAppMenu" classname="com.mckimquyen.views.FocusRingPolicyTest" time="0.0"/>
+  <testcase name="releaseAfterADragDoesNothing" classname="com.mckimquyen.views.FocusRingPolicyTest" time="0.0"/>
+  <testcase name="aStaleChipIndexIsIgnoredWhenNoRingIsActive" classname="com.mckimquyen.views.FocusRingPolicyTest" time="0.0"/>
+  <testcase name="reducedMotionSuppressesTheExtraScale" classname="com.mckimquyen.views.FocusRingPolicyTest" time="0.0"/>
+  <testcase name="dragStartsOnlyOffAChipPastSlopWithOtherLenses" classname="com.mckimquyen.views.FocusRingPolicyTest" time="0.0"/>
+  <testcase name="ringNeedsShortcutsAndCleanModeOff" classname="com.mckimquyen.views.FocusRingPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

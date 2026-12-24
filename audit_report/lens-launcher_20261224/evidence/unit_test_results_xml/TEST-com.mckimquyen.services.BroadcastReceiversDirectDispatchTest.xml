@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:24.963Z" hostname="MacBook-Pro-5.local" time="0.172">
+  <properties/>
+  <testcase name="LocaleChangedReceiver onReceive ignores unrelated actions" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.164"/>
+  <testcase name="notifyBackgroundChanged triggers backgroundChanged observer with null" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="notifyAppsLoaded triggers appsLoaded observer with null" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.001"/>
+  <testcase name="LocaleChangedReceiver onReceive dispatches to appsUpdated on ACTION_LOCALE_CHANGED" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="notifyAppsLoaded does NOT deliver to appsUpdated channel" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.001"/>
+  <testcase name="the profile actions are exactly the ones the receiver is registered for" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="full sequence - PACKAGE_ADDED then TaskUpdateApps completion" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="BUG13 - AppsUpdatedReceiver now calls AppEventManager directly" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.001"/>
+  <testcase name="notifyBackgroundChanged does NOT deliver to appsUpdated channel" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="notifyAppsEdited triggers appsEdited observer with null" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="ProfileChangedReceiver ignores unrelated actions" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.001"/>
+  <testcase name="notifyLockChanged does NOT deliver to backgroundChanged channel" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="ProfileChangedReceiver refreshes on every profile lifecycle action" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.002"/>
+  <testcase name="notifyNightModeChanged triggers nightModeChanged observer with null" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="notifyNightModeChanged does NOT deliver to appsLoaded channel" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="notifyAppsUpdated triggers appsUpdated observer with null" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.001"/>
+  <testcase name="notifyVisibilityChanged triggers visibilityChanged observer with null" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="notifyAppsUpdated does NOT deliver to appsLoaded channel" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <testcase name="notifyAppsLoaded with data delivers correct data" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.001"/>
+  <testcase name="notifyLockChanged triggers lockChanged observer with null" classname="com.mckimquyen.services.BroadcastReceiversDirectDispatchTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

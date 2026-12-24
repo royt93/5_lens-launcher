@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LoggerTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.047Z" hostname="MacBook-Pro-5.local" time="0.03">
+  <properties/>
+  <testcase name="Logger_w emits in debug build" classname="com.mckimquyen.util.LoggerTest" time="0.003"/>
+  <testcase name="Logger_e with throwable does not throw" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_e with exception logs both message and throwable" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_i uses unified tag roy93~ in debug builds" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="migration contract - Logger_d with no tag works as drop-in replacement" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_e always emits error log" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_e with message does not throw" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="migration contract - Logger class has all required API methods" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_d with tag and message does not throw" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_i does not throw" classname="com.mckimquyen.util.LoggerTest" time="0.001"/>
+  <testcase name="Logger_i emits in debug build" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="migration contract - Logger_d with custom tag works for classified debug" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_w does not throw" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_w uses unified tag roy93~ in debug builds" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <testcase name="Logger_d with single message does not throw" classname="com.mckimquyen.util.LoggerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.HoverMagnifyTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.515Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="aFingerMovingAtOrAboveTheStillSpeedRestartsTheDwell" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="aFingerThatJustStoppedStillAsksForFramesSoItsSpeedCanBeReassessed" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="onlyTheDwellingIconIsScaled" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="aClockThatGoesBackwardsNeverProducesAScaleAboveTheTargetOrBelowOne" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="justBelowTheStillSpeedCountsAsStill" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="theEffectNeedsTheSwitchARealPanAndMotion" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="anUnselectedOrUnknownIconNeverAsksForFramesAndAGrownIconStops" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="changingTheSelectedIconRestartsTheDwellAndDropsTheScaleAtOnce" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="resetForgetsTheIconAndTheDwell" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="scaleIsOneUntilTheDwellHasPassedThenRampsLinearlyToTheTarget" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="noSelectedIconMeansNoMagnification" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="needsRedrawWhileAnIconIsSelectedUntilItIsFullyMagnified" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="theConstantsAreTheDesignedValues" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <testcase name="anUnknownOrNonFiniteSpeedNeverMagnifies" classname="com.mckimquyen.views.HoverMagnifyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

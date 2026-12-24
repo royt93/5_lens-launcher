@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.SettingsAdVipStateTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.153Z" hostname="MacBook-Pro-5.local" time="0.022">
+  <properties/>
+  <testcase name="shouldShowBanner returns true only when user is non-VIP and consent resolved" classname="com.mckimquyen.ui.settings.SettingsAdVipStateTest" time="0.003"/>
+  <testcase name="shouldShowBanner returns false when consent is not yet resolved" classname="com.mckimquyen.ui.settings.SettingsAdVipStateTest" time="0.003"/>
+  <testcase name="computeBadgeState returns inactive day styling when isVip is false in light mode" classname="com.mckimquyen.ui.settings.SettingsAdVipStateTest" time="0.002"/>
+  <testcase name="shouldShowBanner returns false when user is VIP even if consent resolved" classname="com.mckimquyen.ui.settings.SettingsAdVipStateTest" time="0.002"/>
+  <testcase name="computeBadgeState returns active gold styling when isVip is true in night mode" classname="com.mckimquyen.ui.settings.SettingsAdVipStateTest" time="0.003"/>
+  <testcase name="computeBadgeState returns inactive night styling when isVip is false in night mode" classname="com.mckimquyen.ui.settings.SettingsAdVipStateTest" time="0.003"/>
+  <testcase name="computeBadgeState returns active gold styling when isVip is true in light mode" classname="com.mckimquyen.ui.settings.SettingsAdVipStateTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

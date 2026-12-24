@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensViewNeighbourLabelsSourceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.553Z" hostname="MacBook-Pro-5.local" time="0.012">
+  <properties/>
+  <testcase name="hitTestAndSelectionNeverReadTheNeighbourState" classname="com.mckimquyen.views.LensViewNeighbourLabelsSourceTest" time="0.002"/>
+  <testcase name="neighbourLabelsUseTheDrawnRectsAndTheFitRuleAndRestoreThePaintAlpha" classname="com.mckimquyen.views.LensViewNeighbourLabelsSourceTest" time="0.002"/>
+  <testcase name="settingSampledFromTheKey" classname="com.mckimquyen.views.LensViewNeighbourLabelsSourceTest" time="0.001"/>
+  <testcase name="theGateUsesTheSwitchTheNameSettingCleanModeAndMoving" classname="com.mckimquyen.views.LensViewNeighbourLabelsSourceTest" time="0.001"/>
+  <testcase name="theNeighbourPathCreatesNoTemporaryObjects" classname="com.mckimquyen.views.LensViewNeighbourLabelsSourceTest" time="0.002"/>
+  <testcase name="theMainLabelIsStillDrawnFirstAndUnchanged" classname="com.mckimquyen.views.LensViewNeighbourLabelsSourceTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

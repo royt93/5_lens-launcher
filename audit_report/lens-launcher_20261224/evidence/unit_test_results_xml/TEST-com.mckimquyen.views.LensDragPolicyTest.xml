@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.LensDragPolicyTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.516Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="releasing a held icon without a drag opens the menu on a multi lens install" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="drag does not start when any one condition is missing" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="release opens no menu after a drag, without a hold, or on a single lens" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="targets exclude the source lens and keep order" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="invalid scroll input produces no movement" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="a pointer in the right edge zone scrolls right" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="targets list every lens when the source is unknown and nothing when it is the only one" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="timeout opens the menu only on a single lens install" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="drag starts only for a held icon on a multi lens install that moved past slop" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="a pointer away from both edges does not scroll" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="a pointer in the left edge zone scrolls left" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="an empty viewport never scrolls" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <testcase name="a viewport narrower than both edge zones still scrolls toward the nearer edge" classname="com.mckimquyen.views.LensDragPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

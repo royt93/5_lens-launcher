@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsIconSizeTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.307Z" hostname="MacBook-Pro-5.local" time="0.072">
+  <properties/>
+  <testcase name="deleting the default lens never removes the shared key" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.005"/>
+  <testcase name="saving for one lens does not change another lens or the shared value" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.006"/>
+  <testcase name="a wrong typed inherited shared value falls back instead of throwing" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.003"/>
+  <testcase name="delete removes the override so the lens inherits again" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.004"/>
+  <testcase name="null and empty lens ids use the shared key" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.004"/>
+  <testcase name="a stored NaN falls back to a finite value" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.003"/>
+  <testcase name="a non default lens stores its value under the suffixed key" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.006"/>
+  <testcase name="a value below the minimum is clamped up to the minimum" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.004"/>
+  <testcase name="the default lens reads and writes the legacy unsuffixed key" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.004"/>
+  <testcase name="a wrong typed per lens value falls back instead of throwing" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.009"/>
+  <testcase name="a lens with no override inherits the shared value" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.004"/>
+  <testcase name="duplicate copies the effective value of an inherited source" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.005"/>
+  <testcase name="the key is stable" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.003"/>
+  <testcase name="duplicate copies an explicit source override" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.005"/>
+  <testcase name="a value above the maximum is clamped down to the maximum" classname="com.mckimquyen.util.UtilSettingsIconSizeTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

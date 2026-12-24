@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.WorkspaceImportRecoveryTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.247Z" hostname="MacBook-Pro-5.local" time="0.047">
+  <properties/>
+  <testcase name="a checkpoint of the current state is written after snapshots and before the destructive replace" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.005"/>
+  <testcase name="a clean rollback is reported as failed and does not touch the checkpoint recovery" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.003"/>
+  <testcase name="a malformed or unsupported file writes no checkpoint and rotates nothing out" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.003"/>
+  <testcase name="a checkpoint that cannot be written does not stop a normal import" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.004"/>
+  <testcase name="repeated imports keep only the newest checkpoints" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.007"/>
+  <testcase name="when the rollback fails the checkpoint of this attempt is restored" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.005"/>
+  <testcase name="a completed import clears the in-progress marker so startup recovery is a no-op" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.005"/>
+  <testcase name="an interrupted import leaves an in-progress checkpoint that startup recovery restores once" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.004"/>
+  <testcase name="a stale older backup is never used when this attempt could not write its checkpoint" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.003"/>
+  <testcase name="recovery failing too keeps reporting the original recovery required" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.004"/>
+  <testcase name="a clean rollback clears the in-progress marker so startup recovery is a no-op" classname="com.mckimquyen.util.WorkspaceImportRecoveryTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

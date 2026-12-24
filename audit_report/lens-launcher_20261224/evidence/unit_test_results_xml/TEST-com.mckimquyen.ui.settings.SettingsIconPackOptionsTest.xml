@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.ui.settings.SettingsIconPackOptionsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:30.201Z" hostname="MacBook-Pro-5.local" time="0.003">
+  <properties/>
+  <testcase name="displayLabelsRemainSeparateFromPackageIdentityIncludingDuplicateLabels" classname="com.mckimquyen.ui.settings.SettingsIconPackOptionsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

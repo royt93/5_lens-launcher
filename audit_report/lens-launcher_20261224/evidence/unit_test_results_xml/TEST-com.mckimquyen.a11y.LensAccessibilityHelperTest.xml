@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.a11y.LensAccessibilityHelperTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:14.373Z" hostname="MacBook-Pro-5.local" time="2.422">
+  <properties/>
+  <testcase name="getVirtualViewAt - resolves correct app index when touching inside item bounds" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="2.278"/>
+  <testcase name="onPerformActionForVirtualView - ACTION_CLICK triggers onAppClicked" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.014"/>
+  <testcase name="getVisibleVirtualViews - populates all virtual view IDs" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.01"/>
+  <testcase name="host action toggles deterministically and reports state description" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.026"/>
+  <testcase name="getVirtualViewAt - returns INVALID_ID when app list is null" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.009"/>
+  <testcase name="without a rotate handler there are no rotate actions and performing them fails" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.008"/>
+  <testcase name="rotate actions alone do not add a focus lock state description" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.007"/>
+  <testcase name="host node exposes exactly one toggle focus lock action and app nodes do not" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.008"/>
+  <testcase name="onPerformActionForVirtualView - ACTION_LONG_CLICK triggers onAppLongClicked" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.006"/>
+  <testcase name="getVirtualViewAt - returns INVALID_ID when touching outside any item bounds" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.006"/>
+  <testcase name="onPopulateNodeForVirtualView - populates label, class name and actions" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.006"/>
+  <testcase name="host node exposes exactly one forward and one back rotate action and app nodes do not" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.006"/>
+  <testcase name="host action reports failure and leaves state unchanged when the view cannot toggle" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.005"/>
+  <testcase name="onPerformActionForVirtualView - unknown action returns false" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.005"/>
+  <testcase name="rotate actions report failure when the view refuses" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.007"/>
+  <testcase name="onPopulateNodeForVirtualView - UI-024 stays silent on unread count when badges setting is off" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.007"/>
+  <testcase name="no focus lock action without a toggle handler" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.008"/>
+  <testcase name="forward performs plus one and back performs minus one" classname="com.mckimquyen.a11y.LensAccessibilityHelperTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

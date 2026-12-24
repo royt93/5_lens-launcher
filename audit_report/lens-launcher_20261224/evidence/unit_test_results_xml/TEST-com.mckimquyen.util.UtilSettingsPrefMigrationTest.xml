@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.UtilSettingsPrefMigrationTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:34.761Z" hostname="MacBook-Pro-5.local" time="0.063">
+  <properties/>
+  <testcase name="sortType migrates a legacy ordinal to the stable name key" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.005"/>
+  <testcase name="backgroundMode defaults instead of crashing on an unknown legacy literal" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.003"/>
+  <testcase name="every BackgroundMode legacy literal migrates to its exact matching enum value" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.004"/>
+  <testcase name="sortType defaults instead of crashing on an out-of-range legacy ordinal" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.004"/>
+  <testcase name="every SortType round-trips through save and read by name" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.005"/>
+  <testcase name="save BackgroundMode persists by name" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.002"/>
+  <testcase name="icon pack getString falls back to the stable marker when nothing is stored" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.003"/>
+  <testcase name="sortType defaults to LABEL_ASCENDING when nothing is stored" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.002"/>
+  <testcase name="backgroundMode prefers the stable name key over a stale legacy literal" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.003"/>
+  <testcase name="every BackgroundMode round-trips through save and read by name" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.003"/>
+  <testcase name="save SortType persists by name, not ordinal" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.002"/>
+  <testcase name="backgroundMode defaults to WALLPAPER when nothing is stored" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.004"/>
+  <testcase name="sortType defaults instead of crashing on a corrupt stable-key value" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.003"/>
+  <testcase name="sortType prefers the stable name key over a stale legacy ordinal" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.002"/>
+  <testcase name="backgroundMode migrates the legacy Color literal" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.003"/>
+  <testcase name="backgroundMode migrates the legacy Wallpaper literal" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.003"/>
+  <testcase name="icon pack getString returns a real pack name unchanged once one is selected" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.003"/>
+  <testcase name="icon pack default sentinel is a stable non-translated marker" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.002"/>
+  <testcase name="every SortType legacy ordinal migrates to its exact matching enum value" classname="com.mckimquyen.util.UtilSettingsPrefMigrationTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

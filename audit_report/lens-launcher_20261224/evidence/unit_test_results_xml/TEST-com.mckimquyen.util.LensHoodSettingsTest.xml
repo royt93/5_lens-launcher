@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensHoodSettingsTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.640Z" hostname="MacBook-Pro-5.local" time="0.051">
+  <properties/>
+  <testcase name="aLensDoesNotInheritAnotherLensHood" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.004"/>
+  <testcase name="theDefaultLensUsesTheUnsuffixedKeyAndOthersAreSuffixed" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.004"/>
+  <testcase name="savingClampsInsteadOfStoringAnOutOfRangeValue" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.004"/>
+  <testcase name="importingABackupWritesTheHood" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.003"/>
+  <testcase name="anUntouchedLensIsFullAndWritesNothing" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.004"/>
+  <testcase name="deletingALensRemovesItsHoodKey" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.004"/>
+  <testcase name="backupJsonRoundTripsAndRejectsBadValues" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.003"/>
+  <testcase name="duplicatingALensCopiesItsHoodOnlyWhenOneIsStored" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.004"/>
+  <testcase name="backupExportsOnlyAStoredHood" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.003"/>
+  <testcase name="importingABackupWithoutTheFieldClearsASecondaryLensHood" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.003"/>
+  <testcase name="badStoredValuesFallBackSafely" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.012"/>
+  <testcase name="importingALegacyBackupWithoutPhysicsKeepsTheHood" classname="com.mckimquyen.util.LensHoodSettingsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

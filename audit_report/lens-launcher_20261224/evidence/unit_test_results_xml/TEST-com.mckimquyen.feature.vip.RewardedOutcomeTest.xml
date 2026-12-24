@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.feature.vip.RewardedOutcomeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:20.928Z" hostname="MacBook-Pro-5.local" time="0.0">
+  <properties/>
+  <testcase name="a dismissed ad on a gone screen does nothing" classname="com.mckimquyen.feature.vip.RewardedOutcomeTest" time="0.0"/>
+  <testcase name="an earned reward on a live screen is granted and shown" classname="com.mckimquyen.feature.vip.RewardedOutcomeTest" time="0.0"/>
+  <testcase name="an earned reward is still granted when the screen was recreated during the ad" classname="com.mckimquyen.feature.vip.RewardedOutcomeTest" time="0.0"/>
+  <testcase name="a dismissed ad on a live screen shows the failure dialog" classname="com.mckimquyen.feature.vip.RewardedOutcomeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

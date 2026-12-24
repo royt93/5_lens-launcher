@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.SafeColorTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:32.212Z" hostname="MacBook-Pro-5.local" time="0.018">
+  <properties/>
+  <testcase name="display hex of a bad value is the fallback text not a crash" classname="com.mckimquyen.util.SafeColorTest" time="0.003"/>
+  <testcase name="null falls back" classname="com.mckimquyen.util.SafeColorTest" time="0.003"/>
+  <testcase name="garbage and truncated values fall back" classname="com.mckimquyen.util.SafeColorTest" time="0.002"/>
+  <testcase name="display hex drops the alpha pair and keeps the stored format for RGB" classname="com.mckimquyen.util.SafeColorTest" time="0.001"/>
+  <testcase name="isValid agrees with parse" classname="com.mckimquyen.util.SafeColorTest" time="0.002"/>
+  <testcase name="valid ARGB hex parses" classname="com.mckimquyen.util.SafeColorTest" time="0.002"/>
+  <testcase name="valid RGB hex parses as opaque" classname="com.mckimquyen.util.SafeColorTest" time="0.003"/>
+  <testcase name="empty and blank fall back" classname="com.mckimquyen.util.SafeColorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.views.ChromaticAberrationTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:35.402Z" hostname="MacBook-Pro-5.local" time="0.004">
+  <properties/>
+  <testcase name="theDirectionIsZeroWhenTheCellIsOnTheTouchOrAnInputIsNotFinite" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="topFarthestIgnoresNonFiniteAndNeverExceedsCapacity" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="anIconIsFringedOnlyOutsideTheZoneAndInDofBandsZeroAndOne" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="theCapIsFourAndTheOffsetRangeIsOneToThreeDp" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="theOffsetScalesWithDensityAndTheTransitionAndClampsOutOfRangeInput" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="justOutsideTheZoneTheOffsetStartsAtOneDpAndTheFarthestIconGetsThreeDp" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="topFarthestWithFewerEntriesThanCapacityKeepsAll" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="theDirectionIsAUnitVectorFromTheTouchToTheCell" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="theOffsetNeverFallsAsTheDistanceGrows" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.001"/>
+  <testcase name="aDisplacedSlotIsReusedByTheFartherEntry" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="thereIsNoOffsetInsideTheSharpZoneOrWithoutATransition" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="theEffectAppliesOnlyWhenEnabledAndTheLensIsVisible" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.003"/>
+  <testcase name="nonFiniteInputProducesNoOffset" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="resetEmptiesTheSelectorAndAllowsReuse" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="equalDistancesDoNotDisplaceAnEarlierEqualEntry" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="topFarthestKeepsTheLargestDistancesInAnyInsertionOrder" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="aCapacityBelowOneIsRejected" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <testcase name="offerReturnsAStableSlotForKeptEntriesAndMinusOneForRejectedOnes" classname="com.mckimquyen.views.ChromaticAberrationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

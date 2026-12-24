@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mckimquyen.util.LensAppScopeEditorTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:37:31.530Z" hostname="MacBook-Pro-5.local" time="0.044">
+  <properties/>
+  <testcase name="effectiveIds is every app for ALL and the selection for SELECTED" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.005"/>
+  <testcase name="remove of the last selected app reverts the lens to ALL" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.003"/>
+  <testcase name="remove on an ALL lens selects everything except the removed apps" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.004"/>
+  <testcase name="every write notifies observers with the edited lens id" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.006"/>
+  <testcase name="remove ignores ids the lens never had" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.004"/>
+  <testcase name="add extends a SELECTED lens" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.004"/>
+  <testcase name="add on an ALL lens keeps every app selected" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.003"/>
+  <testcase name="apply with ids selects them and switches the lens to SELECTED" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.003"/>
+  <testcase name="null lens id edits the default lens" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.004"/>
+  <testcase name="editing one lens leaves another untouched" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.003"/>
+  <testcase name="apply with no ids falls back to ALL and clears the selection" classname="com.mckimquyen.util.LensAppScopeEditorTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
