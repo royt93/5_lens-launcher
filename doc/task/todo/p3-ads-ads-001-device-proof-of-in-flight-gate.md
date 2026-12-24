@@ -12,3 +12,15 @@
 - Update 2026-12-24 (later): rewarded across a font-scale change is now proven on the signed release 2026.12.24 with full timestamps (relaunch 13:45:01, reward after 13:45:07). Remaining: slow-load gate case and the late-interstitial `isGone` guard.
 
 - Update 2026-12-24 (final): the slow-load case is not reachable by SDK design (`showInterstitial` is immediate or fails fast), see the audit doc. Only the late-interstitial `isGone` guard lacks device proof; needs an interstitial to show and the activity to be recreated while it plays. Safe to leave open as P3.
+
+## Prompt Loop Feature
+
+```
+Work on ADS-001 in the lens-launcher repo, branch dev only, Pixel 2B051FDH3006MU only (adb -s). Try to put a real interstitial on screen while a second tap lands more than 1.5 s later. Stop and report at any ad covering the UI; banners are ignored; never a real ad. Record screenshots and logcat paths. SDK bytecode says the slow-load case is unreachable, so a clean "not reachable" result with evidence is a valid outcome.
+```
+
+### End Loop Criteria
+1. Audit every code change and self-score out of 10.
+2. Unit, widget and integration tests cover every case, or a stated reason why a layer does not apply.
+3. Smoke test on the Pixel with evidence and no real ad.
+4. Only when it works and the score is above 9/10: commit and push, and move this file from `todo/` to `done/`.
