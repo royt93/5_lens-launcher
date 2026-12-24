@@ -1,10 +1,10 @@
 # AUDIT_SUMMARY, lens-launcher (`com.mckimquyen.lenslauncher`), 2026-12-24
 
-Source HEAD `15dd811d` on `dev` (updated after the follow-up work; first written at `a9afad13`). Version 2026.12.24 (20261224). Judged only from source and commands; logs in `evidence/`.
+Source HEAD `0da1660c` on `dev` (updated after the follow-up work; first written at `a9afad13`). Version 2026.12.24 (20261224). Judged only from source and commands; logs in `evidence/`.
 
 ## Readiness score: 78/100
 
-- Test health 26/30: 2018 host tests, 0 fail, 0 skip; related androidTest run on the A50s: 73 passed, 0 failed (`ANDROIDTEST_A50S.md`).
+- Test health 26/30: 2020 host tests, 0 fail, 0 skip; related androidTest run on the A50s: 73 passed, 0 failed (`ANDROIDTEST_A50S.md`).
 - Release security 14/30: HEAD and signing are clean, but a 2023 key and passwords stay in public history (CRIT-01).
 - Ads and test devices 18/20: 34 owner hashes kept in every build type; the ad seen on the Pixel was labelled Test Ad.
 - Runtime 13/20: Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
