@@ -16,7 +16,7 @@ import org.junit.rules.ExternalResource
 /**
  * TEST-005: khôi phục prefs, snapshot app và cài đặt hệ thống sau từng test, kể cả khi test ném lỗi.
  * Rule bao ngoài @Before/@After. Không bảo vệ được khi tiến trình bị kill; bộ chạy bên ngoài phải
- * giữ baseline để phát hiện trường hợp đó. Room vẫn do fixture từng lớp quản lý.
+ * giữ baseline để phát hiện trường hợp đó. Room: lens và dòng app do test thêm được xoá lại (TEST-011); dòng đã có từ trước không bị sửa.
  */
 class DeviceStateGuard : ExternalResource() {
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
@@ -25,6 +25,8 @@ class DeviceStateGuard : ExternalResource() {
     private var savedApps: ArrayList<App>? = null
     private var savedSettings: Map<Pair<String, String>, String?> = emptyMap()
     private var savedAppLocales: LocaleList? = null
+    private var savedLensIds: Set<String> = emptySet()
+    private var savedAppRowKeys: Set<Pair<String, String>> = emptySet()
 
     override fun before() {
         val stores = listOf(
@@ -40,6 +42,7 @@ class DeviceStateGuard : ExternalResource() {
         savedApps = RAppsSingleton.instance.apps
         savedSettings = SETTING_KEYS.associateWith(::readSetting)
         savedAppLocales = readAppLocales()
+        snapshotRoomRows()
     }
 
     override fun after() {
@@ -49,6 +52,7 @@ class DeviceStateGuard : ExternalResource() {
             runCatching { restorePreferences(prefs, values) }.exceptionOrNull()?.let(failures::add)
         }
         runCatching { RAppsSingleton.instance.apps = savedApps }.exceptionOrNull()?.let(failures::add)
+        runCatching { removeRoomRowsAddedByTest() }.exceptionOrNull()?.let(failures::add)
         runCatching { removeOrphanAppRows() }.exceptionOrNull()?.let(failures::add)
         savedSettings.forEach { (setting, value) ->
             runCatching {
@@ -65,6 +69,24 @@ class DeviceStateGuard : ExternalResource() {
             failures.drop(1).forEach(first::addSuppressed)
             throw first
         }
+    }
+
+    private fun snapshotRoomRows() = kotlinx.coroutines.runBlocking {
+        AppDatabase.init(context)
+        val db = AppDatabase.getInstance()
+        savedLensIds = db.lensWorkspaceDao().getAll().map { it.id }.toSet()
+        savedAppRowKeys = db.appPersistentDao().getAllRows().map { it.lensId to it.identifier }.toSet()
+    }
+
+    /** Deletes lenses and app rows that did not exist before the test; rows that existed are never touched. */
+    private fun removeRoomRowsAddedByTest() = kotlinx.coroutines.runBlocking {
+        val db = AppDatabase.getInstance()
+        db.appPersistentDao().getAllRows()
+            .filter { (it.lensId to it.identifier) !in savedAppRowKeys }
+            .forEach { db.appPersistentDao().delete(it) }
+        db.lensWorkspaceDao().getAll()
+            .filter { it.id !in savedLensIds }
+            .forEach { db.lensWorkspaceDao().delete(it) }
     }
 
     /**
