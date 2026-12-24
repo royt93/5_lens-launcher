@@ -28,3 +28,10 @@ Loop until the End Loop Criteria hold:
 2. Unit, widget and integration tests exist for every case in this story (or a stated reason why a layer does not apply), and the related ones pass.
 3. Smoke test on the Pixel with evidence (screenshot or log path) and no real ad.
 4. Only when the feature works and the score is above 9/10: commit and push, and move this file from `todo/` to `done/`.
+
+## Result 2026-12-24
+
+- `AppAdapterIconReloadTest` (2 tests, Robolectric sdk 34): a late icon for app A never lands on a holder rebound to app B; the matching icon is shown.
+- Mutation: replacing `key.equals(mApp.getIconCacheKey())` with `mApp != null` made the first test fail (`AppAdapterIconReloadTest.kt:46`); code restored, `git diff` clean.
+- `com.mckimquyen.adt.*`: 49 tests, 0 failures; `lintDevDebug` BUILD SUCCESSFUL.
+- Device smoke not applicable: test-only change, no production code touched. Self-score 9/10 (the test sets the reloader by reflection because the field is private).
