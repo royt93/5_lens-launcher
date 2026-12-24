@@ -94,6 +94,13 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - Low, not changed: Start and About share one gate; a synchronous throw from `showInterstitial` would hold the gate up to 60 s; offline marks consent resolved but the SDK still blocks on UMP.
 - Open for the owner: revoke VIP passes the device advertising ID to the SDK (`ActVipManagement.kt`); the SDK network target was not traced, so check Data Safety for device-ID collection.
 
+### GAID trace and ADS-001 run on Pixel (debug 2026.12.24), 2026-12-24
+
+- GAID (SDK 1.8.5 bytecode, read end to end): `getCurrentDeviceGAID`, `addVIPMember`, `deleteVIPMember` and init only keep the ID in memory and local SharedPreferences. No HTTP, Firestore or Realtime DB client is referenced in the wrapper. The ID is read at `init()` before UMP consent (local read only). The AdMob and AppLovin SDKs collect the advertising ID themselves; their network behaviour was not traced. Data Safety should still declare "Device or other IDs" because of the ad SDKs, not because of the VIP list.
+- Rewarded across a configuration change (debug build, ads are test ads): with the VIP screen open, Watch ad, then font scale 1.0 to 1.30 while the ad played. The system logged `wm_relaunch_activity` for `ActVipManagement`; the SDK logged "User earned" at 13:32:25 and "DISMISSED (earned=true)" at 13:32:56; after Back the new instance showed VIP 3 days active (activated 24/12/2026 13:32). The reward was not lost.
+- Limit: the first relaunches (right after the font change, before the earn) were cleared from the event log by my own command, so the order "activity destroyed, then earn callback" is inferred, not logged. A clean rerun failed because the SDK then answered "could not load video" (frequency limits). The screen was restored to Free with Revoke; font 1.0, auto-rotate on, night off, crash buffer 0.
+- Gate across a slow interstitial load: still unproven; it needs a load slower than 1.5 s, which the SDK did not give.
+
 ### Fresh host verification, 2026-12-23
 
 - `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.

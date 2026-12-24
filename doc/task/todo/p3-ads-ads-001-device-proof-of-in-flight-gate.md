@@ -6,3 +6,5 @@
 - Also unproven on a device: rewarded when the activity is recreated during the ad (the rewarded ad failed to load in 4 attempts), and the late-interstitial `isGone` guard.
 - Acceptance: on the owner's TECNO, with the SDK allowed to show an interstitial, one tap at about 2 s after the first while the ad loads gives one `AdActivity`; a rewarded ad finished across a font-scale or night-mode change still grants VIP; revoke VIP afterwards and restore device settings.
 - Not planned unless a store report shows duplicate ads or a lost reward.
+
+- Update 2026-12-24: rewarded across a font-scale change was run on the Pixel (debug) and the VIP grant survived; the destroy-before-earn order is inferred, not logged. The slow-load gate case and the late-interstitial guard are still unproven.
