@@ -86,3 +86,17 @@ Read the JaCoCo exec file directly (`org.jacoco.core` 0.8.13 `ExecutionDataReade
 - Class id in the exec equals the CRC64 of the compiled `LensView.class` on disk (`ed3afe96681fffa2`), so it is not an instrumentation or id mismatch: the code really did not run.
 - The ActAbout test (qualifier `night`, writes `KEY_NIGHT_MODE`) leaves something in the shared JVM that changes what the later ActHome test executes (15 fewer `ActHome` probes, no `LensView` built). Calling `AppCompatDelegate.setDefaultNightMode(FOLLOW_SYSTEM)` after it did not restore `LensView` (tried, reverted).
 - So the 0 is a test-isolation effect, not a JaCoCo defect. Still unknown which static state; `forkEvery = 1` stays as the workaround. Next step if wanted: diff `ActHome` probe hits between the two orders with a report to see which branch is skipped.
+
+### Second pass the same day: bisect of the failing pair (`ActAboutNavigationContrastTest` then `ActHomeSoftKeyboardFocusHookTest`)
+
+Each variant was one temporary edit, run as the same two classes, `LensView` read from the exec file, edit reverted afterwards. "Bad" = `LensView` absent (`ActHome` lines 380-387, 1148-1158, 1194-1197 not run, i.e. no lens page was ever bound); "good" = 174 probes hit.
+
+| Variant | Result |
+|---|---|
+| ActAbout test as committed | bad |
+| no `KEY_NIGHT_MODE` write; `setDefaultNightMode` reset after; `Locale` restored after; animator scale 0 during | bad |
+| activity only constructed (`buildActivity(...).get()`), or only touch `AppEventManager` | good |
+| `create()` only; explicit `destroy()`; `ActAbout.onCreate` cut to `super.onCreate`; `attachBaseContext` without `LocaleHelper` or without `applyOverrideConfiguration` | bad |
+| Hook test rig waits up to 5 s for `activeLensView() != null` before continuing | good (174) |
+
+Reading: creating any `ActBase` activity earlier in the same JVM is enough; none of the individual statics in `ActAbout`, `LocaleHelper` or the prefs explains it. The only change that made the pair good is giving the Hook test time, which points to the lens page binding in `ActHome` being timing-dependent (the printed probe: the first rig built in the JVM was not bound after 5 s, the next three were bound at 0 ms; the same output appeared with and without the earlier ActAbout test, so the wait only changes what the exec file records, not whether a page binds). The Hook test never asserts that a lens is bound, so the swing is invisible to it. Root cause of why an earlier activity changes that timing is still not found. Cheapest real fix if wanted: make the rig wait for the lens page (or assert it), which is a test-only change; `forkEvery = 1` stays until then.
