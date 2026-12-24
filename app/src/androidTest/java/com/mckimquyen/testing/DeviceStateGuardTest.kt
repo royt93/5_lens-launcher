@@ -106,14 +106,7 @@ class DeviceStateGuardTest {
     @Test
     fun appLocalesAreRestoredAfterATestChangesThem() {
         org.junit.Assume.assumeTrue(android.os.Build.VERSION.SDK_INT >= 33)
-        val manager = context.getSystemService(android.app.LocaleManager::class.java)
-        val original = manager.applicationLocales
-        try {
-            underGuard { manager.applicationLocales = android.os.LocaleList.forLanguageTags("ja-JP") }
-            assertEquals(original, manager.applicationLocales)
-        } finally {
-            manager.applicationLocales = original
-        }
+        AppLocaleProbe.assertRestored(context, ::underGuard)
     }
 
     private fun shell(command: String) {
@@ -185,6 +178,24 @@ class DeviceStateGuardTest {
             assertTrue(prefs.contains(sentinelChanged))
         } finally {
             prefs.edit().remove(sentinelChanged).commit()
+        }
+    }
+}
+
+/**
+ * Kept out of [DeviceStateGuardTest] so that class loads below API 33: a lambda capturing a
+ * `LocaleManager` becomes a synthetic method of the test class, and the runner's reflection fails on it.
+ */
+private object AppLocaleProbe {
+    @androidx.annotation.RequiresApi(33)
+    fun assertRestored(context: android.content.Context, underGuard: (() -> Unit) -> Unit) {
+        val manager = context.getSystemService(android.app.LocaleManager::class.java)
+        val original = manager.applicationLocales
+        try {
+            underGuard { manager.applicationLocales = android.os.LocaleList.forLanguageTags("ja-JP") }
+            org.junit.Assert.assertEquals(original, manager.applicationLocales)
+        } finally {
+            manager.applicationLocales = original
         }
     }
 }
