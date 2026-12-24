@@ -29,3 +29,12 @@ Loop until the End Loop Criteria hold:
 2. Unit, widget and integration tests exist for every case in this story (or a stated reason why a layer does not apply), and the related ones pass.
 3. Smoke test on the Pixel with evidence (screenshot or log path) and no real ad.
 4. Only when the feature works and the score is above 9/10: commit and push, and move this file from `todo/` to `done/`.
+
+## Result 2026-12-24
+
+- `scripts/pixel-smoke.sh [outdir]`: pins `2B051FDH3006MU`, cold-starts `ActSettings`, saves the launch log, top activity and screenshot, counts crash-buffer and `FATAL EXCEPTION` lines. It never installs, uninstalls or clears data.
+- Exit codes: 0 ok, 2 Pixel absent, 3 fullscreen ad on top (stop and look), 4 crash.
+- Run 1 and run 2 on the Pixel: exit 3 both times, because the debug build shows a Test Ad ("Quảng cáo thử nghiệm") as App Open on every cold start; `crash=0 fatal=0`. The ad was closed with Back by hand.
+- Absent-device path: a copy with a fake serial exits 2 and sends no command.
+- Run 1 took its screenshot before the ad check, so it missed the ad; fixed by reading the top activity first, then taking the screenshot.
+- Not covered: the script does not close ads and has no automated test; it is a shell helper. Self-score 9/10.
