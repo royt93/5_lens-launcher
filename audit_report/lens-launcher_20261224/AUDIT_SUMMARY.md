@@ -8,7 +8,7 @@ Source HEAD `96137125` on `dev` (updated after the follow-up work; first written
 - Release security 14/30: HEAD and signing are clean, but a 2023 key and passwords stay in public history (CRIT-01).
 - Ads and test devices 18/20: 34 owner hashes kept in every build type; the ad seen on the Pixel was labelled Test Ad.
 - Runtime 13/20: Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
-- Not measured: coverage (no jacoco), release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
+- Coverage (host tests only): 39.2% lines, `evidence/coverage_report.xml`. Not measured: device coverage, release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
 
 ## Keystore, config, test devices
 
@@ -58,6 +58,8 @@ Done in the follow-up (moved to `done/`, commits on `dev`, pushed):
 - QA-001 `scripts/pixel-smoke.sh`.
 - ICON-004 app-choice dialog icon reload (first fix failed on the device, final fix proven).
 
-Still in `todo/`: TEST-010 coverage report (needs a gradle change, owner approval), BUILD-006 `local.properties` fallback (gradle), IDEA-001 context lens presets (idea only), ADS-001 (loop prompt added, still unproven on a device). 20 older stories were not touched.
+- TEST-010 JaCoCo coverage (owner approved the gradle and verification changes).
+
+Still in `todo/`: BUILD-006 `local.properties` fallback (gradle), IDEA-001 context lens presets (idea only), ADS-001 (loop prompt added, still unproven on a device). 20 older stories were not touched.
 
 See `ISSUES_AND_FIX_PLAN.md`, `doc/task/` and `evidence/`.

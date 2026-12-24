@@ -25,8 +25,8 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 ## [LOW-01] Ad runtime paths still unproven on a device
 - Late interstitial guard `isGone` (commit `605478c7`) and `InFlightGate` holding across a slow load: `doc/task/todo/p3-ads-ads-001-device-proof-of-in-flight-gate.md`. SDK bytecode shows the slow-load case is unreachable (`AdManager.showInterstitial` never waits).
 
-## [LOW-02] No coverage report
-- `app/build.gradle` has no jacoco setup, so there is no coverage number. Enabling needs a gradle edit (ask first, R20).
+## [LOW-02] No coverage report: FIXED
+- TEST-010 added JaCoCo for the debug build type. Host tests cover 39.2% of lines (`evidence/coverage_report.xml`); device tests are not counted.
 
 ## [LOW-03] Lint: 9 warnings, 0 errors (was 20)
 - Cleared by LINT-010: UseKtx, CutPasteId, UnusedResources, UseCompatTextViewDrawableXml. Two `NotifyDataSetChanged` kept on purpose (all rows change) and suppressed with a reason. Left: IconLauncherShape 5, ApplySharedPref 1, AndroidGradlePluginVersion 1, UnusedTranslation 1, PluralsCandidate 1. First-run evidence `evidence/lint-results-devDebug.xml`.

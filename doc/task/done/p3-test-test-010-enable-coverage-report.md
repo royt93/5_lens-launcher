@@ -37,3 +37,20 @@ Loop until the End Loop Criteria hold:
 - So the work needs two owner-approved changes: the one-line flag, and new checksum entries for jacoco 0.8.13 via `./gradlew --write-verification-metadata sha256 createDevDebugUnitTestCoverageReport`, per `doc/task/done/p2-build-build-001-reproducible-dependencies.md`. Review the three checksums against Maven Central before committing.
 - Side effect to expect: `enableUnitTestCoverage` instruments every unit test run, so the 1990-test suite will be slower.
 - Not done: no coverage number exists yet.
+
+## Result 2026-12-24 (owner approved the gradle and verification changes)
+
+- Command: `./gradlew cleanTestDevDebugUnitTest createDevDebugUnitTestCoverageReport --no-build-cache`. Report: `app/build/reports/coverage/test/dev/debug/index.html`; raw copy `audit_report/lens-launcher_20261224/evidence/coverage_report.xml`.
+- Run: 1990 tests, 0 failures, 0 skipped, BUILD SUCCESSFUL in 31 s. Lint 0 errors, 9 warnings; signing contract 8/8; secret scan clean.
+- Host-test coverage: lines 39.2% (6933/17687), branches 38.2%, methods 50.0%, classes 72.0%.
+- `ui`: 402/3255 lines (12%)
+- `util`: 2132/2956 lines (72%)
+- `views`: 483/2404 lines (20%)
+- `databinding`: 0/2064 lines (0%)
+- `model`: 1709/2032 lines (84%)
+- `ui/home`: 424/1374 lines (31%)
+- `search`: 649/889 lines (73%)
+- Device (androidTest) coverage is NOT included. `LensView` is 0% here because no host test constructs it (99 androidTest files use it), and `databinding` is generated code.
+- Two traps found on the way: (1) a first run reported 8.3% lines because Robolectric loads classes through its own loader (UtilSettings showed 0 of 484 lines despite 33 test classes); `includeNoLocationClasses = true` fixed it (465/484). (2) Verification failed twice, on the `org.jacoco.agent` jar and then on `org.jacoco.build` pom, because both carry signatures from a key that was not trusted; the first success was a cached UP-TO-DATE run that hid the second failure.
+- Changes: `app/build.gradle` (+8: `enableUnitTestCoverage` on debug, jacoco options), `gradle/verification-metadata.xml` (+43: 5 jacoco components, `asm-bom` 9.8 pom, one trusted key scoped to group org.jacoco 0.8.13). All 7 new SHA-256 values equal Maven Central's; the key belongs to Evgeny Mandrikov, jacoco/jacoco's second-largest contributor (983 commits). Gradle's own rewrite of the AppLovin trusted-key block was reverted to keep the diff minimal. Release builds untouched.
+- Self-score 9/10. Not measured: how much slower a coverage run is than before (only the 31 s cached-build figure is known).
