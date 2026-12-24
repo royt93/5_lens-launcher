@@ -38,5 +38,11 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 
 ## Follow-up notes 2026-12-24 (late)
 - BUILD-006 done: `app/build.gradle` reads `lenslauncher.privateConfigDir` from the untracked `local.properties` between the env var and the two fixed paths; an explicit setting without `app.properties` still fails the build.
-- Coverage raised from 39.2% to 39.5% lines by `UtilLauncherTest`. `LensView` (1668 lines), `FrmSettings`, `LensMenuCoordinator` and the Activities stay near 0% on the host; they are covered only by androidTest. Big gains would need many Robolectric UI tests; not started.
+- Coverage raised from 39.2% to 39.6% lines by `UtilLauncherTest` and `UtilAppSorterTest` (the 41.8% seen in two runs is not reproducible). `LensView` (1668 lines), `FrmSettings`, `LensMenuCoordinator` and the Activities stay near 0% on the host; they are covered only by androidTest. Big gains would need many Robolectric UI tests; not started.
 - CRIT-01 is unchanged and still the only critical item (owner side).
+
+## [LOW-04] `ext/View.kt` is dead code
+- All 19 extension functions in `app/src/main/java/com/mckimquyen/ext/View.kt` (112 lines) have no caller in `app/src/main`, `app/src/test` or `app/src/androidTest`, and no Java reference to `ViewKt`. Compiling `compileDevDebugKotlin`, the Java, unit-test, android-test and `compileProductionReleaseKotlin` tasks without the file succeeds (file restored afterwards; nothing deleted).
+- Impact: none at runtime; it only inflates the uncovered-line count and APK-adjacent maintenance. `ext/SafeClickListener.kt`: 1 of 1 function also has no outside reference.
+- Fix: delete the file in its own commit after owner approval, then rerun the compile tasks and the full host suite.
+- Also noted, not changed: the "Icon Color (Light to Dark)" sort orders by hue, not lightness (`UtilAppSorter.sortByIconColor*`); `UtilAppSorterTest` pins the current hue order.
