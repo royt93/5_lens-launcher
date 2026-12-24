@@ -15,11 +15,12 @@ The related tests passed (73 in total). `LensManagementActivityWidgetTest` first
 
 ## Acceptance
 
-- [ ] Each class that writes to `AppDatabase` or preferences removes exactly what it wrote in an `@After` (delete the lens and app rows it created).
-- [ ] A test that proves it: run the class, then assert the lens table and `APP_PERSISTENT` match the snapshot taken before.
-- [ ] Re-run on the A50s with a before/after database diff: zero changed rows.
-- [ ] Make a locked thermal override harmless: for example run `cmd thermalservice reset` in the rule's `before()` before overriding, so a killed earlier run does not break the next one.
-- [ ] Look at why `ThermalNormalRuleTest` fails on the A50s (`lens motion must be allowed inside the rule`, thermal status 1).
+- [x] Each class that writes to `AppDatabase` removes what it wrote: done once in `DeviceStateGuard` (snapshot of lens ids and `(lensId, identifier)` app keys in `before()`, delete everything added in `after()`; pre-existing rows are never touched), instead of an `@After` in each of 30+ classes.
+- [x] A test that proves it: `DeviceStateGuardRoomRowsTest`. With the cleanup call disabled it fails (`added lens must be removed expected:<null> but was:<LensWorkspace(id=t011-added-lens ...`); with it enabled it passes on the A50s.
+- [x] Re-run on the A50s with a before/after database diff: `LensSettingsActivityWidgetTest` (9, 3 runs), `AppAdapterFolderDialogWidgetTest` (7 without the UiAutomation test) and `DeviceStateGuardRoomRowsTest` (1): `LENS_WORKSPACE` and `APP_PERSISTENT` dump identical to before (0 rows, `sqlite3` diff of 69 lines). One of 4 runs of `LensSettingsActivityWidgetTest` had `chooseAppsOnlyChangesTheTargetLensScope` fail with `Activity has been destroyed already` (flaky, not reproduced in the next 3 runs).
+- [ ] Dropped: resetting the thermal override in `before()` is not justified. The UiAutomation crash recurred with no override locked (see `ANDROIDTEST_A50S.md`), so the thermal explanation is withdrawn. Open: why `instrumentation.uiAutomation` throws "already registered" on the A50s (Android 11) after several runs; needs a reboot of the device to test, owner decision.
+- [x] `ThermalNormalRuleTest` failure explained: the A50s has all three animation scales at 0.0 (also on 2026-11-14), so `shouldReduceLensMotion` is true for reduced motion even when the rule pins thermal to NONE. Device precondition, no code defect. Not changed.
+- Also found: `DeviceStateGuardTest` cannot load on API 30 (`NoClassDefFoundError: android.app.LocaleManager` in `getDeclaredMethods`), so it never ran on the A50s; its new case lives in `DeviceStateGuardRoomRowsTest` for that reason.
 
 ## Prompt Loop Feature
 
