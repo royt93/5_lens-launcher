@@ -52,3 +52,11 @@ Loop until the End Loop Criteria hold:
 - Not proven: the same device steps on the fixed build. Three attempts to force the trim again failed (the command was refused for a foreground process, then accepted without any `onTrimMemory` log). The fixed debug build is installed on the Pixel and starts without a crash.
 - Self-score 8/10, below the 9 needed to close. Left in `todo/`; commits are local and NOT pushed.
 - To finish: repeat the steps above on the fixed build when a trim can be forced, and expect real icons on the seven rows.
+
+## Result 2026-12-24 (final): fixed and proven on the Pixel
+
+- First fix (patch the requesting row view) passed unit tests but failed on the device: after the same trim every row stayed on the cat mark except the first (screenshot `icon004_12_prefix_build_all_cat.png` shows the pre-fix build; an intermediate build kept only row 1 correct). ListView reuses and re-measures row views, so the requesting view is not the one on screen.
+- Final fix: the reload callback calls `notifyDataSetChanged()` and `getView` reads the icon from the cache. `LensAppChoiceAdapterIconReloadTest` (2 tests, real `BitmapCache`); removing the reload call fails both, removing the notify fails the first.
+- Device run, debug build installed at 15:52 (APK 15:52, source 15:51): Home long-press, "Quản lý nhóm", lens options, "Cài đặt", `RUNNING_CRITICAL` while `LensSettingsActivity` was on top (55 apps evicted), open "Chọn ứng dụng cho thấu kính này". All visible rows show real icons: top of list `icon004_18_fixed_top.png`, Life360 to Máy ảnh including Maps, Messenger, Mock Locations and Lịch in `icon004_19_fixed_scrolled.png`. Crash buffer 0, no ad on top.
+- Earlier mistake, recorded: one device run used a stale APK because a combined Gradle command failed at lint and the build step was skipped; the install timestamp (15:29) exposed it.
+- Host: 1990 tests, 0 failures, 0 skipped; `lintDevDebug` 0 errors, 9 warnings; `git diff --check` and `scripts/check-secrets.sh` clean. Self-score 9/10 (other entry, `LensMenuCoordinator` dialog, shares the adapter but was not run on the device).
