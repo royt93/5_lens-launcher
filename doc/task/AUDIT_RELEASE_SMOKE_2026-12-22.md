@@ -118,6 +118,12 @@ Owner picked: document follow-up findings, smoke current HEAD, and investigate o
 - Revoked afterwards through the in-app Revoke VIP (owner allowed it for tests); the screen shows the Free account. Font 1.0, auto-rotate on, night off, crash buffer 0, `FATAL EXCEPTION` 0.
 - This closes the rewarded part of ADS-001 on a release build. The slow-load gate case and the late-interstitial guard stay unproven.
 
+### Slow interstitial load: not a reachable case (SDK 1.8.5 bytecode, 2026-12-24)
+
+- `AdManager.showInterstitial` never waits for a load. After the VIP, consent and safety checks it reads `AdProvider.isInterstitialReady()`: not ready (or another fullscreen ad showing) calls `onAdNotAvailable` and the callback at once; ready calls `AdProvider.showInterstitial` straight away. The ad is preloaded by `loadInterstitial` in `ActSettings`.
+- So a tap more than 1.5 s after the first cannot land "while the ad is still loading": the gate is held only from tap to ad dismissal, when the user cannot tap. The gate is a safety net, not a fix for a reproducible race. AAR SHA-256 `b58ce3fc...` (re-extracted 2026-12-24).
+- Late-callback guard (`isGone`): not reproduced; a retry on the Pixel at 13:51 got no interstitial (SDK hourly cap), About opened directly. It stays unproven on a device and rests on the code path only.
+
 ### Fresh host verification, 2026-12-23
 
 - `testDevDebugUnitTest` filtered to `SettingsAdVip*`, `RewardedOutcomeTest`, `SafeClickListenerTest`, and `ReviewDueTest`: 42 tests, 0 failures/errors/skips; BUILD SUCCESSFUL.
