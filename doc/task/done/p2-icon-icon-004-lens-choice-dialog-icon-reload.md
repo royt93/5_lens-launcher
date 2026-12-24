@@ -64,3 +64,9 @@ Loop until the End Loop Criteria hold:
 ## Addendum 2026-12-24: Home-menu entry checked
 
 - Pixel, fixed debug build, fresh process: Home long-press, trim `RUNNING_CRITICAL` with the menu open (55 apps evicted), then "Chọn ứng dụng cho thấu kính này". Rows show real icons (`home_dialog_after_trim_3s.png`). That path did not reproduce before the fix either (Home redraws and refills the cache), so this shows no regression rather than a fix. Closes the "not re-run" note above.
+
+## Addendum 2026-12-24: second device, Samsung A50s (Android 11)
+
+- Owner switched the test device to the A50s `R58MA6WYRPE` (Pixel no longer attached). Same debug build, fresh start, Home long-press, "Manage group", lens options, "Settings", `RUNNING_CRITICAL` while `LensSettingsActivity` was on top (33 apps evicted, trim accepted), then "Choose apps for this lens".
+- All visible rows show real icons 4 s after opening and after scrolling (`a50s_03_picker_after_trim.png`, `a50s_04_picker_scrolled.png`). Crash buffer 0, no fullscreen ad (a banner Test Ad only).
+- Limit: this run only shows the fixed build; the unfixed behaviour was reproduced on the Pixel, not on the A50s.
