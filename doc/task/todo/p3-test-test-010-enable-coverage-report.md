@@ -29,3 +29,11 @@ Loop until the End Loop Criteria hold:
 2. Unit, widget and integration tests exist for every case in this story (or a stated reason why a layer does not apply), and the related ones pass.
 3. Smoke test on the Pixel with evidence (screenshot or log path) and no real ad.
 4. Only when the feature works and the score is above 9/10: commit and push, and move this file from `todo/` to `done/`.
+
+## Update 2026-12-24: tried, blocked by dependency verification
+
+- Experiment: `enableUnitTestCoverage true` in the `debug` build type of `app/build.gradle`, then `./gradlew createDevDebugUnitTestCoverageReport`. Reverted afterwards; nothing from it is committed.
+- Result: BUILD FAILED. `:app:testDevDebugUnitTest` stops with "Dependency verification failed for configuration ':app:jacocoAgent'": `org.jacoco.agent-0.8.13.jar`, `org.jacoco.agent-0.8.13.pom` and `org.jacoco.build-0.8.13.pom` have no entry in `gradle/verification-metadata.xml`.
+- So the work needs two owner-approved changes: the one-line flag, and new checksum entries for jacoco 0.8.13 via `./gradlew --write-verification-metadata sha256 createDevDebugUnitTestCoverageReport`, per `doc/task/done/p2-build-build-001-reproducible-dependencies.md`. Review the three checksums against Maven Central before committing.
+- Side effect to expect: `enableUnitTestCoverage` instruments every unit test run, so the 1990-test suite will be slower.
+- Not done: no coverage number exists yet.
