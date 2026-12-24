@@ -1,4 +1,4 @@
-# CORE-010: ActHome reads the lens list once, before the default lens may be seeded
+# CORE-011: ActHome reads the lens list once, before the default lens may be seeded
 
 - Priority: P3. Status: done. Type: bug (race). Source: audit `audit_report/lens-launcher_20261224/ISSUES_AND_FIX_PLAN.md` LOW-06.
 
@@ -18,7 +18,7 @@ No real user path was found: a Play install opens `ActSettings` first, a restore
 ## Prompt Loop Feature
 
 ```
-Work on CORE-010 in the lens-launcher repo, branch dev only. Device: the one the owner names, via ANDROID_SERIAL and adb -s; ask before uninstalling. Stop and report at any fullscreen ad; never a real ad.
+Work on CORE-011 in the lens-launcher repo, branch dev only. Device: the one the owner names, via ANDROID_SERIAL and adb -s; ask before uninstalling. Stop and report at any fullscreen ad; never a real ad.
 Loop: run the fresh-install smoke above, record a screenshot, compare with the host result.
 ```
 
