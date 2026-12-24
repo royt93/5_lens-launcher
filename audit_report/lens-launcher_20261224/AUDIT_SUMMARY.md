@@ -4,11 +4,11 @@ Source HEAD `96137125` on `dev` (updated after the follow-up work; first written
 
 ## Readiness score: 78/100
 
-- Test health 26/30: 1990 host tests, 0 fail, 0 skip; androidTest not run this session.
+- Test health 26/30: 1997 host tests, 0 fail, 0 skip; androidTest not run this session.
 - Release security 14/30: HEAD and signing are clean, but a 2023 key and passwords stay in public history (CRIT-01).
 - Ads and test devices 18/20: 34 owner hashes kept in every build type; the ad seen on the Pixel was labelled Test Ad.
 - Runtime 13/20: Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
-- Coverage (host tests only): 39.2% lines, `evidence/coverage_report.xml`. Not measured: device coverage, release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
+- Coverage (host tests only): 39.5% lines, 38.3% branches (39.2% before the `UtilLauncher` tests); `evidence/coverage_report.xml` is the 39.2% run. Not measured: device coverage, release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
 
 ## Keystore, config, test devices
 
@@ -43,9 +43,10 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 
 ## Numbers
 
-- Host unit tests: 1990 run, 0 fail, 0 skip on `96137125` (earlier run in `evidence/`: 1984 on `a9afad13`).
+- Host unit tests: 1997 run, 0 fail, 0 skip on `315d302c` (earlier run in `evidence/`: 1984 on `a9afad13`).
 - androidTest: 1198 `@Test` in source, NOT run this session. Earlier record: S24U 1194/0 with 9 skips on `b86d4733`, historical.
 - Lint: 0 errors, 9 warnings (20 before LINT-010; `evidence/lint-results-devDebug.xml` is the first run). Signing contract script: 8/8. Secret scan: exit 0.
+- Smoke on the Samsung A50s `R58MA6WYRPE` (owner switched device; Pixel was no longer attached), debug build with all fixes: cold start OK, Terms accepted with the owner's OK, banner Test Ad only, no fullscreen ad, crash buffer 0. Screens `evidence/a50s_01_launch.png`, `a50s_02_after_terms.png`.
 - Smoke (Pixel `2B051FDH3006MU`, debug build 2026.12.24): ActSettings 767 ms; App Open ad with "Quảng cáo thử nghiệm" label closed by Back; Home screen shown; crash buffer 0.
 - No real ad seen. Banner ads ignored by owner instruction.
 
@@ -59,7 +60,9 @@ Done in the follow-up (moved to `done/`, commits on `dev`, pushed):
 - ICON-004 app-choice dialog icon reload (first fix failed on the device, final fix proven).
 
 - TEST-010 JaCoCo coverage (owner approved the gradle and verification changes).
+- BUILD-006 `local.properties` fallback for the private config dir (owner approved; 6 real Gradle probes, contract test 9/9).
+- Extra coverage: `UtilLauncherTest` (7 tests, 0 to 48 of 51 lines, two mutation checks).
 
-Still in `todo/`: BUILD-006 `local.properties` fallback (gradle), IDEA-001 context lens presets (idea only), ADS-001 (loop prompt added, still unproven on a device). 20 older stories were not touched.
+Still in `todo/`: IDEA-001 context lens presets (idea only), ADS-001 (loop prompt added, still unproven on a device). 20 older stories were not touched.
 
 See `ISSUES_AND_FIX_PLAN.md`, `doc/task/` and `evidence/`.

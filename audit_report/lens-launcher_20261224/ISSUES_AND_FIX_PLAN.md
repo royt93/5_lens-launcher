@@ -35,3 +35,8 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 - `POST_NOTIFICATIONS` is declared and no code posts a notification. Owner decided to keep it (2026-12-14). Not a new finding; Data Safety/Play review remains the owner's call.
 - Home widget does not exist (no `AppWidgetProvider`), nothing to test. `ActFakeLauncher` is toggled in `util/UtilLauncher.kt:80`.
 - Test devices: `util/TestDeviceHelper.kt` registers 34 owner hashes plus the emulator id through `AdSdkInitializer.kt:53`, in every build type; hashes are not removed. `TestDeviceHelperTest` 7/7 pass.
+
+## Follow-up notes 2026-12-24 (late)
+- BUILD-006 done: `app/build.gradle` reads `lenslauncher.privateConfigDir` from the untracked `local.properties` between the env var and the two fixed paths; an explicit setting without `app.properties` still fails the build.
+- Coverage raised from 39.2% to 39.5% lines by `UtilLauncherTest`. `LensView` (1668 lines), `FrmSettings`, `LensMenuCoordinator` and the Activities stay near 0% on the host; they are covered only by androidTest. Big gains would need many Robolectric UI tests; not started.
+- CRIT-01 is unchanged and still the only critical item (owner side).
