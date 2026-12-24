@@ -110,6 +110,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
     /** Home's accessible list keeps only the overflow menu per row; hide and lock stay reachable from it. */
     private boolean mCompactRowActions;
 
+    @android.annotation.SuppressLint("NotifyDataSetChanged") // Every row changes, the item list does not.
     public void setCompactRowActions(boolean compact) {
         if (mCompactRowActions == compact) return;
         mCompactRowActions = compact;

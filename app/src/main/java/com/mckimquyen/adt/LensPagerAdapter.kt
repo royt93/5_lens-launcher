@@ -26,6 +26,7 @@ class LensPagerAdapter(
     private var lenses: List<LensWorkspace> = emptyList()
     private var lockedLensIds: Set<String> = emptySet()
 
+    @android.annotation.SuppressLint("NotifyDataSetChanged") // Every page changes, the lens list does not.
     fun setLockedLensIds(ids: Set<String>) {
         if (lockedLensIds == ids) return
         lockedLensIds = ids.toSet()
