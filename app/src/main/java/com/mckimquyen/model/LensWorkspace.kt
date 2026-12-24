@@ -71,10 +71,16 @@ data class LensWorkspace(
         @JvmStatic
         fun loadAll(onLoaded: (List<LensWorkspace>) -> Unit) {
             ApplicationScope.scope.launch(Dispatchers.Main.immediate) {
-                val lenses = withContext(Dispatchers.IO) { dao().getAll() }
-                onLoaded(lenses)
+                onLoaded(withContext(Dispatchers.IO) { loadAllNow() })
             }
         }
+
+        /** Seeds the default lens when the table is empty: ActHome can read before the startup seed has run. */
+        internal suspend fun loadAllNow(): List<LensWorkspace> =
+            dao().getAll().ifEmpty {
+                dao().insertIfAbsent(createDefault())
+                dao().getAll()
+            }
 
         /** Owner decision (FISH-008 Phase 2): a new lens starts as a copy of [copyFromLensId]'s
          *  layout, not empty. */
