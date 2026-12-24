@@ -43,3 +43,12 @@ Loop until the End Loop Criteria hold:
 - The path to `LensSettingsActivity` is Home long-press menu, "Quản lý nhóm" (`LensMenuCoordinator.java:255`, `ID_MANAGE_GROUP`), then a lens, then its settings. `LensManagementActivity` is not exported, so `am start` cannot open it.
 - On the Pixel the long-press menu opened once, then 5 further adb long presses (900 to 1000 ms, several spots) showed no menu. The second entry was therefore NOT exercised. Status stays unproven.
 - Next try: use `uiautomator` to long-press the lens name view `tvLensName` (`LensViewHolder.java:87` opens management on a normal tap), then pick the lens, open its settings, send `RUNNING_LOW` while that screen is visible, and scroll the picker.
+
+## Update 2026-12-24 (final): reproduced on the LensSettingsActivity path, fixed, after-fix device proof missing
+
+- Before the fix (Pixel, debug): Home long-press, "Quản lý nhóm", lens options, "Cài đặt", then `am send-trim-memory ... RUNNING_CRITICAL` while `LensSettingsActivity` was on top (log `BitmapCache: Trimmed cache to 50%`, Messenger and Mock Locations evicted). "Chọn ứng dụng cho thấu kính này" then showed the cat launcher mark on Life360, Listick Fake GPS, Lock screen, Lịch, Maps, Messenger and Mock Locations; the other rows were correct. Screenshot `icon004_07_lenssettings_picker.png`. The Home-menu path did not show it because `LensView` refills the cache.
+- Root cause: `LensAppChoiceAdapter.getView` read the cache once and fell back to `mipmap/ic_launcher`; no reload, unlike `AppAdapter`, `LensView` and `SearchResultAdapter`.
+- Fix: reuse `AppIconReloader`; `row.tag` holds the cache key so a late icon never lands on a recycled row. `LensAppChoiceAdapterIconReloadTest` (2 tests). Mutations: never calling the reload turns both tests red; replacing the tag guard with `true` turns the recycling test red. `adt.*` 53 tests, 0 failures; `lintDevDebug` 0 errors, 9 warnings.
+- Not proven: the same device steps on the fixed build. Three attempts to force the trim again failed (the command was refused for a foreground process, then accepted without any `onTrimMemory` log). The fixed debug build is installed on the Pixel and starts without a crash.
+- Self-score 8/10, below the 9 needed to close. Left in `todo/`; commits are local and NOT pushed.
+- To finish: repeat the steps above on the fixed build when a trim can be forced, and expect real icons on the seven rows.
