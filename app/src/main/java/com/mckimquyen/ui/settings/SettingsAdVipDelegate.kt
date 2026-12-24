@@ -17,6 +17,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.graphics.toColorInt
+import androidx.core.view.isVisible
 import com.mckimquyen.R
 import com.roy.sdkadbmob.AdManager
 import java.lang.ref.WeakReference
@@ -227,7 +228,7 @@ class SettingsAdVipDelegate(private val ads: AdGateway = SdkAdGateway) {
         val timeout = Runnable {
             val a = activityRef.get() ?: return@Runnable
             if (destroyed || a.isFinishing || a.isDestroyed) return@Runnable
-            overlayRef.get()?.takeIf { it.visibility == View.VISIBLE }?.visibility = View.GONE
+            overlayRef.get()?.takeIf { it.isVisible }?.visibility = View.GONE
         }
         consentTimeout = timeout
         handler.postDelayed(timeout, TIMEOUT_CONSENT_FALLBACK_MS)
