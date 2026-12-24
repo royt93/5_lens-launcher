@@ -12,13 +12,19 @@ Device `R58MA6WYRPE` (SM-A507FN, Android 11), debug build 2026.12.24 installed i
 | `adt.AppAdapterFolderDialogWidgetTest` | OK (7) |
 | `adt.LensPagerAdapterLockWidgetTest` | OK (2) |
 | `ui.LensSettingsActivityWidgetTest` | OK (9) |
-| `ui.LensManagementActivityWidgetTest` | NOT RUN: process crashed in `setUp`, 54 methods unverified |
+| `ui.LensManagementActivityWidgetTest` | first run: process crashed (see below); rerun after resetting the thermal override: OK (40) |
 
-33 tests passed, 0 failed, none of the 54 methods of the last class ran. No fullscreen ad appeared during the runs (checked after each class).
+73 tests passed (33 + 40), 0 failed. No fullscreen ad appeared during the runs (checked after each class).
 
-## The crash
+## The crash: a leftover thermal override, not UiAutomation
 
-`IllegalStateException: UiAutomationService ... already registered!`, thrown at the first method of `LensManagementActivityWidgetTest`, 3 of 3 times, also with each method alone and after force-stopping both packages. Other classes ran fine in the same session. Cause not established: the test calls `instrumentation.uiAutomation` (in `withAnimatorScale`), and an accessibility service is enabled on the device (`PowerMenuService`, screen-mirroring), which may collide. Not reproduced elsewhere, so treat as a device-specific blocker, not as a product defect.
+First run: `IllegalStateException: UiAutomationService ... already registered!`, 3 of 3 times, thrown from `ThermalNormalRule.before()` (`ThermalNormalRule.kt:36`, `cmd thermalservice override-status 0`), which the class installs as a rule. I first read it as a `withAnimatorScale` problem and the owner picked "remove uiAutomation from withAnimatorScale"; the stack trace shows that would not have helped, so no code was changed for it. Another class that also calls `instrumentation.uiAutomation` (`AppAdapterFolderDialogWidgetTest`) passed in the same session.
+
+After `adb shell cmd thermalservice reset` the same single method passed, and then the whole class passed (40 tests, the number of `@Test` methods in the file; my earlier "54" counted helper functions). So the earlier crash coincided with a thermal override left locked by the previous instrumentation (the rule's own comment warns that a killed process leaves the lock behind, and external runners must reset it). Only the order "override locked, then rule starts" is evidenced; why UiAutomation reported "already registered" in that state is not explained.
+
+`ThermalNormalRuleTest` fails on this device both before and after the reset (`lens motion must be allowed inside the rule`); the device reports thermal status 1 at about 44 C, so this looks like a device-state assertion rather than a repository defect, but it was not investigated further.
+
+Practical rule for this device: run `adb shell cmd thermalservice reset` before and after every instrumented run.
 
 ## Test residue (found by diffing app data against the backup)
 

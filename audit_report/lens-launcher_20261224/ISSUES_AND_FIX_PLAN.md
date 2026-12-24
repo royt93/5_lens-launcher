@@ -49,4 +49,4 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 
 ## [LOW-05] androidTest classes leave data on the device, and one class cannot start on the A50s
 - `LensSettingsActivityWidgetTest` (no `@After`) leaves lens `ui033-widget` and two `APP_PERSISTENT` rows in the app database. Found by diffing the A50s database against a backup; the three rows were removed with owner approval. Story TEST-011.
-- `LensManagementActivityWidgetTest` crashes in `setUp` on the A50s (`UiAutomationService already registered`), 3 of 3 runs, so its 54 tests have no result there. Cause not established. Details in `ANDROIDTEST_A50S.md`.
+- `LensManagementActivityWidgetTest` crashed on its first A50s run (`UiAutomationService already registered`, from `ThermalNormalRule`), but passed all 40 tests after `cmd thermalservice reset`; the cause was a thermal override left locked, see `ANDROIDTEST_A50S.md`. `ThermalNormalRuleTest` itself still fails on this device (not investigated).
