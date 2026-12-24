@@ -37,3 +37,9 @@ Loop until the End Loop Criteria hold:
 - Likely reason (not proven): `LensView` on Home reloads missing icons while drawing, so the cache was refilled before the dialog opened.
 - Still open: the second entry, `LensSettingsActivity` (opened from `LensManagementActivity`, no Home drawing in between). Reproduce there with a trim while that screen is visible, or close the story as not reachable.
 - No code was changed. Per the loop rules, no fix without a failing reproduction.
+
+## Update 2026-12-24 (later): second entry not tried
+
+- The path to `LensSettingsActivity` is Home long-press menu, "Quản lý nhóm" (`LensMenuCoordinator.java:255`, `ID_MANAGE_GROUP`), then a lens, then its settings. `LensManagementActivity` is not exported, so `am start` cannot open it.
+- On the Pixel the long-press menu opened once, then 5 further adb long presses (900 to 1000 ms, several spots) showed no menu. The second entry was therefore NOT exercised. Status stays unproven.
+- Next try: use `uiautomator` to long-press the lens name view `tvLensName` (`LensViewHolder.java:87` opens management on a normal tap), then pick the lens, open its settings, send `RUNNING_LOW` while that screen is visible, and scroll the picker.
