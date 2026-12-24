@@ -205,14 +205,16 @@ class LensSettingsActivity : ActBase() {
         val id = targetId ?: return
         val settings = utilSettings ?: return
         restoring = true
-        findViewById<Slider>(R.id.sbLensSettingsIconSize).value = snap(
+        val iconSizeSlider = findViewById<Slider>(R.id.sbLensSettingsIconSize)
+        val distortionSlider = findViewById<Slider>(R.id.sbLensSettingsDistortion)
+        iconSizeSlider.value = snap(
             settings.getIconSize(id), UtilSettings.MIN_ICON_SIZE, UtilSettings.MIN_ICON_SIZE + UtilSettings.MAX_ICON_SIZE, ICON_STEP)
-        findViewById<Slider>(R.id.sbLensSettingsDistortion).value = snap(
+        distortionSlider.value = snap(
             settings.getDistortionFactor(id), UtilSettings.MIN_DISTORTION_FACTOR, DISTORTION_MAX, DISTORTION_STEP)
         findViewById<TextView>(R.id.tvLensSettingsIconSize).text = getString(R.string.unit_dp_format,
-            findViewById<Slider>(R.id.sbLensSettingsIconSize).value.toInt())
+            iconSizeSlider.value.toInt())
         findViewById<TextView>(R.id.tvLensSettingsDistortion).text = String.format(java.util.Locale.getDefault(), "%.1f",
-            findViewById<Slider>(R.id.sbLensSettingsDistortion).value)
+            distortionSlider.value)
         val hood = LensHood.snap(settings.getLensHood(id))
         findViewById<Slider>(R.id.sbLensSettingsHood).value = hood
         findViewById<TextView>(R.id.tvLensSettingsHood).text = getString(
