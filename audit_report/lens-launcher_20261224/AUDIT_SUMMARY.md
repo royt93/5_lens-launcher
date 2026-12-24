@@ -1,13 +1,13 @@
 # AUDIT_SUMMARY, lens-launcher (`com.mckimquyen.lenslauncher`), 2026-12-24
 
-Source HEAD `a9afad13` on `dev`. Version 2026.12.24 (20261224). Judged only from source and commands; logs in `evidence/`.
+Source HEAD `96137125` on `dev` (updated after the follow-up work; first written at `a9afad13`). Version 2026.12.24 (20261224). Judged only from source and commands; logs in `evidence/`.
 
-## Readiness score: 76/100
+## Readiness score: 78/100
 
-- Test health 25/30: 1984 host tests, 0 fail, 0 skip; androidTest not run this session.
+- Test health 26/30: 1990 host tests, 0 fail, 0 skip; androidTest not run this session.
 - Release security 14/30: HEAD and signing are clean, but a 2023 key and passwords stay in public history (CRIT-01).
 - Ads and test devices 18/20: 34 owner hashes kept in every build type; the ad seen on the Pixel was labelled Test Ad.
-- Runtime 11/20: Pixel cold start 767 ms, no crash; only a short smoke, no gesture or release run in this session.
+- Runtime 13/20: Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
 - Not measured: coverage (no jacoco), release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
 
 ## Keystore, config, test devices
@@ -27,8 +27,8 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 | Lens rendering (`views/LensView.kt`) | MOT PHAN | LOW | host tests pass (`LensRenderingContractTest`, `DepthOfFieldTest`); fisheye drawing not looked at in this run |
 | Multi-lens workspaces | MOT PHAN | LOW | `LensWorkspaceDaoTest` pass; pager test is androidTest, not run |
 | App list and ActHome | ON DINH | LOW | `AppAdapter*Test` pass; Home rendered with all icons (`smoke_pixel_03_after_ad_close.png`) |
-| List icon reload | ON DINH | LOW | `AppIconReloaderTest` 6/6; device proof in earlier session; wiring test missing (TEST-009) |
-| Lens app-choice dialog icons | CHUA XAC MINH | MEDIUM | code read only (MED-01) |
+| List icon reload | ON DINH | LOW | `AppIconReloaderTest` 6/6, `AppAdapterIconReloadTest` 2/2 with mutation check; device proof in an earlier session |
+| Lens app-choice dialog icons | MOT PHAN | LOW | MED-01 reproduced and fixed in `LensSettingsActivity`; device proof `evidence/icon004_18..19`; the Home-menu entry of the same adapter not re-run |
 | Search (engine, T9, contacts, quick actions) | ON DINH | LOW | `AppSearchEngineTest`, `T9SearchEngineTest`, `ContactSearchEngineTest`, `QuickActionEngine*Test` pass |
 | Settings tabs and reset | MOT PHAN | LOW | `ResetFlowTest`, `ResetPlanTest` pass; ActSettings opened on the Pixel; tab widget tests not run |
 | Room persistence and migrations | ON DINH | LOW | `AppPersistentRoomTest`, `AppDatabaseMigration13To14Test` pass |
@@ -43,18 +43,21 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 
 ## Numbers
 
-- Host unit tests: 1984 run, 0 fail, 0 errors, 0 skip (268 classes; 1985 `@Test` annotations, one not executed as a separate case). `evidence/unit_tests.exitcode` = 0.
+- Host unit tests: 1990 run, 0 fail, 0 skip on `96137125` (earlier run in `evidence/`: 1984 on `a9afad13`).
 - androidTest: 1198 `@Test` in source, NOT run this session. Earlier record: S24U 1194/0 with 9 skips on `b86d4733`, historical.
-- Lint: 0 errors, 20 warnings. Signing contract script: 8/8. Secret scan: exit 0.
+- Lint: 0 errors, 9 warnings (20 before LINT-010; `evidence/lint-results-devDebug.xml` is the first run). Signing contract script: 8/8. Secret scan: exit 0.
 - Smoke (Pixel `2B051FDH3006MU`, debug build 2026.12.24): ActSettings 767 ms; App Open ad with "Quảng cáo thử nghiệm" label closed by Back; Home screen shown; crash buffer 0.
 - No real ad seen. Banner ads ignored by owner instruction.
 
-## Task breakdown in `doc/task/todo/` (28 files, 8 added or updated now)
+## Task breakdown in `doc/task/`
 
-- Bug: ICON-004, TEST-009, ADS-001 (loop prompt added)
-- Enhance: LINT-010, TEST-010, BUILD-006
-- New task: QA-001
-- Idea and USP: IDEA-001
-- 20 older stories were not touched.
+Done in the follow-up (moved to `done/`, commits on `dev`, pushed):
 
-See `ISSUES_AND_FIX_PLAN.md`, `../../doc/task/todo/` and `evidence/`.
+- TEST-009 AppAdapter rebind guard test, with mutation check.
+- LINT-010 lint 20 to 9 (rest left on purpose, reasons in the story).
+- QA-001 `scripts/pixel-smoke.sh`.
+- ICON-004 app-choice dialog icon reload (first fix failed on the device, final fix proven).
+
+Still in `todo/`: TEST-010 coverage report (needs a gradle change, owner approval), BUILD-006 `local.properties` fallback (gradle), IDEA-001 context lens presets (idea only), ADS-001 (loop prompt added, still unproven on a device). 20 older stories were not touched.
+
+See `ISSUES_AND_FIX_PLAN.md`, `doc/task/` and `evidence/`.

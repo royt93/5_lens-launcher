@@ -11,16 +11,16 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 - Check: `git log --all --oneline -- app/keystore.jks`, `bash scripts/check-secrets.sh` (HEAD only).
 - Evidence: `evidence/history_secret_exposure.log`.
 
-## [MED-01] Lens-choice dialogs can show the launcher mark after a memory trim
-- Place: `adt/LensAppChoiceAdapter.kt:21`, used by `ui/LensSettingsActivity.kt:253` and `ui/home/LensMenuCoordinator.java:629,666`.
-- Root cause: reads `RAppsSingleton.getAppIcon(key) ?: app.icon`. `services/TaskUpdateApps.kt:47` stores `app.copy(icon = null)`, so the fallback is null once `BitmapCache` is trimmed, then `R.mipmap.ic_launcher` is drawn. Same class as the list-mode bug fixed in `a9afad13`.
-- Status: from code only. Home-menu path NOT reproduced on the Pixel (icons correct after trim, see ICON-004 update); `LensSettingsActivity` path untested. CHUA XAC MINH.
-- Fix: reuse `AppIconReloader` (`adt/AppIconReloader.kt`) in `getView` and refresh the row's drawable on load.
-- Check: Robolectric test with an empty cache, like `AppIconReloaderTest`; then device: `am send-trim-memory ... BACKGROUND`, open the dialog.
+## [MED-01] Lens app-choice dialog shows the launcher mark after a memory trim: FIXED
+- Place: `adt/LensAppChoiceAdapter.kt` (used by `ui/LensSettingsActivity.kt` and `ui/home/LensMenuCoordinator.java`).
+- Root cause: `getView` read the cache once and fell back to `mipmap/ic_launcher`; no reload (same class as the list bug `a9afad13`).
+- Reproduced on the Pixel from `LensSettingsActivity` after `RUNNING_CRITICAL` (7 rows on the cat mark, `evidence/icon004_07_lenssettings_picker.png`). The Home-menu entry did not show it because `LensView` refills the cache.
+- Fix: `AppIconReloader` plus `notifyDataSetChanged()` after a load. The first attempt (patch the requesting row) passed unit tests and failed on the device because `ListView` reuses row views; recorded in the story.
+- Proof: `LensAppChoiceAdapterIconReloadTest` (2, mutation checked) and device screenshots `evidence/icon004_18..19`. Story moved to `done/`.
+- Left unproven: the Home-menu entry of the same adapter was not re-run.
 
-## [MED-02] Icon-reload wiring in `AppAdapter` has no adapter-level test
-- Place: `adt/AppAdapter.java:87,536`. `AppIconReloaderTest` (6 tests) covers the reloader, not the rebind guard `key.equals(mApp.getIconCacheKey())`.
-- Fix: one Robolectric test that binds a row, recycles it to another app, then completes the load and asserts the first row's view is untouched.
+## [MED-02] Icon-reload wiring in `AppAdapter` had no adapter-level test: FIXED
+- `AppAdapterIconReloadTest` (2 tests); removing the key check fails the first. Story TEST-009 in `done/`.
 
 ## [LOW-01] Ad runtime paths still unproven on a device
 - Late interstitial guard `isGone` (commit `605478c7`) and `InFlightGate` holding across a slow load: `doc/task/todo/p3-ads-ads-001-device-proof-of-in-flight-gate.md`. SDK bytecode shows the slow-load case is unreachable (`AdManager.showInterstitial` never waits).
@@ -28,8 +28,8 @@ Source: HEAD `a9afad13` on `dev`. Every row below was read in source or produced
 ## [LOW-02] No coverage report
 - `app/build.gradle` has no jacoco setup, so there is no coverage number. Enabling needs a gradle edit (ask first, R20).
 
-## [LOW-03] Lint: 20 warnings, 0 errors
-- IconLauncherShape 5, CutPasteId 4 (`ui/LensSettingsActivity.kt:213,215`), UseKtx 3, NotifyDataSetChanged 2, others 1 each. Evidence `evidence/lint-results-devDebug.xml`.
+## [LOW-03] Lint: 9 warnings, 0 errors (was 20)
+- Cleared by LINT-010: UseKtx, CutPasteId, UnusedResources, UseCompatTextViewDrawableXml. Two `NotifyDataSetChanged` kept on purpose (all rows change) and suppressed with a reason. Left: IconLauncherShape 5, ApplySharedPref 1, AndroidGradlePluginVersion 1, UnusedTranslation 1, PluralsCandidate 1. First-run evidence `evidence/lint-results-devDebug.xml`.
 
 ## Checked, no defect
 - `POST_NOTIFICATIONS` is declared and no code posts a notification. Owner decided to keep it (2026-12-14). Not a new finding; Data Safety/Play review remains the owner's call.
