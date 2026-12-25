@@ -51,7 +51,7 @@
 
 - [ ] Backup toàn bộ repo trước khi làm (mọi branch, mọi remote) — script tự tạo `git bundle` backup, nhưng nên tự lưu thêm 1 bản riêng.
 - [ ] Thông báo TRƯỚC cho bất kỳ ai khác có clone repo — sau khi rewrite history, họ phải re-clone hoặc `git fetch` + reset cứng, không được merge/rebase bình thường.
-- [ ] Chạy `scripts/purge-keystore-history.sh --yes-i-have-backed-up-and-notified-everyone` (xoá `app/keystore.jks` khỏi mọi commit + redact `KS_ALIAS`/`KS_PW` plaintext theo `scripts/keystore-history-redact-expressions.txt`). Cần cài `git-filter-repo` trước: `brew install git-filter-repo`.
+- [ ] Chạy `scripts/purge-keystore-history.sh --yes-i-have-backed-up-and-notified-everyone` (xoá `app/keystore.jks` khỏi mọi commit + redact `KS_ALIAS`/`KS_PW` plaintext theo file expressions NGOÀI repo `~/.config/lens-launcher/keystore-history-redact-expressions.txt`, hoặc đặt `PURGE_EXPRESSIONS=<đường dẫn>`; mỗi dòng `literal:CŨ==>MỚI`, KHÔNG có dòng comment hay dòng trống). Cần cài `git-filter-repo` trước: `brew install git-filter-repo` (hoặc `pip3 install --user git-filter-repo`). Script tự dừng nếu còn mật khẩu, còn `app/keystore.jks` hoặc có ký hiệu `***REMOVED***` trong cây sau khi viết lại. Dry-run trên bản clone tạm 2026-12-25: chỉ file expressions cũ bị đổi, 0 file khác.
 - [ ] Force-push toàn bộ branch bị ảnh hưởng lên remote — **đây là thao tác phá hoại không đảo ngược được, Claude sẽ không tự chạy lệnh này**, Roy tự chạy khi đã sẵn sàng. Script không tự force-push.
 - [ ] Sau force-push: báo mọi người re-clone; xoá reflog + chạy GC trên server (GitHub tự làm với repo cũ sau 1 khoảng thời gian, hoặc liên hệ GitHub Support để xoá cache sớm hơn nếu cần).
 
