@@ -6,8 +6,12 @@
 #   2. Backs up every branch/tag/remote-ref to a git bundle next to the repo.
 #   3. Runs git filter-repo to (a) drop app/keystore.jks from every commit and
 #      (b) redact the KS_ALIAS/KS_PW plaintext that's still sitting in old
-#      gradle.properties revisions (see keystore-history-redact-expressions.txt).
-#   4. Re-adds the "origin"/"upstream" remotes filter-repo strips for safety, and
+#      gradle.properties revisions. The expressions hold the real values, so they
+#      live outside the repo (PURGE_EXPRESSIONS, default
+#      ~/.config/lens-launcher/keystore-history-redact-expressions.txt, one
+#      `literal:OLD==>NEW` per line and NO comment or blank lines).
+#   4. Fails if a value or a "***REMOVED***" marker is still in the rewritten tree.
+#   5. Re-adds the "origin"/"upstream" remotes filter-repo strips for safety, and
 #      stops. It does NOT force-push — that's a separate, coordinated, irreversible
 #      step (doc/task/SEC-001_OWNER_CHECKLIST.md step 5 last two boxes).
 #
@@ -28,6 +32,18 @@ if ! command -v git-filter-repo >/dev/null 2>&1; then
     exit 1
 fi
 
+# --replace-text treats every line as an expression: a "#" line would replace each "#" in
+# every file with ***REMOVED***.
+PURGE_EXPRESSIONS="${PURGE_EXPRESSIONS:-$HOME/.config/lens-launcher/keystore-history-redact-expressions.txt}"
+if [ ! -s "$PURGE_EXPRESSIONS" ]; then
+    echo "Expressions file missing or empty: $PURGE_EXPRESSIONS" >&2
+    exit 1
+fi
+if grep -qvE '^literal:[^=]+=[^=]*==>.+$' "$PURGE_EXPRESSIONS"; then
+    echo "Expressions file must contain only literal:OLD==>NEW lines (no comments, no blank lines)." >&2
+    exit 1
+fi
+
 if [ -n "$(git status --porcelain)" ]; then
     echo "Working tree is dirty. Commit or stash first." >&2
     exit 1
@@ -43,7 +59,23 @@ git bundle create "$BUNDLE" --all
 echo "Running git filter-repo ..."
 git filter-repo --force \
     --path app/keystore.jks --invert-paths \
-    --replace-text scripts/keystore-history-redact-expressions.txt
+    --replace-text "$PURGE_EXPRESSIONS"
+
+LEFTOVER_VALUES=$(mktemp)
+trap 'rm -f "$LEFTOVER_VALUES"' EXIT
+grep -E '^literal:KS_PW=' "$PURGE_EXPRESSIONS" | sed -E 's/^literal:(KS_PW=[^=]*)==>.*/\1/' > "$LEFTOVER_VALUES"
+if git grep -q -F -f "$LEFTOVER_VALUES" $(git rev-list --all) -- 2>/dev/null; then
+    echo "A redacted value is still in the rewritten history. Do not push." >&2
+    exit 1
+fi
+if git grep -q -F '***REMOVED***' HEAD --; then
+    echo "***REMOVED*** found in the rewritten tree: the expressions file damaged real files. Do not push." >&2
+    exit 1
+fi
+if [ -n "$(git log --all --oneline -- app/keystore.jks)" ]; then
+    echo "app/keystore.jks is still in history. Do not push." >&2
+    exit 1
+fi
 
 # filter-repo drops all remotes as a safety measure; put back what was there.
 [ -n "$ORIGIN_URL" ] && git remote add origin "$ORIGIN_URL"

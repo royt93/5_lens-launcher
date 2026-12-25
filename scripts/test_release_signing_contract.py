@@ -24,6 +24,19 @@ class ReleaseSigningContractTest(unittest.TestCase):
         offenders = [path for path in tracked if Path(path).suffix.lower() in forbidden_suffixes]
         self.assertEqual([], offenders, f"Tracked signing artifacts: {offenders}")
 
+    def test_history_redaction_expressions_are_not_tracked(self) -> None:
+        tracked = subprocess.run(
+            ["git", "ls-files"], cwd=ROOT, check=True, capture_output=True, text=True
+        ).stdout.splitlines()
+        offenders = [path for path in tracked if "redact-expressions" in path]
+        self.assertEqual([], offenders, "The expressions hold the real passwords; keep them outside the repo")
+
+    def test_purge_script_reads_expressions_from_outside_the_repo_and_checks_the_result(self) -> None:
+        script = (ROOT / "scripts" / "purge-keystore-history.sh").read_text(encoding="utf-8")
+        self.assertNotIn("scripts/keystore-history-redact-expressions.txt", script)
+        self.assertIn("PURGE_EXPRESSIONS", script)
+        self.assertIn("***REMOVED***", script, "a comment line in the expressions file corrupts every file")
+
     def test_tracked_gradle_properties_have_no_signing_secrets(self) -> None:
         content = (ROOT / "gradle.properties").read_text(encoding="utf-8")
         self.assertIsNone(
