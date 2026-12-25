@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | enhance |
-| Status | declined by owner (2026-10-29; no TalkBack work; do not re-propose unless explicitly reopened) |
+| Status | inprogress: reopened by owner 2026-12-25 (chose "mở lại A11Y-003"); host work done, device smoke and widget test open |
 | Priority | P2 |
 | Evidence | confirmed |
 | Epic | Accessibility |
@@ -25,10 +25,11 @@ Là người dùng TalkBack, tôi muốn làm được mọi thao tác lens khô
 
 ## Acceptance criteria
 
-- [ ] Thêm action a11y: mở tìm kiếm, chuyển lens trước/sau, tăng/giảm độ cong, mở quản lý lens.
-- [ ] Nhãn node và event dùng chung một hàm `labelFor(app)`.
-- [ ] `tvLensName` có mô tả và action.
-- [ ] Test `LensAccessibilityHelper` + widget test TalkBack action; chuỗi mới đủ 17 locale.
+- [x] Thêm action a11y: mở tìm kiếm, chuyển lens trước/sau (chỉ khi có lens khác), tăng/giảm độ cong, mở menu lens (menu này chứa quản lý lens). Đi qua đúng các listener của cử chỉ cảm ứng; độ cong kết thúc như một pinch xong nên vẫn hiện Save/dismiss. Bước 1.25x mỗi lần.
+- [x] Nhãn node và event dùng chung `labelFor(app)` (test: event có badge giống node).
+- [x] `tvLensName`: nhãn cho thao tác chạm ("Manage lenses"). Chưa thêm contentDescription riêng vì chữ hiển thị là tên lens, TalkBack đọc sẵn; chưa kiểm trên máy.
+- [x] Test host: `LensAccessibilityHelperTest` (25), `LensViewGestureActionsTest` (5), có kiểm tra đột biến cho guard lens và guard pinch. 6 chuỗi mới ở 17 locale (tôi tự dịch, AI translation, chưa native review).
+- [ ] Widget test TalkBack action trên máy thật và smoke trên TECNO (cần gỡ bản release lần nữa, chờ owner).
 
 ## Implementation notes
 
