@@ -13,16 +13,15 @@ object UIUtils {
 
     /**
      * Status-bar icons for a bar painted in colorPrimary: a light primary (dark mode) needs dark icons,
-     * a dark primary needs light ones. Navigation-bar icons follow colorSurface. Also tints the toolbar title and
+     * a dark primary needs light ones. Navigation-bar icons follow colorPrimary too: both callers paint it under the bar. Also tints the toolbar title and
      * navigation icon with colorOnPrimary.
      */
     fun applyPrimaryBarContrast(window: Window, anchor: View, toolbar: com.google.android.material.appbar.MaterialToolbar?) {
         val primary = MaterialColors.getColor(anchor, androidx.appcompat.R.attr.colorPrimary)
         val bars = WindowCompat.getInsetsController(window, window.decorView)
         bars.isAppearanceLightStatusBars = ColorUtils.calculateLuminance(primary) > LIGHT_BAR_LUMINANCE
-        // The theme fixes light navigation icons for every mode, which vanish on the dark surface.
-        bars.isAppearanceLightNavigationBars =
-            MaterialColors.isColorLight(MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorSurface))
+        // The theme fixes light navigation icons for every mode; the strip under the bar shows the root's colorPrimary.
+        bars.isAppearanceLightNavigationBars = MaterialColors.isColorLight(primary)
         val onPrimary = MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorOnPrimary)
         toolbar?.setTitleTextColor(onPrimary)
         toolbar?.setNavigationIconTint(onPrimary)

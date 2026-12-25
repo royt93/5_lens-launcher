@@ -16,7 +16,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The theme fixes light navigation icons for every mode; Settings and VIP must override that from the surface they draw on. */
+/** The theme fixes light navigation icons for every mode; Settings and VIP draw colorPrimary under the bar, so the override must follow that colour. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class UIUtilsNavigationBarContrastTest {
@@ -27,20 +27,20 @@ class UIUtilsNavigationBarContrastTest {
         val bars = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
         bars.isAppearanceLightNavigationBars = true
         UIUtils.applyPrimaryBarContrast(activity.window, View(activity), null)
-        val surface = MaterialColors.getColor(activity, com.google.android.material.R.attr.colorSurface, Color.MAGENTA)
-        return ColorUtils.calculateContrast(if (bars.isAppearanceLightNavigationBars) Color.BLACK else Color.WHITE, surface)
+        val underBar = MaterialColors.getColor(activity, androidx.appcompat.R.attr.colorPrimary, Color.MAGENTA)
+        return ColorUtils.calculateContrast(if (bars.isAppearanceLightNavigationBars) Color.BLACK else Color.WHITE, underBar)
     }
 
     @Test
     @Config(qualifiers = "night")
-    fun `navigation icons stay visible on the night surface`() {
+    fun `navigation icons stay visible on the night primary strip`() {
         val ratio = contrastAfterApplying()
         assertTrue("night navigation icon contrast=$ratio", ratio >= MIN_ICON_CONTRAST)
     }
 
     @Test
     @Config(qualifiers = "notnight")
-    fun `navigation icons stay visible on the day surface`() {
+    fun `navigation icons stay visible on the day primary strip`() {
         val ratio = contrastAfterApplying()
         assertTrue("day navigation icon contrast=$ratio", ratio >= MIN_ICON_CONTRAST)
     }
