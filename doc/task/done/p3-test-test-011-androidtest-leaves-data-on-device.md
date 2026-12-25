@@ -1,6 +1,6 @@
 # TEST-011: androidTest classes leave data behind on the test device
 
-- Priority: P3. Status: todo. Type: bug (test hygiene). Source: A50s run on 2026-12-24 (`audit_report/lens-launcher_20261224/ANDROIDTEST_A50S.md`).
+- Priority: P3. Status: done 2026-12-25 (all acceptance items met; owner asked to tidy the backlog). Type: bug (test hygiene). Source: A50s run on 2026-12-24 (`audit_report/lens-launcher_20261224/ANDROIDTEST_A50S.md`).
 
 ## Context and evidence
 
