@@ -30,7 +30,7 @@ Là người dùng TalkBack, tôi muốn làm được mọi thao tác lens khô
 - [x] `tvLensName`: nhãn cho thao tác chạm ("Manage lenses"). Chưa thêm contentDescription riêng vì chữ hiển thị là tên lens, TalkBack đọc sẵn; chưa kiểm trên máy.
 - [x] Test host: `LensAccessibilityHelperTest` (25), `LensViewGestureActionsTest` (5), có kiểm tra đột biến cho guard lens và guard pinch. 6 chuỗi mới ở 17 locale (tôi tự dịch, AI translation, chưa native review).
 - [x] Pixel 7 Pro (owner chọn Pixel 2026-12-25), `am instrument`: `LensGestureActionsAccessibilityTest` OK (2): nhãn thật của 6 action khớp resource, `performAccessibilityAction` của framework chạm đúng listener, `tvLensName` có nhãn chạm. Lần đầu đỏ vì app cài là bản build cũ (nhãn "Bật/tắt khóa tiêu điểm"); build lại rồi xanh. Log: `audit_report/lens-launcher_20261224/evidence/a11y003/`.
-- [ ] `AccessibilityActionsIntegrationTest` và `LensRemoveFromLensAccessibilityIntegrationTest` trên Pixel: chưa có kết quả. Thiết bị rớt kết nối giữa lần chạy (adb báo `device not found`), chưa chạy lại.
+- [x] Pixel, sau khi cắm lại: `AccessibilityActionsIntegrationTest` OK (4), `LensRemoveFromLensAccessibilityIntegrationTest` OK (4). Gói `ui` 608 test chạy trên Pixel cùng ngày, 1 đỏ không liên quan (xem TEST-004).
 
 ## Implementation notes
 
