@@ -327,6 +327,12 @@
     <string name="setting_lens_vignette_hint">렌즈를 드래그하는 동안 손가락에서 먼 아이콘을 살짝 어둡게 합니다. 기본값은 꺼짐입니다.</string>
     <string name="lens_rotate_forward_action">순서 앞으로 회전</string>
     <string name="lens_rotate_back_action">순서 뒤로 회전</string>
+    <string name="lens_search_action">검색 열기</string>
+    <string name="lens_previous_action">이전 렌즈</string>
+    <string name="lens_next_action">다음 렌즈</string>
+    <string name="lens_curvature_increase_action">곡률 높이기</string>
+    <string name="lens_curvature_decrease_action">곡률 낮추기</string>
+    <string name="lens_menu_action">렌즈 관리</string>
     <string name="lens_rotate_announcement">순서를 회전했습니다. 첫 앱: %1$s</string>
     <string name="setting_focus_peaking">포커스 피킹</string>
     <string name="setting_focus_peaking_hint">터치하거나 초점을 고정할 때 선명한 초점 영역의 아이콘을 둘러쌉니다. 강조 색상을 사용합니다. 기본값은 꺼짐입니다.</string>

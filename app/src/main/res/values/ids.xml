@@ -5,4 +5,10 @@
     <item name="action_toggle_focus_lock" type="id" />
     <item name="action_rotate_order_forward" type="id" />
     <item name="action_rotate_order_back" type="id" />
+    <item name="action_open_search" type="id" />
+    <item name="action_previous_lens" type="id" />
+    <item name="action_next_lens" type="id" />
+    <item name="action_curvature_increase" type="id" />
+    <item name="action_curvature_decrease" type="id" />
+    <item name="action_open_lens_menu" type="id" />
 </resources>

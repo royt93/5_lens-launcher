@@ -327,6 +327,12 @@
     <string name="setting_lens_vignette_hint">ເຮັດໃຫ້ໄອຄອນທີ່ຢູ່ໄກນິ້ວມືມືດລົງເລັກນ້ອຍເມື່ອລາກເລນ. ປິດຕາມຄ່າເລີ່ມຕົ້ນ.</string>
     <string name="lens_rotate_forward_action">ໝູນລຳດັບໄປໜ້າ</string>
     <string name="lens_rotate_back_action">ໝູນລຳດັບຖອຍຫຼັງ</string>
+    <string name="lens_search_action">ເປີດການຄົ້ນຫາ</string>
+    <string name="lens_previous_action">ເລນກ່ອນໜ້າ</string>
+    <string name="lens_next_action">ເລນຖັດໄປ</string>
+    <string name="lens_curvature_increase_action">ເພີ່ມຄວາມໂຄ້ງ</string>
+    <string name="lens_curvature_decrease_action">ຫຼຸດຄວາມໂຄ້ງ</string>
+    <string name="lens_menu_action">ຈັດການເລນ</string>
     <string name="lens_rotate_announcement">ໝູນລຳດັບແລ້ວ. ແອັບທຳອິດ: %1$s</string>
     <string name="setting_focus_peaking">ການເນັ້ນຈຸດໂຟກັດ</string>
     <string name="setting_focus_peaking_hint">ຂີດຂອບໄອຄອນໃນບໍລິເວນຊັດເມື່ອແຕະ ຫຼື ລັອກໂຟກັດ. ໃຊ້ສີເນັ້ນ. ປິດໄວ້ໂດຍຄ່າເລີ່ມຕົ້ນ.</string>

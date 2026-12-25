@@ -327,6 +327,12 @@
     <string name="setting_lens_vignette_hint">Meredupkan ikon yang jauh dari jari saat menggeser lensa. Nonaktif secara default.</string>
     <string name="lens_rotate_forward_action">Putar urutan maju</string>
     <string name="lens_rotate_back_action">Putar urutan mundur</string>
+    <string name="lens_search_action">Buka pencarian</string>
+    <string name="lens_previous_action">Lensa sebelumnya</string>
+    <string name="lens_next_action">Lensa berikutnya</string>
+    <string name="lens_curvature_increase_action">Tambah kelengkungan</string>
+    <string name="lens_curvature_decrease_action">Kurangi kelengkungan</string>
+    <string name="lens_menu_action">Kelola lensa</string>
     <string name="lens_rotate_announcement">Urutan diputar. Aplikasi pertama: %1$s</string>
     <string name="setting_focus_peaking">Penajaman fokus</string>
     <string name="setting_focus_peaking_hint">Menggarisbawahi ikon di area fokus tajam saat disentuh atau fokus dikunci. Menggunakan warna sorotan. Nonaktif secara default.</string>

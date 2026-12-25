@@ -327,6 +327,12 @@
     <string name="setting_lens_vignette_hint">ทำให้ไอคอนที่อยู่ไกลจากนิ้วมืดลงเล็กน้อยขณะลากเลนส์ ปิดไว้เป็นค่าเริ่มต้น</string>
     <string name="lens_rotate_forward_action">หมุนลำดับไปข้างหน้า</string>
     <string name="lens_rotate_back_action">หมุนลำดับย้อนกลับ</string>
+    <string name="lens_search_action">เปิดการค้นหา</string>
+    <string name="lens_previous_action">เลนส์ก่อนหน้า</string>
+    <string name="lens_next_action">เลนส์ถัดไป</string>
+    <string name="lens_curvature_increase_action">เพิ่มความโค้ง</string>
+    <string name="lens_curvature_decrease_action">ลดความโค้ง</string>
+    <string name="lens_menu_action">จัดการเลนส์</string>
     <string name="lens_rotate_announcement">หมุนลำดับแล้ว แอปแรก: %1$s</string>
     <string name="setting_focus_peaking">โฟกัสพีกกิง</string>
     <string name="setting_focus_peaking_hint">แสดงเส้นขอบไอคอนในบริเวณที่คมชัดเมื่อแตะหรือล็อกโฟกัส ใช้สีไฮไลต์ ปิดไว้โดยค่าเริ่มต้น</string>

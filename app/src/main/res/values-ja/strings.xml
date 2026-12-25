@@ -327,6 +327,12 @@
     <string name="setting_lens_vignette_hint">レンズをドラッグ中、指から遠いアイコンをわずかに暗くします。初期設定はオフです。</string>
     <string name="lens_rotate_forward_action">順序を前へ回転</string>
     <string name="lens_rotate_back_action">順序を後ろへ回転</string>
+    <string name="lens_search_action">検索を開く</string>
+    <string name="lens_previous_action">前のレンズ</string>
+    <string name="lens_next_action">次のレンズ</string>
+    <string name="lens_curvature_increase_action">湾曲を強める</string>
+    <string name="lens_curvature_decrease_action">湾曲を弱める</string>
+    <string name="lens_menu_action">レンズを管理</string>
     <string name="lens_rotate_announcement">順序を回転しました。先頭のアプリ: %1$s</string>
     <string name="setting_focus_peaking">フォーカスピーキング</string>
     <string name="setting_focus_peaking_hint">タッチ中またはフォーカス固定中に、ピントの合った領域のアイコンを囲みます。ハイライト色を使用します。初期設定ではオフです。</string>

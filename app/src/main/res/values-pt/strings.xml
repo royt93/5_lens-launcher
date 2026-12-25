@@ -337,6 +337,12 @@
     <string name="setting_lens_vignette_hint">Escurece levemente os ícones longe do dedo ao arrastar a lente. Desativado por padrão.</string>
     <string name="lens_rotate_forward_action">Girar ordem para frente</string>
     <string name="lens_rotate_back_action">Girar ordem para trás</string>
+    <string name="lens_search_action">Abrir pesquisa</string>
+    <string name="lens_previous_action">Lente anterior</string>
+    <string name="lens_next_action">Próxima lente</string>
+    <string name="lens_curvature_increase_action">Aumentar curvatura</string>
+    <string name="lens_curvature_decrease_action">Diminuir curvatura</string>
+    <string name="lens_menu_action">Gerir lentes</string>
     <string name="lens_rotate_announcement">Ordem girada. Primeiro app: %1$s</string>
     <string name="setting_focus_peaking">Realce de foco</string>
     <string name="setting_focus_peaking_hint">Contorna ícones na área nítida ao tocar ou fixar o foco. Usa a cor de destaque. Desativado por padrão.</string>
