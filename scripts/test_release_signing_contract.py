@@ -35,7 +35,7 @@ class ReleaseSigningContractTest(unittest.TestCase):
         script = (ROOT / "scripts" / "purge-keystore-history.sh").read_text(encoding="utf-8")
         self.assertNotIn("scripts/keystore-history-redact-expressions.txt", script)
         self.assertIn("PURGE_EXPRESSIONS", script)
-        self.assertIn("***REMOVED***", script, "a comment line in the expressions file corrupts every file")
+        self.assertIn("REMOVED_MARKER", script, "a comment line in the expressions file corrupts every file")
 
     def test_tracked_gradle_properties_have_no_signing_secrets(self) -> None:
         content = (ROOT / "gradle.properties").read_text(encoding="utf-8")

@@ -10,7 +10,7 @@
 #      live outside the repo (PURGE_EXPRESSIONS, default
 #      ~/.config/lens-launcher/keystore-history-redact-expressions.txt, one
 #      `literal:OLD==>NEW` per line and NO comment or blank lines).
-#   4. Fails if a value or a "***REMOVED***" marker is still in the rewritten tree.
+#   4. Fails if a value or the filter-repo REMOVED marker is still in the rewritten tree.
 #   5. Re-adds the "origin"/"upstream" remotes filter-repo strips for safety, and
 #      stops. It does NOT force-push — that's a separate, coordinated, irreversible
 #      step (doc/task/SEC-001_OWNER_CHECKLIST.md step 5 last two boxes).
@@ -33,13 +33,13 @@ if ! command -v git-filter-repo >/dev/null 2>&1; then
 fi
 
 # --replace-text treats every line as an expression: a "#" line would replace each "#" in
-# every file with ***REMOVED***.
+# every file with the REMOVED marker.
 PURGE_EXPRESSIONS="${PURGE_EXPRESSIONS:-$HOME/.config/lens-launcher/keystore-history-redact-expressions.txt}"
 if [ ! -s "$PURGE_EXPRESSIONS" ]; then
     echo "Expressions file missing or empty: $PURGE_EXPRESSIONS" >&2
     exit 1
 fi
-if grep -qvE '^literal:[^=]+=[^=]*==>.+$' "$PURGE_EXPRESSIONS"; then
+if grep -qvE '^literal:.+==>.+$' "$PURGE_EXPRESSIONS"; then
     echo "Expressions file must contain only literal:OLD==>NEW lines (no comments, no blank lines)." >&2
     exit 1
 fi
@@ -61,15 +61,16 @@ git filter-repo --force \
     --path app/keystore.jks --invert-paths \
     --replace-text "$PURGE_EXPRESSIONS"
 
+REMOVED_MARKER="***""REMOVED""***"
 LEFTOVER_VALUES=$(mktemp)
 trap 'rm -f "$LEFTOVER_VALUES"' EXIT
-grep -E '^literal:KS_PW=' "$PURGE_EXPRESSIONS" | sed -E 's/^literal:(KS_PW=[^=]*)==>.*/\1/' > "$LEFTOVER_VALUES"
+sed -E 's/^literal:(.*)==>.*/\1/' "$PURGE_EXPRESSIONS" | awk 'length($0) >= 8' > "$LEFTOVER_VALUES"
 if git grep -q -F -f "$LEFTOVER_VALUES" $(git rev-list --all) -- 2>/dev/null; then
     echo "A redacted value is still in the rewritten history. Do not push." >&2
     exit 1
 fi
-if git grep -q -F '***REMOVED***' HEAD --; then
-    echo "***REMOVED*** found in the rewritten tree: the expressions file damaged real files. Do not push." >&2
+if git grep -q -F "$REMOVED_MARKER" HEAD --; then
+    echo "The REMOVED marker is in the rewritten tree: the expressions file damaged real files. Do not push." >&2
     exit 1
 fi
 if [ -n "$(git log --all --oneline -- app/keystore.jks)" ]; then
