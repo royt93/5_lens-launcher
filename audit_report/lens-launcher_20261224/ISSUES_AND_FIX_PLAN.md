@@ -22,6 +22,14 @@ Source: first written at `a9afad13`, updated at `15dd811d` on `dev`. Every row b
 ## [MED-02] Icon-reload wiring in `AppAdapter` had no adapter-level test: FIXED
 - `AppAdapterIconReloadTest` (2 tests); removing the key check fails the first. Story TEST-009 in `done/`.
 
+## [MED-03] The two VIP redeem codes are in public git history and ship inside every build
+- Found 2026-12-25 while dry-running the CRIT-01 purge. Commit `e7373ff9` (2026-06-08) put the codes in `VipKeysTest.kt` and a doc; they are still in the history of `dev`, `master` and the old release branches. The values equal the current private config, so they were never rotated. `VIP_KEY_SECRET` and `VIP_LEGACY_30D_CODE` hold the same string.
+- Read from code, not run: `VipKeys.kt` builds the redeem map from `BuildConfig.VIP_LEGACY_30D_CODE` and `VIP_LEGACY_3D_CODE`, and `ActVipManagement` grants 30 or 3 days after a local lookup. No server, no per-user limit seen in this app's code. The ad SDK behaviour on repeat redemption was not tested.
+- So the codes are client-side by design: anyone can extract them from any APK, whether or not the git history is purged. The history leak adds little on top of that. Impact if abused: lost ad revenue, no user data.
+- NOT VERIFIED: whether VIP already granted survives a rotation. That state lives in the ad SDK, which I did not read or run.
+- Purge: 10 lines for these codes were added to the local expressions file; the dry-run found 0 commits still holding them.
+- Owner side: decide whether to rotate (new codes in `app.properties`, new build, tell anyone who was given a code). Not changed here.
+
 ## [LOW-01] Ad runtime paths still unproven on a device
 - Late interstitial guard `isGone` (commit `605478c7`) and `InFlightGate` holding across a slow load: `doc/task/todo/p3-ads-ads-001-device-proof-of-in-flight-gate.md`. SDK bytecode shows the slow-load case is unreachable (`AdManager.showInterstitial` never waits).
 
