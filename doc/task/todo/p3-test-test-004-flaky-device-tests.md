@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | test stability |
-| Status | todo |
+| Status | todo, kept open by owner: not reproduced in 12 runs (10 TECNO, 2 Pixel `ui`); reopen work only if it fails again |
 | Priority | P3 |
 | Evidence | confirmed flake pattern, cause NOT found |
 | Epic | Test trust |
