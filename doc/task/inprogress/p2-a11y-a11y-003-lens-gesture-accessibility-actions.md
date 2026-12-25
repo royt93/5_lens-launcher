@@ -50,7 +50,7 @@ If a test layer is not applicable, replace its checkbox with a reviewed rational
 ## Prompt để chạy loop
 
 ```text
-Làm story A11Y-003 (TalkBack không với được cử chỉ lens ngoài tap/long-press icon) trong doc/task/todo/p2-a11y-a11y-003-lens-gesture-accessibility-actions.md.
+Làm story A11Y-003 (TalkBack không với được cử chỉ lens ngoài tap/long-press icon) trong doc/task/inprogress/p2-a11y-a11y-003-lens-gesture-accessibility-actions.md.
 1. Đọc CLAUDE.md, doc/task/README.md, file story này; kiểm chứng lại evidence trong code trước khi sửa (nếu sai thì ghi vào story và dừng).
 2. TDD: viết test đỏ trước (unit, rồi widget nếu có UI, rồi integration nếu chạm nhiều module), xem nó fail đúng lý do, sửa tối thiểu, xem xanh.
 3. Chuyển file todo -> inprogress khi bắt đầu, inprogress -> done khi xong. Cập nhật doc/feature.md và doc/task/README.md ngay sau mỗi quyết định.
