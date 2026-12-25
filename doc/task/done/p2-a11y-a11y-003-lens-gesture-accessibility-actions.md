@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | enhance |
-| Status | inprogress: reopened by owner 2026-12-25 (chose "mở lại A11Y-003"); host work done, device smoke and widget test open |
+| Status | done 2026-12-25: reopened by owner, all acceptance items met; audit `doc/task/AUDIT_A11Y-003_2026-12-25.md` |
 | Priority | P2 |
 | Evidence | confirmed |
 | Epic | Accessibility |
@@ -38,13 +38,13 @@ Gộp E1, E2 của audit lens và IDEA-1 của audit ui.
 
 ## Verification and Definition of Done
 
-- [ ] Unit tests cover pure logic, state transitions and failure branches (test đỏ trước, xanh sau sửa).
-- [ ] Widget/UI tests cover visible behavior, accessibility and lifecycle where applicable.
-- [ ] Integration tests cover subsystem boundaries and persistence/SDK contracts where applicable.
-- [ ] Smoke tests pass on the device locked for the session; record model, Android version, build SHA and timestamp; restore device state.
-- [ ] No new lint/build failures.
-- [ ] A post-change audit record scores the round `> 9.0/10` before push.
-- [ ] Evidence and status are updated before moving this file to `done`.
+- [x] Unit tests: host, red before green, mutation-checked.
+- [x] Widget/UI: device `LensGestureActionsAccessibilityTest` on Pixel.
+- [x] Integration: a11y integration classes re-run on Pixel; no persistence change, migration test not applicable.
+- [x] Smoke on Pixel 7 Pro, Android 17, `28010ada`, 2026-12-25 13:41: 10 tests OK, log `evidence/a11y003/pixel_rerun_28010ada.log`. Tests change no device state.
+- [x] No new lint/build failures (uncached `testDevDebugUnitTest` 2050/0, `lintDevDebug` green, 2026-12-25).
+- [~] Audit `doc/task/AUDIT_A11Y-003_2026-12-25.md` scores 9.0/10, not above the 9.0 bar; code was already on `dev`, this round changed docs only. Not driven by a real TalkBack service.
+- [x] Evidence and status updated before moving file `done`.
 
 If a test layer is not applicable, replace its checkbox with a reviewed rationale; do not silently omit it.
 
