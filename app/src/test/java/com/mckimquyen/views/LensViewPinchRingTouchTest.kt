@@ -4,6 +4,7 @@ import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
@@ -22,6 +23,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -224,5 +226,26 @@ class LensViewPinchRingTouchTest {
         assertFalse(view.isRingRotatingForTest())
         assertNull(view.ringPendingTokenForTest())
         assertTrue("a cancel is not a release, nothing is stored", rings.isEmpty())
+    }
+
+    private class TextCanvas : Canvas() {
+        val texts = ArrayList<String>()
+        var pills = 0
+        override fun drawText(text: String, x: Float, y: Float, paint: Paint) { texts += text }
+        override fun drawRoundRect(rect: android.graphics.RectF, rx: Float, ry: Float, paint: Paint) { pills++ }
+    }
+
+    private fun drawAndRecord() = TextCanvas().also { view.draw(it) }
+
+    @Test
+    fun theCurvatureHudShowsTheLiveFactorOnlyWhileTheFingersAreDown() {
+        assertTrue("positive control: idle draws no HUD", drawAndRecord().texts.none { it.endsWith("x") && it.first().isDigit() })
+        val last = startPinchAndSpread()
+        val live = requireNotNull(view.liveDistortionFactor)
+        val during = drawAndRecord()
+        assertEquals(String.format(Locale.US, "%.1fx", live), during.texts.single { it.endsWith("x") && it.first().isDigit() })
+        assertEquals("one pill behind the text", 1, during.pills)
+        send(MotionEvent.ACTION_CANCEL, last + MOVE_INTERVAL_MS, CENTRE to PINCH_Y)
+        assertTrue("the HUD goes away with the gesture", drawAndRecord().texts.none { it.endsWith("x") && it.first().isDigit() })
     }
 }
