@@ -2,22 +2,23 @@
 
 Source HEAD `44fcfd70` on `dev` (updated after the follow-up work; first written at `a9afad13`). Version 2026.12.24 (20261224). Judged only from source and commands; logs in `evidence/`.
 
-## Readiness score: 78/100
+## Readiness score: 74/100 (recomputed 2026-12-25)
 
-- Test health 26/30: 2045 host tests, 0 fail, 0 skip; related androidTest run on the A50s: 73 passed, 0 failed (`ANDROIDTEST_A50S.md`).
+The first pass headline said 78, but its four parts (26+14+18+13) add to 71, so 78 was not supported. The parts below are re-scored from this audit's evidence and add to the headline.
+
+- Test health 27/30: 2050 host tests, 0 fail, 0 skip; related androidTest run on the A50s: 73 passed, 0 failed (`ANDROIDTEST_A50S.md`).
 - Release security 14/30: HEAD and signing are clean, but a 2023 key and passwords stay in public history (CRIT-01).
 - Ads and test devices 18/20: 34 owner hashes kept in every build type; the ad seen on the Pixel was labelled Test Ad.
-- Runtime 13/20: Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
+- Runtime 15/20 (was 13; adds Pixel whole-`ui` package twice, A11Y-003 device classes, TECNO fresh-install smoke; still no real TalkBack session and no release-build run this pass): Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
 - Coverage (host tests only): 42.26% lines (7425/17571), 39.7% branches (4251/10718), identical in 5 of 5 runs of `createDevDebugUnitTestCoverageReport` (about 80 s) with one shared JVM, `LensView` 233 lines each time. The earlier swing (7011 / 7387 / 7422 lines) came from `ActHomeSoftKeyboardFocusHookTest` reading the lens list before the default lens was seeded on a background thread, so no lens page bound in some orders; fixed in the test (seed first, assert a page is bound) and the `forkEvery = 1` workaround was removed. `evidence/coverage_report_stable.xml` is the older 42.04% run; `evidence/coverage_report.xml` is the first 39.2% run. Not measured: device coverage, release AAB (owner builds it; the fix `a9afad13` is in no AAB yet).
 
 ## What is not done (read this before trusting the score)
 
-- Readiness 78/100 was NOT recomputed after the follow-up work; the sub-scores above are the first-pass ones.
+- Score was recomputed on 2026-12-25 (74/100). Security stays 14/30 until CRIT-01 is applied for real.
 - CRIT-01 (2023 key and passwords in public git history): the purge script was dry-run on a throwaway clone only (0 keystore commits and 0 plaintext KS_ values left there); the real history is untouched and the force-push is the owner's step.
 - Most feature rows are MOT PHAN because their androidTest classes were not run as a full suite (owner policy: related classes only). The full 1198-test suite was not run.
 - API 30 loading fix of `DeviceStateGuardTest` is checked by bytecode only; no API 30 device was available.
 - `UiAutomationService already registered` on the A50s is unexplained (LOW-05).
-- The Phase 6 closing report in the format of `audit.MD` was never produced as one message.
 
 
 - Signing key `df9798291...` is untracked, git-ignored and identical to the copy in `myKeyStore/com.mckimquyen.lenslauncher/keystore.jks`.
@@ -52,7 +53,7 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 
 ## Numbers
 
-- Host unit tests: 2045 run, 0 fail after `LensViewHeldTouchDrawTest` (earlier in this audit: 2018, and 1984 on `a9afad13`).
+- Host unit tests: 2050 run, 0 fail after the last LensView test (earlier in this audit: 2018, and 1984 on `a9afad13`).
 - androidTest: 1198 `@Test` in source. Run this session only as 7 related classes on the A50s (`ANDROIDTEST_A50S.md`): 73 passed; `ThermalNormalRuleTest` fails there (device animation scales are 0.0) and a UiAutomation crash is unexplained (LOW-05). The TEST-011 cleanup and `DeviceStateGuardTest` passed on the TECNO (API 34, 10 tests); the API 30 loading fix is checked by bytecode only. Earlier record: S24U 1194/0 with 9 skips on `b86d4733`, historical.
 - Lint: 0 errors, 9 warnings (20 before LINT-010; `evidence/lint-results-devDebug.xml` is the first run). Signing contract script: 8/8. Secret scan: exit 0.
 - Smoke on the Samsung A50s `R58MA6WYRPE` (owner switched device; Pixel was no longer attached), debug build with all fixes: cold start OK, Terms accepted with the owner's OK, banner Test Ad only, no fullscreen ad, crash buffer 0. Screens `evidence/a50s_01_launch.png`, `a50s_02_after_terms.png`.
@@ -72,7 +73,7 @@ Done in the follow-up (moved to `done/`, commits on `dev`, pushed):
 - BUILD-006 `local.properties` fallback for the private config dir (owner approved; 6 real Gradle probes, contract test 9/9).
 - Extra coverage: `UtilLauncherTest` (7 tests, 0 to 48 of 51 lines, two mutation checks) `UtilAppSorterTest` (12 tests, 17 to 47 of 48 lines, three mutation checks) and `LayoutBackupIoWorkspaceTest` (9 tests, 0 to 40 of 48 lines; two of three mutations survived because they are behaviour-equivalent, see the test commit).
 
-Added after the first pass (owner picks 2026-12-24 and 25): CORE-011 lens list seed race (host test red then green, TECNO fresh-install smoke), A11Y-003 (in `inprogress/`), TEST-004 (2 whole-`ui` runs on the Pixel, 608 tests each: the flake did not reproduce; the one failure was the contrast defect above, fixed), `LensViewAppTouchTest`, `LensViewDetachReattachTest` and `LensViewHeldTouchDrawTest` (host touch, detach and held-touch draw tests with mutation checks); `LensView` line coverage 233 to 933 of 1685 after them (run of `createDevDebugUnitTestCoverageReport`).
+Added after the first pass (owner picks 2026-12-24 and 25): CORE-011 lens list seed race (host test red then green, TECNO fresh-install smoke), A11Y-003 (in `inprogress/`), TEST-004 (2 whole-`ui` runs on the Pixel, 608 tests each: the flake did not reproduce; the one failure was the contrast defect above, fixed), `LensViewAppTouchTest`, `LensViewDetachReattachTest` and `LensViewHeldTouchDrawTest` (host touch, detach and held-touch draw tests with mutation checks); `LensView` line coverage 233 to 978 of 1685 after them (run of `createDevDebugUnitTestCoverageReport`).
 
 Still in `todo/`: IDEA-001 context lens presets (idea only), ADS-001 (loop prompt added, still unproven on a device). 20 older stories were not touched.
 
