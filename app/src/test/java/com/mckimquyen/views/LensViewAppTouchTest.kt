@@ -44,10 +44,12 @@ class LensViewAppTouchTest {
         const val DRAG_STEP_PX = 6f
         const val STEP_MS = 16L
         const val SETTLE_MS = 1_500L
+        const val SETTLE_STEP_MS = 100L
     }
 
     private val launched = ArrayList<String>()
     private lateinit var view: LensView
+    private lateinit var activity: Activity
 
     @Before
     fun setUp() {
@@ -57,7 +59,7 @@ class LensViewAppTouchTest {
         })
         val icon = Bitmap.createBitmap(ICON_PX, ICON_PX, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
         apps.forEach { RAppsSingleton.instance.setAppIcon(it.iconCacheKey, icon) }
-        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        activity = Robolectric.buildActivity(Activity::class.java).setup().get()
         view = LensView(activity).apply {
             setPackageManager(activity.packageManager)
             appLauncherForTest = { pkg, _ -> launched.add(pkg) }
@@ -71,6 +73,9 @@ class LensViewAppTouchTest {
             layout(0, 0, SIZE_PX, SIZE_PX)
             draw(Canvas())
         }
+        // The activity's own layout pass resizes the view to the window; let it happen now so every test sees one size.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(SETTLE_STEP_MS))
+        view.draw(Canvas())
     }
 
     @After
@@ -100,8 +105,8 @@ class LensViewAppTouchTest {
         for (i in 0 until APP_COUNT) {
             if (!view.getAppBounds(i, candidate)) continue
             val d = Math.hypot(
-                (candidate.exactCenterX() - SIZE_PX / 2f).toDouble(),
-                (candidate.exactCenterY() - SIZE_PX / 2f).toDouble()
+                (candidate.exactCenterX() - view.width / 2f).toDouble(),
+                (candidate.exactCenterY() - view.height / 2f).toDouble()
             ).toFloat()
             if (d < bestDistance) { bestDistance = d; best.set(candidate) }
         }
@@ -174,5 +179,62 @@ class LensViewAppTouchTest {
         send(down, MotionEvent.ACTION_UP, bounds.exactCenterX(), bounds.exactCenterY())
         settle()
         assertTrue("a long press opens the quick-action menu, not the app (got $launched)", launched.isEmpty())
+    }
+
+    private fun drag(fromX: Float, fromY: Float, dx: Float, dy: Float, steps: Int = 8) {
+        val down = SystemClock.uptimeMillis()
+        send(down, MotionEvent.ACTION_DOWN, fromX, fromY)
+        repeat(steps) { step ->
+            val f = (step + 1) / steps.toFloat()
+            send(down, MotionEvent.ACTION_MOVE, fromX + dx * f, fromY + dy * f)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(STEP_MS))
+        }
+        send(down, MotionEvent.ACTION_UP, fromX + dx, fromY + dy)
+        settle()
+    }
+
+    @Test
+    fun aPullDownFromTheTopFiresTheSearchListenerOnceAndOpensNoApp() {
+        var searches = 0
+        view.onSearchSwipeDownListener = OnSearchSwipeDownListener { searches++ }
+        drag(fromX = view.width / 2f, fromY = 10f, dx = 0f, dy = 300f)
+        assertEquals("one pull, one search", 1, searches)
+        assertTrue("a search pull must not launch an app (got $launched)", launched.isEmpty())
+    }
+
+    @Test
+    fun aPullDownFromTheMiddleDoesNotOpenSearch() {
+        var searches = 0
+        view.onSearchSwipeDownListener = OnSearchSwipeDownListener { searches++ }
+        drag(fromX = view.width / 2f, fromY = view.height / 2f, dx = 0f, dy = 300f)
+        assertEquals("search is only reachable from the top slice", 0, searches)
+    }
+
+    @Test
+    fun swipesFromTheTwoEdgesSwitchLensInOppositeDirections() {
+        val seen = ArrayList<com.mckimquyen.gesture.EdgeSwipeDirection>()
+        view.onEdgeSwipeListener = OnEdgeSwipeListener { seen += it }
+        drag(fromX = 2f, fromY = view.height / 2f, dx = 300f, dy = 0f)
+        drag(fromX = view.width - 2f, fromY = view.height / 2f, dx = -300f, dy = 0f)
+        assertEquals("one switch per edge swipe, got $seen", 2, seen.size)
+        assertTrue(seen.none { it == com.mckimquyen.gesture.EdgeSwipeDirection.NONE })
+        assertTrue("the two edges must not give the same direction: $seen", seen[0] != seen[1])
+        assertTrue("an edge swipe must not launch an app (got $launched)", launched.isEmpty())
+    }
+
+    @Test
+    fun aSwipeFromTheRightEdgeAloneGoesToTheNextLens() {
+        val seen = ArrayList<com.mckimquyen.gesture.EdgeSwipeDirection>()
+        view.onEdgeSwipeListener = OnEdgeSwipeListener { seen += it }
+        drag(fromX = view.width - 2f, fromY = view.height / 2f, dx = -300f, dy = 0f)
+        assertEquals(listOf(com.mckimquyen.gesture.EdgeSwipeDirection.NEXT), seen)
+    }
+
+    @Test
+    fun aSidewaysDragInTheMiddleIsLeftToThePagerAndSwitchesNothing() {
+        val seen = ArrayList<com.mckimquyen.gesture.EdgeSwipeDirection>()
+        view.onEdgeSwipeListener = OnEdgeSwipeListener { seen += it }
+        drag(fromX = view.width / 2f, fromY = view.height / 2f, dx = 300f, dy = 0f)
+        assertTrue("only a swipe that starts at an edge switches lens: $seen", seen.isEmpty())
     }
 }
