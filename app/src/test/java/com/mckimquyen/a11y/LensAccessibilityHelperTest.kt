@@ -48,6 +48,13 @@ class LensAccessibilityHelperTest {
         `when`(stringContext.getString(com.mckimquyen.R.string.lens_focus_unlocked)).thenReturn(STATE_RELEASED)
         `when`(stringContext.getString(com.mckimquyen.R.string.lens_rotate_forward_action)).thenReturn(ROTATE_FORWARD)
         `when`(stringContext.getString(com.mckimquyen.R.string.lens_rotate_back_action)).thenReturn(ROTATE_BACK)
+        `when`(stringContext.getString(com.mckimquyen.R.string.lens_search_action)).thenReturn(SEARCH_LABEL)
+        `when`(stringContext.getString(com.mckimquyen.R.string.lens_previous_action)).thenReturn(PREVIOUS_LABEL)
+        `when`(stringContext.getString(com.mckimquyen.R.string.lens_next_action)).thenReturn(NEXT_LABEL)
+        `when`(stringContext.getString(com.mckimquyen.R.string.lens_curvature_increase_action)).thenReturn(CURVE_UP_LABEL)
+        `when`(stringContext.getString(com.mckimquyen.R.string.lens_curvature_decrease_action)).thenReturn(CURVE_DOWN_LABEL)
+        `when`(stringContext.getString(com.mckimquyen.R.string.lens_menu_action)).thenReturn(MENU_LABEL)
+        `when`(stringContext.getString(com.mckimquyen.R.string.notification_badge_count_description, "Calculator", 3)).thenReturn("Calculator, 3 unread")
         `when`(mockLensView.context).thenReturn(stringContext)
 
         sampleApps = listOf(
@@ -64,6 +71,8 @@ class LensAccessibilityHelperTest {
         lastLongClickedIndex = -1
         rotateCalls = mutableListOf()
         rotateResult = true
+        hostCalls = mutableListOf()
+        hostResult = true
     }
 
     private var focusPinned = false
@@ -71,12 +80,16 @@ class LensAccessibilityHelperTest {
     private var focusToggleResult = true
     private var rotateCalls = mutableListOf<Int>()
     private var rotateResult = true
+    private var hostCalls = mutableListOf<String>()
+    private var hostResult = true
 
     private fun createHelper(
         apps: List<App>? = sampleApps,
         showBadgesSetting: Boolean = false,
         withFocusLock: Boolean = false,
-        withRotate: Boolean = false
+        withRotate: Boolean = false,
+        withHostActions: Boolean = false,
+        otherLensExists: Boolean = false
     ): LensAccessibilityHelper {
         return LensAccessibilityHelper(
             host = mockLensView,
@@ -96,7 +109,12 @@ class LensAccessibilityHelperTest {
                 true
             },
             showBadgesSettingProvider = { showBadgesSetting },
+            moveAvailableProvider = { otherLensExists },
             focusLockPinnedProvider = { focusPinned },
+            onOpenSearch = if (withHostActions) { { hostCalls += "search"; hostResult } } else null,
+            onSwitchLens = if (withHostActions) { { forward -> hostCalls += if (forward) "next" else "previous"; hostResult } } else null,
+            onAdjustCurvature = if (withHostActions) { { increase -> hostCalls += if (increase) "curve+" else "curve-"; hostResult } } else null,
+            onOpenLensMenu = if (withHostActions) { { hostCalls += "menu"; hostResult } } else null,
             onFocusLockToggle = if (withFocusLock) {
                 { focusToggleCalls++; if (focusToggleResult) focusPinned = !focusPinned; focusToggleResult }
             } else null,
@@ -331,7 +349,102 @@ class LensAccessibilityHelperTest {
         assertFalse(host.actionList.any { it.id == com.mckimquyen.R.id.action_toggle_focus_lock })
     }
 
+    // ============================================================ A11Y-003 (owner reopened 2026-12-25): host-level gesture actions
+
+    private fun hostNode(helper: LensAccessibilityHelper) =
+        AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain()).also { helper.testPopulateNodeForHost(it) }
+
+    private val searchId = com.mckimquyen.R.id.action_open_search
+    private val previousId = com.mckimquyen.R.id.action_previous_lens
+    private val nextId = com.mckimquyen.R.id.action_next_lens
+    private val curveUpId = com.mckimquyen.R.id.action_curvature_increase
+    private val curveDownId = com.mckimquyen.R.id.action_curvature_decrease
+    private val menuId = com.mckimquyen.R.id.action_open_lens_menu
+
+    @Test
+    fun `host exposes search curvature and menu actions with labels, and lens switching only when another lens exists`() {
+        val single = hostNode(createHelper(withHostActions = true, otherLensExists = false))
+        assertEquals(SEARCH_LABEL, single.actionList.single { it.id == searchId }.label)
+        assertEquals(CURVE_UP_LABEL, single.actionList.single { it.id == curveUpId }.label)
+        assertEquals(CURVE_DOWN_LABEL, single.actionList.single { it.id == curveDownId }.label)
+        assertEquals(MENU_LABEL, single.actionList.single { it.id == menuId }.label)
+        assertFalse("a single lens has nothing to switch to", single.actionList.any { it.id == previousId || it.id == nextId })
+
+        val many = hostNode(createHelper(withHostActions = true, otherLensExists = true))
+        assertEquals(PREVIOUS_LABEL, many.actionList.single { it.id == previousId }.label)
+        assertEquals(NEXT_LABEL, many.actionList.single { it.id == nextId }.label)
+    }
+
+    @Test
+    fun `each host action reaches its handler with the right direction`() {
+        val helper = createHelper(withHostActions = true, otherLensExists = true)
+        assertTrue(helper.testPerformActionForHost(searchId))
+        assertTrue(helper.testPerformActionForHost(previousId))
+        assertTrue(helper.testPerformActionForHost(nextId))
+        assertTrue(helper.testPerformActionForHost(curveUpId))
+        assertTrue(helper.testPerformActionForHost(curveDownId))
+        assertTrue(helper.testPerformActionForHost(menuId))
+        assertEquals(listOf("search", "previous", "next", "curve+", "curve-", "menu"), hostCalls)
+    }
+
+    @Test
+    fun `host actions report failure when the view refuses`() {
+        hostResult = false
+        val helper = createHelper(withHostActions = true, otherLensExists = true)
+        listOf(searchId, previousId, nextId, curveUpId, curveDownId, menuId).forEach {
+            assertFalse(helper.testPerformActionForHost(it))
+        }
+        assertEquals("the handler was still asked once per action", 6, hostCalls.size)
+    }
+
+    @Test
+    fun `switching lenses is refused while no other lens exists and the handler is not asked`() {
+        val helper = createHelper(withHostActions = true, otherLensExists = false)
+        assertFalse(helper.testPerformActionForHost(previousId))
+        assertFalse(helper.testPerformActionForHost(nextId))
+        assertTrue(hostCalls.isEmpty())
+    }
+
+    @Test
+    fun `without host handlers there are no host actions and performing them fails`() {
+        val helper = createHelper(withHostActions = false, otherLensExists = true)
+        val node = hostNode(helper)
+        listOf(searchId, previousId, nextId, curveUpId, curveDownId, menuId).forEach { id ->
+            assertFalse(node.actionList.any { it.id == id })
+            assertFalse(helper.testPerformActionForHost(id))
+        }
+        assertTrue(hostCalls.isEmpty())
+    }
+
+    @Test
+    fun `app nodes never carry the host actions`() {
+        val helper = createHelper(withHostActions = true, otherLensExists = true)
+        val app = AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain())
+        helper.testPopulateNodeForVirtualView(0, app)
+        val hostIds = setOf(searchId, previousId, nextId, curveUpId, curveDownId, menuId)
+        assertFalse(app.actionList.any { it.id in hostIds })
+    }
+
+    @Test
+    fun `the spoken event text is the same label as the node, badge included`() {
+        val apps = listOf(sampleApps[0].copyWithNotificationCount(3), sampleApps[1], sampleApps[2])
+        val helper = createHelper(apps = apps, showBadgesSetting = true)
+        val node = AccessibilityNodeInfoCompat.wrap(AccessibilityNodeInfo.obtain())
+        helper.testPopulateNodeForVirtualView(0, node)
+        val event = android.view.accessibility.AccessibilityEvent.obtain()
+        helper.testPopulateEventForVirtualView(0, event)
+        assertEquals("positive control: the node carries the badge", "Calculator, 3 unread", node.text.toString())
+        assertEquals(node.text.toString(), event.contentDescription.toString())
+        assertEquals(listOf(node.text.toString()), event.text.map { it.toString() })
+    }
+
     private companion object {
+        const val SEARCH_LABEL = "Open search"
+        const val PREVIOUS_LABEL = "Previous lens"
+        const val NEXT_LABEL = "Next lens"
+        const val CURVE_UP_LABEL = "Increase curvature"
+        const val CURVE_DOWN_LABEL = "Decrease curvature"
+        const val MENU_LABEL = "Manage lenses"
         const val ROTATE_FORWARD = "Rotate order forward"
         const val ROTATE_BACK = "Rotate order back"
         const val ACTION_TITLE = "Toggle focus lock"

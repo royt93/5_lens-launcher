@@ -33,7 +33,12 @@ class LensAccessibilityHelper(
     private val focusLockPinnedProvider: () -> Boolean = { false },
     private val onFocusLockToggle: (() -> Boolean)? = null,
     /** FISH-035: one list step per call (+1 forward, -1 back); true when the order will change. */
-    private val onRotateOrder: ((steps: Int) -> Boolean)? = null
+    private val onRotateOrder: ((steps: Int) -> Boolean)? = null,
+    /** A11Y-003: the gestures a screen-reader user cannot make; each is one host-level action, never per app node. */
+    private val onOpenSearch: (() -> Boolean)? = null,
+    private val onSwitchLens: ((forward: Boolean) -> Boolean)? = null,
+    private val onAdjustCurvature: ((increase: Boolean) -> Boolean)? = null,
+    private val onOpenLensMenu: (() -> Boolean)? = null
 ) : ExploreByTouchHelper(host) {
 
     override fun onPopulateNodeForHost(node: AccessibilityNodeInfoCompat) {
@@ -55,9 +60,50 @@ class LensAccessibilityHelper(
                 R.id.action_rotate_order_back, host.context.getString(R.string.lens_rotate_back_action)
             ))
         }
+        addGestureActions(node)
     }
 
+    private fun addHostAction(node: AccessibilityNodeInfoCompat, id: Int, label: Int) {
+        node.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(id, host.context.getString(label)))
+    }
+
+    private fun addGestureActions(node: AccessibilityNodeInfoCompat) {
+        if (onOpenSearch != null) addHostAction(node, R.id.action_open_search, R.string.lens_search_action)
+        if (onSwitchLens != null && moveAvailableProvider()) {
+            addHostAction(node, R.id.action_previous_lens, R.string.lens_previous_action)
+            addHostAction(node, R.id.action_next_lens, R.string.lens_next_action)
+        }
+        if (onAdjustCurvature != null) {
+            addHostAction(node, R.id.action_curvature_increase, R.string.lens_curvature_increase_action)
+            addHostAction(node, R.id.action_curvature_decrease, R.string.lens_curvature_decrease_action)
+        }
+        if (onOpenLensMenu != null) addHostAction(node, R.id.action_open_lens_menu, R.string.lens_menu_action)
+    }
+
+    private val gestureActionIds = setOf(
+        R.id.action_open_search, R.id.action_previous_lens, R.id.action_next_lens,
+        R.id.action_curvature_increase, R.id.action_curvature_decrease, R.id.action_open_lens_menu
+    )
+
+    private fun performGestureAction(action: Int): Boolean = when (action) {
+        R.id.action_open_search -> onOpenSearch?.invoke()
+        R.id.action_previous_lens -> if (moveAvailableProvider()) onSwitchLens?.invoke(false) else false
+        R.id.action_next_lens -> if (moveAvailableProvider()) onSwitchLens?.invoke(true) else false
+        R.id.action_curvature_increase -> onAdjustCurvature?.invoke(true)
+        R.id.action_curvature_decrease -> onAdjustCurvature?.invoke(false)
+        R.id.action_open_lens_menu -> onOpenLensMenu?.invoke()
+        else -> false
+    } == true
+
+    private fun labelFor(app: App): String =
+        if (LensView.shouldDrawNotificationBadge(showBadgesSettingProvider(), app.notificationCount)) {
+            host.context.getString(R.string.notification_badge_count_description, app.label.toString(), app.notificationCount)
+        } else {
+            app.label.toString()
+        }
+
     override fun performAccessibilityAction(host: android.view.View, action: Int, args: Bundle?): Boolean = when {
+        action in gestureActionIds -> performGestureAction(action)
         action == R.id.action_toggle_focus_lock && onFocusLockToggle != null -> onFocusLockToggle.invoke()
         action == R.id.action_rotate_order_forward && onRotateOrder != null -> onRotateOrder.invoke(ROTATE_STEP_FORWARD)
         action == R.id.action_rotate_order_back && onRotateOrder != null -> onRotateOrder.invoke(ROTATE_STEP_BACK)
@@ -93,18 +139,7 @@ class LensAccessibilityHelper(
             return
         }
 
-        val app = apps[virtualViewId]
-        // UI-024: same gate the visual badge paths use (LensView/AppAdapter) - TalkBack must not
-        // announce an unread count the user has turned the badge display off for.
-        val label = if (LensView.shouldDrawNotificationBadge(showBadgesSettingProvider(), app.notificationCount)) {
-            host.context.getString(
-                R.string.notification_badge_count_description,
-                app.label.toString(),
-                app.notificationCount
-            )
-        } else {
-            app.label.toString()
-        }
+        val label = labelFor(apps[virtualViewId])
 
         node.text = label
         node.contentDescription = label
@@ -171,7 +206,7 @@ class LensAccessibilityHelper(
     override fun onPopulateEventForVirtualView(virtualViewId: Int, event: AccessibilityEvent) {
         val apps = appProvider()
         if (apps != null && virtualViewId in apps.indices) {
-            val label = apps[virtualViewId].label.toString()
+            val label = labelFor(apps[virtualViewId])
             event.contentDescription = label
             event.text.add(label)
         }
@@ -179,6 +214,10 @@ class LensAccessibilityHelper(
 
     @VisibleForTesting
     internal fun testPopulateNodeForHost(node: AccessibilityNodeInfoCompat) = onPopulateNodeForHost(node)
+
+    @VisibleForTesting
+    internal fun testPopulateEventForVirtualView(id: Int, event: AccessibilityEvent) =
+        onPopulateEventForVirtualView(id, event)
 
     @VisibleForTesting
     internal fun testPerformActionForHost(action: Int) = performAccessibilityAction(host, action, null)
