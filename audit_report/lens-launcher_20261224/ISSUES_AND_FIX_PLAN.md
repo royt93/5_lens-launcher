@@ -26,7 +26,10 @@ Source: first written at `a9afad13`, updated at `15dd811d` on `dev`. Every row b
 - Found 2026-12-25 while dry-running the CRIT-01 purge. Commit `e7373ff9` (2026-06-08) put the codes in `VipKeysTest.kt` and a doc; they are still in the history of `dev`, `master` and the old release branches. The values equal the current private config, so they were never rotated. `VIP_KEY_SECRET` and `VIP_LEGACY_30D_CODE` hold the same string.
 - Read from code, not run: `VipKeys.kt` builds the redeem map from `BuildConfig.VIP_LEGACY_30D_CODE` and `VIP_LEGACY_3D_CODE`, and `ActVipManagement` grants 30 or 3 days after a local lookup. No server, no per-user limit seen in this app's code. The ad SDK behaviour on repeat redemption was not tested.
 - So the codes are client-side by design: anyone can extract them from any APK, whether or not the git history is purged. The history leak adds little on top of that. Impact if abused: lost ad revenue, no user data.
-- NOT VERIFIED: whether VIP already granted survives a rotation. That state lives in the ad SDK, which I did not read or run.
+- SDK read (AdmobApplovinWrapper 1.8.5, bytecode via `javap`, nothing run): `isVipByKeyActive` only compares a stored expiry (`vipByKeyUntil`, max with the auto-trial expiry) with the clock. It does not look at the code again, so VIP already granted survives a code rotation.
+- Same bytecode: a redeem code is checked against `vipRedeemCodes`, then recorded in a `|`-separated list in SharedPreferences, apparently to refuse a second use on the same device. That list is on the device, so clearing app data should allow another redeem. Not run.
+- The expiry and the list are signed with `vipKeySecret` as the integrity secret. Rotating `VIP_KEY_SECRET` may make stored VIP state fail its signature on upgrade. NOT VERIFIED; test on a device with an active VIP before changing it.
+- Rotate the two redeem codes only if the secret stays the same; that way granted VIP is kept.
 - Purge: 10 lines for these codes were added to the local expressions file; the dry-run found 0 commits still holding them.
 - Owner side: decide whether to rotate (new codes in `app.properties`, new build, tell anyone who was given a code). Not changed here.
 
