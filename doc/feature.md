@@ -197,7 +197,7 @@ FISH-022 đã chuyển Implemented; không còn nằm trong Picked.
 - **FISH-049 — Xem trước lens kế bên ở dải cạnh (hủy 2026-11-14, trước khi viết spec và code)**: ý tưởng hiện tên lens kế bằng một nhãn nhỏ khi ngón vào dải cạnh 32 dp, trước khi vượt ngưỡng chuyển. Đo bằng hằng số thật (`EdgeSwipePolicy`, `LensView`, kích thước và mật độ máy lấy từ adb): vuốt từ dải cạnh chuyển lens sau chỉ **16 dp** ngang (A50s 42 px, KJ7 48 px, Pixel 56 px), tức khoảng **16-32 ms** ở 500-1000 dp/s, một hai frame ở 60 Hz; nhãn 8 ký tự rộng 162-280 px, rộng hơn cả dải cạnh (84-112 px); và `tvLensName` đã hiện tên lens đang chọn ngay sau khi chuyển. Muốn đọc được phải thêm ngưỡng giữ 200-250 ms, là một cử chỉ mới khó khám phá và tranh với long-press, cùng rủi ro 'đúng nhưng không nhìn thấy' đã hủy FISH-045. Chọn bỏ khi chưa tốn công code. Chứng cứ `doc/task/evidence/fish-049/edge-preview-timing-probe.txt` (touch slop 8 dp là giả định, chưa đọc từ máy).
 
 - **Ads/IAP/monetization (2026-10-29)**: owner loại khỏi phạm vi; không đề xuất hay triển khai trừ khi owner mở lại rõ ràng.
-- **TalkBack — A11Y-002/A11Y-003 (2026-10-29)**: owner từ chối, không hỏi lại hay triển khai trừ khi owner mở lại rõ ràng. Giữ accessibility cơ bản của các control hiện có.
+- **TalkBack — A11Y-002 (2026-10-29)**: owner từ chối; **A11Y-003 mở lại và xong 2026-12-25** (6 action a11y cho cử chỉ lens). Riêng A11Y-002 owner từ chối, không hỏi lại hay triển khai trừ khi owner mở lại rõ ràng. Giữ accessibility cơ bản của các control hiện có.
 
 ## 💭 Ideas
 

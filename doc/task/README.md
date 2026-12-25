@@ -216,7 +216,7 @@ Checked one by one against the decisions recorded in this file. None is workable
 | `TEST-001` CI trustworthy gates | declined 2026-09-07 (no CI-gate process work); standing decision |
 | `REL-002` Play privacy release gate, `VIP-001` trusted entitlement, `MON-001` privacy-first billing, `INSIGHT-001` local usage insights | the ADS-001-dependent chain, declined 2026-09-22 |
 | `STORE-001`..`STORE-006` | `store-assets` is internal tooling, excluded from the product loop by owner decision (2026-09-07) |
-| `A11Y-002`, `A11Y-003` | TalkBack work declined 2026-10-29 |
+| `A11Y-002` | TalkBack work declined 2026-10-29 (`A11Y-003` reopened and done 2026-12-25) |
 | `FISH-002` Edge alphabet scrubber | declined 2026-09-20 |
 | `FISH-001` Smart Focus map, `FISH-003` Contextual lens rings, `FISH-005` Smart cluster halo | declined as consequence of the ADS-001-dependent chain (2026-09-22); `FISH-006` already shipped a lite re-scope of `FISH-001` |
 
@@ -235,7 +235,8 @@ Source: S24U release measurements of 2026-11-28 (corrected block at the end of `
 | `UI-032` search insets (E1) and bar icons on a dark wallpaper (E6) | P3 | 3 | not reproduced | [todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md](todo/p3-ui-ui-032-system-bars-and-search-insets-probe.md) |
 | `CORE-010` ✅ done 2026-11-29 two unguarded `startActivity` sites (host tests; one site untested) | P3 | 1 | read only | [done/p3-core-core-010-unguarded-startactivity-sites.md](done/p3-core-core-010-unguarded-startactivity-sites.md) |
 | `CORE-011` ✅ done 2026-12-24 ActHome read the lens list before the default lens was seeded (host test red→green; TECNO fresh-install smoke) | P3 | 1 | read only | [done/p3-core-core-011-lens-list-seed-race.md](done/p3-core-core-011-lens-list-seed-race.md) |
-| `TEST-004` four prior device flakes: not reproduced on Pixel (ui 596/597 twice; four suspected classes in order 3/3); KJ7/S24U cause still unknown | P3 | 3 | device-specific flake not excluded | [todo/p3-test-test-004-flaky-device-tests.md](todo/p3-test-test-004-flaky-device-tests.md) |
+| `TEST-011` ✅ done 2026-12-25 androidTest classes left lens and app rows on the device; `DeviceStateGuard` now removes what a test added (red→green test, A50s before/after DB diff) | P3 | 1 | A50s only; DeviceStateGuardTest cannot load on API 30 | [done/p3-test-test-011-androidtest-leaves-data-on-device.md](done/p3-test-test-011-androidtest-leaves-data-on-device.md) |
+| `TEST-004` four prior device flakes: not reproduced: Pixel ui 608 twice, suspect classes 3/3, TECNO 10/10 (2026-12-25); cause still unknown, kept open | P3 | 3 | device-specific flake not excluded | [todo/p3-test-test-004-flaky-device-tests.md](todo/p3-test-test-004-flaky-device-tests.md) |
 | `OPS-001` A50s and S24U restore, verified | P3 | 1 | A50s confirmed, S24U unverified | [todo/p3-ops-ops-001-device-hygiene.md](todo/p3-ops-ops-001-device-hygiene.md) |
 | `TEST-006` R7 restore verification — partial: upgrade row-reask measured; bmgr file-level result (flag returned, marker absent) measured; post-restore row screenshot invalid because baseline cleanup preceded it; Play-signed upgrade and other transports not covered | P3 | 3 | partial; renamed from the duplicate TEST-005 on 2026-12-06 | [done/p3-test-test-006-r7-restore-plan.md](done/p3-test-test-006-r7-restore-plan.md) |
 
@@ -328,7 +329,7 @@ Giới hạn: agent audit ui chưa đọc hết `LensView.kt`, `ActAbout.java`, 
 
 | ID | P | SP | Story |
 |---|---|---|---|
-| `A11Y-003` | P2 | 3 | [TalkBack không với được cử chỉ lens ngoài tap/long-press icon](inprogress/p2-a11y-a11y-003-lens-gesture-accessibility-actions.md) |
+| `A11Y-003` | P2 | 3 | [TalkBack không với được cử chỉ lens ngoài tap/long-press icon](done/p2-a11y-a11y-003-lens-gesture-accessibility-actions.md) |
 | `CORE-005` ✅ done 2026-10-22 | P2 | 3 | [Icon pack nhận diện bằng nhãn hiển thị thay vì package](done/p2-core-core-005-icon-pack-identity-by-package.md) |
 | `DB-007` ✅ done 2026-10-23 | P2 | 3 | [Backup v2 không chứa physics từng lens](done/p2-db-db-007-backup-v2-include-lens-physics.md) |
 | `PERF-006` ✅ done 2026-10-23 | P2 | 3 | [Reload một icon quét lại toàn bộ icon pack và parse appfilter mỗi lần](done/p2-perf-perf-006-icon-reload-reuses-icon-pack-cache.md) |
