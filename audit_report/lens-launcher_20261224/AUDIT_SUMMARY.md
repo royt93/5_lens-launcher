@@ -53,7 +53,7 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 
 ## Numbers
 
-- Host unit tests: 2050 run, 0 fail after the last LensView test (earlier in this audit: 2018, and 1984 on `a9afad13`).
+- Host unit tests: 2061 run, 0 fail, 0 error after the 2026-12-25 LensView tests (`LensViewFocusLockLaunchTest` 6, `LensViewHoldDragRingTest` 5; both mutation-checked, the second repeated 5 times). `LensView` lines covered: 1087 of 1685 (was 979). Earlier in this audit: 2050, 2018, and 1984 on `a9afad13`. The 74/100 score is not recomputed: the test component stays in the 27/30 band.
 - androidTest: 1198 `@Test` in source. Run this session only as 7 related classes on the A50s (`ANDROIDTEST_A50S.md`): 73 passed; `ThermalNormalRuleTest` fails there (device animation scales are 0.0) and a UiAutomation crash is unexplained (LOW-05). The TEST-011 cleanup and `DeviceStateGuardTest` passed on the TECNO (API 34, 10 tests); the API 30 loading fix is checked by bytecode only. Earlier record: S24U 1194/0 with 9 skips on `b86d4733`, historical.
 - Lint: 0 errors, 9 warnings (20 before LINT-010; `evidence/lint-results-devDebug.xml` is the first run). Signing contract script: 8/8. Secret scan: exit 0.
 - Smoke on the Samsung A50s `R58MA6WYRPE` (owner switched device; Pixel was no longer attached), debug build with all fixes: cold start OK, Terms accepted with the owner's OK, banner Test Ad only, no fullscreen ad, crash buffer 0. Screens `evidence/a50s_01_launch.png`, `a50s_02_after_terms.png`.
