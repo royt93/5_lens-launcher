@@ -85,6 +85,12 @@ public final class LensViewHolder {
             return true;
         });
         tvLensName.setOnClickListener(v -> host.requestLensManagement());
+        // A11Y-003: say what the tap does instead of leaving TalkBack with a bare "double tap to activate".
+        androidx.core.view.ViewCompat.replaceAccessibilityAction(
+                tvLensName,
+                androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                activity.getString(R.string.lens_menu_action),
+                null);
         tvLensName.setOnLongClickListener(v -> {
             host.offerLensMenu(v);
             return true;
