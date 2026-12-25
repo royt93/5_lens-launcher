@@ -312,6 +312,8 @@ class LensView : View {
          * Pure function to scale and clamp live curvature during a pinch gesture.
          * Clamped to [min, max] (defaults to [0.5f, 5.0f]).
          */
+        private const val CURVATURE_STEP = 1.25f
+
         @androidx.annotation.VisibleForTesting
         internal fun calculatePinchDistortion(
             current: Float,
@@ -1539,6 +1541,20 @@ class LensView : View {
         }
     }
 
+    /** A11Y-003: one pinch-equivalent step; ends like a finished pinch so the Save/dismiss confirmation still follows. */
+    private fun adjustCurvatureStep(increase: Boolean): Boolean {
+        val current = liveDistortionFactor
+            ?: mUtilSettings?.getDistortionFactor(lensId)
+            ?: UtilSettings.DEFAULT_DISTORTION_FACTOR
+        val next = calculatePinchDistortion(current, if (increase) CURVATURE_STEP else 1f / CURVATURE_STEP)
+        if (next == current) return false
+        liveDistortionFactor = next
+        invalidate()
+        mPinchReported = false
+        reportPinchFinished(next)
+        return true
+    }
+
     private fun installAccessibilityHelper() {
         mAccessibilityHelper = LensAccessibilityHelper(
             host = this,
@@ -1553,6 +1569,18 @@ class LensView : View {
             onFocusLockToggle = { toggleFocusLockAt(width / 2f, height / 2f) },
             // FISH-035: same confirmed-commit path as the gesture; needs no pin.
             onRotateOrder = { steps -> rotateAndCommit(steps) },
+            // A11Y-003: the same listeners the touch gestures use, so a screen reader reaches identical behaviour.
+            onOpenSearch = { onSearchSwipeDownListener?.let { it.onSearchSwipeDown(); true } == true },
+            onSwitchLens = { forward ->
+                onEdgeSwipeListener?.let {
+                    it.onEdgeSwipe(if (forward) EdgeSwipeDirection.NEXT else EdgeSwipeDirection.PREVIOUS)
+                    true
+                } == true
+            },
+            onAdjustCurvature = { increase -> adjustCurvatureStep(increase) },
+            onOpenLensMenu = {
+                onEmptySpaceLongPressListener?.let { it.onEmptySpaceLongPress(width / 2f, height / 2f); true } == true
+            },
             // UI-024: TalkBack must honor the same toggle the visual badge paths do.
             showBadgesSettingProvider = {
                 mUtilSettings?.let {
