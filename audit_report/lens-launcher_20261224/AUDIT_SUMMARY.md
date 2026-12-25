@@ -4,7 +4,7 @@ Source HEAD `44fcfd70` on `dev` (updated after the follow-up work; first written
 
 ## Readiness score: 78/100
 
-- Test health 26/30: 2041 host tests, 0 fail, 0 skip; related androidTest run on the A50s: 73 passed, 0 failed (`ANDROIDTEST_A50S.md`).
+- Test health 26/30: 2045 host tests, 0 fail, 0 skip; related androidTest run on the A50s: 73 passed, 0 failed (`ANDROIDTEST_A50S.md`).
 - Release security 14/30: HEAD and signing are clean, but a 2023 key and passwords stay in public history (CRIT-01).
 - Ads and test devices 18/20: 34 owner hashes kept in every build type; the ad seen on the Pixel was labelled Test Ad.
 - Runtime 13/20: Pixel cold start 767 ms, no crash; ICON-004 fix proven on the device after a forced memory trim; no gesture run, no release build.
@@ -52,7 +52,7 @@ Status uses only evidence from this session: a passing test class (host) or a sc
 
 ## Numbers
 
-- Host unit tests: 2041 run, 0 fail on `44fcfd70` (earlier in this audit: 2018, and 1984 on `a9afad13`).
+- Host unit tests: 2045 run, 0 fail after `LensViewHeldTouchDrawTest` (earlier in this audit: 2018, and 1984 on `a9afad13`).
 - androidTest: 1198 `@Test` in source. Run this session only as 7 related classes on the A50s (`ANDROIDTEST_A50S.md`): 73 passed; `ThermalNormalRuleTest` fails there (device animation scales are 0.0) and a UiAutomation crash is unexplained (LOW-05). The TEST-011 cleanup and `DeviceStateGuardTest` passed on the TECNO (API 34, 10 tests); the API 30 loading fix is checked by bytecode only. Earlier record: S24U 1194/0 with 9 skips on `b86d4733`, historical.
 - Lint: 0 errors, 9 warnings (20 before LINT-010; `evidence/lint-results-devDebug.xml` is the first run). Signing contract script: 8/8. Secret scan: exit 0.
 - Smoke on the Samsung A50s `R58MA6WYRPE` (owner switched device; Pixel was no longer attached), debug build with all fixes: cold start OK, Terms accepted with the owner's OK, banner Test Ad only, no fullscreen ad, crash buffer 0. Screens `evidence/a50s_01_launch.png`, `a50s_02_after_terms.png`.
@@ -72,7 +72,7 @@ Done in the follow-up (moved to `done/`, commits on `dev`, pushed):
 - BUILD-006 `local.properties` fallback for the private config dir (owner approved; 6 real Gradle probes, contract test 9/9).
 - Extra coverage: `UtilLauncherTest` (7 tests, 0 to 48 of 51 lines, two mutation checks) `UtilAppSorterTest` (12 tests, 17 to 47 of 48 lines, three mutation checks) and `LayoutBackupIoWorkspaceTest` (9 tests, 0 to 40 of 48 lines; two of three mutations survived because they are behaviour-equivalent, see the test commit).
 
-Added after the first pass (owner picks 2026-12-24 and 25): CORE-011 lens list seed race (host test red then green, TECNO fresh-install smoke), A11Y-003 (in `inprogress/`), TEST-004 (2 whole-`ui` runs on the Pixel, 608 tests each: the flake did not reproduce; the one failure was the contrast defect above, fixed), `LensViewAppTouchTest` and `LensViewDetachReattachTest` (host touch and detach tests with mutation checks).
+Added after the first pass (owner picks 2026-12-24 and 25): CORE-011 lens list seed race (host test red then green, TECNO fresh-install smoke), A11Y-003 (in `inprogress/`), TEST-004 (2 whole-`ui` runs on the Pixel, 608 tests each: the flake did not reproduce; the one failure was the contrast defect above, fixed), `LensViewAppTouchTest`, `LensViewDetachReattachTest` and `LensViewHeldTouchDrawTest` (host touch, detach and held-touch draw tests with mutation checks); `LensView` line coverage 233 to 933 of 1685 after them (run of `createDevDebugUnitTestCoverageReport`).
 
 Still in `todo/`: IDEA-001 context lens presets (idea only), ADS-001 (loop prompt added, still unproven on a device). 20 older stories were not touched.
 
