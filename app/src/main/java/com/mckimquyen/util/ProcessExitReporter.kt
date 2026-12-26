@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.core.content.edit
 import com.mckimquyen.app.ApplicationScope
 import kotlinx.coroutines.Dispatchers
@@ -66,6 +67,7 @@ object ProcessExitReporter {
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     private fun report(context: Context) {
         val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return
         val records = manager.getHistoricalProcessExitReasons(context.packageName, 0, MAX_RECORDS).map {
