@@ -1,6 +1,6 @@
 # VIP code rotation plan for Compass and Watermark
 
-Status: plan only, written from a read-only look. Nothing in those repos or in their `app.properties` was changed. No value appears here. The launcher's rotation (done 2026-12-26) is in `VIP_CODE_ROTATION_PLAN_2026-12-26.md`.
+Status: Watermark ROTATED locally and Compass MEASURED on 2026-12-27 (see Result at the end). No value appears here. The launcher's rotation (done 2026-12-26) is in `VIP_CODE_ROTATION_PLAN_2026-12-26.md`.
 
 ## Why it matters
 
@@ -32,3 +32,14 @@ Status: plan only, written from a read-only look. Nothing in those repos or in t
 
 - History is not rewritten: old values stay in each repo's public history and in `myKeyStore` history.
 - Nothing here revokes a code already given to a person; only new builds reject it.
+
+## Result (2026-12-27, Pixel, debug builds, owner asked for both)
+
+- **Watermark rotated** in `myKeyStore/com.mckimquyen.watermark/app.properties`: both codes (24 characters) and `VIP_KEY_SECRET` (40). Old file kept at `~/lens-launcher-device-backups/vip-rotation-20261226/watermark/app.properties.before`. NOT committed in myKeyStore. The 83 VIP unit tests pass on the new values.
+- **Watermark on the Pixel**, four SDK-level checks each in a fresh process: the new 3-day code is accepted and grants 3 days, the new 30-day code grants 30 days (expiry inside the expected window), the old 3-day and old 30-day codes are rejected and grant nothing. An earlier attempt that tried all four in one process failed because the SDK throttles after wrong attempts; running them separately is the valid form. The check calls the SDK and the app's own routing directly, it does not click through the VIP screen.
+- **Compass measured, nothing rotated**: two debug builds that differ only in `VIP_INTEGRITY_SECRET` (checked on the generated `BuildConfig`), throwaway random values, not the real secret. A grants a 3-day VIP; a new process with the same secret still reads it (control); installing B over A (same signature) leaves the VIP active with exactly the same expiry. So changing `VIP_INTEGRITY_SECRET` keeps an active VIP in Compass as well, on a debug upgrade. Not measured: a release build, a Play-signed upgrade, and Compass's hashed legacy codes (rotating those only changes two hashes in new builds).
+- An earlier read in Compass came back empty because the SDK stores the grant with an asynchronous write and the test process ended first; the SDK ledger had no VIP key. The valid run waits for the write and checks the ledger. I mention it so nobody trusts the first, discarded read.
+- **Compass is NOT rotated.** Its codes are only hashed in the APK, so rotating needs the new plaintext in `myKeyStore/com.mckimquyen.compass/app.properties`; that decision stays yours.
+- Cleanup: both apps and their test APKs were removed from the Pixel, the temporary measurement configs, APKs and logs were deleted, and the two probe test files were deleted from the Watermark and Compass repos (both repos have no changes from me).
+- Pixel was shared with another Claude session for part of this work. Its Coloring app took the foreground in the middle of the first Watermark attempt, so I stopped, handed the device over and resumed only after it was returned.
+
