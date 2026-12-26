@@ -6,9 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
-import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.Point
 import android.os.Build
@@ -91,29 +89,6 @@ fun Activity.toggleFullScreen() {
     val attrs = this.window.attributes
     attrs.flags = attrs.flags xor WindowManager.LayoutParams.FLAG_FULLSCREEN
     this.window.attributes = attrs
-}
-
-@SuppressLint("SourceLockedOrientationActivity")
-fun Activity.toggleScreenOrientation() {
-    val s = getScreenOrientation()
-    if (s == Configuration.ORIENTATION_LANDSCAPE) {
-        this.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
-    } else if (s == Configuration.ORIENTATION_PORTRAIT) {
-        this.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-    }
-}
-
-@SuppressLint("SourceLockedOrientationActivity")
-fun Activity.changeScreenPortrait() {
-    this.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-}
-
-fun Activity.changeScreenLandscape() {
-    this.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-}
-
-fun Activity.getScreenOrientation(): Int {
-    return this.resources.configuration.orientation
 }
 
 @Suppress("unused")

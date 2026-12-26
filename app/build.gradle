@@ -106,7 +106,7 @@ android {
         applicationId "com.mckimquyen.lenslauncher"
         minSdkVersion 25    // Android 7.1 (Nougat)
         //noinspection EditedTargetSdkVersion
-        targetSdkVersion 37 // Android 14
+        targetSdkVersion 37 // Android 17
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
