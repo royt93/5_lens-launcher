@@ -7,4 +7,5 @@
     <exclude domain="sharedpref" path="app_search_history.xml" />
     <exclude domain="sharedpref" path="app_preferences.xml" />
     <exclude domain="sharedpref" path="lens_access_prefs.xml" />
+    <exclude domain="sharedpref" path="process_exit_state.xml" />
 </full-backup-content>
