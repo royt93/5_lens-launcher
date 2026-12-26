@@ -74,17 +74,18 @@ class LensViewDoubleTapPinTest {
     @After
     fun tearDown() = BitmapCache.clear()
 
-    private fun send(down: Long, action: Int, time: Long, x: Float, y: Float) {
+    private fun send(down: Long, action: Int, time: Long, x: Float, y: Float, drawAfter: Boolean = true) {
         val e = MotionEvent.obtain(down, time, action, x, y, 0)
         view.dispatchTouchEvent(e)
         e.recycle()
-        view.draw(Canvas())
+        if (drawAfter) view.draw(Canvas())
     }
 
-    private fun tap(x: Float, y: Float, gapAfterMs: Long = TAP_GAP_MS) {
+    /** [frameBetween] false is a tap that lands before the view has drawn a frame for it (the selected index is still stale). */
+    private fun tap(x: Float, y: Float, gapAfterMs: Long = TAP_GAP_MS, frameBetween: Boolean = true) {
         val down = clock
-        send(down, MotionEvent.ACTION_DOWN, down, x, y)
-        send(down, MotionEvent.ACTION_UP, down + TAP_HOLD_MS, x, y)
+        send(down, MotionEvent.ACTION_DOWN, down, x, y, drawAfter = frameBetween)
+        send(down, MotionEvent.ACTION_UP, down + TAP_HOLD_MS, x, y, drawAfter = frameBetween)
         clock += TAP_HOLD_MS + gapAfterMs
     }
 
@@ -113,6 +114,15 @@ class LensViewDoubleTapPinTest {
         val (x, y) = iconCentre()
         tap(x, y)
         tap(x, y)
+        assertFalse(view.isFocusPinnedForTest())
+    }
+
+    @Test
+    fun tapsOnAnIconThatLandBeforeAnyFrameAreStillNotEmptySpace() {
+        build(MANY_APPS)
+        val (x, y) = iconCentre()
+        tap(x, y, frameBetween = false)
+        tap(x, y, frameBetween = false)
         assertFalse(view.isFocusPinnedForTest())
     }
 
