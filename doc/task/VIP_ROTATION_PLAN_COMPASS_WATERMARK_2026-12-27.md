@@ -1,6 +1,6 @@
 # VIP code rotation plan for Compass and Watermark
 
-Status: Watermark ROTATED locally and Compass MEASURED on 2026-12-27 (see Result at the end). No value appears here. The launcher's rotation (done 2026-12-26) is in `VIP_CODE_ROTATION_PLAN_2026-12-26.md`.
+Status: Watermark and Compass both ROTATED locally on 2026-12-27 (see Result and Compass rotation at the end). No value appears here. The launcher's rotation (done 2026-12-26) is in `VIP_CODE_ROTATION_PLAN_2026-12-26.md`.
 
 ## Why it matters
 
@@ -39,7 +39,16 @@ Status: Watermark ROTATED locally and Compass MEASURED on 2026-12-27 (see Result
 - **Watermark on the Pixel**, four SDK-level checks each in a fresh process: the new 3-day code is accepted and grants 3 days, the new 30-day code grants 30 days (expiry inside the expected window), the old 3-day and old 30-day codes are rejected and grant nothing. An earlier attempt that tried all four in one process failed because the SDK throttles after wrong attempts; running them separately is the valid form. The check calls the SDK and the app's own routing directly, it does not click through the VIP screen.
 - **Compass measured, nothing rotated**: two debug builds that differ only in `VIP_INTEGRITY_SECRET` (checked on the generated `BuildConfig`), throwaway random values, not the real secret. A grants a 3-day VIP; a new process with the same secret still reads it (control); installing B over A (same signature) leaves the VIP active with exactly the same expiry. So changing `VIP_INTEGRITY_SECRET` keeps an active VIP in Compass as well, on a debug upgrade. Not measured: a release build, a Play-signed upgrade, and Compass's hashed legacy codes (rotating those only changes two hashes in new builds).
 - An earlier read in Compass came back empty because the SDK stores the grant with an asynchronous write and the test process ended first; the SDK ledger had no VIP key. The valid run waits for the write and checks the ledger. I mention it so nobody trusts the first, discarded read.
-- **Compass is NOT rotated.** Its codes are only hashed in the APK, so rotating needs the new plaintext in `myKeyStore/com.mckimquyen.compass/app.properties`; that decision stays yours.
+- Compass was first only measured; the rotation followed, see the next section.
 - Cleanup: both apps and their test APKs were removed from the Pixel, the temporary measurement configs, APKs and logs were deleted, and the two probe test files were deleted from the Watermark and Compass repos (both repos have no changes from me).
 - Pixel was shared with another Claude session for part of this work. Its Coloring app took the foreground in the middle of the first Watermark attempt, so I stopped, handed the device over and resumed only after it was returned.
+
+## Compass rotation (2026-12-27, owner asked, device: Samsung S24 Ultra only)
+
+- Rotated in `myKeyStore/com.mckimquyen.compass/app.properties`: `VIP_LEGACY_30D_CODE`, `VIP_LEGACY_3D_CODE` (24 random upper-case letters and digits each) and `VIP_LEGACY_SALT` (new random hex). NOT changed: `VIP_INTEGRITY_SECRET` and the token keys. Old file kept at `~/lens-launcher-device-backups/vip-rotation-20261226/compass/app.properties.before`. Not committed in myKeyStore.
+- The salt was rotated as well, so every stored hash is new; the old codes fail twice over (different salt and different code).
+- 59 Compass VIP unit tests pass on the new values.
+- On the S24U (`--user 0`; the phone has a second user the shell cannot reach), a temporary instrumentation probe called Compass's own `VipKeys.lookupDays`: the old 3-day and old 30-day codes no longer resolve (also not in lower case), the new 3-day code resolves to 3 (also with spaces and lower case, which the app trims and upper-cases), the new 30-day code resolves to 30, and a wrong input resolves to nothing. 5 of 5 tests passed. Codes were passed to the test through a private file that was deleted straight after; none was printed or shown on screen.
+- This checks the code path that `FrmVip.onRedeemClicked` uses to decide a legacy code; it does not click through the VIP screen, and it does not build a release. Compass grants a legacy code with `grantVipDays`, so the SDK itself never sees the plaintext.
+- Cleanup: app and test APK removed from the S24U, no leftover in `/data/local/tmp`, the probe deleted from the Compass repo (repo has no changes from me).
 
