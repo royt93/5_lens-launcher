@@ -47,12 +47,18 @@ class ActHomeFocusLockLifecycleTest {
     private val lastUpTimes = ArrayList<Long>()
     private val lastDownToUp = ArrayList<Long>()
 
+    /**
+     * The grid used for hit-testing is rebuilt by the next draw, and after a resume the app list can change size first, so a
+     * point chosen from the cached rects can sit on an icon of the old grid. Draw first, pick the point and tap in the same
+     * main-thread step, so the point and the hit test use the same geometry.
+     */
     private fun doubleTapEmptySpace(view: LensView) {
-        val (x, y) = emptyPoint(view)
-        lastTapPoint = x to y
         lastUpTimes.clear()
         repeat(2) {
             instrumentation.runOnMainSync {
+                view.draw(Canvas())
+                val (x, y) = emptyPoint(view)
+                lastTapPoint = x to y
                 val down = SystemClock.uptimeMillis()
                 view.dispatchTouchEvent(MotionEvent.obtain(down, down, MotionEvent.ACTION_DOWN, x, y, 0))
                 view.draw(Canvas())

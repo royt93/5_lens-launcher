@@ -149,6 +149,35 @@ class LensViewDoubleTapPinTest {
         assertTrue(view.isFocusPinnedForTest())
     }
 
+    private fun shrinkToTwoAppsWithoutDrawing(): Pair<Float, Float> {
+        val (x, y) = iconCentre()
+        view.setApps(ArrayList((0 until FEW_APPS).map { i ->
+            App(id = i, packageName = "com.dtap.t$i", name = "T$i", label = "T $i", iconCacheKey = "dtapt#$i")
+        }))
+        return x to y
+    }
+
+    @Test
+    fun aTapPairStartingOnAStaleGridPinsOnlyOnTheThirdTap() {
+        build(MANY_APPS)
+        val (x, y) = shrinkToTwoAppsWithoutDrawing()
+        tap(x, y)
+        tap(x, y)
+        assertFalse("the first tap hit-tested the old grid, so the second tap had nothing to pair with", view.isFocusPinnedForTest())
+        tap(x, y)
+        assertTrue("with the grid refreshed the next pair counts", view.isFocusPinnedForTest())
+    }
+
+    @Test
+    fun afterAFrameHasRefreshedTheGridTheSamePointPinsOnTheSecondTap() {
+        build(MANY_APPS)
+        val (x, y) = shrinkToTwoAppsWithoutDrawing()
+        view.draw(Canvas())
+        tap(x, y)
+        tap(x, y)
+        assertTrue(view.isFocusPinnedForTest())
+    }
+
     @Test
     fun aPausedHomeForgetsAHalfFinishedPair() {
         build(FEW_APPS)
