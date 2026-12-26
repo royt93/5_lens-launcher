@@ -183,6 +183,9 @@ public class RApplication extends android.app.Application {
 
         // CORE-002: evict icon cache under memory pressure (onTrimMemory/onLowMemory)
         registerComponentCallbacks(iconCacheMemoryCallbacks);
+        // Android 17 memory limiter: cut the icon cache back when the whole process stops, and note any earlier kill by it.
+        ProcessLifecycleOwner.get().getLifecycle().addObserver(new com.mckimquyen.util.BackgroundCacheTrimmer());
+        com.mckimquyen.util.ProcessExitReporter.reportAsync(this);
 
         // Load danh sách apps lần đầu tiên
         updateApps();
