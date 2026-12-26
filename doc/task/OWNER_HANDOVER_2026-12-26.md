@@ -1,0 +1,27 @@
+# Owner handover, lens-launcher audit 2026-12-24 to 2026-12-26
+
+State: `dev` and `origin/dev` match at the head of this file's commit. Host gate then: 2127 tests, 0 fail, 0 skip, lint 0 issues, secret scan exit 0. Score in `audit_report/lens-launcher_20261224/AUDIT_SUMMARY.md` is 74/100 and was not raised by the extra tests.
+
+## Only you can do these
+
+- **CRIT-01, old signing key in public history.** The key file and `KS_PW`/`KS_ALIAS` are reachable from `origin/dev`, `origin/master` and 8 `origin/release*` branches of a public repo. Whether the 2023 key is still a Play upload or app-signing key is NOT VERIFIED. The purge script is hardened and was dry-run (0 commits keep any value); it never force-pushes. The decision to rotate and to rewrite history is yours. Steps: `doc/task/SEC-001_OWNER_CHECKLIST.md`.
+- **MED-03, the two VIP redeem codes.** They sit in public history and ship inside every build. Measured on the Pixel (debug): changing `VIP_KEY_SECRET` did not drop an active VIP. Read from code (release R8 output): the release build uses the same secret and the SDK path survives R8. NOT measured: a release APK on a device, a Play-signed upgrade, a VIP granted by an older SDK. Whether to rotate the codes is yours.
+- **LOW-05, A50s.** A `UiAutomationService already registered` crash hit 6 of 6 runs on that phone; cause unknown. The Pixel and S24U did not reproduce it. Open until someone with the A50s decides it matters.
+
+## Done in this round, for your review
+
+- **MED-04 fixed** (`830a9a5b`): navigation and status bar icon colour is now chosen by contrast, not a luminance cut at 0.5. Measured on the S24U: the contrast test went from 4 of 4 failing to passing; the new status-bar device test is red on the old code (1.99:1) and green now.
+- **TEST-004 closed on your decision.** The lifecycle test passed 11 package runs in a row on the S24U after 4 failures in the first 8. This is evidence, not proof; the story says when to reopen it. The FullyDrawn test now skips (`assumeTrue`) when a real app scan lands before the first frame; that is the one place a real failure could be hidden.
+- **Host tests**: `LensView` line coverage 979 to 1447 of 1685, with the 56 lines of the unused 3-argument constructor accounting for most of what is left. Every new test was mutation-checked.
+
+## Not proven, so do not rely on it
+
+- Run 18 on the S24U failed 2 unrelated tests (`LanguageSheetSurvivesRecreateTest`, `LauncherShortcutsIntegrationTest`) and took 40 minutes instead of 20; the log shows both were lifecycle-state checks (state saved, activity stuck in CREATED) within 4 tests of each other, which points to a transient device interruption, but there is no device log from that moment and the S24U is now off-limits, so the cause is open.
+- No real TalkBack session was run (A11Y-003 closed on host and device actions only).
+- The 74/100 score was rechecked, not recomputed from scratch.
+
+## Device state left behind
+
+- S24U `R5CX613VZBR`: debug app 2026.12.24 plus the `com.mckimquyen.lenslauncher.test` APK; night mode is `no` as before. Policy now: Pixel `2B051FDH3006MU` only, so I did not touch the S24U again.
+- Pixel: debug app only, test APK removed, stay-awake setting restored.
+- Local only, never pushed: `~/.config/lens-launcher/keystore-history-redact-expressions.txt`, device backups under `~/lens-launcher-device-backups/`.
