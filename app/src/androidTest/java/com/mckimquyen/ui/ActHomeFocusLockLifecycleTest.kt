@@ -44,16 +44,22 @@ class ActHomeFocusLockLifecycleTest {
     }
 
     private var lastTapPoint: Pair<Float, Float>? = null
+    private val lastUpTimes = ArrayList<Long>()
+    private val lastDownToUp = ArrayList<Long>()
 
     private fun doubleTapEmptySpace(view: LensView) {
         val (x, y) = emptyPoint(view)
         lastTapPoint = x to y
+        lastUpTimes.clear()
         repeat(2) {
             instrumentation.runOnMainSync {
                 val down = SystemClock.uptimeMillis()
                 view.dispatchTouchEvent(MotionEvent.obtain(down, down, MotionEvent.ACTION_DOWN, x, y, 0))
                 view.draw(Canvas())
-                view.dispatchTouchEvent(MotionEvent.obtain(down, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y, 0))
+                val up = SystemClock.uptimeMillis()
+                view.dispatchTouchEvent(MotionEvent.obtain(down, up, MotionEvent.ACTION_UP, x, y, 0))
+                lastUpTimes += up
+                lastDownToUp += up - down
             }
             SystemClock.sleep(TAP_GAP_MS)
         }
@@ -75,7 +81,9 @@ class ActHomeFocusLockLifecycleTest {
             "apps=${view.displayedApps.size} centreIcon=$hit tapPoint=$tapPoint " +
             "firstEmptyTap=${field("mFirstEmptyTap")} eligible=${field("mCurrentTapEligible")} second=${field("mCurrentTapSecond")} " +
             "moving=${field("mMoving")} longPress=${field("mLongPressTriggered")} selectIndex=${field("mSelectIndex")} " +
-            "ring=${field("mRingPhase")} state=${view.gestureState} lensId=${view.lensId}"
+            "ring=${field("mRingPhase")} state=${view.gestureState} lensId=${view.lensId} " +
+            "upToUpMs=${lastUpTimes.zipWithNext { a, b -> b - a }} downToUpMs=$lastDownToUp " +
+            "doubleTapTimeoutMs=${android.view.ViewConfiguration.getDoubleTapTimeout()}"
     }
 
     private fun activeLensView(scenario: ActivityScenario<ActHome>): LensView {
