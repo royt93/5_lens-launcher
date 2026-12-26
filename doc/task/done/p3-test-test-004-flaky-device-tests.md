@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | test stability |
-| Status | todo, kept open by owner: not reproduced in 12 runs (10 TECNO, 2 Pixel `ui`); reopen work only if it fails again |
+| Status | done 2026-12-26, closed by owner on statistical evidence (S24U: FocusLock lifecycle test 4 failures in runs 1 to 8, 0 in runs 9 to 19); not proven, see the closing note |
 | Priority | P3 |
 | Evidence | confirmed flake pattern, cause NOT found |
 | Epic | Test trust |
@@ -30,7 +30,13 @@
 - The one failure is NOT the TEST-004 flake: `SystemChromeContrastWidgetTest#navigationIconsContrastWithTheActualBottomInsetBackground` fails 4 of 4 times (1 package run, 3 alone) with `ActSettings mode=2 bottom=fff9b6af darkIcons=false ratio=1.70` (and `ActVipManagement`, same). It is deterministic on this Pixel, not a flake. The test reads the theme's icon flag, not the rendered handle; the captured screenshot (`evidence/test004/pixel_ActSettings_mode2_contrast.png`) shows a dark handle on the pink strip, so what the user sees is probably readable, but I did not measure the rendered pixels. Cause NOT verified (candidate: Material You wallpaper colour on this Pixel, night mode). Not changed.
 - 2026-12-25 second whole-`ui` run on the Pixel: 608 tests, same 1 failure again (5 of 5 for that test), no ad window. The four suspect classes passed again: the TEST-004 flake did not reproduce in 2 package runs.
 - The contrast failure is a real defect, found with 3-button navigation on the Pixel (night mode, `ActSettings`): white navigation icons on a salmon strip (`fff9b6af`), measured 1.70:1, screenshot `evidence/test004/pixel_ActSettings_night_3button_bottom.png`. Gesture navigation hides it because the handle adapts. Cause read from code, not yet fixed: `act_settings.xml` paints the root with `colorPrimary` (light pink in night mode) and that colour shows under the bottom inset, while `UIUtils.applyPrimaryBarContrast` picks the navigation icon colour from `colorSurface` (dark), so it asks for light icons. Fixed on the owner's pick: `UIUtils.applyPrimaryBarContrast` now takes the icon colour from `colorPrimary`. `UIUtilsNavigationBarContrastTest` was made to measure that strip and was red (1.69) before, green after; host 2037/0, lint clean. Pixel: `SystemChromeContrastWidgetTest` OK (2) after the fix, and the 3-button night screenshot now shows dark icons (`evidence/test004/pixel_ActSettings_night_3button_bottom_after_fix.png`). Navigation mode on the Pixel was put back to gestural. Checked both screens (`ActSettings`, `ActVipManagement`) in light and night with 3-button navigation: white icons on the dark-red strip in light mode, dark icons on the pink strip in night mode (`evidence/test004/fixcheck/pixel_3button_both_screens_light_night_after_fix.png`).
-- [ ] Reproduce and bisect on KJ7 or S24U when the owner permits those devices again; identify the leaked state. Pixel run does not rule out a vendor/device-only flake.
-- [ ] Only fix if a cause is reproduced; do not add sleeps or retries to mask it.
+- [x] Reproduced on the S24U (owner: S24U for every session). Not bisected to a leaked class: shorter prefixes never failed. What the diagnostics showed: the tap point the old test used sits on an app icon on a phone with 267 apps (`iconUnderTap=136`), and FullyDrawn failed because a real app scan landed before the empty cold frame (`singleton now holds 267 apps`). Pixel run does not rule out a vendor/device-only flake.
+- [x] Fixes are in the tests, no sleeps or retries: the lifecycle test taps a point no icon covers (`10f16c42`..`41e3e1bc`), the FullyDrawn test asserts only when the snapshot is still empty and otherwise skips with `assumeTrue` (`362fdbeb`). The skip is a conditional precondition, not a retry; it is the one place a real failure could now be hidden, so it is called out here.
 
-- [ ] Next on S24U: repeat the package run to see how often the lifecycle test fails, then bisect which earlier class leaves the double-tap state behind (run the preceding classes plus this one); the S24U contrast failure is MED-04, FIXED 2026-12-26 (S24U contrast test now OK), see `audit_report/lens-launcher_20261224/ISSUES_AND_FIX_PLAN.md` (threshold 0.5 instead of the 0.179 contrast crossover).
+- [x] Next on S24U: repeated the package run 19 times in total (see the dated lines above) and decided with the owner to close.
+
+## Closing note (2026-12-26)
+
+- Closed on the owner's decision after 11 consecutive clean S24U package runs for the lifecycle test (runs 9 to 19). At a 40% failure rate that is about a 0.4% chance, but run 8 failed with the fix already installed, so this is evidence, not proof.
+- Unexplained: run 18's two failures in unrelated classes (`LanguageSheetSurvivesRecreateTest`, `LauncherShortcutsIntegrationTest`) during a 40-minute run; run 7 aborted at test 71 with exit 255.
+- Reopen if `ActHomeFocusLockLifecycleTest` fails again: the test now prints the tracker state and tap timing.
