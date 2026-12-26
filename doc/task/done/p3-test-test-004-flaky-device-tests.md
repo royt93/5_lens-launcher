@@ -49,3 +49,11 @@
 - Consequence: the closure note's reopen condition is met. I left the story in `done/` because the run was noisy and the closure was your decision; reopen it if you want this chased.
 - Logs: `pixel_ui_package_run3.log`, `pixel_ui_package_run4_anim1.log`, `pixel_*_alone.log`, `pixel_*_anim1.log`.
 
+## Addendum 2 2026-12-26, cause of the Pixel failure and the fix (reopened at the owner's request, closed again)
+
+- Reading the Pixel failure (`firstEmptyTap` held the sample of the last tap, `eligible=false second=false`, taps 83 ms apart, point empty afterwards) gives one sequence that fits: the first tap was judged not eligible, the second was eligible but had no earlier sample to pair with. The first DOWN hit-tests `mGridCache.baseRects` (`iconIndexAt`) before any frame has refreshed them, and after a resume the app list can change size first, so the point can sit on an icon of the old grid; the draw between DOWN and UP then refreshes the grid, so the second tap is judged on the new one.
+- Host test `LensViewDoubleTapPinTest#aTapPairStartingOnAStaleGridPinsOnlyOnTheThirdTap` reproduces exactly that sequence (list shrinks without a draw, tap, tap: no pin; third tap: pin), and it goes red when the hit test is ignored (mutation). This explains the Pixel failure and fits the S24U ones (an occupied point in a stale grid), but I did not catch the grid change itself on a device, so it is the best-fitting cause, not an observed one.
+- Fix (test only, `827d6bf5`): `ActHomeFocusLockLifecycleTest` now draws the view, picks an empty point and taps inside the same main-thread step. It passed 3 of 3 alone on the Pixel and in both full-package runs that followed (runs 5 and 6 on the Pixel: 609 tests, the same 7 failures each time, none in this class or in FullyDrawn). Those 7 are the device's 0.0 animation scales (`ActHomeTiltWidgetTest` x5, `ActHomeAutoExportPersistenceIntegrationTest`, `LensInertiaScreenshotSmokeTest`); with 1.0 they pass alone.
+- The product behaviour (a very first tap right after the app list changes can be ignored) is real but harmless; not changed.
+- Logs: `pixel_focuslock_fresh_grid_{1,2,3}.log`, `pixel_ui_package_run{5,6}_fresh_grid.log`.
+
