@@ -1,4 +1,4 @@
-# aos17 audit, phase 0 and 1 (2026-12-27)
+# aos17 audit, phase 0 and 1 (2026-12-27), plus phase 2 and 3 results below
 
 Scope set by `doc/audit/aos17.MD`: identify the project and map the risks, then stop for the owner's confirmation. Nothing in the app was changed. Every figure below comes from a command run on this checkout (`dev`, `c79b9fdd` plus doc commits) or from the S24U; where a number is my own approximation I say so.
 
@@ -72,3 +72,43 @@ Stale text found: the comment at `app/build.gradle:109` says `targetSdkVersion 3
 4. Is a foldable or large-screen emulator available for the Tier 3 evidence?
 
 I stop here, as the plan requires, until one of these is confirmed.
+
+---
+
+# Owner picks and results (2026-12-27)
+
+The owner confirmed two items: try narrowing the three SDK keep rules and re-measure R8, and add `ApplicationExitInfo` reporting plus a cache cut on `ON_STOP`.
+
+## 1. R8 keep rules: no effect, change reverted
+
+- I removed the three keeps (`gms.ads.**`, `gms.common.**`, `applovin.**`) from `app/proguard-rules.pro`, rebuilt `minifyProductionReleaseWithR8` and compared: **identical** (12336 classes kept, 3082 renamed, 9004 removed, same DEX size). To make sure this was not a cached build, I looked at the merged `configuration.txt`.
+- Reason: the same three keeps come back from the libraries' own consumer rules. `AdmobApplovinWrapper-1.8.5/proguard.txt` carries `-keep class com.google.android.gms.ads.** { *; }` and the `gms.common.**` one; `applovin-sdk-13.6.3/proguard.txt` carries `-keep class com.applovin.** { *; }`. An app cannot un-keep what a library keeps, so the app's copy was redundant and removing it changes nothing. I restored the file; no change shipped.
+- Where the real lever is: the wrapper's own `admob-wrapper-sdk/consumer-rules.pro` lines 65-69 (a separate repo, `royt93/AdmobApplovinWrapper`). Even there, AppLovin's own rule keeps 1324 `com.applovin` classes, which only the vendor can change. Narrowing the wrapper's rules is an SDK release plus an ad smoke test, and `aos17.MD` lists AdMob and AppLovin as a stop point, so I did not start it.
+- Proxy after the new code (see item 2): 3085 of 12341 renamed = **24.998 percent**, still 2 classes short of 25.000. Adding the new classes moved it by 0.014 points; this is not an improvement in any meaningful sense and I did not tune classes to cross the line. The proxy is my own count of renamed class names, not Google's metric, and optimization is still not measured.
+
+## 2. ApplicationExitInfo reporting and cache trim
+
+- `util/ProcessExitReporter.kt`: at start, off the main thread and only on API 30+, reads the app's own exit history, recognises both Android 17 forms (`REASON_MEMORY_LIMITER` = 17, or `REASON_OTHER` = 13 with "MemoryLimiter" in the description), reports each exit once through a last-seen mark kept in `process_exit_state.xml`, and logs importance and RSS in MB. That prefs file is excluded from cloud backup, legacy backup and device transfer (both rule files and `BackupRulesTest`).
+- No analytics or crash SDK exists in the app, so the only sink is logcat (`Log.w`). Nothing reaches the owner remotely; adding Crashlytics would be a new dependency and a separate decision.
+- `util/BackgroundCacheTrimmer.kt`, registered on `ProcessLifecycleOwner` in `RApplication.onCreate`: when the whole process stops it trims `BitmapCache` to 50 percent. I chose half, not a full clear, because a launcher is left and re-entered constantly and a full clear would reload every visible icon on each return. The saving is modest: on the S24U the cache held about 8.4 MB and went to 4.2 MB.
+- Tests: `ProcessExitReporterTest` 7, `BackgroundCacheTrimmerTest` 3 (includes a check that the default trimmer really shrinks the real cache), `BackupRulesTest` 5 (2 went red when the new rule was withheld). Six mutations (drop reason 17, drop the description check, drop the last-seen filter, never save the mark, never trim, trim to zero) each turned tests red.
+- Lint found a real defect on the way: the API 30 call was reachable on `minSdk` 25. Fixed with `@RequiresApi`; lint is back to 0 issues.
+
+## 3. Checks on the S24U (Android 17, API 37.0)
+
+- Cache trim on a real device: leaving the app logged `Trimmed cache to 50% (4196KB / 32768KB)` after the process stopped.
+- Exit history on a real device: after a force-stop and restart, `last_seen_ms` was written and matched the stop time (7 seconds before the read); no errors; no memory-limiter line, correctly.
+- **Memory-limiter kill NOT reproduced.** `am memory-limiter status` reports `disabled` on this phone, and a 1 percent manual limit on the app's own PID did not kill it. So the path "limiter kills the app, next start logs it" is covered by the unit tests only, not by a real kill.
+- Correction to `aos17.MD` line 96: the command is `am memory-limiter manual <PID> <PERCENT|none>`; the example `manual 200` is missing the PID and the percent range is 1 to 99.
+
+## Status after this round
+
+| Milestone | Status |
+|---|---|
+| 15/02/2027 R8 at least 25 percent | STILL AT RISK: proxy 24.998 percent, lever is in the wrapper and AppLovin rules, not in the app |
+| 15/02/2027 memory | IMPROVED: exit reporting and process-stop trim added and tested; real limiter kill not reproduced |
+| 04/2027 large screens | NOT VERIFIED (unchanged) |
+| 08/2027 targetSdk 37 | MET (unchanged) |
+
+Host gate after the change: 2139 tests, 0 failures, lint 0 issues, secret scan exit 0.
+
