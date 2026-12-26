@@ -1,0 +1,9 @@
+--------- beginning of crash
+12-26 18:33:00.341 E/AndroidRuntime(28962): FATAL EXCEPTION: main
+12-26 18:33:00.341 E/AndroidRuntime(28962): Process: com.royt93.coloring.uitest, PID: 28962
+12-26 18:33:00.341 E/AndroidRuntime(28962): java.lang.IllegalStateException: Not connected!
+12-26 18:33:00.341 E/AndroidRuntime(28962): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3415)
+12-26 18:33:00.341 E/AndroidRuntime(28962): 	at android.os.Parcel.createException(Parcel.java:3391)
+12-26 18:33:00.341 E/AndroidRuntime(28962): 	at android.os.Parcel.readException(Parcel.java:3374)
+12-26 18:33:00.341 E/AndroidRuntime(28962): 	at android.os.Parcel.readException(Parcel.java:3316)
+12-26 18:33:00.341 E/AndroidRuntime(28962): 	at android.app.IUiAutomationConnection$Stub$Proxy.takeScreenshot(IUiAutomationConnection.java:650)

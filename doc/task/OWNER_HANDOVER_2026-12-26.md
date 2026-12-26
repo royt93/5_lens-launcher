@@ -16,7 +16,7 @@ State: `dev` and `origin/dev` match at the head of this file's commit. Host gate
 
 ## Not proven, so do not rely on it
 
-- Run 18 on the S24U failed 2 unrelated tests (`LanguageSheetSurvivesRecreateTest`, `LauncherShortcutsIntegrationTest`) and took 40 minutes instead of 20; the log shows both were lifecycle-state checks (state saved, activity stuck in CREATED) within 4 tests of each other, which points to a transient device interruption, but there is no device log from that moment and the S24U is now off-limits, so the cause is open.
+- Run 18 on the S24U failed 2 unrelated tests (`LanguageSheetSurvivesRecreateTest`, `LauncherShortcutsIntegrationTest`). Cause found 2026-12-27: the phone's crash buffer holds a Coloring project UI-test crash at 18:33, inside run 18, so another Claude session was running its own instrumentation on the same phone (only one UiAutomation connection is allowed). Strong circumstantial, not directly observed; details in the TEST-004 story, Addendum 3. It also suggests re-checking LOW-05 (A50s) for a second session on a shared phone.
 - No real TalkBack session was run (A11Y-003 closed on host and device actions only).
 - The 74/100 score was rechecked, not recomputed from scratch.
 
