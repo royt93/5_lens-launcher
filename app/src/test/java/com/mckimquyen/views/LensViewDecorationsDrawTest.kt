@@ -168,4 +168,14 @@ class LensViewDecorationsDrawTest {
         LensView::class.java.getDeclaredMethod("performLightHaptic").apply { isAccessible = true }.invoke(view)
         assertTrue(amplitudes.isEmpty())
     }
+
+    @Test
+    fun theTouchRingIsDrawnAroundTheFingerOnlyWhileItsSettingIsOn() {
+        val ringRadius = view.resources.getDimension(R.dimen.radius_touch_selection)
+        view.setLensStateForTest(view.width / 2f, view.height / 2f, 0f, false)
+        settings.save(UtilSettings.KEY_SHOW_TOUCH_SELECTION, false)
+        assertTrue("setting off", drawn().circleRadii.none { it == ringRadius })
+        settings.save(UtilSettings.KEY_SHOW_TOUCH_SELECTION, true)
+        assertEquals("positive control: one ring while on", 1, drawn().circleRadii.count { it == ringRadius })
+    }
 }
