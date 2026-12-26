@@ -5,7 +5,7 @@ State: `dev` and `origin/dev` match at the head of this file's commit. Host gate
 ## Only you can do these
 
 - **CRIT-01, old signing key in public history.** The key file and `KS_PW`/`KS_ALIAS` are reachable from `origin/dev`, `origin/master` and 8 `origin/release*` branches of a public repo. Whether the 2023 key is still a Play upload or app-signing key is NOT VERIFIED. The purge script is hardened and was dry-run (0 commits keep any value); it never force-pushes. The decision to rotate and to rewrite history is yours. Steps: `doc/task/SEC-001_OWNER_CHECKLIST.md`.
-- **MED-03, the two VIP redeem codes.** They sit in public history and ship inside every build. Measured on the Pixel (debug): changing `VIP_KEY_SECRET` did not drop an active VIP. Read from code (release R8 output): the release build uses the same secret and the SDK path survives R8. NOT measured: a release APK on a device, a Play-signed upgrade, a VIP granted by an older SDK. Whether to rotate the codes is yours.
+- **MED-03, the two VIP redeem codes.** They sit in public history and ship inside every build. Measured on the Pixel (debug): changing `VIP_KEY_SECRET` did not drop an active VIP. Read from code (release R8 output): the release build uses the same secret and the SDK path survives R8. MEASURED later the same day on the Pixel with real release builds: after an in-place upgrade to a build with a different secret the active 3-day VIP stayed active (details in `ISSUES_AND_FIX_PLAN.md`). NOT measured: a Play-signed upgrade, a VIP granted by an older SDK, a code check on the new secret. Whether to rotate the codes is yours. The 3-day code was visible in a screenshot I read; it was already in public history, but treat it as exposed again.
 - **LOW-05, A50s.** A `UiAutomationService already registered` crash hit 6 of 6 runs on that phone; cause unknown. The Pixel and S24U did not reproduce it. Open until someone with the A50s decides it matters.
 
 ## Done in this round, for your review
@@ -23,5 +23,6 @@ State: `dev` and `origin/dev` match at the head of this file's commit. Host gate
 ## Device state left behind
 
 - S24U `R5CX613VZBR`: debug app 2026.12.24 plus the `com.mckimquyen.lenslauncher.test` APK; night mode is `no` as before. Policy now: Pixel `2B051FDH3006MU` only, so I did not touch the S24U again.
-- Pixel: debug app only, test APK removed, stay-awake setting restored.
+- Pixel: debug app 2026.12.24 restored from backup (`~/lens-launcher-device-backups/pixel-20261226-med03/`), test APK removed, stay-awake and animation scales restored (0.0 as found).
+- `/tmp/ll_cfgB` (copy of the private config) and `/tmp/med03` (two release APKs with code literals) still exist; delete them: `rm -rf /tmp/ll_cfgB /tmp/med03 /tmp/restorecheck_med03`.
 - Local only, never pushed: `~/.config/lens-launcher/keystore-history-redact-expressions.txt`, device backups under `~/lens-launcher-device-backups/`.
