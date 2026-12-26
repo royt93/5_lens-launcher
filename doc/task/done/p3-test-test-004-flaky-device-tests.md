@@ -40,3 +40,12 @@
 - Closed on the owner's decision after 11 consecutive clean S24U package runs for the lifecycle test (runs 9 to 19). At a 40% failure rate that is about a 0.4% chance, but run 8 failed with the fix already installed, so this is evidence, not proof.
 - Unexplained: run 18's two failures in unrelated classes (`LanguageSheetSurvivesRecreateTest`, `LauncherShortcutsIntegrationTest`) during a 40-minute run; run 7 aborted at test 71 with exit 255.
 - Reopen if `ActHomeFocusLockLifecycleTest` fails again: the test now prints the tracker state and tap timing.
+
+## Addendum 2026-12-26, Pixel runs after the closure (owner asked for a Pixel control run)
+
+- The Pixel had all three animation scales at 0.0 (not set by me). With that, the package run failed 7 tests (5 in `ActHomeTiltWidgetTest`, `ActHomeAutoExportPersistenceIntegrationTest`, `LensInertiaScreenshotSmokeTest`); with the scales set to 1.0 (owner approved, restored to 0.0 afterwards) those three classes passed alone, 13 of 13 tests. So those 7 were the device setting, as on the A50s earlier.
+- Whole package at 1.0: 609 tests, 18 failures in 11 minutes. Most are `Can not perform this action after onSaveInstanceState` or `expected RESUMED but was CREATED`, i.e. activities that did not reach the foreground; the Pixel was idle on its launcher afterwards. I do not trust that run, cause unknown, probably something else holding the screen.
+- Inside it, `ActHomeFocusLockLifecycleTest#aPendingFirstTapDoesNotSurviveAPause` failed on the Pixel for the first time. The new diagnostics say: the tap point was empty (`centreIcon=null`), the taps were 83 ms apart (limit 300 ms), `selectIndex=-1`, `eligible=false`, `second=false`, and `firstEmptyTap` held the sample of the LAST tap. That last fact means the first tap stored no sample (it was judged not eligible at its release) while the second was. So the occupied-point theory is not the cause of this failure; a stale selected index at the first tap is a candidate, unproven.
+- Consequence: the closure note's reopen condition is met. I left the story in `done/` because the run was noisy and the closure was your decision; reopen it if you want this chased.
+- Logs: `pixel_ui_package_run3.log`, `pixel_ui_package_run4_anim1.log`, `pixel_*_alone.log`, `pixel_*_anim1.log`.
+
