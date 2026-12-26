@@ -39,6 +39,18 @@ class ActHomeFocusLockLifecycleTest {
         }
     }
 
+    /** TEST-004: on a failure, say whether the tapped view is still the live one and whether the tap point is really empty. */
+    private fun tapDiagnostics(scenario: ActivityScenario<ActHome>, view: LensView): String {
+        var current: LensView? = null
+        scenario.onActivity { current = it.lensViews }
+        val bounds = android.graphics.Rect()
+        val hit = (0 until view.displayedApps.size).firstOrNull {
+            view.getAppBounds(it, bounds) && bounds.contains((view.width / 2f).toInt(), (view.height * EMPTY_SPACE_Y_FRACTION).toInt())
+        }
+        return "sameView=${current === view} attached=${view.isAttachedToWindow} size=${view.width}x${view.height} " +
+            "apps=${view.displayedApps.size} iconUnderTap=$hit"
+    }
+
     private fun activeLensView(scenario: ActivityScenario<ActHome>): LensView {
         var view: LensView? = null
         scenario.onActivity { view = it.lensViews }
@@ -81,7 +93,7 @@ class ActHomeFocusLockLifecycleTest {
             assertFalse(view.isFocusPinnedForTest())
             // one tap after resume must not pair with anything from before the pause
             doubleTapEmptySpace(view)
-            assertTrue("a fresh double tap after resume still pins", view.isFocusPinnedForTest())
+            assertTrue("a fresh double tap after resume still pins; ${tapDiagnostics(scenario, view)}", view.isFocusPinnedForTest())
         }
     }
 

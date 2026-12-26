@@ -152,6 +152,37 @@ class SystemChromeContrastWidgetTest {
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
 
+    /** MED-04: the two screens that paint colorPrimary under the status bar must pick the icon colour that contrasts more with it. */
+    @Test fun statusIconsContrastWithTheActualTopInsetBackground() {
+        val failures = mutableListOf<String>()
+        NIGHT_MODES.forEach { mode ->
+            check(prefs.edit().putInt(UtilSettings.KEY_NIGHT_MODE, mode).commit())
+            instrumentation.runOnMainSync { AppCompatDelegate.setDefaultNightMode(mode) }
+            listOf(ActSettings::class.java, ActVipManagement::class.java).forEach { screen ->
+                ActivityScenario.launch<Activity>(Intent(instrumentation.targetContext, screen)).use { scenario ->
+                    instrumentation.waitForIdleSync()
+                    scenario.onActivity { activity ->
+                        val root = activity.findViewById<View>(R.id.rootLayout)
+                        assertTrue("root must be laid out", root.width > 0 && root.height > 0)
+                        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+                        val background = try {
+                            val canvas = Canvas(bitmap)
+                            canvas.drawColor(MaterialColors.getColor(root, com.google.android.material.R.attr.colorSurface))
+                            root.draw(canvas)
+                            bitmap.getPixel(bitmap.width / 2, 0)
+                        } finally { bitmap.recycle() }
+                        val darkIcons = WindowCompat.getInsetsController(activity.window, activity.window.decorView).isAppearanceLightStatusBars
+                        val ratio = ColorUtils.calculateContrast(if (darkIcons) Color.BLACK else Color.WHITE, background)
+                        val message = "${screen.simpleName} mode=$mode top=${Integer.toHexString(background)} darkIcons=$darkIcons ratio=$ratio"
+                        Log.i(TAG, message)
+                        if (ratio < MIN_ICON_CONTRAST) failures.add(message)
+                    }
+                }
+            }
+        }
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
     private fun assertNightMode(activity: Activity, mode: Int) {
         val expected = if (mode == AppCompatDelegate.MODE_NIGHT_YES) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
         assertEquals(expected, activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK)
