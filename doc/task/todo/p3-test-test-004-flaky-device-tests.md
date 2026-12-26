@@ -27,4 +27,4 @@
 - [ ] Reproduce and bisect on KJ7 or S24U when the owner permits those devices again; identify the leaked state. Pixel run does not rule out a vendor/device-only flake.
 - [ ] Only fix if a cause is reproduced; do not add sleeps or retries to mask it.
 
-- [ ] Next on S24U: repeat the package run to see how often the lifecycle test fails, then bisect which earlier class leaves the double-tap state behind (run the preceding classes plus this one); the S24U contrast failure is analysed as MED-04 in `audit_report/lens-launcher_20261224/ISSUES_AND_FIX_PLAN.md` (threshold 0.5 instead of the 0.179 contrast crossover).
+- [ ] Next on S24U: repeat the package run to see how often the lifecycle test fails, then bisect which earlier class leaves the double-tap state behind (run the preceding classes plus this one); the S24U contrast failure is MED-04, FIXED 2026-12-26 (S24U contrast test now OK), see `audit_report/lens-launcher_20261224/ISSUES_AND_FIX_PLAN.md` (threshold 0.5 instead of the 0.179 contrast crossover).
