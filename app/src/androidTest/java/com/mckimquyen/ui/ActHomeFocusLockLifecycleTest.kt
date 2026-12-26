@@ -25,9 +25,29 @@ class ActHomeFocusLockLifecycleTest {
 
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
 
+    /** The grid fills the screen on a device with hundreds of apps, so the middle of the view is only sometimes a gap. */
+    private fun emptyPoint(view: LensView): Pair<Float, Float> {
+        val bounds = android.graphics.Rect()
+        val count = view.displayedApps.size
+        fun occupied(px: Int, py: Int) = (0 until count).any { view.getAppBounds(it, bounds) && bounds.contains(px, py) }
+        val midX = (view.width / 2f).toInt()
+        val midY = (view.height * EMPTY_SPACE_Y_FRACTION).toInt()
+        for (radius in 0..maxOf(view.width, view.height) step SEARCH_STEP_PX) {
+            for (dx in -radius..radius step SEARCH_STEP_PX) for (dy in -radius..radius step SEARCH_STEP_PX) {
+                if (maxOf(kotlin.math.abs(dx), kotlin.math.abs(dy)) != radius) continue
+                val px = midX + dx
+                val py = midY + dy
+                if (px in 0 until view.width && py in 0 until view.height && !occupied(px, py)) return px.toFloat() to py.toFloat()
+            }
+        }
+        throw AssertionError("no empty point in a ${view.width}x${view.height} lens holding $count apps")
+    }
+
+    private var lastTapPoint: Pair<Float, Float>? = null
+
     private fun doubleTapEmptySpace(view: LensView) {
-        val x = view.width / 2f
-        val y = view.height * EMPTY_SPACE_Y_FRACTION
+        val (x, y) = emptyPoint(view)
+        lastTapPoint = x to y
         repeat(2) {
             instrumentation.runOnMainSync {
                 val down = SystemClock.uptimeMillis()
@@ -47,8 +67,15 @@ class ActHomeFocusLockLifecycleTest {
         val hit = (0 until view.displayedApps.size).firstOrNull {
             view.getAppBounds(it, bounds) && bounds.contains((view.width / 2f).toInt(), (view.height * EMPTY_SPACE_Y_FRACTION).toInt())
         }
+        fun field(name: String) = try {
+            LensView::class.java.getDeclaredField(name).apply { isAccessible = true }.get(view)
+        } catch (e: ReflectiveOperationException) { "n/a" }
+        val tapPoint = lastTapPoint
         return "sameView=${current === view} attached=${view.isAttachedToWindow} size=${view.width}x${view.height} " +
-            "apps=${view.displayedApps.size} iconUnderTap=$hit"
+            "apps=${view.displayedApps.size} centreIcon=$hit tapPoint=$tapPoint " +
+            "firstEmptyTap=${field("mFirstEmptyTap")} eligible=${field("mCurrentTapEligible")} second=${field("mCurrentTapSecond")} " +
+            "moving=${field("mMoving")} longPress=${field("mLongPressTriggered")} selectIndex=${field("mSelectIndex")} " +
+            "ring=${field("mRingPhase")} state=${view.gestureState} lensId=${view.lensId}"
     }
 
     private fun activeLensView(scenario: ActivityScenario<ActHome>): LensView {
@@ -100,6 +127,7 @@ class ActHomeFocusLockLifecycleTest {
     private companion object {
         const val EMPTY_SPACE_Y_FRACTION = 0.5f
         const val TAP_GAP_MS = 80L
+        const val SEARCH_STEP_PX = 4
         const val WAIT_MS = 8_000L
         const val POLL_MS = 100L
     }

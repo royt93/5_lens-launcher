@@ -53,7 +53,7 @@ class ActHomeFullyDrawnIntegrationTest {
 
         scenario.onActivity { activity ->
             assertFalse(
-                "Initial empty cold frame must not have reported fully drawn",
+                "Initial empty cold frame must not have reported fully drawn (singleton now holds ${RAppsSingleton.instance.apps?.size} apps: a real scan may have landed after the test emptied it)",
                 getHasReportedFullyDrawn(activity)
             )
             assertEquals(0, activity.reportFullyDrawnCallCount)
