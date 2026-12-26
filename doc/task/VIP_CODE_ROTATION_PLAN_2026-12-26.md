@@ -1,6 +1,6 @@
 # VIP code rotation plan, lens-launcher (MED-03)
 
-Status: plan only, nothing rotated and no code changed. No code or secret value appears in this file; read them from `myKeyStore/com.mckimquyen.lenslauncher/app.properties`.
+Status: EXECUTED for lens-launcher on 2026-12-26 at the owner's request (see 'Result' at the end). No code or secret value appears in this file; read them from `myKeyStore/com.mckimquyen.lenslauncher/app.properties`.
 
 ## What is being rotated
 
@@ -35,3 +35,12 @@ Status: plan only, nothing rotated and no code changed. No code or secret value 
 - A typo in the new value locks everyone out of redeeming; step 4 is the check.
 - Old builds keep working with the old codes; a rotation is not a revocation.
 - The code in the public history stays valid for old builds and for the other two apps until they are rotated too.
+
+## Result (2026-12-26)
+
+- Rotated in `myKeyStore/com.mckimquyen.lenslauncher/app.properties`: `VIP_LEGACY_30D_CODE`, `VIP_LEGACY_3D_CODE` (24 random upper-case letters and digits each) and `VIP_KEY_SECRET` (40). The old file is kept locally at `~/lens-launcher-device-backups/vip-rotation-20261226/app.properties.before`. The changes are NOT committed or pushed in myKeyStore: you decide when the new values go to that remote.
+- Compass and Watermark were not touched; they keep the old codes (and Watermark the old secret).
+- `AdmobApplovinWrapper/ads_properties_backup.md`: the values of `RELEASE_VIP_KEY_SECRET` and `VIP_REDEEM_CODES` were replaced by a marker (uncommitted). Its git history still holds them.
+- Checks: the 30 VIP host tests pass on the new values. On the Pixel with debug builds, judged by which keys appear in the SDK ledger (`keyVipByKeyUntil`, `keyUsedRedeemCodesList`), never by a screenshot: a build with the OLD values accepts the old 3-day code (control), a build with the NEW values rejects the old code and accepts the new one. Not checked: the 30-day code on a device (same code path, only the host test covers it), a release build with the new values, and an upgrade over a build with old values. The next release you build will carry the new values; builds already out keep accepting the old codes.
+- Exposure during this work: the first set of new values was regenerated at once because the first new 3-day code was readable in a screenshot I looked at; the final values were never printed or shown. The old 3-day and 30-day codes were printed once more in my output while I masked the backup file (already public in history).
+- The Pixel was restored to its earlier debug app and data (hashes equal to the backup), the scratch probe test was deleted before any commit, and the test APK was removed.

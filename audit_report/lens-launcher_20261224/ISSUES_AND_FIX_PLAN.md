@@ -22,7 +22,7 @@ Source: first written at `a9afad13`, updated at `15dd811d` on `dev`. Every row b
 ## [MED-02] Icon-reload wiring in `AppAdapter` had no adapter-level test: FIXED
 - `AppAdapterIconReloadTest` (2 tests); removing the key check fails the first. Story TEST-009 in `done/`.
 
-## [MED-03] The two VIP redeem codes are in public git history and ship inside every build
+## [MED-03] The two VIP redeem codes are in public git history and ship inside every build: ROTATED 2026-12-26 for lens-launcher (new values not yet in a release; Compass and Watermark still use the old ones)
 - Found 2026-12-25 while dry-running the CRIT-01 purge. Commit `e7373ff9` (2026-06-08) put the codes in `VipKeysTest.kt` and a doc; they are still in the history of `dev`, `master` and the old release branches. The values equal the current private config, so they were never rotated. `VIP_KEY_SECRET` and `VIP_LEGACY_30D_CODE` hold the same string.
 - Read from code, not run: `VipKeys.kt` builds the redeem map from `BuildConfig.VIP_LEGACY_30D_CODE` and `VIP_LEGACY_3D_CODE`, and `ActVipManagement` grants 30 or 3 days after a local lookup. No server, no per-user limit seen in this app's code. The ad SDK behaviour on repeat redemption was not tested.
 - So the codes are client-side by design: anyone can extract them from any APK, whether or not the git history is purged. The history leak adds little on top of that. Impact if abused: lost ad revenue, no user data.
