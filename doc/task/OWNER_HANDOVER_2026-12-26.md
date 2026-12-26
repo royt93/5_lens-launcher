@@ -24,5 +24,5 @@ State: `dev` and `origin/dev` match at the head of this file's commit. Host gate
 
 - S24U `R5CX613VZBR`: debug app 2026.12.24 plus the `com.mckimquyen.lenslauncher.test` APK; night mode is `no` as before. Policy now: Pixel `2B051FDH3006MU` only, so I did not touch the S24U again.
 - Pixel: debug app 2026.12.24 restored from backup (`~/lens-launcher-device-backups/pixel-20261226-med03/`), test APK removed, stay-awake and animation scales restored (0.0 as found).
-- `/tmp/ll_cfgB` (copy of the private config) and `/tmp/med03` (two release APKs with code literals) still exist; delete them: `rm -rf /tmp/ll_cfgB /tmp/med03 /tmp/restorecheck_med03`.
+- The three temp directories that held a copy of the private config and two release APKs were deleted at your approval.
 - Local only, never pushed: `~/.config/lens-launcher/keystore-history-redact-expressions.txt`, device backups under `~/lens-launcher-device-backups/`.
