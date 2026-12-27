@@ -582,11 +582,17 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
 
     /** FEAT-006: SAF-only, no raw filesystem path, works under scoped storage on every API level. */
     public void exportLayout() {
-        exportLayoutLauncher.launch(LAYOUT_EXPORT_FILE_NAME);
+        SettingsIntentHelper.launchPickerSafely(
+                () -> exportLayoutLauncher.launch(LAYOUT_EXPORT_FILE_NAME),
+                () -> Toast.makeText(this, R.string.layout_export_failed, Toast.LENGTH_SHORT).show()
+        );
     }
 
     public void importLayout() {
-        importLayoutLauncher.launch(new String[]{LAYOUT_MIME_TYPE});
+        SettingsIntentHelper.launchPickerSafely(
+                () -> importLayoutLauncher.launch(new String[]{LAYOUT_MIME_TYPE}),
+                () -> Toast.makeText(this, R.string.lens_optical_read_failed, Toast.LENGTH_SHORT).show()
+        );
     }
 
     private void onLayoutExportUriPicked(Uri uri) {

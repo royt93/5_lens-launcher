@@ -27,6 +27,8 @@ import com.mckimquyen.model.OpticalProfileParseResult
 import com.mckimquyen.services.AppEventManager
 import com.mckimquyen.ui.dialog.LensDialogs
 import com.mckimquyen.adt.LensAppChoiceAdapter
+import com.mckimquyen.ui.settings.SettingsIntentHelper
+import com.mckimquyen.ui.settings.runGuarded
 import com.mckimquyen.util.LensAppScope
 import com.mckimquyen.util.LensAppScopeEditor
 import com.mckimquyen.util.LensFreezeEditor
@@ -257,12 +259,17 @@ class LensSettingsActivity : ActBase() {
             { selected ->
                 val picked = selected.mapNotNull { ids.getOrNull(it) }.toSet()
                 lifecycleScope.launch {
-                    val exists = withContext(Dispatchers.IO) { AppDatabase.getInstance().lensWorkspaceDao().findById(id) != null }
-                    if (!exists) { finish(); return@launch }
-                    if (hiddenOnly) {
-                        settings.saveLensHiddenAppIds(id, settings.getLensHiddenAppIds(id) - picked)
-                        AppEventManager.notifyLensScopeChanged(id)
-                    } else LensAppScopeEditor(settings).apply(id, picked)
+                    runGuarded({ error ->
+                        com.mckimquyen.util.Logger.e("LensSettingsActivity: app scope edit failed for $id", error)
+                        showFailure()
+                    }) {
+                        val exists = withContext(Dispatchers.IO) { AppDatabase.getInstance().lensWorkspaceDao().findById(id) != null }
+                        if (!exists) { finish(); return@runGuarded }
+                        if (hiddenOnly) {
+                            settings.saveLensHiddenAppIds(id, settings.getLensHiddenAppIds(id) - picked)
+                            AppEventManager.notifyLensScopeChanged(id)
+                        } else LensAppScopeEditor(settings).apply(id, picked)
+                    }
                 }
             }, null)
         showDialog(picker, if (hiddenOnly) DIALOG_HIDDEN else DIALOG_APPS)
@@ -334,7 +341,10 @@ class LensSettingsActivity : ActBase() {
         val snapshot = settings.captureOpticalProfile(id)
         if (snapshot == null) { toast(R.string.lens_optical_export_failed); return }
         pendingOpticalExport = snapshot.toJson()
-        exportOpticalLauncher.launch(LensOpticalProfile.FILE_NAME)
+        SettingsIntentHelper.launchPickerSafely(
+            { exportOpticalLauncher.launch(LensOpticalProfile.FILE_NAME) },
+            { toast(R.string.lens_optical_export_failed) }
+        )
     }
 
     private fun onOpticalExportPicked(uri: Uri?) {
@@ -354,7 +364,10 @@ class LensSettingsActivity : ActBase() {
 
     private fun startOpticalImport() {
         if (!ready || busy) return
-        importOpticalLauncher.launch(arrayOf(LensOpticalProfile.MIME_TYPE))
+        SettingsIntentHelper.launchPickerSafely(
+            { importOpticalLauncher.launch(arrayOf(LensOpticalProfile.MIME_TYPE)) },
+            { toast(R.string.lens_optical_read_failed) }
+        )
     }
 
     private fun onOpticalImportPicked(uri: Uri?) {
@@ -371,6 +384,10 @@ class LensSettingsActivity : ActBase() {
                     OpticalProfileReadResult.TooLarge -> toast(R.string.lens_optical_too_large)
                     OpticalProfileReadResult.IoFailure -> toast(R.string.lens_optical_read_failed)
                 }
+            } catch (cancelled: CancellationException) { throw cancelled
+            } catch (error: Exception) {
+                com.mckimquyen.util.Logger.e("LensSettingsActivity: optical import failed", error)
+                showFailure()
             } finally { setBusy(false) }
         }
     }
@@ -466,6 +483,9 @@ class LensSettingsActivity : ActBase() {
                     OpticalProfileApplyResult.RESTORE_FAILED -> toast(R.string.lens_optical_restore_failed)
                 }
             } catch (cancelled: CancellationException) { throw cancelled
+            } catch (error: Exception) {
+                com.mckimquyen.util.Logger.e("LensSettingsActivity: optical apply failed for $id", error)
+                showFailure()
             } finally { setBusy(false) }
         }
     }

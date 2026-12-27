@@ -63,6 +63,16 @@ object SettingsIntentHelper {
         }
     }
 
+    /** A document picker can be missing (DocumentsUI disabled); launching it then throws instead of resolving to nothing. */
+    @JvmStatic
+    fun launchPickerSafely(launch: Runnable, onUnavailable: Runnable) {
+        try {
+            launch.run()
+        } catch (_: android.content.ActivityNotFoundException) {
+            onUnavailable.run()
+        }
+    }
+
     @JvmStatic
     fun createFeedbackEmailIntent(): Intent {
         return Intent(Intent.ACTION_SENDTO).apply {
