@@ -95,9 +95,12 @@ object QuickActionEngine {
         return QuickAction.Info(trimmed, formatNumber(result))
     }
 
+    private val LONG_MIN_AS_DOUBLE = Long.MIN_VALUE.toDouble()
+    private val LONG_LIMIT_AS_DOUBLE = Long.MAX_VALUE.toDouble()
+
     private fun formatNumber(value: Double): String {
         if (value.isNaN() || value.isInfinite()) return "?"
-        return if (value == value.toLong().toDouble()) {
+        return if (value >= LONG_MIN_AS_DOUBLE && value < LONG_LIMIT_AS_DOUBLE && value == value.toLong().toDouble()) {
             value.toLong().toString()
         } else {
             String.format(Locale.US, "%.4f", value).trimEnd('0').trimEnd('.')
@@ -245,6 +248,8 @@ object QuickActionEngine {
     )
     private const val SECONDS_PER_MINUTE = 60
     private const val SECONDS_PER_HOUR = 3600
+    // AlarmClock.EXTRA_LENGTH accepts 1..86400 seconds
+    private const val MAX_TIMER_SECONDS = 86_400L
 
     internal fun resolveTimer(raw: String): QuickAction.Action? {
         val match = TIMER_PATTERN.find(raw) ?: return null
@@ -252,12 +257,13 @@ object QuickActionEngine {
         if (amount <= 0) return null
         val unit = AppSearchEngine.normalize(match.groupValues[2])
         val seconds = when {
-            unit.startsWith("gia") || unit.startsWith("giâ") || unit.startsWith("second") || unit.startsWith("sec") -> amount
-            unit.startsWith("gi") || unit.startsWith("hour") -> amount * SECONDS_PER_HOUR
-            else -> amount * SECONDS_PER_MINUTE
+            unit.startsWith("gia") || unit.startsWith("giâ") || unit.startsWith("second") || unit.startsWith("sec") -> amount.toLong()
+            unit.startsWith("gi") || unit.startsWith("hour") -> amount.toLong() * SECONDS_PER_HOUR
+            else -> amount.toLong() * SECONDS_PER_MINUTE
         }
+        if (seconds > MAX_TIMER_SECONDS) return null
         val intent = Intent(AlarmClock.ACTION_SET_TIMER).apply {
-            putExtra(AlarmClock.EXTRA_LENGTH, seconds)
+            putExtra(AlarmClock.EXTRA_LENGTH, seconds.toInt())
             putExtra(AlarmClock.EXTRA_SKIP_UI, false)
         }
         return QuickAction.Action(raw.trim(), intent)

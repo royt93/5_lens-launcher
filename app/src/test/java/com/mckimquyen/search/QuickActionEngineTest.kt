@@ -163,6 +163,22 @@ class QuickActionEngineTest {
         assertNull(QuickActionEngine.resolveTimer("facebook"))
     }
 
+    @Test
+    fun `timer longer than a day is rejected instead of overflowing`() {
+        assertNull(QuickActionEngine.resolveTimer("timer 1000000 hours"))
+        assertNull(QuickActionEngine.resolveTimer("timer 25 hours"))
+    }
+
+    @Test
+    fun `timer of exactly a day is kept`() {
+        assertEquals(24 * 3600, QuickActionEngine.resolveTimer("timer 24 hours")?.intent?.getIntExtra(AlarmClock.EXTRA_LENGTH, -1))
+    }
+
+    @Test
+    fun `result at two to the 63 is not printed as long max`() {
+        assertEquals("9223372036854776000", QuickActionEngine.resolveCalculator("9223372036854775807+1")?.value)
+    }
+
     // ==================================================================== Settings shortcuts
 
     @Test
