@@ -255,6 +255,14 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - Reading: the wrapper reports the form as not needed before UMP finishes loading it. Whether that is the wrapper's call order or a missing GDPR message in the AdMob account cannot be told from the app side, and the wrapper is out of scope. Still not proven under the narrowed rules; the 2026-12-14 S24U proof remains the reference.
 - Guard added: `UmpDebugSettingsGuardTest` fails if either UMP field is committed to app code (checked red by mutation).
 
+### I9. Round 7: UMP form shown and AppLovin test ads verified (OPPO CPH1989, Android 11, unminified devDebug)
+
+- UMP root cause found: the hash in `umpTestDeviceHashedIds` was wrong. UMP prints the right one on the first request (`Use new ConsentDebugSettings.Builder().addTestDeviceHashedId("...")`); a hash that does not match this device is ignored, so UMP wrote `gdprApplies 0` and showed nothing. The I5 to I8 conclusion "wrapper order or unpublished AdMob message" is withdrawn.
+- With the hash from the log (temporary patch, reverted): `UMP DEBUG geography=EEA, testDevices=1`, `gdprApplies 1`, the Google test consent form (Consent / Do not consent / Manage options) appeared after the Terms dialog and stayed until answered. Tapping Consent logged `dismiss CONSENT_SIGNAL_SUFFICIENT`, then ads loaded and a banner test ad showed.
+- AppLovin (temporary `isEnableAdmob = false`, reverted): init OK, `Test Mode - enabled`, interstitial, App Open and rewarded loaded, interstitial shown (labelled test ad) and closed, About opened, next interstitial reloaded. Banner failed with code 204 (no fill). The build is unminified.
+- AppLovin test interstitial: Back is ignored on its end card; the invisible close area at the top right closes it.
+- Not covered: AppLovin on a minified build, AppLovin rewarded shown, UMP form on a minified or release build. The app was removed from the OPPO and `git status` was clean apart from this file.
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
