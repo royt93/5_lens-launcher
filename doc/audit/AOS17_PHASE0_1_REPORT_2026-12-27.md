@@ -155,3 +155,29 @@ My round-1 wording "AT RISK" overstated it; so did the aos17 table row in the fi
 - **Not verified:** none of this ran on an Android 17 device or a foldable; Robolectric is an emulation of the framework. Tier 3 needs screenshots from a large-screen device or emulator, and the S24U is a slab phone. The device was not connected during this round (only the Pixel was attached, which the owner told me not to use), so no S24U run was made.
 - Android 17 also stops restoring the on-screen keyboard after a configuration change the app does not handle itself. ActHome handles its own, so it does not recreate on rotation or fold; the activities without `configChanges` (`LensManagementActivity`, `LensSettingsActivity`, `SplashAct`) would lose the keyboard after a rotation. Whether that matters (do they have a text field the user is typing in?) is not checked.
 
+---
+
+# Round 3 (2026-12-27): S24U on Android 17, the three activities, DEX margin
+
+## D. Device runs on the S24U (Android 17, API 37.0, 1080x2340), debug build
+
+- Four existing device test classes about rotation and recreation passed: `LensManagementStateRestorationTest` 3, `AdaptiveOrientationWidgetTest` 3, `AdaptiveMultiWindowIntegrationTest` 2, `LanguageSheetSurvivesRecreateTest` 2 (all `OK`; logs in `evidence/aos17/`). No ad window appeared during them.
+- What this proves: those flows work on a real Android 17 phone. What it does not: they run on a phone-sized screen, so the Android 17 behaviour that ignores locks on sw600dp and wider screens, and Tier 3 foldable quality, are still not exercised.
+
+## E. The three activities without `configChanges`
+
+- `SplashAct`, `LensManagementActivity` and `LensSettingsActivity` recreate on rotation. None of their three layouts contains a text field. The only text input reachable from them is the lens rename and group-name dialog (`LensDialogs.textInput`), which `LensManagementActivity` already restores with its draft after a recreate (UI-032; covered by `LensManagementStateRestorationTest`, passing above).
+- Android 17 no longer restores the soft keyboard after a configuration change the app does not handle. I measured what that costs here with a throwaway probe test (since deleted): open the rename dialog, then recreate the activity. Result on the S24U, three runs, identical: the keyboard was not shown before the recreate (the dialog does not ask for it) and not shown after; the dialog and its draft were restored. So there is no keyboard to lose and the Android 17 change does not make this screen worse. The user taps the field to type, before and after.
+- Not measured: whether a keyboard that the user had opened by tapping the field comes back; the probe did not tap the field.
+
+## F. Memory limiter on a real device
+
+- `am memory-limiter status` prints `Memory limiter disabled` on this phone. Google's page says the `ignore`, `manual` and `status` commands "have no effect on a device which does not impose memory limits". I set `manual <pid> 30` (the page's unit is MB) on the app's process, which holds about 580 MB (debug build, 267 apps); the process stayed alive after 10 s, which is what the page predicts. So a real memory-limiter kill cannot be reproduced on this phone, and the code path stays covered by unit tests only.
+- The `ApplicationExitInfo` history on the phone (reasons 10 "user requested" and 3 force-stop only) contains no limiter entry, as expected.
+
+## G. DEX margin check
+
+- New `scripts/check_r8_margin.py` (documented in `CLAUDE.md`, 9 tests in `scripts/test_check_r8_margin.py`, five mutations all red): reads a release bundle, prints uncompressed DEX and the three scores (100 minus the share in `r8.json`), exit 0 fine, 1 a score under 25, 2 thin margin (DEX at least 9.5 MB or a score under 26), 3 unreadable.
+- On the bundle built here: DEX 9.63 MB (floor 10, not enforced), scores shrinking 26.52, optimization 25.96, obfuscation 26.25. Exit 2, WARN: the optimization score is 0.96 point above the line, the DEX 0.37 MB under the floor.
+- It is a script outside the Gradle gate, on purpose: it needs a release bundle (a minutes-long R8 build) and a signing key, which the host gate does not have.
+

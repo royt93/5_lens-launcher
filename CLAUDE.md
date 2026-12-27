@@ -22,6 +22,7 @@ Two product flavors (dimension `type`): `dev` and `production` (app name differs
 ./gradlew connectedDevDebugAndroidTest  # instrumentation tests, needs a connected device/emulator
 ./gradlew lintDevDebug                  # Android Lint
 python3 scripts/test_release_signing_contract.py   # checks the release-signing contract above
+python3 scripts/check_r8_margin.py [bundle.aab]       # DEX size and R8 scores of a release bundle against Play's 10 MB / 25 percent thresholds (exit 2 = thin margin)
 ```
 
 The only CI is `.github/workflows/secret-scan.yml` (gitleaks on push/PR to `dev`/`master`; `scripts/check-secrets.sh` is the local equivalent). There is no build/test CI by owner decision. Branches: work on `dev`, PRs target `master`.
