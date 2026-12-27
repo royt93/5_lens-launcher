@@ -112,3 +112,46 @@ The owner confirmed two items: try narrowing the three SDK keep rules and re-mea
 
 Host gate after the change: 2139 tests, 0 failures, lint 0 issues, secret scan exit 0.
 
+---
+
+# Round 2 (2026-12-27): official sources, real r8.json, large-screen and state checks
+
+## A. What the official pages say (fetched today)
+
+- **R8 floor** (`developer.android.com/google/play/vitals/code-optimization`, `support.google.com/googleplay/android-developer/answer/17492799`): from 15 Feb 2027 each of shrinking, optimization and obfuscation must reach 25 percent, but the "bad behavior" threshold applies only when the uploaded artifact has at least **10 MB of uncompressed DEX (apps)** or 50 MB (games). Below that floor Play Console shows informational recommendations only.
+- **How Play scores it:** for bundles built with a patched AGP (8.11.2+, 8.12.3+, 8.13.0+, 9.0.0+) Play reads the percentages from the `r8.json` inside the bundle. This project uses AGP 8.13.0, so it is in that group.
+- **Other dates**, per the same pages and the adaptive-quality blog post: April 2027 Tier 3 large-screen quality (with foldable screenshots at submission) and Zero-Tap Sign-In for apps with a sign-in; August 2027 new and updated apps must target API 37.
+- **Orientation locks:** with targetSdk 37, orientation, resizability and aspect-ratio restrictions no longer apply on screens of at least sw600dp; exceptions are games and screens below sw600dp.
+- **Memory limiter:** Android 17.0 and 17 QPR1 return `REASON_OTHER` with `MemoryLimiter:AnonSwap` in the description; 17 QPR2 (API 37.2) returns `REASON_MEMORY_LIMITER` (17). The code matches both (it looks for the substring `MemoryLimiter`, which contains the documented string).
+- **Correction to my round-1 text:** the official page gives the test command as `am memory-limiter manual <pid> <limit>|max|none`, with the limit as an integer number of **MB**. The S24U's own `am help` printed a percentage (1 to 99). The two disagree; I cannot tell which is right for which build. My earlier "1 percent limit did not kill the app" therefore proves nothing either way.
+- **Not found on official pages in this pass:** `analyzeReleaseR8Config` is documented only for AGP 9.3.0 and later (the project is on 8.13.0, so its absence is expected). The Android CLI command `android analyze` that Google says matches Play's numbers is not installed here (the `android` binary on this machine is the old SDK tool).
+
+## B. Real numbers from the release bundle (replaces the hand-made proxy)
+
+Built locally with `bundleProductionRelease` (signed with the existing release key, not uploaded), then read from `BUNDLE-METADATA/com.android.tools/r8.json` (R8 8.13.6):
+
+| Item | Value |
+|---|---|
+| Uncompressed DEX in the bundle | 1.42 + 7.75 + 0.46 = **9.63 MB** (floor for apps: 10 MB) |
+| `stats/noShrinkingPercentage` | 73.48 |
+| `stats/noOptimizationPercentage` | 74.04 |
+| `stats/noObfuscationPercentage` | 73.75 |
+| shrinking, optimization, obfuscation all enabled | yes (`options`) |
+
+Reading these: the documentation does not define the `no...Percentage` fields. The most natural reading is "share of the code that is NOT subject to the step", which gives scores of about 26.5, 26.0 and 26.3 percent. That reading agrees with my own class-rename count (24.98 percent of class names, a stricter measure than fields and methods) and with the page's description of the scores as "percentage subject to". Treat it as an inference until confirmed with `android analyze` on the bundle you actually upload.
+
+**Corrected status of the 15/02/2027 R8 milestone:** NOT ENFORCED AT PRESENT, and the scores look to be above 25 percent anyway. Two things keep it from being "safe":
+
+- the DEX is only 0.37 MB under the 10 MB floor, so a few new libraries could cross it, and from then on the 25 percent line applies; the margin on the scores is about one point;
+- this bundle is my local build, not the one you upload, and the scores come from an inference about field meaning.
+
+My round-1 wording "AT RISK" overstated it; so did the aos17 table row in the first half of this file.
+
+## C. Large screens and state (host evidence, Robolectric)
+
+- `LargeScreenOrientationGuardTest` (4 tests): the manifest contains no `screenOrientation`, `resizeableActivity`, `minAspectRatio` or `maxAspectRatio`, and no source file under `app/src/main/java` uses an orientation-lock API outside a comment; the scanner itself is tested on sample inputs. Deleting the three helper functions made the guard's mutation (restoring them) go red.
+- `ActHomeAdaptiveSearchStateTest` (2 tests): with the search open and a query typed, growing the window to 840x600 dp and back (the manifest handles those changes, so the same activity stays) and a real activity recreation both keep the query and keep the search open. A mutation that clears the field on a configuration change turned it red.
+- Existing device tests that already cover rotation: `AdaptiveOrientationWidgetTest`, `AdaptiveMultiWindowIntegrationTest`.
+- **Not verified:** none of this ran on an Android 17 device or a foldable; Robolectric is an emulation of the framework. Tier 3 needs screenshots from a large-screen device or emulator, and the S24U is a slab phone. The device was not connected during this round (only the Pixel was attached, which the owner told me not to use), so no S24U run was made.
+- Android 17 also stops restoring the on-screen keyboard after a configuration change the app does not handle itself. ActHome handles its own, so it does not recreate on rotation or fold; the activities without `configChanges` (`LensManagementActivity`, `LensSettingsActivity`, `SplashAct`) would lose the keyboard after a rotation. Whether that matters (do they have a text field the user is typing in?) is not checked.
+
