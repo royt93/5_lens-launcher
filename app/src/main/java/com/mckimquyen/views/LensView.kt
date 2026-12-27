@@ -677,6 +677,8 @@ class LensView : View {
     // FISH-038b: with 2+ lenses a hold on an icon does not open the menu at the timeout. It stays
     // "pending": moving past touch slop turns it into a system drag, releasing in place opens the menu.
     private var mHoldIndex = -1
+    private var mHideLaunchIndex = -1
+    private var mPressed = false
     private var mDragStarted = false
 
     // FISH-031: shortcut ring shown around a held icon. Loaded off the main thread; the generation
@@ -1878,6 +1880,7 @@ class LensView : View {
                 mSearchSwipeTriggered = false
                 mEdgeSwipeTriggered = false
                 mSelectIndex = -1
+                mPressed = true
                 mMoving = false
                 mLaunchSuppressed = false
                 mLongPressTriggered = false
@@ -2114,6 +2117,7 @@ class LensView : View {
             }
 
             MotionEvent.ACTION_UP -> {
+                mPressed = false
                 mLongPressArmed = false
                 mLongPressHandler.removeCallbacks(mLongPressRunnable)
                 clearRecentDotCells()
@@ -2202,6 +2206,7 @@ class LensView : View {
                 }
                 performLaunchVibration()
                 if (mMoving) {
+                    mHideLaunchIndex = mSelectIndex
                     val lensHideAnimation = LensAnimation(false)
                     startAnimation(lensHideAnimation)
                     mMoving = false
@@ -2212,6 +2217,7 @@ class LensView : View {
             }
 
             MotionEvent.ACTION_CANCEL -> {
+                mPressed = false
                 cancelRingRotation()
                 clearRecentDotCells()
                 mClusterTracker.reset()
@@ -2985,9 +2991,9 @@ class LensView : View {
         }
     }
 
-    private fun launchApp() {
+    private fun launchApp(index: Int = mSelectIndex) {
         if (mPackageManager == null) return
-        val app = mApps?.getOrNull(mSelectIndex) ?: return
+        val app = mApps?.getOrNull(index) ?: return
         val bounds = mRectToSelect?.let {
             Rect(it.left.toInt(), it.top.toInt(), it.right.toInt(), it.bottom.toInt())
         }
@@ -3044,9 +3050,13 @@ class LensView : View {
 
                 override fun onAnimationEnd(animation: Animation) {
                     if (!mShow) {
-                        if (!mLaunchSuppressed) launchApp()
-                        mTouchX = -Float.MAX_VALUE
-                        mTouchY = -Float.MAX_VALUE
+                        // A new touch can start during the hide animation and clears mSelectIndex, so launch the app
+                        // that was selected at release and leave the new touch point alone.
+                        if (!mLaunchSuppressed) launchApp(mHideLaunchIndex)
+                        if (!mPressed) {
+                            mTouchX = -Float.MAX_VALUE
+                            mTouchY = -Float.MAX_VALUE
+                        }
                         mAnimationHiding = false
                     } else {
                         mPaintText?.setShadowLayer(
