@@ -58,7 +58,7 @@ Stale text found: the comment at `app/build.gradle:109` says `targetSdkVersion 3
 
 | Milestone | Status | Why |
 |---|---|---|
-| 15/02/2027 R8 at least 25 percent | AT RISK | name obfuscation proxy is 24.98 percent; optimization not measured; official metric unknown |
+| 15/02/2027 R8 at least 25 percent | CORRECTED in round 2: not enforced below the 10 MB DEX floor (9.63 MB now); real `r8.json` suggests about 26 percent | first-half wording said AT RISK from a hand-made proxy; see section B |
 | 15/02/2027 memory | PARTLY | byte-based LruCache and onTrimMemory exist; no ApplicationExitInfo, no ON_STOP cache clear |
 | 04/2027 large screens | NOT VERIFIED | no locks in source, but no device or screenshot proof; Tier 3 needs a foldable |
 | 04/2027 Zero-Tap Sign-In | NOT APPLICABLE | no login |
@@ -105,7 +105,7 @@ The owner confirmed two items: try narrowing the three SDK keep rules and re-mea
 
 | Milestone | Status |
 |---|---|
-| 15/02/2027 R8 at least 25 percent | STILL AT RISK: proxy 24.998 percent, lever is in the wrapper and AppLovin rules, not in the app |
+| 15/02/2027 R8 at least 25 percent | CORRECTED in round 2 (section B): below the DEX floor, so not enforced now; margins are thin (0.37 MB of DEX, about 1 point of score) |
 | 15/02/2027 memory | IMPROVED: exit reporting and process-stop trim added and tested; real limiter kill not reproduced |
 | 04/2027 large screens | NOT VERIFIED (unchanged) |
 | 08/2027 targetSdk 37 | MET (unchanged) |

@@ -46,8 +46,19 @@ class DebugStrictModeAndThemedIconTest {
         assertNotEquals(StrictMode.VmPolicy.LAX.toString(), StrictMode.getVmPolicy().toString())
     }
 
+    /**
+     * The flag is per JVM, and any earlier test class that starts the real RApplication (every ActHome test does) has already turned it on.
+     * Put it back to its initial value so this test checks the transition itself, not the order the classes happened to run in.
+     */
+    private fun resetInstalledFlag() {
+        val field = DebugStrictMode::class.java.getDeclaredField("wasInstalledThisProcess")
+        field.isAccessible = true
+        field.setBoolean(DebugStrictMode, false)
+    }
+
     @Test
     fun `wasInstalledThisProcess starts false and only flips true after a debug install`() {
+        resetInstalledFlag()
         assertFalse(DebugStrictMode.wasInstalledThisProcess)
         assertFalse(DebugStrictMode.installIfDebug(false))
         assertFalse("A release-build call must not flip the flag", DebugStrictMode.wasInstalledThisProcess)

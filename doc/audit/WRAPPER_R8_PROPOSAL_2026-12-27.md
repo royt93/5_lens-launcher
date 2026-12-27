@@ -1,5 +1,7 @@
 # Proposal for the AdmobApplovinWrapper repo: narrow `consumer-rules.pro` (R8 milestone 15/02/2027)
 
+Priority note (round 2): the launcher's real `r8.json` shows about 26 percent on each metric and its DEX is below Play's 10 MB enforcement floor, so this change is a margin improvement, not an urgent fix; see `AOS17_PHASE0_1_REPORT_2026-12-27.md` section B.
+
 Status: PROPOSAL ONLY. Nothing in `royt93/AdmobApplovinWrapper` was changed. The numbers come from the launcher's own release build (`minifyProductionReleaseWithR8`, wrapper 1.8.5, play-services-ads 24.5.0, applovin-sdk 13.6.3). It is for the owner to decide, because the wrapper's own audit marked this change "high risk for every downstream app, needs a real R8 build and a full ad flow before merging".
 
 ## What the launcher showed
