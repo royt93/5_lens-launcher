@@ -227,6 +227,13 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - Afterwards the release app was removed and the normal debug build reinstalled (clean app data).
 - Still not covered: UMP form (no EEA), AppLovin (deferred), rewarded and App Open ads on the release build.
 
+### I5. Round 6: UMP form attempt on an OPPO CPH1989 (Android 11), inconclusive
+
+- The S24U dropped off adb, so with the owner's word ("dùng device đang cắm usb") the plugged OPPO CPH1989 (serial recorded in memory only) was used.
+- A temporary local patch (`umpDebugGeography = "EEA"` plus this device's UMP hash from the log) went into a minified debug build with the repo's R8 rules; both source patches were reverted afterwards and `git status` is clean.
+- Result: the UMP log still showed `IABTCF_gdprApplies 0` and no form appeared, so the simulated EEA region was not applied. Cause not found (possible: the hash was not forwarded to UMP as a debug device, or the wrapper ignores the geography). The 2026-12-14 proof on the S24U devDebug stands; nothing new is proven about the form under the narrowed rules.
+- Device state left behind: the temporary EEA-patched debug app is still installed on the OPPO (adb dropped before it could be removed), plus an old `com.mckimquyen.lenslauncher.test` package that was there before.
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
