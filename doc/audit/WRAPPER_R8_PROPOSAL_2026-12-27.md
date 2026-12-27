@@ -54,3 +54,14 @@ These are ceilings: they assume nothing else keeps those classes, and Google's A
 ## What I did not do
 
 No edit, build or test inside the wrapper repo; no ad was shown for this proposal.
+
+## Round 5: the change was prepared and measured (nothing pushed)
+
+Owner picked "fix in the wrapper repo". I cloned `royt93/AdmobApplovinWrapper` (main, `97d5adf`) to a scratch directory, removed the five broad Google keep lines (`consumer-rules.pro`, the `-dontwarn` lines stay) and saved the diff as `doc/audit/wrapper-consumer-rules-narrow.patch`. No commit, tag or push in the wrapper repo.
+
+- Wrapper's own demo app (`:app:minifyGmsReleaseWithR8`): builds, no missing-class error. Classes renamed in `mapping.txt`: 31.60 percent before, 80.55 percent after (my own count).
+- Launcher `bundleProductionRelease` built against the patched wrapper (local Maven artifact, injected through a throwaway Gradle init script, tracked files untouched): DEX 8.41 MB, scores 60.12 / 59.23 / 59.60 (`scripts/check_r8_margin.py`). Same numbers as the local-filter experiment, so the wrapper change reproduces it.
+- S24U (Android 17), minified debug build, AdMob, Google test ads only: App Open and interstitial test ads appeared and closed; the About screen opened after the interstitial; no crash, and no `ClassNotFoundException` in the cold-start log.
+- Not covered: the UMP consent form (the S24U is not in a region that shows it), AppLovin (deferred by owner), a minified release build on a device.
+
+To release: tag the wrapper, then bump the launcher (one app at a time; Compass and Watermark also use 1.8.5). Pushing or tagging the wrapper needs the owner's go-ahead.

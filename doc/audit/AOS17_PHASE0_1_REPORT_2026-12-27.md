@@ -207,6 +207,12 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - NOT covered: the interstitial (no screen triggered one), the UMP consent form, the AppLovin provider (the build uses AdMob, `IS_ENABLE_ADMOB=true`), a minified release build on a device, and the AppLovin MAX path. Minified debug is a good smoke test but is not the shipped artifact.
 - Afterwards: the test VIP grant was removed from the SDK ledger (no VIP keys left), the app was reinstalled as the normal debug build, `build.gradle` and `proguard-rules.pro` were restored (git shows no change), and temp files were deleted.
 
+### I2. Round 5 additions (S24U, Android 17)
+
+- Interstitial test ad now covered (About button): shown, closed, About opened, no crash. See `WRAPPER_R8_PROPOSAL_2026-12-27.md`, round 5.
+- Keyboard after a tap, then recreate: in the language sheet's search field (`etSearch`) the keyboard was shown (`mInputShown=true`, screenshot as positive control). Switching night mode recreated `ActSettings`; the sheet was restored but the keyboard was gone and the field had no focus. So on Android 17 an unhandled recreate drops the keyboard of a field the user was typing in. Not a crash; a possible fix is to request focus and show the IME again when the saved state says the field was focused. Not changed (outside the request).
+
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
