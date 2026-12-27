@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | probe, then fix if proven |
-| Status | todo |
+| Status | done 2026-12-27 |
 | Priority | P3 |
 | Evidence | E1: code reading only, none reproduced |
 | Epic | Robustness |
@@ -18,4 +18,7 @@
 - `LayoutBackup.kt:396-402` `parseV1` does not dedupe, so a hand-edited v1 file with a repeated app aborts the whole import on the unique `(LENS_ID, IDENTIFIER)` index.
 
 ## Acceptance criteria
-- [ ] Each item: a failing host test first, then the smallest guard.
+- [x] v1 duplicate app: red test, `distinctBy` identifier in `parseV1`.
+- [x] Missing document picker: `SettingsIntentHelper.launchPickerSafely` around the four launches, covered by `SafeLaunchTest`.
+- [x] DB exception in lens settings: `runGuarded` and generic catches, covered by `SafeLaunchTest`; the activity wiring itself has no host test.
+- [x] Badge cold start: PackageManager fallback when the snapshot is empty, helper covered by `BadgeCountColdStartTest`; `onReceive` wiring has no host test (Room write is async).
