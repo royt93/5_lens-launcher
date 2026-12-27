@@ -51,7 +51,7 @@ object ProcessExitReporter {
      * ordinary exit is not examined again either.
      */
     fun process(prefs: SharedPreferences, records: List<Exit>): List<Exit> {
-        val lastSeen = prefs.getLong(KEY_LAST_SEEN_MS, 0L)
+        val lastSeen = runCatching { prefs.getLong(KEY_LAST_SEEN_MS, 0L) }.getOrDefault(0L)
         val hits = newMemoryLimiterExits(records, lastSeen)
         val newest = records.maxOfOrNull { it.timestampMs } ?: lastSeen
         if (newest > lastSeen) prefs.edit { putLong(KEY_LAST_SEEN_MS, newest) }

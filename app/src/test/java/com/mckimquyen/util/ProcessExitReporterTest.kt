@@ -82,4 +82,10 @@ class ProcessExitReporterTest {
         val hits = ProcessExitReporter.process(prefs, listOf(exit(T1, ProcessExitReporter.REASON_MEMORY_LIMITER), exit(T2, ProcessExitReporter.REASON_MEMORY_LIMITER)))
         assertEquals(listOf(T2), hits.map { it.timestampMs })
     }
+
+    @Test
+    fun aWrongTypedLastSeenValueIsTreatedAsMissing() {
+        prefs.edit().putString("last_seen_ms", "not a number").commit()
+        assertEquals(listOf(T1), ProcessExitReporter.process(prefs, listOf(exit(T1, ProcessExitReporter.REASON_MEMORY_LIMITER))).map { it.timestampMs })
+    }
 }
