@@ -31,6 +31,8 @@ The only CI is `.github/workflows/secret-scan.yml` (gitleaks on push/PR to `dev`
 
 Release signing (`assemble*Release`, `bundle*Release`) reads `ANDROID_RELEASE_STORE_FILE` / `_STORE_PASSWORD` / `_KEY_ALIAS` / `_KEY_PASSWORD` from the environment first, falling back to an untracked `keystore.properties` (copy `keystore.properties.example`). A release-artifact task throws a `GradleException` at configuration time if none of this is present; debug builds never need it.
 
+Release R8 ignores the ad wrapper's own consumer rules (`optimization.keepRules.ignoreFrom` in `app/build.gradle`) and uses `app/proguard-ads-wrapper.pro`, a copy of them without five blanket Google keeps (Play's R8 metric, measured 26 to 60 percent). When bumping `AdmobApplovinWrapper`, re-copy its AAR `proguard.txt` into that file and update `WRAPPER_VERSION`; `AdsWrapperKeepRulesCopyTest` fails until you do.
+
 Dependency verification is enabled (`gradle/verification-metadata.xml`, checksums + signatures): adding or bumping a dependency fails the build until its entry is regenerated there (`./gradlew --write-verification-metadata sha256 <task>`), per `doc/task/done/p2-build-build-001-reproducible-dependencies.md`.
 
 ## Architecture

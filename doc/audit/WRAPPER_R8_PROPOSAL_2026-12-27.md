@@ -65,3 +65,13 @@ Owner picked "fix in the wrapper repo". I cloned `royt93/AdmobApplovinWrapper` (
 - Not covered: the UMP consent form (the S24U is not in a region that shows it), AppLovin (deferred by owner), a minified release build on a device.
 
 To release: tag the wrapper, then bump the launcher (one app at a time; Compass and Watermark also use 1.8.5). Pushing or tagging the wrapper needs the owner's go-ahead.
+
+## Round 6: applied inside the launcher only (owner: no change to the wrapper or SDK)
+
+Owner chose to keep the wrapper repo untouched, so the launcher now ignores the wrapper's consumer rules in release (`optimization.keepRules.ignoreFrom`) and ships `app/proguard-ads-wrapper.pro` (the 1.8.5 rules minus the five blanket Google keeps).
+
+- Real repo build `bundleProductionRelease`: DEX 8.41 MB, scores 60.12 / 59.23 / 59.60 (was 9.63 MB, about 26 percent).
+- `AdsWrapperKeepRulesCopyTest` (4 tests) fails when the wrapper version changes without a fresh copy, when a blanket keep comes back, or when the `ignoreFrom` line is removed; each case was checked red by mutation.
+- S24U (Android 17), minified debug build with these exact settings, AdMob test ads only: App Open and interstitial test ads appeared and closed, About opened, no crash, no R8-type error, no `ClassNotFoundException` in the log.
+- Not covered: UMP form (no EEA on the device), AppLovin (deferred by owner), minified release on a device (signature differs from the installed debug app, no uninstall without approval).
+- The wrapper patch from round 5 stays unapplied in `doc/audit/wrapper-consumer-rules-narrow.patch`.
