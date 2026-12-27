@@ -17,7 +17,7 @@ State: everything is on `origin/dev`. Full report: `doc/audit/AOS17_PHASE0_1_REP
 
 ## Not proven
 
-- UMP consent form. Cause of the first failed attempts found: the hash must go into `umpTestDeviceHashedIds`, not the AdMob test list. With that, EEA was applied on the OPPO (`gdprApplies 1`, `testDevices=1`) but the wrapper logged "consent form completed or not needed" and no form appeared. The 2026-12-14 proof on the S24U stands.
+- UMP consent form: proven on the OPPO (Android 11, devDebug). Earlier "no form" results came from a wrong hash in `umpTestDeviceHashedIds`; the right hash is printed by UMP in logcat on the first request. With it, EEA gave `gdprApplies 1`, the Google test form appeared, tapping Consent let ads load. Nothing is needed from AdMob for this test. Details: report section I9.
 - AppLovin (you deferred it), a real foldable, a real memory-limiter kill, rewarded and App Open on the release build of the S24U.
 
 ## Device state left behind
