@@ -178,6 +178,20 @@ class LayoutBackupTest {
     }
 
     @Test
+    fun `a v1 file that repeats an app keeps the first entry so the import cannot hit the unique index`() {
+        val json = """
+            {"schemaVersion":1,"exportedAt":0,"entries":[
+                {"packageName":"com.a","name":"com.a.Main","orderNumber":0,"appVisible":true,"appOpened":true,"isFavorite":false,"pinnedZone":"NONE"},
+                {"packageName":"com.a","name":"com.a.Main","orderNumber":5,"appVisible":false,"appOpened":false,"isFavorite":true,"pinnedZone":"NONE"},
+                {"packageName":"com.b","name":"com.b.Main","orderNumber":1,"appVisible":true,"appOpened":true,"isFavorite":false,"pinnedZone":"NONE"}
+            ]}
+        """.trimIndent()
+        val result = LayoutBackup.parse(json) as LayoutBackupParseResult.Success
+        assertEquals(listOf("com.a", "com.b"), result.backup.entries.map { it.packageName })
+        assertEquals(0, result.backup.entries.first().orderNumber)
+    }
+
+    @Test
     fun `missing required top-level keys is malformed`() {
         assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse("""{"schemaVersion":1}"""))
         assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse("""{"entries":[]}"""))

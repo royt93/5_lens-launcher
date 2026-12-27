@@ -398,7 +398,7 @@ data class LayoutBackup(
             if (!root.has(KEY_ENTRIES) || entriesArray == null) return LayoutBackupParseResult.Malformed
             val entries = (0 until entriesArray.length()).mapNotNull { index ->
                 entriesArray.optJSONObject(index)?.let(LayoutBackupEntry::fromJson)
-            }
+            }.distinctBy { AppPersistent.generateIdentifier(it.packageName, it.name) }
             return LayoutBackupParseResult.Success(LayoutBackup(SCHEMA_VERSION_V1, exportedAt, entries))
         }
 
