@@ -34,6 +34,23 @@ class QuickActionEngineTest {
     }
 
     @Test
+    fun `deeply nested parentheses are rejected not crashed`() {
+        val depth = 100_000
+        assertNull(QuickActionEngine.resolveCalculator("(".repeat(depth) + "1" + ")".repeat(depth)))
+    }
+
+    @Test
+    fun `long run of unary minus is rejected not crashed`() {
+        assertNull(QuickActionEngine.resolveCalculator("-".repeat(100_000) + "1+1"))
+    }
+
+    @Test
+    fun `reasonable nesting still evaluates`() {
+        val depth = 20
+        assertEquals("2", QuickActionEngine.resolveCalculator("(".repeat(depth) + "1+1" + ")".repeat(depth))?.value)
+    }
+
+    @Test
     fun `division by zero is rejected not crashed`() {
         assertNull(QuickActionEngine.resolveCalculator("12/0"))
     }

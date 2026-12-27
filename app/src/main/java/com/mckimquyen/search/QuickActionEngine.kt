@@ -77,6 +77,8 @@ object QuickActionEngine {
 
     // A bare number (optionally negative) is not an "expression" - e.g. searching for an app
     // literally named "5" shouldn't be hijacked into showing a calculator result for "5".
+    private const val MAX_NESTING = 64
+
     private val CALCULATOR_BARE_NUMBER = Regex("^\\s*-?[0-9]+(?:\\.[0-9]+)?\\s*$")
 
     internal fun resolveCalculator(raw: String): QuickAction.Info? {
@@ -105,6 +107,7 @@ object QuickActionEngine {
     /** Tiny recursive-descent evaluator for +,-,*,/ and parentheses. No dependency needed. */
     private class ExpressionEvaluator(private val text: String) {
         private var pos = 0
+        private var depth = 0
 
         fun evaluate(): Double {
             val value = parseExpression()
@@ -146,11 +149,11 @@ object QuickActionEngine {
             skipWhitespace()
             if (peek() == '-') {
                 pos++
-                return -parseFactor()
+                return -nested { parseFactor() }
             }
             if (peek() == '(') {
                 pos++
-                val value = parseExpression()
+                val value = nested { parseExpression() }
                 skipWhitespace()
                 if (peek() != ')') throw IllegalArgumentException("expected ')' at $pos")
                 pos++
@@ -160,6 +163,15 @@ object QuickActionEngine {
             while (pos < text.length && (text[pos].isDigit() || text[pos] == '.')) pos++
             if (start == pos) throw IllegalArgumentException("expected number at $pos")
             return text.substring(start, pos).toDouble()
+        }
+
+        private inline fun <T> nested(block: () -> T): T {
+            if (++depth > MAX_NESTING) throw IllegalArgumentException("nesting too deep at $pos")
+            try {
+                return block()
+            } finally {
+                depth--
+            }
         }
 
         private fun skipWhitespace() {
