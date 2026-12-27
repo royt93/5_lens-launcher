@@ -248,6 +248,13 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - Retest on the OPPO with both fields in the DSL (temporary patch, reverted): the log shows `UMP DEBUG geography=EEA, testDevices=1`, UMP writes `IABTCF_gdprApplies 1`, then `consent form completed or not needed` and `canRequestAds=true`. A screenshot sequence showed no form.
 - So EEA is applied, but the form did not appear on this run. Likely cause: no published GDPR message for this app in the AdMob account, or an already-obtained state; not confirmed. The 2026-12-14 S24U proof of the form stays the reference.
 
+### I8. Round 6: UMP rerun on the OPPO (owner: use the OPPO for every session)
+
+- Both fields set correctly (`umpDebugGeography = "EEA"`, `umpTestDeviceHashedIds` with this device's hash, temporary patch, reverted): log `UMP DEBUG geography=EEA, testDevices=1`, `IABTCF_gdprApplies 1`, `consent fetch OK`, then `consent form completed or not needed`, `canRequestAds=true`.
+- UMP then logged `Wall html loaded` and `load_complete status ok` (the form page itself loads) and a `ViewConfiguration` warning about a non-visual context inside the UMP SDK; screenshots every 2 s showed no form on screen.
+- Reading: the wrapper reports the form as not needed before UMP finishes loading it. Whether that is the wrapper's call order or a missing GDPR message in the AdMob account cannot be told from the app side, and the wrapper is out of scope. Still not proven under the narrowed rules; the 2026-12-14 S24U proof remains the reference.
+- Guard added: `UmpDebugSettingsGuardTest` fails if either UMP field is committed to app code (checked red by mutation).
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
