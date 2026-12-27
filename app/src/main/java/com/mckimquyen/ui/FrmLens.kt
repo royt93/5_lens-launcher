@@ -27,6 +27,10 @@ import java.util.Locale
 class FrmLens : Fragment(), LensInterface {
     companion object {
         fun newInstance() = FrmLens()
+
+        private const val SLIDER_STEP_ICON_SIZE = 1.0f
+        private const val SLIDER_STEP_TENTH = 0.1f
+        private const val SLIDER_STEP_ANIMATION_MS = 10.0f
     }
 
     private var lensViewsSettings: LensView? = null
@@ -245,22 +249,22 @@ class FrmLens : Fragment(), LensInterface {
             val iconSize = us.getIconSize(activeLensId)
             val minIcon = UtilSettings.MIN_ICON_SIZE
             val maxIcon = UtilSettings.MAX_ICON_SIZE.toFloat() + UtilSettings.MIN_ICON_SIZE
-            val validIcon = iconSize.coerceIn(minIcon, maxIcon)
+            val validIcon = LensSettingsActivity.snap(iconSize, minIcon, maxIcon, SLIDER_STEP_ICON_SIZE)
             sbMinIconSize?.value = validIcon
             tvValueMinIconSize?.text = getString(R.string.unit_dp_format, validIcon.toInt())
 
             val distortion = us.getDistortionFactor(activeLensId)
-            val validDistortion = distortion.coerceIn(0.5f, 5.0f)
+            val validDistortion = LensSettingsActivity.snap(distortion, 0.5f, 5.0f, SLIDER_STEP_TENTH)
             sbDistortionFactor?.value = validDistortion
             tvValueDistortionFactor?.text = String.format(Locale.US, "%.1f", validDistortion)
 
             val scale = us.getFloat(UtilSettings.KEY_SCALE_FACTOR)
-            val validScale = scale.coerceIn(1.0f, 2.0f)
+            val validScale = LensSettingsActivity.snap(scale, 1.0f, 2.0f, SLIDER_STEP_TENTH)
             sbScaleFactor?.value = validScale
             tvValueScaleFactor?.text = String.format(Locale.US, "%.1f", validScale)
 
             val animTime = us.getLong(UtilSettings.KEY_ANIMATION_TIME).toFloat()
-            val validAnim = animTime.coerceIn(100.0f, 400.0f)
+            val validAnim = LensSettingsActivity.snap(animTime, 100.0f, 400.0f, SLIDER_STEP_ANIMATION_MS)
             sbAnimationTime?.value = validAnim
             tvValueAnimationTime?.text = getString(R.string.unit_ms_format, validAnim.toLong())
             swLensElasticOverscroll?.isChecked = us.getLensElasticOverscroll()
