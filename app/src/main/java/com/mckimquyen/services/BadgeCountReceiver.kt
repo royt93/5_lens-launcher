@@ -40,11 +40,18 @@ class BadgeCountReceiver : BroadcastReceiver() {
         // just the first match, so the badge doesn't land on an arbitrary/order-dependent entry.
         // FEAT-012: the broadcast carries only a package name and is delivered inside the primary user, so it
         // describes that user's app, never the same package's copy in a work profile.
-        val matches = RAppsSingleton.instance.apps.orEmpty()
-            .filter { it.packageName.toString() == packageName && it.userId == com.mckimquyen.model.AppIdentity.PRIMARY_USER_ID }
-        if (matches.isEmpty()) return
+        val snapshot = RAppsSingleton.instance.apps.orEmpty()
+        // A cold start runs this right after Application.onCreate, before the first scan has committed a snapshot.
+        val names = if (snapshot.isEmpty()) {
+            launcherActivityNames(context.packageManager, packageName)
+        } else {
+            snapshot
+                .filter { it.packageName.toString() == packageName && it.userId == com.mckimquyen.model.AppIdentity.PRIMARY_USER_ID }
+                .map { it.name.toString() }
+        }
+        if (names.isEmpty()) return
         val count = parseBadgeCount(com.mckimquyen.util.SafeIntentExtras.extras(intent))
-        matches.forEach { AppPersistent.setNotificationCount(packageName, it.name.toString(), count) }
+        names.forEach { AppPersistent.setNotificationCount(packageName, it, count) }
         AppEventManager.notifyAppsEdited()
     }
 
@@ -57,6 +64,13 @@ class BadgeCountReceiver : BroadcastReceiver() {
         // alone is sufficient for this feature (one badge per installed app, not per activity -
         // applied to every App entry sharing that packageName, see onReceive).
         const val EXTRA_CLASS_NAME = "badge_count_class_name"
+
+        /** Launcher activities of [packageName] in the primary user, read from the system when the app snapshot is not loaded yet. */
+        @JvmStatic
+        fun launcherActivityNames(pm: android.content.pm.PackageManager, packageName: String): List<String> {
+            val query = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(packageName)
+            return pm.queryIntentActivities(query, 0).map { it.activityInfo.name }
+        }
 
         /** Pure, unit-testable: extras -> a validated, clamped count. Never throws. */
         @JvmStatic
