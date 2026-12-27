@@ -177,7 +177,13 @@ android {
             shrinkResources true            // Xóa resources không dùng (giảm ~10-20%)
 
             // Sử dụng proguard-android-optimize.txt để có optimization tốt hơn
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'proguard-ads-wrapper.pro'
+            optimization {
+                keepRules {
+                    // The wrapper's blanket Google keeps are replaced by proguard-ads-wrapper.pro (same rules minus five broad lines).
+                    ignoreFrom('com.github.royt93:AdmobApplovinWrapper')
+                }
+            }
 
             if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
