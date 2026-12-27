@@ -19,6 +19,10 @@ Status: PROPOSAL ONLY. Nothing in `royt93/AdmobApplovinWrapper` was changed. The
 
 `doc/audit/audit_gemini.md` section 15 item 5 (2026-07-26) and finding R-19.4: the rule keeps about 5223 of 5228 `play-services-ads` classes while Google's own rule inside the AAR keeps one class (the `ClientApi` constructor); recommended to narrow it "after a real minified release, a look at `mapping.txt` and a smoke test of both providers and ad formats". The same audit found the `-keep com.applovin.**` line redundant, and it was removed on 2026-07-29 (that is why the launcher's mapping shows AppLovin kept by AppLovin's own rule only).
 
+## Measured result (round 4)
+
+Dropping the five broad Google keeps (and nothing else) took the launcher's three Play scores from about 26 to about 60 percent and the DEX from 9.63 to 8.41 MB, on a local bundle. Test-ad smoke on an Android 17 phone with a minified debug build passed for App Open, banner and rewarded (details in `AOS17_PHASE0_1_REPORT_2026-12-27.md` section I). The class-name upper bounds in the next section undercount: Play also counts fields and methods.
+
 ## Rough size of the prize (upper bounds, not predictions)
 
 | If the wrapper stopped keeping | Class names renamed would reach at most |

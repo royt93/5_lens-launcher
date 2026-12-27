@@ -181,3 +181,41 @@ My round-1 wording "AT RISK" overstated it; so did the aos17 table row in the fi
 - On the bundle built here: DEX 9.63 MB (floor 10, not enforced), scores shrinking 26.52, optimization 25.96, obfuscation 26.25. Exit 2, WARN: the optimization score is 0.96 point above the line, the DEX 0.37 MB under the floor.
 - It is a script outside the Gradle gate, on purpose: it needs a release bundle (a minutes-long R8 build) and a signing key, which the host gate does not have.
 
+---
+
+# Round 4 (2026-12-27): raising the optimization margin, and the sign-in requirement
+
+## H. What actually moves the R8 scores (local experiments, nothing committed)
+
+All numbers come from `scripts/check_r8_margin.py` on a locally built `bundleProductionRelease`. The baseline was built twice and gave identical numbers, so the builds are deterministic.
+
+| Experiment | DEX | shrinking | optimization | obfuscation |
+|---|---|---|---|---|
+| Baseline (HEAD) | 9.63 MB | 26.52 | 25.96 | 26.25 |
+| Remove the app's three Room keep rules | 9.56 MB | 26.43 | 25.88 | 26.16 |
+| Ignore the wrapper's own rules (`optimization.keepRules.ignoreFrom`) and re-add them minus the five broad Google keeps | 8.41 MB | 60.12 | 59.23 | 59.60 |
+
+- The app's own rules are not the lever: its 183 unrenamed classes are 1.5 percent of the output, mostly Room and manifest components. Removing the Room rules changed nothing useful (all three scores moved down by 0.08 to 0.09, cause not investigated), so they stay.
+- The lever is the wrapper's `consumer-rules.pro`. Dropping five lines (`com.google.android.gms.ads.**`, `com.google.ads.**`, `com.google.android.gms.internal.ads.**`, `com.google.android.gms.common.**`, `com.google.android.gms.ads.identifier.**`) takes each score from about 26 to about 60 percent and shrinks the DEX by 1.2 MB. My round-2 "upper bound" of 35 percent counted class names only; Play's score also counts fields and methods, which is why the real figure is higher.
+- Official wording on the field meaning (a search result and a GitHub issue that quotes it, since the Android pages do not define it): `noXPercentage` is the share of code not processed and Play's score is 100 minus it. This supports the inference used so far.
+
+## I. Does an ad SDK that lost those keeps still work? (S24U, Android 17, test ads only)
+
+- Built a debug variant with minification on and the narrowed wrapper rules, installed it over the existing debug app on the S24U (same signature, data kept), and used it. Everything below was a Google test ad (each carried the "Quảng cáo thử nghiệm" label), closed with Back as you asked.
+- App Open: a test ad appeared at launch. Banner: a 468x60 test banner loaded on the home screen. Rewarded: the "watch ad for 3 days VIP" flow showed a test video ad, its countdown ended, and the log shows `grantVipDays ✅ 3 days`.
+- No crash in the crash buffer, no `NoSuchMethodError`, `NoSuchFieldError`, `AbstractMethodError` or `IllegalAccessError` from the app in the session. Log noise from `com.bytedance.*` `ClassNotFoundException` lines (optional Pangle classes inside the ad SDKs) is there; I did not compare it with an unmodified build, so I cannot say whether it is new.
+- NOT covered: the interstitial (no screen triggered one), the UMP consent form, the AppLovin provider (the build uses AdMob, `IS_ENABLE_ADMOB=true`), a minified release build on a device, and the AppLovin MAX path. Minified debug is a good smoke test but is not the shipped artifact.
+- Afterwards: the test VIP grant was removed from the SDK ledger (no VIP keys left), the app was reinstalled as the normal debug build, `build.gradle` and `proguard-rules.pro` were restored (git shows no change), and temp files were deleted.
+
+## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
+
+1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
+2. **Filter locally in the launcher now**: `optimization { keepRules { ignoreFrom('com.github.royt93:AdmobApplovinWrapper') } }` plus a copy of the wrapper's rules without the five broad lines. Works today (measured above). Cost: you now maintain a copy of the wrapper's rules and a wrapper update that adds a needed keep will not reach the app (Google's page warns about exactly this).
+3. **Do nothing**: the margin is thin but not enforced while the DEX stays under 10 MB. A new library could change that.
+
+## K. Zero-Tap Sign-In (April 2027)
+
+- Applies to apps that support sign-in; games and apps with no account are out of scope (support.google.com answer 17492799, per the round-2 source check).
+- The launcher has no sign-in: no credentials, auth, Google Sign-In or Firebase Auth artifact anywhere in the dependency verification list, no `GET_ACCOUNTS` or similar permission in the merged release manifest, no login or account code, and no sign-in string. VIP is a local entitlement (redeem code, rewarded ad) held in the ad SDK's own storage.
+- Conclusion: NOT APPLICABLE for the launcher. Compass and Watermark were not re-audited for this in this round.
+
