@@ -242,6 +242,12 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - UMP retry with the temporary EEA patch: no form again and no consent lines in the log of that run, so the cause is still unknown. From the wrapper bytecode: `ConsentBridge` builds debug settings only when the geography is not `DISABLED` or a hash list is non-empty, and maps `EEA`, `NOT_EEA`, `US_STATE`. Patches were reverted, `git status` is clean.
 - Cleanup: the launcher app was removed from the OPPO; the older `com.mckimquyen.lenslauncher.test` package that was already there was left alone.
 
+### I7. Round 6: UMP root cause of the failed attempts
+
+- Wrapper bytecode: `ConsentBridge` takes the geography from `umpDebugGeography` and the device hashes from the separate `umpTestDeviceHashedIds` config field. Earlier attempts put the hash into the AdMob test-device list, so the log said `testDevices=0` and UMP ignored the debug settings.
+- Retest on the OPPO with both fields in the DSL (temporary patch, reverted): the log shows `UMP DEBUG geography=EEA, testDevices=1`, UMP writes `IABTCF_gdprApplies 1`, then `consent form completed or not needed` and `canRequestAds=true`. A screenshot sequence showed no form.
+- So EEA is applied, but the form did not appear on this run. Likely cause: no published GDPR message for this app in the AdMob account, or an already-obtained state; not confirmed. The 2026-12-14 S24U proof of the form stays the reference.
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
