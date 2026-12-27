@@ -234,6 +234,14 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - Result: the UMP log still showed `IABTCF_gdprApplies 0` and no form appeared, so the simulated EEA region was not applied. Cause not found (possible: the hash was not forwarded to UMP as a debug device, or the wrapper ignores the geography). The 2026-12-14 proof on the S24U devDebug stands; nothing new is proven about the form under the narrowed rules.
 - Device state left behind: the temporary EEA-patched debug app is still installed on the OPPO (adb dropped before it could be removed), plus an old `com.mckimquyen.lenslauncher.test` package that was there before.
 
+### I6. Round 6: rewarded and App Open on the OPPO, UMP retry (owner: use the OPPO)
+
+- Device: OPPO CPH1989, Android 11, shared with another session (a `com.royt93.coloring` screen appeared once); my taps stayed inside the launcher.
+- Minified debug build with the repo's R8 rules: banner and rewarded test ads worked; the log showed the reward earned and `grantVipDays` for 3 days; App Open appeared earlier on the same device with the same rules. No `NoSuchMethodError`, `NoClassDefFoundError`, `ClassCastException` from the app.
+- Signed `production` release APK on the same device: the banner and rewarded ad were labelled "Quảng cáo thử nghiệm", the reward was granted (VIP screen showed the ad-free state), crash buffer empty for the app. Release logs are stripped, so only the screen proves the reward.
+- UMP retry with the temporary EEA patch: no form again and no consent lines in the log of that run, so the cause is still unknown. From the wrapper bytecode: `ConsentBridge` builds debug settings only when the geography is not `DISABLED` or a hash list is non-empty, and maps `EEA`, `NOT_EEA`, `US_STATE`. Patches were reverted, `git status` is clean.
+- Cleanup: the launcher app was removed from the OPPO; the older `com.mckimquyen.lenslauncher.test` package that was already there was left alone.
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
