@@ -213,6 +213,12 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - Keyboard after a tap, then recreate: in the language sheet's search field (`etSearch`) the keyboard was shown (`mInputShown=true`, screenshot as positive control). Switching night mode recreated `ActSettings`; the sheet was restored but the keyboard was gone and the field had no focus. So on Android 17 an unhandled recreate drops the keyboard of a field the user was typing in. Not a crash. Cause: the field is already unfocused when the sheet's state is saved (after `onStop`), so nothing remembered it. Fixed in `LanguageBottomSheetDialogFragment` (focus read in `onPause`, saved, then focus and IME requested again after restore). Device test `LanguageSheetKeyboardAfterRecreateTest` was red before the fix (focus not restored) and is green after; the four existing language sheet device tests still pass (10 tests, S24U).
 
 
+### I3. Round 6: large screen simulated on the S24U
+
+- Method: `wm density 240` (720dp wide, 1560dp tall) and `wm size 2340x1080` (1560x720dp), then reset to the original `480` density and no size override (checked afterwards). Not a real foldable.
+- `ActSettings`: tabs centred, more toolbar icons visible, the language sheet is narrower than the screen. `ActHome`: the search bar and the icon grid use the wide window. In both orientations the app sat at the full simulated size, so no orientation lock is in the way.
+- Not covered: posture changes, split screen, real hinge devices.
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
