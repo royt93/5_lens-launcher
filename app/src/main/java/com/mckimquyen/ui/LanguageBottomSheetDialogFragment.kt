@@ -11,6 +11,8 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -25,8 +27,13 @@ class LanguageBottomSheetDialogFragment : BottomSheetDialogFragment() {
         fun onLanguageSelected(languageCode: String)
     }
 
+    private companion object {
+        const val STATE_SEARCH_FOCUSED = "search_focused"
+    }
+
     private var listener: OnLanguageSelectedListener? = null
     private var adapter: LanguageAdapter? = null
+    private var searchWasFocused = false
 
     override fun getTheme(): Int = R.style.TransBottomSheetDialog
 
@@ -75,6 +82,26 @@ class LanguageBottomSheetDialogFragment : BottomSheetDialogFragment() {
                 adapter?.filter(s?.toString() ?: "")
             }
         })
+
+        if (savedInstanceState?.getBoolean(STATE_SEARCH_FOCUSED) == true) {
+            // Android 17 no longer brings the keyboard back after a recreate the app does not handle; view state is restored after this
+            // method, so the request has to run later.
+            etSearch.post {
+                etSearch.requestFocus()
+                dialog?.window?.let { WindowCompat.getInsetsController(it, etSearch).show(WindowInsetsCompat.Type.ime()) }
+            }
+        }
+    }
+
+    override fun onPause() {
+        // Focus is already cleared by the time the state is saved (after onStop), so it is read here.
+        searchWasFocused = view?.findViewById<EditText>(R.id.etSearch)?.hasFocus() == true
+        super.onPause()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_SEARCH_FOCUSED, searchWasFocused)
     }
 
     /** What a tap on a language row does; the row calls it 200 ms after the tap. */
