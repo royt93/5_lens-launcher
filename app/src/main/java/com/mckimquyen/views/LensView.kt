@@ -1117,6 +1117,9 @@ class LensView : View {
 
     fun setApps(apps: ArrayList<App>?) {
         dropRing()
+        // A hold is an index into the old list; keep it and a drag or menu would act on whatever app now sits there.
+        mHoldIndex = -1
+        resetFocusRing()
         mSourceApps = apps?.let(::ArrayList)
         applySmartFocusArrangement(force = true)
     }

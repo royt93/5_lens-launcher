@@ -128,6 +128,23 @@ class LensViewHoldDragRingTest {
     }
 
     @Test
+    fun replacingTheAppListDuringAHoldDoesNotDragWhateverNowSitsAtThatIndex() {
+        view.setHasOtherLenses(true)
+        view.shortcutProviderForTest = { _, _ -> emptyList() }
+        view.dragStarter = { _, _, _, _ -> true }
+        holdTheIcon()
+        val replacement = ArrayList((0 until APP_COUNT).map { i ->
+            App(id = i, packageName = "com.other.t$i", name = "O$i", label = "O $i", iconCacheKey = "holdo#$i")
+        })
+        val icon = Bitmap.createBitmap(ICON_PX, ICON_PX, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+        replacement.forEach { RAppsSingleton.instance.setAppIcon(it.iconCacheKey, icon) }
+        view.setApps(replacement)
+        view.draw(Canvas())
+        send(MotionEvent.ACTION_MOVE, heldCentre.first, heldCentre.second + DRAG_MOVE_PX)
+        assertTrue("a drag must not start for an app the user never held (got ${dragsStarted.map { it.app.packageName }})", dragsStarted.isEmpty())
+    }
+
+    @Test
     fun whenTheSystemRefusesTheDragTheHoldFallsBackToTheMenu() {
         view.setHasOtherLenses(true)
         view.shortcutProviderForTest = { _, _ -> emptyList() }
