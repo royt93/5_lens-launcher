@@ -210,7 +210,7 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 ### I2. Round 5 additions (S24U, Android 17)
 
 - Interstitial test ad now covered (About button): shown, closed, About opened, no crash. See `WRAPPER_R8_PROPOSAL_2026-12-27.md`, round 5.
-- Keyboard after a tap, then recreate: in the language sheet's search field (`etSearch`) the keyboard was shown (`mInputShown=true`, screenshot as positive control). Switching night mode recreated `ActSettings`; the sheet was restored but the keyboard was gone and the field had no focus. So on Android 17 an unhandled recreate drops the keyboard of a field the user was typing in. Not a crash; a possible fix is to request focus and show the IME again when the saved state says the field was focused. Not changed (outside the request).
+- Keyboard after a tap, then recreate: in the language sheet's search field (`etSearch`) the keyboard was shown (`mInputShown=true`, screenshot as positive control). Switching night mode recreated `ActSettings`; the sheet was restored but the keyboard was gone and the field had no focus. So on Android 17 an unhandled recreate drops the keyboard of a field the user was typing in. Not a crash. Cause: the field is already unfocused when the sheet's state is saved (after `onStop`), so nothing remembered it. Fixed in `LanguageBottomSheetDialogFragment` (focus read in `onPause`, saved, then focus and IME requested again after restore). Device test `LanguageSheetKeyboardAfterRecreateTest` was red before the fix (focus not restored) and is green after; the four existing language sheet device tests still pass (10 tests, S24U).
 
 
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
