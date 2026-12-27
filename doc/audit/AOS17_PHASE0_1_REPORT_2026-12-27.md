@@ -177,7 +177,7 @@ My round-1 wording "AT RISK" overstated it; so did the aos17 table row in the fi
 
 ## G. DEX margin check
 
-- New `scripts/check_r8_margin.py` (documented in `CLAUDE.md`, 9 tests in `scripts/test_check_r8_margin.py`, five mutations all red): reads a release bundle, prints uncompressed DEX and the three scores (100 minus the share in `r8.json`), exit 0 fine, 1 a score under 25, 2 thin margin (DEX at least 9.5 MB or a score under 26), 3 unreadable.
+- New `scripts/check_r8_margin.py` (documented in `CLAUDE.md`, 11 tests in `scripts/test_check_r8_margin.py`, mutations red): reads a release bundle, prints uncompressed DEX and the three scores (100 minus the share in `r8.json`), exit 0 fine, 1 a score under 25, 2 thin margin (DEX at least 9.0 MB since round 6, was 9.5, or a score under 26), 3 unreadable.
 - On the bundle built here: DEX 9.63 MB (floor 10, not enforced), scores shrinking 26.52, optimization 25.96, obfuscation 26.25. Exit 2, WARN: the optimization score is 0.96 point above the line, the DEX 0.37 MB under the floor.
 - It is a script outside the Gradle gate, on purpose: it needs a release bundle (a minutes-long R8 build) and a signing key, which the host gate does not have.
 

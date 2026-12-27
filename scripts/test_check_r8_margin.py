@@ -46,6 +46,12 @@ class CheckR8MarginTest(unittest.TestCase):
     def test_dex_close_to_the_floor_warns_even_with_good_scores(self):
         self.assertEqual(2, self.run_verdict(dex_mb=9.6, no_pct=70.0))
 
+    def test_dex_just_under_the_warning_line_is_fine(self):
+        self.assertEqual(0, self.run_verdict(dex_mb=8.9, no_pct=70.0))
+
+    def test_dex_exactly_on_the_warning_line_warns(self):
+        self.assertEqual(2, self.run_verdict(dex_mb=9.0, no_pct=70.0))
+
     def test_missing_r8_json_is_unreadable_not_ok(self):
         self.assertEqual(3, self.run_verdict(dex_mb=6.0, no_pct=70.0, with_json=False))
 

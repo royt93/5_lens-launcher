@@ -15,7 +15,7 @@ from pathlib import Path
 
 R8_JSON = "BUNDLE-METADATA/com.android.tools/r8.json"
 DEX_FLOOR_MB = 10.0
-DEX_WARN_MB = 9.5
+DEX_WARN_MB = 9.0
 SCORE_LINE = 25.0
 SCORE_WARN = 26.0
 BYTES_PER_MB = 1024 * 1024
