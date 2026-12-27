@@ -263,6 +263,14 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - AppLovin test interstitial: Back is ignored on its end card; the invisible close area at the top right closes it.
 - Not covered: AppLovin on a minified build, AppLovin rewarded shown, UMP form on a minified or release build. The app was removed from the OPPO and `git status` was clean apart from this file.
 
+### I10. Round 7: UMP on a minified debug build (Pixel 7 Pro, Android 17, AdMob test ads only; owner: use the Pixel)
+
+- Build: `assembleDevDebug` with a throwaway init script that turns on R8 for debug with the release rules (`proguard-rules.pro`, `proguard-ads-wrapper.pro`, wrapper consumer rules ignored); no tracked file changed apart from the temporary UMP patch below. `mapping.txt` shows the build is minified.
+- Temporary patch (reverted): `umpDebugGeography = "EEA"` and the hash this Pixel printed in logcat.
+- Result: `gdprApplies 1`, `Wall html loaded`, the Google test consent form appeared; Consent logged `dismiss CONSENT_SIGNAL_SUFFICIENT` and `complete`, the provider initialised, App Open, interstitial and rewarded loaded, and a labelled test App Open ad showed and closed with Back. No `FATAL EXCEPTION`, no `ClassNotFoundException`, `NoSuchMethodError` or `NoClassDefFoundError`.
+- Pixel state: app prefs and databases were saved before the test and restored after (`gdprApplies 0` again), a clean `devDebug` was installed over the test build, `com.royt93.coloring` was not touched.
+- Still not covered: AppLovin on a minified build, AppLovin rewarded shown, a signed release build on a device.
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
