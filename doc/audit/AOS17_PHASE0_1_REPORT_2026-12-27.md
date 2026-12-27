@@ -219,6 +219,14 @@ All numbers come from `scripts/check_r8_margin.py` on a locally built `bundlePro
 - `ActSettings`: tabs centred, more toolbar icons visible, the language sheet is narrower than the screen. `ActHome`: the search bar and the icon grid use the wide window. In both orientations the app sat at the full simulated size, so no orientation lock is in the way.
 - Not covered: posture changes, split screen, real hinge devices.
 
+### I4. Round 6: minified release on the S24U
+
+- With the owner's approval the debug app was uninstalled (its data is gone) and the signed `production` release APK (same bundle numbers: DEX 8.41 MB, about 60 percent) was installed and run on the S24U, Android 17.
+- Terms accepted, language chosen, banner and interstitial shown; every ad carried the "Quảng cáo thử nghiệm" label (the device is a registered test device even for the release build). Closed with Back, never tapped. About opened after the interstitial.
+- No crash, nothing in the crash buffer, no `NoSuchMethodError`, `NoSuchFieldError`, `NoClassDefFoundError`, `AbstractMethodError`, `IllegalAccessError` or `ClassCastException`, 0 `ClassNotFoundException`.
+- Afterwards the release app was removed and the normal debug build reinstalled (clean app data).
+- Still not covered: UMP form (no EEA), AppLovin (deferred), rewarded and App Open ads on the release build.
+
 ## J. Options for the owner (the build change touches `build.gradle`, so it is yours to approve)
 
 1. **Fix it in the wrapper repo** (Google's own guidance prefers this over filtering): narrow `consumer-rules.pro`, publish a new tag, bump the launcher, Compass and Watermark one at a time. Cleanest, slowest. Proposal: `WRAPPER_R8_PROPOSAL_2026-12-27.md`.
