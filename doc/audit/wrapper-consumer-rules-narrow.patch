@@ -1,0 +1,19 @@
+diff --git a/admob-wrapper-sdk/consumer-rules.pro b/admob-wrapper-sdk/consumer-rules.pro
+index 4dcbd4e..68779d0 100644
+--- a/admob-wrapper-sdk/consumer-rules.pro
++++ b/admob-wrapper-sdk/consumer-rules.pro
+@@ -62,11 +62,9 @@
+ # ------------------------------------------------------------------------------
+ 
+ # Google Mobile Ads SDK (AdMob)
+--keep class com.google.android.gms.ads.** { *; }
+--keep class com.google.ads.** { *; }
+--keep class com.google.android.gms.internal.ads.** { *; }
+--keep class com.google.android.gms.common.** { *; }
+--keep class com.google.android.gms.ads.identifier.** { *; }
++# Blanket -keep for gms.ads / com.google.ads / gms.internal.ads / gms.common removed: play-services-ads and
++# play-services-basement ship their own consumer rules, and the blanket keeps stopped R8 from renaming or
++# removing about 7000 classes in every downstream app (Play R8 optimization metric, milestone 2027-02-15).
+ -dontwarn com.google.android.gms.ads.**
+ -dontwarn com.google.ads.**
+ 
