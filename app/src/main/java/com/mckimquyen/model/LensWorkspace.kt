@@ -51,12 +51,14 @@ data class LensWorkspace(
          */
         @JvmStatic
         fun seedDefaultIfAbsent() {
-            ApplicationScope.scope.launch(Dispatchers.IO) {
-                val dao = AppDatabase.getInstance().lensWorkspaceDao()
-                dao.insertIfAbsent(createDefault())
-                // DB-004: repair duplicate orderIndex left behind by older builds.
-                dao.normalizeOrderIndices()
-            }
+            ApplicationScope.scope.launch(Dispatchers.IO) { seedDefaultIfAbsentNow() }
+        }
+
+        internal suspend fun seedDefaultIfAbsentNow() = AppPersistent.runGuarded {
+            val dao = AppDatabase.getInstance().lensWorkspaceDao()
+            dao.insertIfAbsent(createDefault())
+            // DB-004: repair duplicate orderIndex left behind by older builds.
+            dao.normalizeOrderIndices()
         }
 
         private fun dao() = AppDatabase.getInstance().lensWorkspaceDao()
@@ -86,11 +88,18 @@ data class LensWorkspace(
          *  layout, not empty. */
         @JvmStatic
         fun createLens(name: String, copyFromLensId: String, onDone: (List<LensWorkspace>, CreatedLens) -> Unit) {
-            ApplicationScope.scope.launch(Dispatchers.Main.immediate) {
-                val created = withContext(Dispatchers.IO) { createLensNow(name, copyFromLensId) }
-                val lenses = withContext(Dispatchers.IO) { dao().getAll() }
-                onDone(lenses, created)
-            }
+            ApplicationScope.scope.launch(Dispatchers.Main.immediate) { createLensGuarded(name, copyFromLensId, onDone) }
+        }
+
+        /** A database failure is logged and [onDone] is skipped, so a failed lens change cannot end the process. */
+        internal suspend fun createLensGuarded(
+            name: String,
+            copyFromLensId: String,
+            onDone: (List<LensWorkspace>, CreatedLens) -> Unit
+        ) = AppPersistent.runGuarded {
+            val created = withContext(Dispatchers.IO) { createLensNow(name, copyFromLensId) }
+            val lenses = withContext(Dispatchers.IO) { dao().getAll() }
+            onDone(lenses, created)
         }
 
         /** The DB work of [createLens], split out so it can be tested without Main/Application scopes. */
@@ -114,23 +123,30 @@ data class LensWorkspace(
 
         @JvmStatic
         fun renameLens(lens: LensWorkspace, newName: String, onDone: (List<LensWorkspace>) -> Unit) {
-            ApplicationScope.scope.launch(Dispatchers.Main.immediate) {
-                withContext(Dispatchers.IO) { dao().updateName(lens.id, newName) }
-                notifyLensesChanged(onDone)
-            }
+            ApplicationScope.scope.launch(Dispatchers.Main.immediate) { renameLensGuarded(lens, newName, onDone) }
+        }
+
+        internal suspend fun renameLensGuarded(
+            lens: LensWorkspace,
+            newName: String,
+            onDone: (List<LensWorkspace>) -> Unit
+        ) = AppPersistent.runGuarded {
+            withContext(Dispatchers.IO) { dao().updateName(lens.id, newName) }
+            notifyLensesChanged(onDone)
         }
 
         /** No DB-level cascade exists between LENS_WORKSPACE and APP_PERSISTENT (see
          *  AppDatabase's MIGRATION_10_11) - both deletes are explicit. */
         @JvmStatic
         fun deleteLens(lensId: String, onDone: (List<LensWorkspace>) -> Unit) {
-            ApplicationScope.scope.launch(Dispatchers.Main.immediate) {
-                withContext(Dispatchers.IO) {
-                    dao().deleteLensIfMoreThanOne(lensId)
-                }
+            ApplicationScope.scope.launch(Dispatchers.Main.immediate) { deleteLensGuarded(lensId, onDone) }
+        }
+
+        internal suspend fun deleteLensGuarded(lensId: String, onDone: (List<LensWorkspace>) -> Unit) =
+            AppPersistent.runGuarded {
+                withContext(Dispatchers.IO) { dao().deleteLensIfMoreThanOne(lensId) }
                 notifyLensesChanged(onDone)
             }
-        }
 
         private suspend fun notifyLensesChanged(onDone: (List<LensWorkspace>) -> Unit) {
             val lenses = withContext(Dispatchers.IO) { dao().getAll() }
