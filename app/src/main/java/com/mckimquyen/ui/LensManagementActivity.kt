@@ -376,11 +376,7 @@ class LensManagementActivity : ActBase() {
             this, R.string.lens_delete, getString(R.string.lens_delete_confirm_message, lens.name),
             R.string.lens_delete, true,
             {
-                LensWorkspace.deleteLens(lens.id) { lenses ->
-                    if (!isFinishing && !isDestroyed) {
-                        finishLensDeletion(lens.id, lenses)
-                    }
-                }
+                LensWorkspace.deleteLens(lens.id) { lenses -> onLensDeleted(lens.id, lenses) }
             },
             {
                 lensGroupDialog = null
@@ -392,7 +388,13 @@ class LensManagementActivity : ActBase() {
         dialog.show()
     }
 
-    private fun finishLensDeletion(deletedId: String, lenses: List<LensWorkspace>) {
+    /** The row is already gone, so the cleanup must run even if a rotation destroyed this screen meanwhile; only the drawing is skipped. */
+    @androidx.annotation.VisibleForTesting
+    internal fun onLensDeleted(deletedId: String, lenses: List<LensWorkspace>) {
+        finishLensDeletion(deletedId, lenses, screenAlive = !isFinishing && !isDestroyed)
+    }
+
+    private fun finishLensDeletion(deletedId: String, lenses: List<LensWorkspace>, screenAlive: Boolean) {
         selectedLensIds.remove(deletedId)
         settings.deleteLensSettings(deletedId)
         com.mckimquyen.util.LensShortcuts.refresh(applicationContext, lenses)
@@ -405,6 +407,7 @@ class LensManagementActivity : ActBase() {
                 (application as? com.mckimquyen.app.RApplication)?.appRefreshPipeline?.switchLens(fallbackId)
             }
         }
+        if (!screenAlive) return
         refreshAfterLensChange(lenses)
         confirmHaptic(lensOperationFeedback())
     }
