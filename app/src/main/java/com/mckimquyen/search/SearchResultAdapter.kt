@@ -34,6 +34,22 @@ fun interface SearchResultClickListener {
     fun onAppClick(app: App, source: View)
 }
 
+/**
+ * Runs [load] and always frees [key] from [pending], so one failed or cancelled load cannot leave a row on its
+ * placeholder for the rest of the process. A failure is logged and returns null; cancellation is rethrown.
+ */
+internal suspend fun <T> loadReleasingKey(pending: MutableSet<String>, key: String, load: suspend () -> T): T? =
+    try {
+        load()
+    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        com.mckimquyen.util.Logger.e("SearchResultAdapter: async load failed for $key", error)
+        null
+    } finally {
+        pending.remove(key)
+    }
+
 class SearchResultAdapter @JvmOverloads constructor(
     private val onAppClick: SearchResultClickListener,
     private val onRemoveFromRecent: ((App) -> Unit)? = null
@@ -153,11 +169,11 @@ class SearchResultAdapter @JvmOverloads constructor(
             val iconResId = app.iconResId
             if (iconKey.isBlank() || packageName.isBlank() || !loadingIconKeys.add(iconKey)) return
             adapterScope.launch {
-                val loadedIcon = withContext(Dispatchers.IO) {
-                    UtilApp.loadSingleAppIcon(application, packageName, iconResId, app.name.toString(), app.userId)
-                }
-                loadingIconKeys.remove(iconKey)
-                if (loadedIcon == null) return@launch
+                val loadedIcon = loadReleasingKey(loadingIconKeys, iconKey) {
+                    withContext(Dispatchers.IO) {
+                        UtilApp.loadSingleAppIcon(application, packageName, iconResId, app.name.toString(), app.userId)
+                    }
+                } ?: return@launch
                 RAppsSingleton.instance.setAppIcon(iconKey, loadedIcon)
                 val position = bindingAdapterPosition
                 if (position != RecyclerView.NO_POSITION
@@ -183,11 +199,10 @@ class SearchResultAdapter @JvmOverloads constructor(
 
             val appContext = shortcutsRow.context.applicationContext
             adapterScope.launch {
-                val shortcuts = withContext(Dispatchers.IO) {
-                    AppShortcutsProvider.shortcutsFor(appContext, packageName)
-                }
+                val shortcuts = loadReleasingKey(loadingShortcutPackages, packageName) {
+                    withContext(Dispatchers.IO) { AppShortcutsProvider.shortcutsFor(appContext, packageName) }
+                } ?: return@launch
                 shortcutCache.put(packageName, shortcuts)
-                loadingShortcutPackages.remove(packageName)
                 val position = bindingAdapterPosition
                 if (position != RecyclerView.NO_POSITION
                     && apps.getOrNull(position)?.packageName?.toString() == packageName) {
