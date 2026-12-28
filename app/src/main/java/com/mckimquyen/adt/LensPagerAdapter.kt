@@ -42,7 +42,10 @@ class LensPagerAdapter(
 
     class PageHolder(pageRoot: android.view.View, val lensView: LensView) : RecyclerView.ViewHolder(pageRoot)
 
-    override fun getItemId(position: Int): Long = lenses[position].id.hashCode().toLong()
+    // A counter per id, not hashCode: an imported backup may hold two distinct ids with equal hashes.
+    private val itemIds = HashMap<String, Long>()
+
+    override fun getItemId(position: Int): Long = itemIds.getOrPut(lenses[position].id) { itemIds.size.toLong() }
 
     override fun getItemCount(): Int = lenses.size
 
