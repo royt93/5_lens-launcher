@@ -15,6 +15,8 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -41,23 +43,14 @@ class TaskSortApps @JvmOverloads constructor(
             sortJob?.cancel()
             scope.launch {
                 try {
-                    var attempt = 0
-                    var committed = false
-                    while (!committed && attempt < MAX_STALE_RETRIES) {
-                        // CORE-004: the refresh pipeline has its own generation counter, so also
-                        // guard on the singleton's snapshot version and re-sort if it moved.
-                        val baseVersion = RAppsSingleton.instance.snapshotVersion
-                        val snapshot = withContext(ioDispatcher) {
-                            snapshotLoader?.invoke() ?: loadSortedSnapshot()
-                        }
-                        ensureActive()
-                        committed = withContext(mainDispatcher) {
-                            requestedGeneration.get() != generation || commit(baseVersion, snapshot)
-                        }
-                        attempt++
+                    var committed = commitWithRetries(generation)
+                    if (!committed) {
+                        // A badge burst moves the version faster than a sort can load; let it settle and try once more.
+                        delay(FOLLOW_UP_DELAY_MS)
+                        committed = commitWithRetries(generation)
                     }
                     if (!committed) {
-                        Logger.w("TaskSortApps: gave up after $attempt stale snapshots (generation $generation)")
+                        Logger.w("TaskSortApps: gave up after two batches of stale snapshots (generation $generation)")
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -85,6 +78,25 @@ class TaskSortApps @JvmOverloads constructor(
         }
     }
 
+    private suspend fun commitWithRetries(generation: Long): Boolean {
+        var attempt = 0
+        while (attempt < MAX_STALE_RETRIES) {
+            // CORE-004: the refresh pipeline has its own generation counter, so also
+            // guard on the singleton's snapshot version and re-sort if it moved.
+            val baseVersion = RAppsSingleton.instance.snapshotVersion
+            val snapshot = withContext(ioDispatcher) {
+                snapshotLoader?.invoke() ?: loadSortedSnapshot()
+            }
+            currentCoroutineContext().ensureActive()
+            val committed = withContext(mainDispatcher) {
+                requestedGeneration.get() != generation || commit(baseVersion, snapshot)
+            }
+            if (committed) return true
+            attempt++
+        }
+        return false
+    }
+
     private fun commit(baseVersion: Long, snapshot: List<App>): Boolean {
         if (!RAppsSingleton.instance.replaceAppsIfUnchanged(baseVersion, snapshot)) return false
         application.sendBroadcast(
@@ -95,5 +107,6 @@ class TaskSortApps @JvmOverloads constructor(
 
     private companion object {
         const val MAX_STALE_RETRIES = 3
+        const val FOLLOW_UP_DELAY_MS = 1_000L
     }
 }

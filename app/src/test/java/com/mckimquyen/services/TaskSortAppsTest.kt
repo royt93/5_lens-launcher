@@ -112,7 +112,25 @@ class TaskSortAppsTest {
     }
 
     @Test
-    fun `sort gives up after bounded retries when snapshot keeps moving and keeps the newest list`() = runTest {
+    fun `a sort that lost every retry to a badge burst is tried again once the burst is over`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        RAppsSingleton.instance.apps = arrayListOf(app("seed"))
+        var calls = 0
+        val task = task(dispatcher) {
+            calls += 1
+            if (calls <= 3) RAppsSingleton.instance.replaceSnapshot(listOf(app("newer-$calls")), emptyMap())
+            listOf(app("sorted-$calls"))
+        }
+
+        task.execute()
+        advanceUntilIdle()
+
+        assertEquals("positive control: the first batch used all 3 retries", 4, calls)
+        assertEquals("the follow-up commits the sort the user asked for", listOf("sorted-4"), RAppsSingleton.instance.apps!!.map { it.packageName.toString() })
+    }
+
+    @Test
+    fun `sort gives up after one follow-up batch when the snapshot never stops moving and keeps the newest list`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         RAppsSingleton.instance.apps = arrayListOf(app("seed"))
         var calls = 0
@@ -125,8 +143,8 @@ class TaskSortAppsTest {
         task.execute()
         advanceUntilIdle()
 
-        assertEquals("retries must be bounded", 3, calls)
-        assertEquals(listOf("newer-3"), RAppsSingleton.instance.apps!!.map { it.packageName.toString() })
+        assertEquals("retries must stay bounded: 3 plus one follow-up batch of 3", 6, calls)
+        assertEquals(listOf("newer-6"), RAppsSingleton.instance.apps!!.map { it.packageName.toString() })
     }
 
     @Test
