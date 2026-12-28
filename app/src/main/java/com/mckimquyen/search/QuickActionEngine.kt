@@ -243,7 +243,7 @@ object QuickActionEngine {
     // ==================================================================== Timer quick-set
 
     private val TIMER_PATTERN = Regex(
-        "(?:hẹn giờ|hen gio|đặt hẹn giờ|dat hen gio|timer|set timer(?:\\s+for)?)\\s+([0-9]+)\\s*(phút|phut|minutes?|min|giờ|gio|hours?|giây|giay|seconds?|sec)?",
+        "\\s*(?:hẹn giờ|hen gio|đặt hẹn giờ|dat hen gio|timer|set timer(?:\\s+for)?)\\s+([0-9]+)\\s*(phút|phut|minutes?|mins?|m|giờ|gio|hours?|hrs?|h|giây|giay|seconds?|secs?|s)?\\s*",
         RegexOption.IGNORE_CASE
     )
     private const val SECONDS_PER_MINUTE = 60
@@ -252,13 +252,13 @@ object QuickActionEngine {
     private const val MAX_TIMER_SECONDS = 86_400L
 
     internal fun resolveTimer(raw: String): QuickAction.Action? {
-        val match = TIMER_PATTERN.find(raw) ?: return null
+        val match = TIMER_PATTERN.matchEntire(raw) ?: return null
         val amount = match.groupValues[1].toIntOrNull() ?: return null
         if (amount <= 0) return null
         val unit = AppSearchEngine.normalize(match.groupValues[2])
         val seconds = when {
-            unit.startsWith("gia") || unit.startsWith("giâ") || unit.startsWith("second") || unit.startsWith("sec") -> amount.toLong()
-            unit.startsWith("gi") || unit.startsWith("hour") -> amount.toLong() * SECONDS_PER_HOUR
+            unit.startsWith("gia") || unit.startsWith("giâ") || unit.startsWith("second") || unit.startsWith("sec") || unit == "s" -> amount.toLong()
+            unit.startsWith("gi") || unit.startsWith("hour") || unit == "h" || unit.startsWith("hr") -> amount.toLong() * SECONDS_PER_HOUR
             else -> amount.toLong() * SECONDS_PER_MINUTE
         }
         if (seconds > MAX_TIMER_SECONDS) return null

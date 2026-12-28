@@ -164,6 +164,25 @@ class QuickActionEngineTest {
     }
 
     @Test
+    fun `short unit spellings keep their unit instead of falling back to minutes`() {
+        fun seconds(text: String) = QuickActionEngine.resolveTimer(text)?.intent?.getIntExtra(AlarmClock.EXTRA_LENGTH, -1)
+        assertEquals(2 * 3600, seconds("timer 2 hr"))
+        assertEquals(2 * 3600, seconds("timer 2h"))
+        assertEquals(30, seconds("timer 30 s"))
+        assertEquals(30, seconds("timer 30 secs"))
+        assertEquals(10 * 60, seconds("timer 10 mins"))
+        assertEquals(5 * 60, seconds("timer 5 m"))
+    }
+
+    @Test
+    fun `a timer phrase with a part it cannot read is rejected instead of guessed`() {
+        assertNull(QuickActionEngine.resolveTimer("timer 1.5 hours"))
+        assertNull(QuickActionEngine.resolveTimer("hẹn giờ 1 giờ 30 phút"))
+        assertNull(QuickActionEngine.resolveTimer("timer 5 fortnights"))
+        assertNull(QuickActionEngine.resolveTimer("pomodoro timer 25"))
+    }
+
+    @Test
     fun `timer longer than a day is rejected instead of overflowing`() {
         assertNull(QuickActionEngine.resolveTimer("timer 1000000 hours"))
         assertNull(QuickActionEngine.resolveTimer("timer 25 hours"))
