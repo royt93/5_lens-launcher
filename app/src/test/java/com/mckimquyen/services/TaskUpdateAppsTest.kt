@@ -103,6 +103,22 @@ class TaskUpdateAppsTest {
     }
 
     @Test
+    fun `requests racing from two threads still leave one committed refresh`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        repeat(RACE_ROUNDS) { round ->
+            val task = task(dispatcher) { AppRefreshSnapshot(listOf(app("round$round"))) }
+            val start = java.util.concurrent.CountDownLatch(1)
+            val threads = List(2) {
+                Thread { start.await(); repeat(RACE_BURST) { task.execute() } }.also { it.start() }
+            }
+            start.countDown()
+            threads.forEach { it.join() }
+            advanceUntilIdle()
+            assertTrue("round $round: no refresh committed (${task.state.value})", task.state.value is AppRefreshState.Ready)
+        }
+    }
+
+    @Test
     fun `new request cancels old generation and only newest result commits`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val calls = AtomicInteger(0)
@@ -277,6 +293,8 @@ class TaskUpdateAppsTest {
 
     private companion object {
         const val REFRESH_DEBOUNCE_MS = 200L
+        const val RACE_ROUNDS = 100
+        const val RACE_BURST = 20
     }
 
     private fun task(

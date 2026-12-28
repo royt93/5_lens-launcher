@@ -133,8 +133,9 @@ class TaskUpdateApps @JvmOverloads constructor(
     }
 
     private fun launchGuarded(block: suspend () -> AppRefreshSnapshot): Job {
-        val generation = requestedGeneration.incrementAndGet()
         return synchronized(jobLock) {
+            // Taken under the lock: two racing callers must launch in the order they got their numbers, or the older job cancels the newer and never commits.
+            val generation = requestedGeneration.incrementAndGet()
             refreshJob?.cancel()
             scope.launch {
                 _state.value = AppRefreshState.Loading(generation)
