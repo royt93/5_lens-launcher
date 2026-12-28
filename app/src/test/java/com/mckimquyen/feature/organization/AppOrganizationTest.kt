@@ -29,6 +29,19 @@ class AppOrganizationTest {
     }
 
     @Test
+    fun `invisible characters do not make a folder name`() {
+        assertEquals(null, AppOrganizationRules.normalizeFolder("\u200B"))
+        assertEquals(null, AppOrganizationRules.normalizeFolder(" \u200B\uFEFF "))
+        assertEquals("Work", AppOrganizationRules.normalizeFolder("Wo\u200Brk"))
+    }
+
+    @Test
+    fun `a name cut at the limit does not end in a space`() {
+        val cut = AppOrganizationRules.normalizeFolder("a".repeat(AppOrganizationRules.MAX_FOLDER_LENGTH - 1) + " tail")
+        assertEquals("a".repeat(AppOrganizationRules.MAX_FOLDER_LENGTH - 1), cut)
+    }
+
+    @Test
     fun `approved zones override base sort while preserving order inside a zone`() {
         val apps = arrayListOf(
             app("alpha", zone = PinnedZone.END),
