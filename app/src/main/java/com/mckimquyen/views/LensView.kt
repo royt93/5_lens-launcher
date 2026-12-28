@@ -824,6 +824,12 @@ class LensView : View {
     // every frame, so without this the same cache miss would spawn a new coroutine per frame.
     private val mIconReloadsInFlight = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
+    // An app whose icon cannot be loaded would otherwise start a new IO decode on every frame of a pan;
+    // setApps clears this so the next list refresh gets one more attempt.
+    private val mIconReloadsFailed = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+    internal var iconReloadAttemptsForTest = 0
+    internal val iconReloadFailuresForTest get() = mIconReloadsFailed.size
+
     // PERF-001: grid geometry and each cell's base rect are cached in LensGridCache (unit-tested
     // on its own in LensGridCacheTest) since they don't depend on touch position; mScratchRect is
     // reused for the per-cell fisheye shift/scale math so that no longer allocates a RectF per
@@ -1123,6 +1129,7 @@ class LensView : View {
         dropRing()
         // A hold is an index into the old list; keep it and a drag or menu would act on whatever app now sits there.
         mHoldIndex = -1
+        mIconReloadsFailed.clear()
         resetFocusRing()
         mSourceApps = apps?.let(::ArrayList)
         applySmartFocusArrangement(force = true)
@@ -2768,7 +2775,8 @@ class LensView : View {
      */
     private fun requestIconReload(app: App) {
         val iconCacheKey = app.iconCacheKey
-        if (iconCacheKey.isEmpty() || !mIconReloadsInFlight.add(iconCacheKey)) return
+        if (iconCacheKey.isEmpty() || iconCacheKey in mIconReloadsFailed || !mIconReloadsInFlight.add(iconCacheKey)) return
+        iconReloadAttemptsForTest++
         val application = context?.applicationContext as? android.app.Application ?: run {
             mIconReloadsInFlight.remove(iconCacheKey)
             return
@@ -2781,8 +2789,11 @@ class LensView : View {
                 if (icon != null) {
                     com.mckimquyen.app.RAppsSingleton.instance.setAppIcon(iconCacheKey, icon)
                     invalidate()
+                } else {
+                    mIconReloadsFailed.add(iconCacheKey)
                 }
             } catch (e: Exception) {
+                mIconReloadsFailed.add(iconCacheKey)
                 // A background icon reload must never crash the launcher; that grid cell just
                 // stays blank until the next full app-list refresh, same as before PERF-002.
                 android.util.Log.e("LensView", "Icon reload failed for $iconCacheKey", e)

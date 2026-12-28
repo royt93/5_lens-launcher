@@ -9,6 +9,7 @@ import com.mckimquyen.app.RAppsSingleton
 import com.mckimquyen.model.App
 import com.mckimquyen.util.BitmapCache
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -32,6 +33,7 @@ class LensViewIconReloadTest {
         const val POLL_MS = 10L
         const val INSTALLED_KEY = "reload#installed"
         const val MISSING_KEY = "reload#missing"
+        const val FRAMES_AFTER_FAILURE = 10
     }
 
     private lateinit var view: LensView
@@ -86,14 +88,29 @@ class LensViewIconReloadTest {
     }
 
     @Test
-    fun anAppThatCannotBeLoadedStaysBlankWithoutCrashingAndIsRetriedOnTheNextFrame() {
+    fun anAppThatCannotBeLoadedStaysBlankWithoutCrashingAndIsNotReloadedOnEveryFrame() {
         show(App(id = 0, packageName = "com.not.installed", name = "Main", label = "Ghost", iconCacheKey = MISSING_KEY))
         assertTrue("positive control: a request was made and finished (nothing stays in flight)", waitUntil {
             view.draw(Canvas())
             RAppsSingleton.instance.getAppIcon(MISSING_KEY) == null
         })
-        BitmapCache.init(RuntimeEnvironment.getApplication())
-        view.draw(Canvas())
+        val attempts = view.iconReloadAttemptsForTest
+        assertTrue("positive control: it was tried at least once", attempts >= 1)
+        repeat(FRAMES_AFTER_FAILURE) {
+            view.draw(Canvas())
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(STEP_MS))
+        }
+        assertEquals("a failed icon is not reloaded on every frame", attempts, view.iconReloadAttemptsForTest)
         assertNull(RAppsSingleton.instance.getAppIcon(MISSING_KEY))
+    }
+
+    @Test
+    fun aFreshAppListGivesAFailedIconAnotherAttempt() {
+        val ghost = App(id = 0, packageName = "com.not.installed", name = "Main", label = "Ghost", iconCacheKey = MISSING_KEY)
+        show(ghost)
+        assertTrue("positive control: the first load failed", waitUntil { view.draw(Canvas()); view.iconReloadFailuresForTest == 1 })
+        val attempts = view.iconReloadAttemptsForTest
+        view.setApps(ArrayList(listOf(ghost)))
+        assertTrue("another attempt after setApps", waitUntil { view.draw(Canvas()); view.iconReloadAttemptsForTest > attempts })
     }
 }
