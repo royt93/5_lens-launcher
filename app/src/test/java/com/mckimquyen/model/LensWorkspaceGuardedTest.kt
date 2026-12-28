@@ -80,4 +80,18 @@ class LensWorkspaceGuardedTest {
         breakDatabase()
         LensWorkspace.seedDefaultIfAbsentNow()
     }
+
+    @Test
+    fun `loadAll delivers the lenses when the database works`() = runBlocking {
+        AppDatabase.getInstance().lensWorkspaceDao().insertOrUpdate(LensWorkspace("a", "A", 0))
+        LensWorkspace.loadAllGuarded(onLenses)
+        assertEquals(listOf(listOf("A")), delivered)
+    }
+
+    @Test
+    fun `loadAll on a broken database neither throws nor reports success`() = runBlocking {
+        breakDatabase()
+        LensWorkspace.loadAllGuarded(onLenses)
+        assertTrue(delivered.isEmpty())
+    }
 }

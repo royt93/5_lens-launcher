@@ -323,7 +323,7 @@ class FrmApps : Fragment(), AppsInterface, AppAdapter.SelectionListener, ActionM
     private fun pickLensThen(onPicked: (String) -> Unit) {
         LensWorkspace.loadAll { lenses ->
             val ctx = context
-            if (!isAdded || ctx == null || lenses.isEmpty()) return@loadAll
+            if (!isAdded || ctx == null || activity?.isFinishing != false || lenses.isEmpty()) return@loadAll
             if (lenses.size == 1) {
                 onPicked(lenses.first().id)
                 return@loadAll

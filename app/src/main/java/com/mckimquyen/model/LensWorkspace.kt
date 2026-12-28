@@ -72,9 +72,14 @@ data class LensWorkspace(
          *  lambda-from-Java pattern already used elsewhere in this codebase). Delivers on main. */
         @JvmStatic
         fun loadAll(onLoaded: (List<LensWorkspace>) -> Unit) {
-            ApplicationScope.scope.launch(Dispatchers.Main.immediate) {
-                onLoaded(withContext(Dispatchers.IO) { loadAllNow() })
-            }
+            ApplicationScope.scope.launch(Dispatchers.Main.immediate) { loadAllGuarded(onLoaded) }
+        }
+
+        /** Only the database read is guarded: a failure skips [onLoaded], while an error inside the callback stays visible. */
+        internal suspend fun loadAllGuarded(onLoaded: (List<LensWorkspace>) -> Unit) {
+            var lenses: List<LensWorkspace>? = null
+            AppPersistent.runGuarded { lenses = withContext(Dispatchers.IO) { loadAllNow() } }
+            lenses?.let(onLoaded)
         }
 
         /** Seeds the default lens when the table is empty: ActHome can read before the startup seed has run. */
