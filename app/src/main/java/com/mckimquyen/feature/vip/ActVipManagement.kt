@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.HapticFeedbackConstants
 import android.view.View
+import androidx.lifecycle.Lifecycle
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import android.widget.LinearLayout
@@ -483,7 +484,8 @@ class ActVipManagement : ActBase() {
             duration = 1000L
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: android.animation.Animator) {
-                    if (!isFinishing) {
+                    // onResume restarts them, so a paused screen must not.
+                    if (!isFinishing && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                         startAnimators()
                     }
                 }
