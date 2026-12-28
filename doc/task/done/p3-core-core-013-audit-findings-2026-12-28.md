@@ -68,6 +68,14 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - Read-only audit, 6 candidates, none fixed: the default-lens delete (`deleteLensSettings` wiping its lock) is unreachable because both menus disable Delete for `default`; VIP code lookup in Turkish locale is wrong because Kotlin `uppercase()` uses `Locale.ROOT`; blank lens names cannot come from import (line 448 of `LayoutBackup` rejects them); the fake launcher enable/disable without `finally` cannot throw while this app's own `ActHome` answers HOME. The confetti animator after `onPause` and `SearchHistoryStore` reads that write are real but minor and left as is.
 - Full host suite 2231 tests, 0 failures; `lintDevDebug` 0 errors.
 
+## Round 7 (leftovers from round 6, plus ActSettings, FrmLens, FrmApps, shortcuts, LensView, LensPagerAdapter, BitmapCache, UtilSettings)
+- `ActVipManagement`: the confetti end listener called `startAnimators` even when the screen was paused, so the crown animators ran in the background until the next resume. Now it checks the lifecycle is RESUMED (`ActVipManagementConfettiTest`, the paused case fails without it).
+- `LensPagerAdapter.getItemId` used `id.hashCode()`, so two distinct lens ids with equal hashes (an edited backup, for example `Aa` and `BB`) got one stable id. Now a counter per id (`LensPagerAdapterStableIdTest`, 1 of 2 fails without it). Whether RecyclerView actually crashes on the duplicate was not traced, so this is defensive.
+- `SearchHistoryStore` writing on read: left as is, the TTL cleanup on read is tested on purpose and the write is needed to pin the clock of legacy entries.
+- Read-only audit, 6 candidates, 5 not defects (`ActHome` `removeExtra` runs after the safe read, `LensShortcuts` blank label blocked at create and import, `FrmLens` interface cleared in `ActSettings.onDestroy`, `BitmapCache` check-then-put harmless, `LensView` horizontal swipe cancel handled). No app widgets found.
+- KJ7 check of the round 6 unfreeze fix (dev debug): freezing state had 73 rows with an order, after Unfreeze the `default` lens had 0 rows with an order (`ORDER_NUMBER=-1`), 0 FATAL. Not a proof of the reload ordering: the same end state is reached with the old code, only the order of the reload differs, which the host test covers.
+- Full host suite 2235 tests, 0 failures; `lintDevDebug` 0 errors.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
