@@ -61,6 +61,13 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - Left alone: unfreeze lens calls `switchLens` before the fire-and-forget `clearOrderForLens` write finishes, and the generation counters are incremented outside `jobLock`. Neither reproduced and the second window is nanoseconds.
 - Not changed: the accessibility snackbar being dismissed by a second `onResume` (depends on Material's consecutive-dismiss behaviour, unverified).
 
+## Round 6 (leftovers from round 5, plus feature, util, search)
+- KJ7 check of the round 5 scan fix: pinning 1.1.1.1 to the first zone while `com.android.egg` was being disabled (a package change forces a rescan) kept `PINNED_ZONE=START` in Room, 0 FATAL; unpinned and the package re-enabled afterwards. The log gives no timestamps for the scan, so overlap of the tap with the scan is not proven; a pass here is weak evidence.
+- `TaskUpdateApps.launchGuarded` and `TaskSortApps.execute` took their generation number before the lock, so two threads could launch in the opposite order and the older job cancelled the newer one, leaving no commit. Number is now taken inside `jobLock`. Two stress tests (2 threads, 100 rounds each); both fail without the change (round 36 and round 68 in the runs).
+- Unfreezing a lens called `switchLens` right after a fire-and-forget `clearOrderForLens`, so the reload could read the old order. `AppPersistent.clearOrderForLens(lensId, onDone)` now runs the reload after the write (`ClearOrderForLensTest`; the old signature did not exist, so it is red by compilation only).
+- Read-only audit, 6 candidates, none fixed: the default-lens delete (`deleteLensSettings` wiping its lock) is unreachable because both menus disable Delete for `default`; VIP code lookup in Turkish locale is wrong because Kotlin `uppercase()` uses `Locale.ROOT`; blank lens names cannot come from import (line 448 of `LayoutBackup` rejects them); the fake launcher enable/disable without `finally` cannot throw while this app's own `ActHome` answers HOME. The confetti animator after `onPause` and `SearchHistoryStore` reads that write are real but minor and left as is.
+- Full host suite 2231 tests, 0 failures; `lintDevDebug` 0 errors.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
