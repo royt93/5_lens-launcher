@@ -101,6 +101,15 @@ class AppDiffCallbackTest {
     }
 
     @Test
+    fun `the same component in another profile is a different item`() {
+        val personal = App(packageName = "com.mail", name = "Main", label = "Mail", userId = 0)
+        val work = App(packageName = "com.mail", name = "Main", label = "Mail", userId = 10)
+
+        assertFalse(AppDiffCallback(listOf(personal), listOf(work)).areItemsTheSame(0, 0))
+        assertTrue(AppDiffCallback(listOf(work), listOf(work.copy())).areItemsTheSame(0, 0))
+    }
+
+    @Test
     fun `emptying a list only removes every item`() {
         val old = listOf(app("a"), app("b"))
         val new = emptyList<App>()

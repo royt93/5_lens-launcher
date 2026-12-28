@@ -27,7 +27,8 @@ class AppDiffCallback(
         val oldApp = oldList[oldItemPosition]
         val newApp = newList[newItemPosition]
         return oldApp.packageName.toString() == newApp.packageName.toString() &&
-            oldApp.name.toString() == newApp.name.toString()
+            oldApp.name.toString() == newApp.name.toString() &&
+            oldApp.userId == newApp.userId
     }
 
     override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean =
