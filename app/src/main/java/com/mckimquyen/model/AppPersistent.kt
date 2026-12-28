@@ -13,6 +13,7 @@ import com.mckimquyen.util.Logger
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -116,6 +117,13 @@ data class AppPersistent(
             }
         }
 
+        private val pendingWrites: MutableSet<Job> = ConcurrentHashMap.newKeySet()
+
+        /** Returns once every write started before this call has finished, so a read that follows sees it. */
+        internal suspend fun awaitPendingWrites() {
+            pendingWrites.toList().joinAll()
+        }
+
         /** @param onFailure runs after a real (non-cancellation) failure, before the UI is told. */
         private fun persist(
             onFailure: (Throwable) -> Unit = {},
@@ -125,6 +133,9 @@ data class AppPersistent(
                 onFailure(error)
                 AppEventManager.notifyPersistFailed()
             }) { dao().operation() }
+        }.also { job ->
+            pendingWrites.add(job)
+            job.invokeOnCompletion { pendingWrites.remove(job) }
         }
 
         private fun persistLatest(

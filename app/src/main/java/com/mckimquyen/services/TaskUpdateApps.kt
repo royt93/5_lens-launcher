@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import com.mckimquyen.app.ApplicationScope
 import com.mckimquyen.app.RAppsSingleton
 import com.mckimquyen.model.App
+import com.mckimquyen.model.AppPersistent
 import com.mckimquyen.model.LensWorkspace
 import com.mckimquyen.util.Logger
 import com.mckimquyen.util.UtilApp
@@ -142,14 +143,20 @@ class TaskUpdateApps @JvmOverloads constructor(
                 try {
                     var attempt = 0
                     var baseVersion = RAppsSingleton.instance.snapshotVersion
-                    var snapshot = withContext(ioDispatcher) { block() }
+                    var snapshot = withContext(ioDispatcher) {
+                        AppPersistent.awaitPendingWrites()
+                        block()
+                    }
                     ensureActive()
                     // A pin, hide or lock changes the singleton before its Room write lands, so a result read earlier would undo it.
                     // Re-reading Room over the scanned shells is cheap; a full PackageManager scan is only repeated when there are none.
                     while (++attempt < MAX_STALE_RETRIES && RAppsSingleton.instance.snapshotVersion != baseVersion) {
                         baseVersion = RAppsSingleton.instance.snapshotVersion
                         val previous = snapshot
-                        snapshot = withContext(ioDispatcher) { previous.shells?.let { remergeShells(it) } ?: block() }
+                        snapshot = withContext(ioDispatcher) {
+                            AppPersistent.awaitPendingWrites()
+                            previous.shells?.let { remergeShells(it) } ?: block()
+                        }
                         ensureActive()
                     }
                     withContext(mainDispatcher) {
