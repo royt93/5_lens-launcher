@@ -18,6 +18,14 @@
 - `UtilIconPackManager.java` asset branch returned a parser bound to a stream the try-with-resources had already closed. **Not reproduced**: the host test with a strict stream stays green on the old code. The fix (read the asset fully before closing) is kept as a defensive change only.
 - `util/UtilLauncher.kt` fallback re-disables `ActFakeLauncher` right after `startActivity`. **Skipped**: enable, start HOME, disable is the common trick for forcing the launcher chooser, the system resolves the intent inside `startActivity`, and there is no device evidence it fails. Revisit only with a failing device run.
 
+## Round 2 (ui, search, services, adt)
+- `search/SearchResultAdapter.kt`: icon and shortcut loaders had no catch and freed their key after the load. Fixed in `797bd193` (`loadReleasingKey`, 3 tests).
+- `model/LensWorkspace.kt` `loadAll` unguarded, `FrmApps` lens picker could `show()` while finishing. Fixed in `6b1d927c`. `LensViewHolder.refreshLensList` callback has no finishing check: not changed, no failing scenario found.
+- `ui/FrmSettings.kt`: binding saved values fired `notifyAppsEdited` and the badge event. Reproduced with 3 events before, 0 after (`FrmSettingsBindNoEventTest`). Fixed in `4c777403`.
+- `adt/AppDiffCallback.kt` ignored `userId`. Fixed in `3fb78b4d`.
+- `LensManagementActivity` group assign/ungroup swallowed `CancellationException`. Fixed in `62107fde` by reusing `runGuarded`; no activity-level host test (cancellation semantics covered by `SafeLaunchTest`).
+- Hardcoded "Select Wallpaper" chooser title. Fixed in `45c776bc` (16 locales, AI translation).
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
