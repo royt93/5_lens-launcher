@@ -75,7 +75,9 @@ object ProcessExitReporter {
         }
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         process(prefs, records).forEach {
-            Log.w(
+            // println, not Log.w: release R8 strips v/d/i/w/e (proguard-rules.pro), and this line is the only record of the kill.
+            Log.println(
+                Log.WARN,
                 TAG,
                 "killed by the memory limiter at ${it.timestampMs}: importance=${it.importance} rss=${it.rssKb / KB_PER_MB}MB",
             )
