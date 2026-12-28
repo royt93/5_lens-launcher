@@ -280,6 +280,7 @@ class FrmSettings : Fragment(), SettingsInterface {
         }
         swShowNotificationBadges?.setOnCheckedChangeListener { _, isChecked ->
             utilSettings?.save(UtilSettings.KEY_SHOW_NOTIFICATION_BADGES, isChecked)
+            if (bindingValues) return@setOnCheckedChangeListener
             // UI-024 fix: an already-bound Apps-tab row must hide/show its badge immediately -
             // see AppEventManager.notificationBadgeSettingChanged's doc for why this can't
             // reuse the appsEdited/appsLoaded pipeline (DiffUtil sees no data change here).
@@ -303,6 +304,7 @@ class FrmSettings : Fragment(), SettingsInterface {
         swCleanLensMode?.setOnCheckedChangeListener { _, isChecked ->
             utilSettings?.save(UtilSettings.KEY_CLEAN_LENS_MODE, isChecked)
             updateSearchBarDependencyUi(isChecked)
+            if (bindingValues) return@setOnCheckedChangeListener
             // ActHome observes appsEdited and refreshes search-bar/lens chrome immediately.
             com.mckimquyen.services.AppEventManager.notifyAppsEdited()
         }
@@ -335,6 +337,7 @@ class FrmSettings : Fragment(), SettingsInterface {
         }
         swSmartFocus?.setOnCheckedChangeListener { _, isChecked ->
             utilSettings?.saveSmartFocusBias(activeLensId, isChecked)
+            if (bindingValues) return@setOnCheckedChangeListener
             com.mckimquyen.services.AppEventManager.notifyAppsEdited()
         }
         swQuickActionCalculator?.setOnCheckedChangeListener { _, isChecked ->
@@ -410,7 +413,19 @@ class FrmSettings : Fragment(), SettingsInterface {
         root.findViewById<View>(R.id.dividerPrivacyOptions)?.visibility = visibility
     }
 
+    /** Set while saved values are written into the widgets, so their listeners do not announce a user edit. */
+    private var bindingValues = false
+
     private fun assignValues() {
+        bindingValues = true
+        try {
+            bindSavedValues()
+        } finally {
+            bindingValues = false
+        }
+    }
+
+    private fun bindSavedValues() {
         utilSettings?.let { us ->
             bindPrivacyOptionsRow()
             val isVip = com.roy.sdkadbmob.AdManager.isVIPMember()
