@@ -405,6 +405,8 @@ data class LayoutBackup(
         private fun exceedsImportLimits(lens: LayoutBackupLens): Boolean {
             fun tooLong(text: String?) = text != null && text.length > MAX_IMPORT_TEXT_LENGTH
             return lens.entries.size > MAX_IMPORT_ENTRIES_PER_LENS ||
+                lens.selectedAppIds.size > MAX_IMPORT_ENTRIES_PER_LENS ||
+                lens.temporarilyHiddenAppIds.size > MAX_IMPORT_ENTRIES_PER_LENS ||
                 tooLong(lens.id) || tooLong(lens.name) || tooLong(lens.groupName) ||
                 lens.selectedAppIds.any(::tooLong) || lens.temporarilyHiddenAppIds.any(::tooLong) ||
                 lens.entries.any { tooLong(it.packageName) || tooLong(it.name) || tooLong(it.folderName) }

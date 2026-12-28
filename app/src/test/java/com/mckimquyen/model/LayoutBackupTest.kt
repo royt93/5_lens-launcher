@@ -65,6 +65,18 @@ class LayoutBackupTest {
     }
 
     @Test
+    fun `import accepts the largest allowed id lists per lens and rejects one more`() {
+        val limit = LayoutBackup.MAX_IMPORT_ENTRIES_PER_LENS
+        fun ids(count: Int) = (0 until count).map { "p$it-Main" }
+        fun selected(count: Int) = listOf(sampleLens().copy(scope = LensAppScope.SELECTED, selectedAppIds = ids(count).toSet()))
+        fun hidden(count: Int) = listOf(sampleLens().copy(temporarilyHiddenAppIds = ids(count).toSet()))
+        assertTrue(LayoutBackup.parse(backupWith(selected(limit)).toJson()) is LayoutBackupParseResult.Success)
+        assertTrue(LayoutBackup.parse(backupWith(hidden(limit)).toJson()) is LayoutBackupParseResult.Success)
+        assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse(backupWith(selected(limit + 1)).toJson()))
+        assertEquals(LayoutBackupParseResult.Malformed, LayoutBackup.parse(backupWith(hidden(limit + 1)).toJson()))
+    }
+
+    @Test
     fun `import accepts the longest allowed text and rejects one more character`() {
         val limit = LayoutBackup.MAX_IMPORT_TEXT_LENGTH
         assertTrue(LayoutBackup.parse(backupWith(listOf(sampleLens(name = "n".repeat(limit)))).toJson()) is LayoutBackupParseResult.Success)
