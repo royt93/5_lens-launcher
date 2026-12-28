@@ -232,15 +232,66 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
         return true;
     }
 
-    public void persistOrder() {
-        for (int index = 0; index < mApps.size(); index++) {
-            App app = mApps.get(index).copyWithOrder(index);
-            mApps.set(index, app);
+    /**
+     * The home list shows only visible apps, so numbering just those 0..n-1 would collide with the stored numbers of hidden apps and shuffle them
+     * once they are shown again. Walk the whole sorted snapshot instead: every hidden app stays right behind the visible app it followed
+     * (or at the head when none came before it) and travels with it when that app moves. A list that is not a subset of the snapshot is numbered as it stands.
+     */
+    private List<App> withHiddenAppsKeptInPlace() {
+        ArrayList<App> snapshot = com.mckimquyen.app.RAppsSingleton.getInstance().getApps();
+        if (snapshot == null || snapshot.isEmpty() || mApps.isEmpty()) return new ArrayList<>(mApps);
+        String lensId = mApps.get(0).getLensId();
+        List<App> head = new ArrayList<>();
+        java.util.Map<String, List<App>> followers = new java.util.HashMap<>();
+        String lastShown = null;
+        int matched = 0;
+        for (App candidate : snapshot) {
+            if (!Objects.equals(candidate.getLensId(), lensId)) continue;
+            boolean shown = false;
+            for (App visible : mApps) {
+                if (isSameRow(candidate, visible)) {
+                    shown = true;
+                    break;
+                }
+            }
+            if (shown) {
+                lastShown = identifierFor(candidate);
+                matched++;
+            } else if (lastShown == null) {
+                head.add(candidate);
+            } else {
+                followers.computeIfAbsent(lastShown, key -> new ArrayList<>()).add(candidate);
+            }
         }
+        if (matched != mApps.size()) return new ArrayList<>(mApps);
+        List<App> full = new ArrayList<>(head);
+        for (App visible : mApps) {
+            full.add(visible);
+            List<App> hidden = followers.get(identifierFor(visible));
+            if (hidden != null) full.addAll(hidden);
+        }
+        return full;
+    }
+
+    public void persistOrder() {
+        if (mApps.isEmpty()) return;
         // FISH-008 Phase 2: this adapter only ever shows one lens's apps at a time, so the
         // first app's lensId (if any) is the whole batch's lens.
         String lensId = mApps.isEmpty() ? AppPersistent.DEFAULT_LENS_ID : mApps.get(0).getLensId();
-        AppPersistent.setAppOrderBatch(mApps, lensId);
+        List<App> ordered = withHiddenAppsKeptInPlace();
+        for (int index = 0; index < ordered.size(); index++) {
+            ordered.set(index, ordered.get(index).copyWithOrder(index));
+        }
+        for (int index = 0; index < mApps.size(); index++) {
+            App shown = mApps.get(index);
+            for (App numbered : ordered) {
+                if (isSameRow(numbered, shown)) {
+                    mApps.set(index, numbered);
+                    break;
+                }
+            }
+        }
+        AppPersistent.setAppOrderBatch(ordered, lensId);
         mContext.sendBroadcast(new Intent(mContext, BroadcastReceivers.AppsEditedReceiver.class));
     }
 
