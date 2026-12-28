@@ -48,6 +48,7 @@ Read-only audit, 10 candidates; 6 fixed with host tests, 4 left.
 - `AppsUpdatedReceiver` rescanned on `PACKAGE_CHANGED` for our own package, raised by the `ActFakeLauncher` toggle. Skipped for that action only in `62e8fcdb` (`OwnPackageChangedTest`, 1 of 3 fails without it; `PACKAGE_REPLACED` still rescans).
 - Left alone: lens locks missing from a restored backup (owner: keep `lens_access_prefs` device-local, so this stays a documented limit), orphaned per-lens prefs after an import (UUID keys, harmless; the cleanup would race the rollback snapshot), the flashlight state and the startup `appRefreshPipeline` race (unverified at runtime).
 - Full host suite 2216 tests, 0 failures; `lintDevDebug` 0 errors.
+- Smoke on KJ7 (dev debug, fresh install): Export layout through the system picker wrote a valid v2 file (1 lens, 23,715 bytes, 0 FATAL); the file was deleted afterwards. This proves the `wt` export path works, not the truncation: no existing longer file was overwritten on the device, so the stale-tail case rests on the mock test. During this run keystrokes meant for the picker also reached a Coloring UI test that another session had running on the same device; the shared-device use was reported to the owner.
 
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
