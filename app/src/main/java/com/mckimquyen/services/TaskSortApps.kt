@@ -38,8 +38,8 @@ class TaskSortApps @JvmOverloads constructor(
     private var sortJob: Job? = null
 
     fun execute(): Job {
-        val generation = requestedGeneration.incrementAndGet()
         return synchronized(jobLock) {
+            val generation = requestedGeneration.incrementAndGet()
             sortJob?.cancel()
             scope.launch {
                 try {

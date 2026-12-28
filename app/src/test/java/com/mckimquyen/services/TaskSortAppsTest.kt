@@ -61,6 +61,22 @@ class TaskSortAppsTest {
     }
 
     @Test
+    fun `sorts requested from two threads at once still commit one`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        repeat(RACE_ROUNDS) { round ->
+            val task = task(dispatcher) { listOf(app("round$round")) }
+            val start = java.util.concurrent.CountDownLatch(1)
+            val threads = List(2) {
+                Thread { start.await(); repeat(RACE_BURST) { task.execute() } }.also { it.start() }
+            }
+            start.countDown()
+            threads.forEach { it.join() }
+            advanceUntilIdle()
+            assertEquals("round $round", listOf("round$round"), RAppsSingleton.instance.apps?.map { it.packageName })
+        }
+    }
+
+    @Test
     fun `failed sort preserves the last committed snapshot`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         RAppsSingleton.instance.apps = arrayListOf(app("last-good"))
@@ -159,6 +175,11 @@ class TaskSortAppsTest {
 
         assertEquals(true, singleton.replaceAppsIfUnchanged(singleton.snapshotVersion, listOf(app("c"))))
         assertEquals(listOf("c"), singleton.apps!!.map { it.packageName.toString() })
+    }
+
+    private companion object {
+        const val RACE_ROUNDS = 100
+        const val RACE_BURST = 20
     }
 
     private fun task(
