@@ -103,10 +103,59 @@ public final class HomeQuickActionDelegate {
                     renderContactSearchState(state);
                     return kotlin.Unit.INSTANCE;
                 });
+        registerTorchCallback();
+    }
+
+    private final CameraManager.TorchCallback torchCallback = new CameraManager.TorchCallback() {
+        @Override
+        public void onTorchModeChanged(String cameraId, boolean enabled) {
+            onTorchStateChanged(cameraId, enabled);
+        }
+    };
+    private CameraManager callbackManager;
+
+    // The torch outlives this activity and the system or another app can flip it, so the real state is read from the system, not remembered.
+    private void registerTorchCallback() {
+        CameraManager manager = (CameraManager) activity().getSystemService(Context.CAMERA_SERVICE);
+        if (manager == null) return;
+        callbackManager = manager;
+        manager.registerTorchCallback(torchCallback, new android.os.Handler(android.os.Looper.getMainLooper()));
+    }
+
+    @androidx.annotation.VisibleForTesting
+    void onTorchStateChanged(String cameraId, boolean enabled) {
+        if (!cameraId.equals(flashCameraId())) return;
+        flashlightOn = enabled;
+        if (tvQuickActionValue != null && quickActionRow != null && quickActionRow.getVisibility() == View.VISIBLE) {
+            updateQuickAction(host.searchText());
+        }
+    }
+
+    @androidx.annotation.VisibleForTesting
+    boolean isFlashlightOn() {
+        return flashlightOn;
+    }
+
+    private String flashCameraId() {
+        CameraManager manager = (CameraManager) activity().getSystemService(Context.CAMERA_SERVICE);
+        if (manager == null) return null;
+        try {
+            for (String id : manager.getCameraIdList()) {
+                Boolean hasFlash = manager.getCameraCharacteristics(id).get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
+                if (Boolean.TRUE.equals(hasFlash)) return id;
+            }
+        } catch (CameraAccessException ignored) {
+            // No readable camera list means no torch to track.
+        }
+        return null;
     }
 
     /** ActHome.onDestroy lines for the contact controller. */
     public void onDestroy() {
+        if (callbackManager != null) {
+            callbackManager.unregisterTorchCallback(torchCallback);
+            callbackManager = null;
+        }
         if (contactSearchController != null) {
             contactSearchController.close();
             contactSearchController = null;
@@ -184,9 +233,8 @@ public final class HomeQuickActionDelegate {
     }
 
     /**
-     * SEARCH-004: CameraManager.setTorchMode() has no public getter for current state, so this
-     * app tracks it itself - correct as long as nothing else in the system toggles the torch
-     * behind this app's back, an accepted limitation matching how every flashlight app works.
+     * SEARCH-004: CameraManager.setTorchMode() has no getter, so the state is mirrored from the torch callback
+     * (which also reports a torch another app or the system switched).
      */
     private boolean flashlightOn = false;
 
@@ -267,15 +315,7 @@ public final class HomeQuickActionDelegate {
     public void performFlashlightToggle() {
         CameraManager cameraManager = (CameraManager) activity().getSystemService(Context.CAMERA_SERVICE);
         try {
-            String torchCameraId = null;
-            for (String id : cameraManager.getCameraIdList()) {
-                Boolean hasFlash = cameraManager.getCameraCharacteristics(id)
-                        .get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
-                if (Boolean.TRUE.equals(hasFlash)) {
-                    torchCameraId = id;
-                    break;
-                }
-            }
+            String torchCameraId = flashCameraId();
             if (torchCameraId == null) {
                 Toast.makeText(activity(), R.string.error_no_flashlight, Toast.LENGTH_SHORT).show();
                 return;
