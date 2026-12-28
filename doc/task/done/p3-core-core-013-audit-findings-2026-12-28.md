@@ -51,6 +51,13 @@ Read-only audit, 10 candidates; 7 fixed with host tests, 3 left.
 - Full host suite 2216 tests, 0 failures; `lintDevDebug` 0 errors.
 - Smoke on KJ7 (dev debug, fresh install): Export layout through the system picker wrote a valid v2 file (1 lens, 23,715 bytes, 0 FATAL); the file was deleted afterwards. This proves the `wt` export path works, not the truncation: no existing longer file was overwritten on the device, so the stale-tail case rests on the mock test. During this run keystrokes meant for the picker also reached a Coloring UI test that another session had running on the same device; the shared-device use was reported to the owner.
 
+## Round 5 (services, adapters, ActHome, organization)
+Read-only audit, 7 candidates; 2 fixed with host tests, 5 left.
+- `ActHome.isSameAppList` ignored favourite, folder, pinned zone, order and palette colour, so after a change that left the sort order alone the lens kept a stale `App` and a later pin wrote the old favourite and folder back. Fixed in `32b908e8` (5 new cases in `ActHomeSameAppListTest`, all fail without it).
+- `AppOrganizationRules.normalizeFolder` accepted a zero-width space as a folder name and could end a truncated name in a space. Fixed in `2d244b6c` (2 tests, both fail without it).
+- Left for an owner decision, all in the refresh and sort pipeline: a scan commit overwrites a pin, hide or lock made while it ran (`TaskUpdateApps.commit` has no version check); `TaskSortApps` gives up after 3 stale snapshots and nothing re-triggers it; unfreeze lens calls `switchLens` before the fire-and-forget `clearOrderForLens` write finishes; the generation counters are incremented outside `jobLock`. None reproduced; each fix changes the pipeline's commit rules.
+- Not changed: the accessibility snackbar being dismissed by a second `onResume` (depends on Material's consecutive-dismiss behaviour, unverified).
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
