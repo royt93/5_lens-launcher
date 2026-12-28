@@ -32,6 +32,11 @@ class ContactSearchEngineTest {
         assertEquals("Jane", ContactSearchEngine.extractedQuery("message Jane"))
         assertEquals("Jane", ContactSearchEngine.extractedQuery("lien he Jane"))
         assertEquals("", ContactSearchEngine.extractedQuery("Jane"))
+        assertEquals("Anna", ContactSearchEngine.extractedQuery("nhan tin Anna"))
+        assertEquals("Anna", ContactSearchEngine.extractedQuery("nhắn tin Anna"))
+        assertEquals("Anna", ContactSearchEngine.extractedQuery("lien   he Anna"))
+        assertEquals("Anna", ContactSearchEngine.extractedQuery("Nha\u0302\u0301n tin Anna"))
+        assertEquals("tin", ContactSearchEngine.extractedQuery("nhan tin tin"))
         assertFalse(ContactSearchEngine.isExplicitContactQuery("call J"))
         assertTrue(ContactSearchEngine.isExplicitContactQuery("call Jane"))
     }

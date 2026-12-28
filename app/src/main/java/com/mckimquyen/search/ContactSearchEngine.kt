@@ -29,6 +29,9 @@ object ContactSearchEngine {
     private var testRows: List<ContactRow>? = null
     private var permissionGrantedForTesting: Boolean? = null
 
+    private val WHITESPACE = Regex("\\s+")
+
+    // Longest first, so "nhan tin" is not swallowed by "nhan".
     private val CONTACT_PREFIXES = listOf(
         "contact",
         "contacts",
@@ -37,9 +40,9 @@ object ContactSearchEngine {
         "sms",
         "lien he",
         "goi",
-        "nhan",
-        "nhan tin"
-    )
+        "nhan tin",
+        "nhan"
+    ).sortedByDescending { it.length }
 
     @JvmStatic
     fun extractedQuery(query: CharSequence?): String {
@@ -47,7 +50,9 @@ object ContactSearchEngine {
         val normalized = AppSearchEngine.normalize(raw)
         val prefix = CONTACT_PREFIXES.firstOrNull { normalized == it || normalized.startsWith("$it ") }
             ?: return ""
-        return raw.drop(prefix.length).trim()
+        // Cut by words: the normalized prefix length differs from the raw one for accents and repeated spaces.
+        val prefixWords = prefix.count { it == ' ' } + 1
+        return raw.split(WHITESPACE).drop(prefixWords).joinToString(" ")
     }
 
     @JvmStatic
