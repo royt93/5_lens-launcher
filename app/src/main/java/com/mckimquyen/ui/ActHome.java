@@ -1011,6 +1011,8 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
             if (!Objects.equals(app1.getPackageName().toString(), app2.getPackageName().toString())
                     || !Objects.equals(app1.getName().toString(), app2.getName().toString())
                     || !Objects.equals(app1.getLabel().toString(), app2.getLabel().toString())
+                    || !Objects.equals(app1.getLensId(), app2.getLensId())
+                    || !Objects.equals(app1.getIconCacheKey(), app2.getIconCacheKey())
                     || app1.isVisible() != app2.isVisible()
                     || app1.isOpened() != app2.isOpened()
                     || app1.getOpenCount() != app2.getOpenCount()
