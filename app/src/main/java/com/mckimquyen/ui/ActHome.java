@@ -889,9 +889,14 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
         }
     }
 
-    private void checkA11ySuggestion() {
+    private Snackbar a11ySuggestionSnackbar;
+
+    @androidx.annotation.VisibleForTesting
+    void checkA11ySuggestion() {
+        // Every resume lands here: a second Snackbar would dismiss the first as CONSECUTIVE, which counts as the user turning the suggestion down.
+        if (a11ySuggestionSnackbar != null && a11ySuggestionSnackbar.isShown()) return;
         if (utilSettings != null && utilSettings.shouldSuggestAccessibleListMode()) {
-            Snackbar.make(findViewById(R.id.rootLayout), R.string.a11y_suggest_list_mode_title, Snackbar.LENGTH_INDEFINITE)
+            Snackbar suggestion = Snackbar.make(findViewById(R.id.rootLayout), R.string.a11y_suggest_list_mode_title, Snackbar.LENGTH_INDEFINITE)
                     .setAction(R.string.action_switch, v -> {
                         utilSettings.setLauncherMode(LauncherMode.LIST);
                         utilSettings.dismissA11ySuggestion();
@@ -904,8 +909,9 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
                                 utilSettings.dismissA11ySuggestion();
                             }
                         }
-                    })
-                    .show();
+                    });
+            a11ySuggestionSnackbar = suggestion;
+            suggestion.show();
         }
     }
 
