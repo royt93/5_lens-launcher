@@ -345,6 +345,7 @@ class LensView : View {
     var badgeDrawCallCount: Int = 0
         private set
 
+    private var mActivePointerId = 0
     private var mTouchX = -Float.MAX_VALUE
     private var mTouchY = -Float.MAX_VALUE
     private var mInsideRect = false
@@ -1870,6 +1871,7 @@ class LensView : View {
                 // ACTION_MOVE releases the claim as soon as the drag reads as a horizontal swipe.
                 parent?.requestDisallowInterceptTouchEvent(true)
                 gestureState = LensGestureState.IDLE
+                mActivePointerId = event.getPointerId(0)
                 mTouchX = event.x.coerceAtLeast(0.0f)
                 mTouchY = event.y.coerceAtLeast(0.0f)
                 mTouchDownX = event.x
@@ -1965,6 +1967,8 @@ class LensView : View {
                 if (gestureState == LensGestureState.PINCHING || gestureState == LensGestureState.PINCH_RELEASE) {
                     return true
                 }
+                // The first finger lifted: its successor is now pointer 0, and following it would teleport the lens.
+                if (event.findPointerIndex(mActivePointerId) < 0) return true
                 if (mLongPressTriggered) {
                     mCurrentTapEligible = false
                     mCurrentTapSecond = false
