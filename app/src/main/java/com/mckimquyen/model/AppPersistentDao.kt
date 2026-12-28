@@ -65,6 +65,14 @@ interface AppPersistentDao {
     @Query("UPDATE APP_PERSISTENT SET APP_OPENED = :opened WHERE LENS_ID = :lensId AND IDENTIFIER = :identifier")
     suspend fun updateOpened(lensId: String, identifier: String, opened: Boolean)
 
+    /** Lock state is global across lenses, like the open count: one flip must reach every lens's row. */
+    @Query("UPDATE APP_PERSISTENT SET APP_OPENED = :opened WHERE IDENTIFIER = :identifier")
+    suspend fun updateOpenedForAllLenses(identifier: String, opened: Boolean)
+
+    /** Identifiers locked in any lens, for overlaying onto a lens that has no row or an unlocked one. */
+    @Query("SELECT DISTINCT IDENTIFIER FROM APP_PERSISTENT WHERE APP_OPENED = 0")
+    suspend fun getLockedIdentifiers(): List<String>
+
     @Query("UPDATE APP_PERSISTENT SET APP_VISIBLE = :visible WHERE LENS_ID = :lensId AND IDENTIFIER = :identifier")
     suspend fun updateVisibility(lensId: String, identifier: String, visible: Boolean)
 
@@ -173,7 +181,7 @@ interface AppPersistentDao {
     @Transaction
     suspend fun setOpened(defaults: AppPersistent, opened: Boolean) {
         insertIfAbsent(defaults.copy(appOpened = opened))
-        updateOpened(defaults.lensId, defaults.identifier, opened)
+        updateOpenedForAllLenses(defaults.identifier, opened)
     }
 
     @Transaction

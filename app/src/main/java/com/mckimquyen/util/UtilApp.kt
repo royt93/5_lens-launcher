@@ -259,13 +259,15 @@ object UtilApp {
         // or an older row that lags behind, must still show the same count as every other lens.
         val globalOpenCounts = dao.getGlobalOpenCounts().associate { it.identifier to it.openCount }
 
+        val lockedIdentifiers = dao.getLockedIdentifiers().toHashSet()
+
         val apps = ArrayList<App>(shells.size)
         shells.forEach { shell ->
             val identifier = shell.identifier
             val persistent = persistentMap[identifier]
             apps.add(
                 shell.copy(
-                    isOpened = persistent?.appOpened ?: true,
+                    isOpened = identifier !in lockedIdentifiers && (persistent?.appOpened ?: true),
                     isVisible = persistent?.appVisible ?: true,
                     openCount = globalOpenCounts[identifier] ?: persistent?.openCount ?: 0L,
                     orderNumber = persistent?.orderNumber ?: -1,
