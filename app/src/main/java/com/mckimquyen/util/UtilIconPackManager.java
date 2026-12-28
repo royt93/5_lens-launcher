@@ -6,6 +6,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -102,9 +103,14 @@ public class UtilIconPackManager {
                 XmlPullParser xpp = getAppFilterParser();
 
                 if (xpp != null) {
-                    parseAppFilter(xpp);
+                    try {
+                        parseAppFilter(xpp);
+                    } finally {
+                        if (xpp instanceof XmlResourceParser) {
+                            ((XmlResourceParser) xpp).close();
+                        }
+                    }
                 }
-                mLoaded = true;
             } catch (PackageManager.NameNotFoundException e) {
                 Log.d(TAG, "Cannot load icon pack: " + mPackageName);
             } catch (XmlPullParserException e) {
@@ -112,6 +118,8 @@ public class UtilIconPackManager {
             } catch (IOException e) {
                 Log.e(TAG, "IO error loading icon pack", e);
             }
+            // A failed load is remembered too: retrying per app icon re-parses the pack hundreds of times.
+            mLoaded = true;
         }
 
         /**
@@ -137,10 +145,12 @@ public class UtilIconPackManager {
 
             // No resource found, try to open from assets
             try (InputStream appFilterStream = mIconPackRes.getAssets().open("appfilter.xml")) {
+                // The parser reads lazily, so it must not be handed a stream that this block is about to close.
+                byte[] content = readAll(appFilterStream);
                 XmlPullParserFactory factory = XmlPullParserFactory.newInstance();
                 factory.setNamespaceAware(true);
                 XmlPullParser xpp = factory.newPullParser();
-                xpp.setInput(appFilterStream, "utf-8");
+                xpp.setInput(new java.io.ByteArrayInputStream(content), "utf-8");
                 return xpp;
             } catch (IOException e) {
                 Log.d(TAG, "appfilter.xml not found in assets");
@@ -233,6 +243,16 @@ public class UtilIconPackManager {
             return null;
         }
 
+        private static byte[] readAll(InputStream stream) throws IOException {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = stream.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+            }
+            return out.toByteArray();
+        }
+
         /**
          * Get custom icon for a package, or generate one from default bitmap
          */
@@ -242,7 +262,7 @@ public class UtilIconPackManager {
             }
 
             String componentName = getComponentName(appPackageName);
-            if (componentName == null) {
+            if (componentName == null || mIconPackRes == null) {
                 return generateBitmap(defaultBitmap);
             }
 
