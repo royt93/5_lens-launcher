@@ -360,4 +360,5 @@
     <string name="setting_recent_dots_hint">Marque d\'une petite pastille jusqu\'à trois apps ouvertes ces 24 dernières heures pendant le glissement, pour les retrouver facilement. Désactivé par défaut.</string>
     <string name="privacy_options_title">Options de confidentialité</string>
     <string name="privacy_options_summary">Consulter ou modifier votre consentement aux publicités</string>
+    <string name="select_wallpaper">Choisir un fond d\'écran</string>
 </resources>

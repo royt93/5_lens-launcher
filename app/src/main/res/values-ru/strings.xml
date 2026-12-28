@@ -365,4 +365,5 @@
     <string name="setting_recent_dots_hint">Отмечает маленькой точкой до трёх приложений, открытых за последние 24 часа, пока вы перетаскиваете, чтобы их было легко найти. По умолчанию выключено.</string>
     <string name="privacy_options_title">Параметры конфиденциальности</string>
     <string name="privacy_options_summary">Просмотр или изменение согласия на рекламу</string>
+    <string name="select_wallpaper">Выбрать обои</string>
 </resources>

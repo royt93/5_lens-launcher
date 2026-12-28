@@ -400,4 +400,5 @@
     <string name="setting_recent_dots_hint">Marks up to three apps you opened in the last 24 hours with a small dot while you drag, so they are easy to find again. Off by default.</string>
     <string name="privacy_options_title">Privacy options</string>
     <string name="privacy_options_summary">Review or change your ad consent</string>
+    <string name="select_wallpaper">Select wallpaper</string>
 </resources>

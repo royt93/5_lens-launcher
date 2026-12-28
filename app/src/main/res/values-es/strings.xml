@@ -360,4 +360,5 @@
     <string name="setting_recent_dots_hint">Marca con un punto pequeño hasta tres apps abiertas en las últimas 24 horas mientras arrastras, para encontrarlas fácilmente. Desactivado por defecto.</string>
     <string name="privacy_options_title">Opciones de privacidad</string>
     <string name="privacy_options_summary">Revisa o cambia tu consentimiento de anuncios</string>
+    <string name="select_wallpaper">Seleccionar fondo de pantalla</string>
 </resources>

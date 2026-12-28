@@ -350,4 +350,5 @@
     <string name="setting_recent_dots_hint">ដាក់ចំណុចតូចលើកម្មវិធីរហូតដល់បីដែលបានបើកក្នុង 24 ម៉ោងចុងក្រោយ នៅពេលអូស ដើម្បីងាយស្រួលរកឃើញ។ បិទតាមលំនាំដើម។</string>
     <string name="privacy_options_title">ជម្រើសឯកជនភាព</string>
     <string name="privacy_options_summary">ពិនិត្យ ឬផ្លាស់ប្តូរការយល់ព្រមផ្សាយពាណិជ្ជកម្ម</string>
+    <string name="select_wallpaper">ជ្រើសរើសផ្ទាំងរូបភាពផ្ទៃខាងក្រោយ</string>
 </resources>

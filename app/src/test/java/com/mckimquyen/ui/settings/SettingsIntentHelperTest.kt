@@ -49,8 +49,9 @@ class SettingsIntentHelperTest {
 
     @Test
     fun `createWallpaperPickerChooserIntent creates valid chooser for set wallpaper`() {
-        val chooserIntent = SettingsIntentHelper.createWallpaperPickerChooserIntent()
+        val chooserIntent = SettingsIntentHelper.createWallpaperPickerChooserIntent("Chon hinh nen")
         assertEquals(Intent.ACTION_CHOOSER, chooserIntent.action)
+        assertEquals("Chon hinh nen", chooserIntent.getStringExtra(Intent.EXTRA_TITLE))
         val target = chooserIntent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
         assertNotNull(target)
         assertEquals(Intent.ACTION_SET_WALLPAPER, target!!.action)

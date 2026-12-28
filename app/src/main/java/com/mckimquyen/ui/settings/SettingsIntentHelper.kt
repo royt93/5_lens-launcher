@@ -92,9 +92,9 @@ object SettingsIntentHelper {
     }
 
     @JvmStatic
-    fun createWallpaperPickerChooserIntent(): Intent {
+    fun createWallpaperPickerChooserIntent(title: CharSequence): Intent {
         val wallpaperIntent = Intent(Intent.ACTION_SET_WALLPAPER)
-        return Intent.createChooser(wallpaperIntent, "Select Wallpaper")
+        return Intent.createChooser(wallpaperIntent, title)
     }
 
     @JvmStatic

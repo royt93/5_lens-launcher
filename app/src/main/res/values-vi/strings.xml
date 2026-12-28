@@ -357,4 +357,5 @@
     <string name="setting_recent_dots_hint">Đánh dấu bằng chấm nhỏ tối đa ba app đã mở trong 24 giờ qua khi kéo, để dễ tìm lại. Mặc định tắt.</string>
     <string name="privacy_options_title">Tùy chọn quyền riêng tư</string>
     <string name="privacy_options_summary">Xem hoặc thay đổi lựa chọn đồng ý quảng cáo</string>
+    <string name="select_wallpaper">Chọn hình nền</string>
 </resources>

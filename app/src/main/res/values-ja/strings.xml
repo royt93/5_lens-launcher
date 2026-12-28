@@ -350,4 +350,5 @@
     <string name="setting_recent_dots_hint">ドラッグ中、過去24時間に開いた最大3つのアプリに小さな点を付けて、見つけやすくします。初期設定ではオフです。</string>
     <string name="privacy_options_title">プライバシー オプション</string>
     <string name="privacy_options_summary">広告の同意設定を確認または変更</string>
+    <string name="select_wallpaper">壁紙を選択</string>
 </resources>

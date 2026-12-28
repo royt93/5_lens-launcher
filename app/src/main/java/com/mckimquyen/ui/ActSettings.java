@@ -715,7 +715,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
     }
 
     public void showWallpaperPicker() {
-        startActivity(SettingsIntentHelper.createWallpaperPickerChooserIntent());
+        startActivity(SettingsIntentHelper.createWallpaperPickerChooserIntent(getString(R.string.select_wallpaper)));
     }
 
     public void showBackgroundColorDialog() {

@@ -355,4 +355,5 @@
     <string name="setting_recent_dots_hint">Markiert beim Ziehen bis zu drei in den letzten 24 Stunden geöffnete Apps mit einem kleinen Punkt, damit man sie leicht wiederfindet. Standardmäßig aus.</string>
     <string name="privacy_options_title">Datenschutzoptionen</string>
     <string name="privacy_options_summary">Einwilligung für Werbung prüfen oder ändern</string>
+    <string name="select_wallpaper">Hintergrund auswählen</string>
 </resources>
