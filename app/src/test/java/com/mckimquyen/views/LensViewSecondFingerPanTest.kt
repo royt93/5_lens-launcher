@@ -36,6 +36,8 @@ class LensViewSecondFingerPanTest {
         const val PAN_STEPS = 12
         const val PAN_STEP_PX = 6f
         const val SECOND_FINGER_FRACTION = 0.9f
+        const val SETTLE_MS = 1_500L
+        const val SETTLE_STEP_MS_LONG = 100L
         const val THIRD_FINGER_FRACTION = 0.1f
         const val MOVE_INTERVAL_MS = 16L
         const val SETTLE_STEP_MS = 100L
@@ -44,6 +46,7 @@ class LensViewSecondFingerPanTest {
         const val SECOND_ID = 1
     }
 
+    private val launched = ArrayList<String>()
     private lateinit var view: LensView
     private var downTime = 0L
     private var now = 0L
@@ -59,6 +62,7 @@ class LensViewSecondFingerPanTest {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
         view = LensView(activity).apply {
             setPackageManager(activity.packageManager)
+            appLauncherForTest = { pkg, _ -> launched.add(pkg) }
             setApps(apps)
             layoutParams = FrameLayout.LayoutParams(SIZE_PX, SIZE_PX)
             activity.setContentView(this)
@@ -144,5 +148,104 @@ class LensViewSecondFingerPanTest {
 
         assertEquals("lens x must not follow a reused id", beforeX, afterX, MAX_DRIFT_PX)
         assertEquals("lens y must not follow a reused id", beforeY, afterY, MAX_DRIFT_PX)
+    }
+
+    private fun settle() {
+        var elapsed = 0L
+        while (elapsed < SETTLE_MS) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(SETTLE_STEP_MS_LONG))
+            elapsed += SETTLE_STEP_MS_LONG
+        }
+    }
+
+    /** Pans away from the icon nearest the centre and back onto it, so a lift launches exactly that app. */
+    private fun panFirstFinger(): Triple<Int, Float, Float> {
+        val bounds = android.graphics.Rect()
+        var bestDistance = Float.MAX_VALUE
+        val candidate = android.graphics.Rect()
+        for (i in 0 until APP_COUNT) {
+            if (!view.getAppBounds(i, candidate)) continue
+            val d = Math.hypot(
+                (candidate.exactCenterX() - view.width / 2f).toDouble(),
+                (candidate.exactCenterY() - view.height / 2f).toDouble()
+            ).toFloat()
+            if (d < bestDistance) { bestDistance = d; bounds.set(candidate) }
+        }
+        assertTrue("positive control: a cell has bounds", bestDistance < Float.MAX_VALUE)
+        val startX = bounds.exactCenterX()
+        val startY = bounds.exactCenterY()
+        send(MotionEvent.ACTION_DOWN, Triple(FIRST_ID, startX, startY))
+        repeat(PAN_STEPS) { step ->
+            val offset = PAN_STEP_PX * (step + 1)
+            send(MotionEvent.ACTION_MOVE, Triple(FIRST_ID, startX + offset, startY + offset))
+        }
+        repeat(PAN_STEPS) { step ->
+            val offset = PAN_STEP_PX * (PAN_STEPS - step - 1)
+            send(MotionEvent.ACTION_MOVE, Triple(FIRST_ID, startX + offset, startY + offset))
+        }
+        return Triple(FIRST_ID, startX, startY)
+    }
+
+    @Test
+    fun aSecondFingerThatLiftsFirstLeavesThePanAlone() {
+        val first = panFirstFinger()
+        val second = Triple(SECOND_ID, view.width * SECOND_FINGER_FRACTION, view.height * SECOND_FINGER_FRACTION)
+        send(pointerAction(MotionEvent.ACTION_POINTER_DOWN, 1), first, second)
+        val (beforeX, beforeY) = view.touchCoordinatesForTest()
+        send(pointerAction(MotionEvent.ACTION_POINTER_UP, 1), first, second)
+        send(MotionEvent.ACTION_MOVE, first)
+        val (afterX, afterY) = view.touchCoordinatesForTest()
+
+        assertEquals("the pan still follows the first finger after the second left", beforeX, afterX, MAX_DRIFT_PX)
+        assertEquals(beforeY, afterY, MAX_DRIFT_PX)
+        send(MotionEvent.ACTION_UP, first)
+        settle()
+        assertEquals("one pan, one launch (got $launched)", 1, launched.size)
+    }
+
+    @Test
+    fun liftingTheFirstFingerThenTheLastLaunchesTheAppUnderTheFirstFinger() {
+        val first = panFirstFinger()
+        val second = Triple(SECOND_ID, view.width * SECOND_FINGER_FRACTION, view.height * SECOND_FINGER_FRACTION)
+        send(pointerAction(MotionEvent.ACTION_POINTER_DOWN, 1), first, second)
+        send(pointerAction(MotionEvent.ACTION_POINTER_UP, 0), first, second)
+        send(MotionEvent.ACTION_MOVE, second)
+        send(MotionEvent.ACTION_UP, second)
+        settle()
+
+        val baseline = launchedByASingleFingerPan()
+        assertEquals("positive control: a single-finger pan launches one app", 1, baseline.size)
+        assertEquals("the second finger's position must not pick the app (got $launched)", baseline, launched)
+    }
+
+    private fun launchedByASingleFingerPan(): List<String> {
+        tearDownAndRebuild()
+        val first = panFirstFinger()
+        send(MotionEvent.ACTION_UP, first)
+        settle()
+        return ArrayList(launched)
+    }
+
+    private fun tearDownAndRebuild() {
+        launched.clear()
+        tearDown()
+        setUp()
+    }
+
+    @Test
+    fun twoFingersFromIdleStillStartAPinchAndOpenNothing() {
+        val left = Triple(FIRST_ID, view.width * 0.4f, view.height * 0.5f)
+        val right = Triple(SECOND_ID, view.width * 0.6f, view.height * 0.5f)
+        send(MotionEvent.ACTION_DOWN, left)
+        send(pointerAction(MotionEvent.ACTION_POINTER_DOWN, 1), left, right)
+        repeat(PAN_STEPS) { step ->
+            val spread = PAN_STEP_PX * (step + 1)
+            send(MotionEvent.ACTION_MOVE, Triple(FIRST_ID, left.second - spread, left.third), Triple(SECOND_ID, right.second + spread, right.third))
+        }
+        assertEquals(LensGestureState.PINCHING, view.gestureState)
+        send(pointerAction(MotionEvent.ACTION_POINTER_UP, 1), Triple(FIRST_ID, left.second, left.third), right)
+        send(MotionEvent.ACTION_UP, Triple(FIRST_ID, left.second, left.third))
+        settle()
+        assertTrue("a pinch must not launch an app (got $launched)", launched.isEmpty())
     }
 }
