@@ -90,6 +90,12 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - Left alone: `finishLensDeletion` wiping the survivor's settings when `deleteLensIfMoreThanOne` returned false (needs two stale deletes confirmed within milliseconds; the menu blocks the last lens); `ActAbout` card collapse then expand on one `ViewPropertyAnimator` may leave the content hidden, cosmetic and not checked against the platform source.
 - KJ7 check of the round 8 accessibility snackbar fix (dev debug, TalkBack switched on through `settings put secure`, switched off afterwards): the snackbar showed on the first open and was still shown after Home and a second open, and `a11y_list_mode_suggestion_dismissed` was not written to the preferences, 0 FATAL. The old code was not run on the device, so this shows the new behaviour, not the difference.
 
+## Round 10 (vip, ads init, quick actions, permissions flags, settings, webview, backup export, grid cache)
+- Read-only audit, 6 candidates; 2 fixed, 1 minor left, 3 not defects (`LensGridCache` zero size gives empty arrays, `WebViewSecurity` rejects trailing-dot hosts and userinfo, `PermissionAskedFlags` DND comment mismatch is cosmetic). No defect found in `AdSdkInitializer`, `LayoutBackupIo`, `ActAbout`, `FrmSettings`.
+- `QuickActionEngine.resolveTimer` used an optional unit and `find`, so an unknown unit fell back to minutes (`timer 2 hr` set 2 minutes, `timer 30 s` 30 minutes, `timer 1.5 hours` 1 minute, `hẹn giờ 1 giờ 30 phút` 1 hour) and a leading word did not stop the match. The pattern now covers `h`, `hr`, `hrs`, `m`, `mins`, `s`, `secs` and must match the whole phrase, otherwise there is no row. Two new tests; the unit-spelling and the rejection cases both failed before. Behaviour change: a phrase with trailing text such as `timer 5 minutes please` no longer gives a timer row.
+- `VipKeys.redeemCodes` could hand `{"" to 3}` to the SDK when a dev debug build had no private legacy codes. Empty keys are now dropped (`VipKeysTest`, red by compilation only because `codeMap` did not exist). Release builds were never affected (`requiredReleaseAdKeys`). Whether the SDK rejects an empty key was not checked.
+- Left alone: a 400-digit calculator input shows "?" instead of falling back to app search; a date such as `2026-12-28` is read as a calculation, by design.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
