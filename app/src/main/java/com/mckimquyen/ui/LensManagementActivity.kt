@@ -21,6 +21,7 @@ import com.mckimquyen.util.LensPhysicsPolicy
 import com.mckimquyen.util.LensUnlockResult
 import com.mckimquyen.util.SystemLensUnlockAuthenticator
 import com.mckimquyen.util.UtilSettings
+import com.mckimquyen.ui.settings.runGuarded
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -650,7 +651,11 @@ class LensManagementActivity : ActBase() {
         groupOperationInProgress = true
         onGroupSelectionChanged(selectedLensIds)
         lifecycleScope.launch {
-            try {
+            runGuarded({ error ->
+                lastGroupOperationError = error
+                setGroupOperationIdle()
+                Toast.makeText(this@LensManagementActivity, R.string.lens_group_save_failed, Toast.LENGTH_SHORT).show()
+            }) {
                 val canonical = withContext(Dispatchers.IO) {
                     val currentGroups = LensGroupPolicy.canonicalize(dao.getAll())
                     currentGroups.firstOrNull {
@@ -662,10 +667,6 @@ class LensManagementActivity : ActBase() {
                 confirmHaptic(confirmFeedbackConstant())
                 setGroupOperationIdle()
                 toggleEditMode()
-            } catch (error: Exception) {
-                lastGroupOperationError = error
-                setGroupOperationIdle()
-                Toast.makeText(this@LensManagementActivity, R.string.lens_group_save_failed, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -676,15 +677,15 @@ class LensManagementActivity : ActBase() {
         groupOperationInProgress = true
         onGroupSelectionChanged(selectedLensIds)
         lifecycleScope.launch {
-            try {
+            runGuarded({
+                setGroupOperationIdle()
+                Toast.makeText(this@LensManagementActivity, R.string.lens_group_save_failed, Toast.LENGTH_SHORT).show()
+            }) {
                 withContext(Dispatchers.IO) { dao.assignGroup(selectedIds, null) }
                 reloadGroups()
                 confirmHaptic(confirmFeedbackConstant())
                 setGroupOperationIdle()
                 toggleEditMode()
-            } catch (error: Exception) {
-                setGroupOperationIdle()
-                Toast.makeText(this@LensManagementActivity, R.string.lens_group_save_failed, Toast.LENGTH_SHORT).show()
             }
         }
     }
