@@ -158,16 +158,16 @@ public class RApplication extends android.app.Application {
 
         // Khởi tạo database Room
         AppDatabase.Companion.init(this);
-        // FISH-008 Phase 2: seed the default lens for fresh installs (existing installs get it
-        // via MIGRATION_10_11 already).
-        com.mckimquyen.util.LayoutBackupIo.bootstrapWorkspace(this);
-
         // One application-owned pipeline serializes startup and package-event refreshes.
         appRefreshPipeline = new TaskUpdateApps(
                 getPackageManager(),
                 getApplicationContext(),
                 this);
         appSortPipeline = new TaskSortApps(getApplicationContext(), this);
+        // FISH-008 Phase 2: seed the default lens for fresh installs (existing installs get it
+        // via MIGRATION_10_11 already).
+        // Launched after the pipelines exist: its startup recovery reads appRefreshPipeline from an IO thread.
+        com.mckimquyen.util.LayoutBackupIo.bootstrapWorkspace(this);
 
         // Khởi tạo AdMob SDK trên background thread
         setupAdmob();
