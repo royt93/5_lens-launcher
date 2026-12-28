@@ -83,6 +83,13 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - Still open: lens locks absent from backup (owner decision), orphaned per-lens prefs after import (harmless).
 - Full host suite 2242 tests, 0 failures; `lintDevDebug` 0 errors.
 
+## Round 9 (LensManagementActivity, ActAbout, search, BadgeCountReceiver, UtilApp, migrations, LocaleHelper)
+- Read-only audit, 4 candidates; 2 fixed, 2 left. Migrations 7 to 14 were compared with `app/schemas` `9.json`, `10.json`, `13.json`, `14.json` and match; `11.json` and `12.json` were not compared.
+- `UtilApp.mergeLensPersistence` read the badge only from the current lens row, while `setNotificationCount` inserts a row for the default lens only. A badge sent while another lens was open vanished on the next rescan or lens switch, and a pin in a lens with no row hid it. Fixed in `3ccb02af` with `getGlobalNotificationCounts` (MAX per identifier, same as open count); `NotificationCountAcrossLensesTest` (2 of 3 fail without it). Not seen on the device: it needs a real badge broadcast from another app.
+- `LensManagementActivity`: the delete callback skipped all follow-up when the screen was destroyed, so a rotation between the confirm tap and the Room write left the lens prefs, the shortcut and the active lens id behind. Cleanup now always runs, only the drawing is skipped (`LensManagementDeleteCleanupTest`, 1 of 2 fails without it). The window is milliseconds and the dialog tap path itself has no host test: the test calls `onLensDeleted` on a destroyed activity.
+- Left alone: `finishLensDeletion` wiping the survivor's settings when `deleteLensIfMoreThanOne` returned false (needs two stale deletes confirmed within milliseconds; the menu blocks the last lens); `ActAbout` card collapse then expand on one `ViewPropertyAnimator` may leave the content hidden, cosmetic and not checked against the platform source.
+- KJ7 check of the round 8 accessibility snackbar fix (dev debug, TalkBack switched on through `settings put secure`, switched off afterwards): the snackbar showed on the first open and was still shown after Home and a second open, and `a11y_list_mode_suggestion_dismissed` was not written to the preferences, 0 FATAL. The old code was not run on the device, so this shows the new behaviour, not the difference.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
