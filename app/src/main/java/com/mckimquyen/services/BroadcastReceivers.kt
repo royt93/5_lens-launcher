@@ -34,7 +34,9 @@ class BroadcastReceivers {
             if (packageChanged && !changedPackage.isNullOrEmpty() && changedPackage == selectedPackage) {
                 application?.iconPackManager?.invalidate()
             }
-            AppEventManager.notifyAppsUpdated()
+            // Toggling our own ActFakeLauncher raises PACKAGE_CHANGED for this package and changes no app in the grid.
+            val ownComponentToggle = intent.action == Intent.ACTION_PACKAGE_CHANGED && changedPackage == context.packageName
+            if (!ownComponentToggle) AppEventManager.notifyAppsUpdated()
         }
     }
 
