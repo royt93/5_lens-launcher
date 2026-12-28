@@ -1,5 +1,6 @@
 package com.mckimquyen.util
 
+import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
 import com.mckimquyen.app.ApplicationScope
@@ -56,14 +57,19 @@ object LayoutBackupIo {
         ).toJson()
     }
 
+    /** "wt" truncates: some providers keep the old tail of a longer file when asked for plain "w". */
+    internal fun writeJson(resolver: ContentResolver, uri: Uri, json: String) {
+        resolver.openOutputStream(uri, "wt")?.use { stream ->
+            stream.write(json.toByteArray(Charsets.UTF_8))
+        } ?: error("Unable to open backup destination")
+    }
+
     @JvmStatic
     fun exportAsync(context: Context, uri: Uri, onResult: (Boolean) -> Unit) {
         ApplicationScope.scope.launch(Dispatchers.IO) {
             val success = try {
                 val json = currentWorkspaceJson(context)
-                context.applicationContext.contentResolver.openOutputStream(uri)?.use { stream ->
-                    stream.write(json.toByteArray(Charsets.UTF_8))
-                } ?: error("Unable to open backup destination")
+                writeJson(context.applicationContext.contentResolver, uri, json)
                 true
             } catch (cancelled: CancellationException) {
                 throw cancelled
