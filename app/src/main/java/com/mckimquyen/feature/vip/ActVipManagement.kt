@@ -29,12 +29,15 @@ import com.mckimquyen.ext.isGone
 import com.mckimquyen.ui.ActBase
 import com.roy.sdkadbmob.AdManager
 import com.roy.sdkadbmob.AppPreferences
-import java.text.SimpleDateFormat
+import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
 
 // Extends ActBase (not AppCompatActivity) so it gets the app-wide night-mode preference, Keep Screen On flag,
 // locale override and font-scale clamp like every other screen.
+internal fun formatVipDate(epochMs: Long, locale: Locale = Locale.getDefault()): String =
+    DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale).format(Date(epochMs))
+
 class ActVipManagement : ActBase() {
 
     // lateinit is safe here: binding is inflated first thing in onCreate (line below the super call), before any other
@@ -231,10 +234,9 @@ class ActVipManagement : ActBase() {
             binding.layoutActiveVipInfo.isVisible = true
             
             val expiryMs = AdManager.getVipByKeyExpiry()
-            val dateFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
             
             if (AdManager.isVipByKeyActive()) {
-                val formattedExpiry = dateFormat.format(Date(expiryMs))
+                val formattedExpiry = formatVipDate(expiryMs)
                 binding.tvStatusSubtitle.text = getString(R.string.vip_until, formattedExpiry)
                 binding.tvExpiryDate.text = getString(R.string.vip_expires_at, formattedExpiry)
                 binding.tvExpiryDate.isVisible = true
@@ -250,7 +252,7 @@ class ActVipManagement : ActBase() {
             
             val grantedAtMs = vipPrefs.getGrantedAtMs()
             if (grantedAtMs > 0) {
-                binding.tvActivationDate.text = getString(R.string.vip_activated_at, dateFormat.format(Date(grantedAtMs)))
+                binding.tvActivationDate.text = getString(R.string.vip_activated_at, formatVipDate(grantedAtMs))
                 binding.tvActivationDate.isVisible = true
             } else {
                 binding.tvActivationDate.isVisible = false
