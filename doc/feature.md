@@ -1,5 +1,9 @@
 # Feature tracker
 
+## 🟡 In progress — CORE-013 round 11 (2026-12-28)
+
+- Owner chọn dựng test thứ tự app ẩn, sửa nếu tái hiện được, ghi kết quả rồi dừng audit. Test đã tái hiện thứ tự bị đổi khi hiện lại app; bản sửa đánh số cả app ẩn theo lens. Đã smoke trên A50s `R58MA6WYRPE` (owner chọn máy này): ẩn, di chuyển, hiện lại giữ đúng thứ tự trong Room, 0 FATAL; chưa chạy bản cũ trên máy. TECNO KJ7 chưa kết nối, việc dọn lens và badge thử vẫn chờ máy đó; chưa thử xóa lens kèm xoay. Bằng chứng: `doc/task/done/p3-core-core-013-audit-findings-2026-12-28.md`.
+
 ## 🟡 In progress — AdMob follow-up audit (2026-12-23)
 
 - Owner picked: document recent ad fixes, verify current HEAD on TECNO KJ7 `115333744A005844`, investigate offline consent and splash/interstitial spacing. SDK 1.8.5 bytecode confirms independent UMP gating and a shared 60-second production fullscreen cooldown; no redundant app-side policy change needed. Signed HEAD upgrade succeeded with matching certificate and no data clear. Related host tests: 42/42; lint: 0 errors, 20 warnings. TECNO smoke done: About interstitial, Start chooser, rewarded VIP 3 days persisted across restart then revoked. Rewarded configuration-change during an ad, debounce and late-callback guard are not proven on device. No full connected suite. Pixel is off-limits. Evidence: `doc/task/AUDIT_RELEASE_SMOKE_2026-12-22.md`.
