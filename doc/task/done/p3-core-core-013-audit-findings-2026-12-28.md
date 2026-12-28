@@ -34,8 +34,9 @@
 - `UtilAppSorter` lower-cased labels instead of using a collator (accented and Turkish labels misplaced): `2b8559a5`.
 - VIP dates used a fixed `dd/MM/yyyy HH:mm`: `a41e77c6`. The 3-day progress fallback when `grantedAt` is missing was not changed (speculative).
 - Four hardcoded English snackbars in `AppAdapter`: `6be84440` (17 locales, AI translation, `AppRowSnackbarStringsTest`).
-- Not changed: icon bitmaps kept in `TaskUpdateApps.lastShells` and icon scaling on the main thread. Estimated only; measure on the TECNO first.
-- Full host suite 2207 tests, 0 failures; `lintDevDebug` 0 errors. No device run.
+- Measured on TECNO KJ7 (dev debug, 73 launcher apps), no fix needed: with `lastShells` icons dropped, PSS stayed in the same noise band (293-298 MB vs 297-304 MB, native heap 90 MB both), so the retained full-size icons are not a real cost at this scale. `replaceSnapshot` on the main thread took 26-30 ms for 73 apps, about two frames; it would need roughly 300 apps to reach 120 ms. The 116 skipped frames at cold start come from elsewhere (not attributed).
+- Smoke on KJ7: Apps tab hide toggle showed the localized-resource snackbar "1.1.1.1 is now hidden" (English locale only), app restored to visible, 0 FATAL in the crash buffer. Duplicated-lens pin, app lock prompt and non-English snackbars were not run on device.
+- Full host suite 2207 tests, 0 failures; `lintDevDebug` 0 errors.
 
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
