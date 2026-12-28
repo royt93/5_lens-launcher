@@ -24,6 +24,16 @@ object SafeIntentExtras {
         default
     }
 
+    /** removeExtra unparcels the Bundle as well, so a hostile Intent makes it throw on API 30 and below. */
+    @JvmStatic
+    fun remove(intent: Intent?, key: String) {
+        try {
+            intent?.removeExtra(key)
+        } catch (_: RuntimeException) {
+            // Nothing readable was ever taken from this Intent, so there is nothing to clear.
+        }
+    }
+
     /** The extras, already unparcelled: a Bundle handed out unread would throw later, at the caller's first get. */
     @JvmStatic
     fun extras(intent: Intent?): Bundle? = try {

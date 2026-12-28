@@ -84,6 +84,21 @@ class SafeIntentExtrasTest {
         assertNull(SafeIntentExtras.extras(hostileIntent()))
     }
 
+    @Test fun aPlainRemoveOfTheHostileIntentThrowsButTheSafeRemoveDoesNot() {
+        var rawThrew = false
+        try { hostileIntent().removeExtra("auto_export_lens") } catch (_: RuntimeException) { rawThrew = true }
+        assertTrue("positive control: removeExtra unparcels the hostile Intent too", rawThrew)
+
+        SafeIntentExtras.remove(hostileIntent(), "auto_export_lens")
+    }
+
+    @Test fun aSafeRemoveDropsTheKeyFromACleanIntent() {
+        val intent = cleanIntent()
+        SafeIntentExtras.remove(intent, "s")
+        assertFalse(intent.hasExtra("s"))
+        assertTrue(intent.hasExtra("b"))
+    }
+
     @Test fun aCleanIntentIsReadExactlyAsBefore() {
         assertEquals("value", SafeIntentExtras.string(cleanIntent(), "s"))
         assertTrue(SafeIntentExtras.bool(cleanIntent(), "b", false))
