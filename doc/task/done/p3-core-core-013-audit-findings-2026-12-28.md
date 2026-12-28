@@ -38,6 +38,17 @@
 - Smoke on KJ7: Apps tab hide toggle showed the localized-resource snackbar "1.1.1.1 is now hidden" (English locale only), app restored to visible, 0 FATAL in the crash buffer. Duplicated-lens pin, app lock prompt and non-English snackbars were not run on device.
 - Second smoke on KJ7 (13:22-13:29): "Add lens" copied Lens 1 into Lens 2; pinning 1.1.1.1 to the first zone in Lens 2 wrote `PINNED_ZONE=START` on the Lens 2 row only (Lens 1 row stayed `NONE`, read from the pulled Room DB). Vietnamese locale (`cmd locale set-app-locales`) showed "1.1.1.1 đã được ẩn" and "đã hiện lại". Locking 1.1.1.1 (owner authenticated the BiometricPrompt) wrote `APP_OPENED=0` on both the default and the duplicated lens rows; launching it from the duplicated lens opened the BiometricPrompt, cancelled with Back so the app did not start. Unlocked and the extra lens deleted afterwards (`APP_OPENED=1`, 1 lens, 0 FATAL). Lens 2 deleted and English restored afterwards.- Full host suite 2207 tests, 0 failures; `lintDevDebug` 0 errors.
 
+## Round 4 (receivers, backup, search, intents)
+Read-only audit, 10 candidates; 6 fixed with host tests, 4 left.
+- `ActHome.consumeAutoExportExtra` called `Intent.removeExtra`, which unparcels the extras on API 30 and below, so a hostile Intent crashed the exported activity. Fixed in `9d8f3684` (`SafeIntentExtras.remove`; the helper is tested, the `ActHome` call site is not).
+- `ContactSearchEngine`: `nhan` was listed before `nhan tin`, and the prefix was cut by its normalized length. Fixed in `8794781f` (the new `ContactSearchEngineTest` assertions failed before).
+- `LayoutBackupIo.exportAsync` opened the destination in plain write mode, which may keep the tail of a longer old file. Now `wt` through `writeJson`, `5db5d430` (mock `ContentResolver` test).
+- Import copied `appOpened` from the file into every row, so an older or edited backup unlocked apps without the prompt. Owner chose: an import can add a lock, never lift one. `replaceWorkspace` fixed and tested (red first), `b58c082a`; the v1 path in `WorkspaceBackupRoomStore.applyLegacyV1` got the same overlay by reading, no host test builds that store with a real Room.
+- v2 import capped entries and text, not `selectedAppIds` and `temporarilyHiddenAppIds`. Capped at `MAX_IMPORT_ENTRIES_PER_LENS` in `5a9092be` (1 test, fails without it).
+- `AppsUpdatedReceiver` rescanned on `PACKAGE_CHANGED` for our own package, raised by the `ActFakeLauncher` toggle. Skipped for that action only in `62e8fcdb` (`OwnPackageChangedTest`, 1 of 3 fails without it; `PACKAGE_REPLACED` still rescans).
+- Left alone: lens locks missing from a restored backup (owner: keep `lens_access_prefs` device-local, so this stays a documented limit), orphaned per-lens prefs after an import (UUID keys, harmless; the cleanup would race the rollback snapshot), the flashlight state and the startup `appRefreshPipeline` race (unverified at runtime).
+- Full host suite 2216 tests, 0 failures; `lintDevDebug` 0 errors.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
