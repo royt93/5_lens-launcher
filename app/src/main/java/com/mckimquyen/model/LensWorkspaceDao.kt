@@ -144,7 +144,9 @@ interface LensWorkspaceDao {
             .filter { (it.lensId to it.identifier) !in importedKeys }
             .distinctBy { it.lensId to it.identifier })
 
-        appDao.replaceWorkspaceLayout(restoredRows)
+        // A lock is device security state: a backup may add one but never lift one.
+        val lockedNow = oldRows.filter { !it.appOpened }.mapTo(HashSet()) { it.identifier }
+        appDao.replaceWorkspaceLayout(restoredRows.map { if (it.identifier in lockedNow) it.copy(appOpened = false) else it })
         deleteAll()
         insertAll(workspaces)
     }

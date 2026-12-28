@@ -576,4 +576,19 @@ class LensWorkspaceDaoTest {
         }
         fail("Expected unique-key insert to fail")
     }
+
+    @Test
+    fun `replaceWorkspace never unlocks an app that is locked on the device`() = runBlocking {
+        val id = "com.lock-com.lock.Main"
+        dao.insertOrUpdate(LensWorkspace.createDefault())
+        apps.insert(AppPersistent(packageName = "com.lock", name = "com.lock.Main", identifier = id, appOpened = false, lensId = "default"))
+        val backupRows = listOf(
+            AppPersistent(packageName = "com.lock", name = "com.lock.Main", identifier = id, appOpened = true, lensId = "default")
+        )
+
+        dao.replaceWorkspace(listOf(LensWorkspace.createDefault()), backupRows, installedIdentifiers = setOf(id))
+
+        assertEquals("positive control: the row is still there", id, apps.findByIdentifier("default", id)?.identifier)
+        assertEquals("an import must not remove a lock", false, apps.findByIdentifier("default", id)?.appOpened)
+    }
 }

@@ -72,6 +72,7 @@ class WorkspaceBackupRoomStore(
         val installedIds = com.mckimquyen.app.RAppsSingleton.instance.apps.orEmpty().mapTo(mutableSetOf()) {
             AppPersistent.generateIdentifier(it.packageName?.toString(), it.name?.toString())
         }
+        val lockedNow = allRows.filter { !it.appOpened }.mapTo(HashSet()) { it.identifier }
         val installedEntries = plan.lenses.single().entries.filter { entry ->
             AppPersistent.generateIdentifier(entry.packageName, entry.name) in installedIds
         }
@@ -82,7 +83,8 @@ class WorkspaceBackupRoomStore(
                 identifier = AppPersistent.generateIdentifier(entry.packageName, entry.name),
                 orderNumber = entry.orderNumber,
                 appVisible = entry.appVisible,
-                appOpened = entry.appOpened,
+                appOpened = entry.appOpened &&
+                    AppPersistent.generateIdentifier(entry.packageName, entry.name) !in lockedNow,
                 isFavorite = entry.isFavorite,
                 folderName = entry.folderName,
                 pinnedZone = entry.pinnedZone,
