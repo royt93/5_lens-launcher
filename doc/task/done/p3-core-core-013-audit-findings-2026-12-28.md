@@ -76,6 +76,13 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - KJ7 check of the round 6 unfreeze fix (dev debug): freezing state had 73 rows with an order, after Unfreeze the `default` lens had 0 rows with an order (`ORDER_NUMBER=-1`), 0 FATAL. Not a proof of the reload ordering: the same end state is reached with the old code, only the order of the reload differs, which the host test covers.
 - Full host suite 2235 tests, 0 failures; `lintDevDebug` 0 errors.
 
+## Round 8 (open items from rounds 5 and 4)
+- Scan vs pending Room write (round 5 partial fix): `AppPersistent.persist` now tracks its jobs and `awaitPendingWrites()` joins them; `TaskUpdateApps` calls it before the first Room read and before every re-read, so a pin, hide or lock written just before the read is seen. `AwaitPendingWritesTest` fails without the join (20 rounds, row missing). The call in `TaskUpdateApps` itself has no host test (the loader there is a lambda); the join is covered at `AppPersistent`.
+- Flashlight: `HomeQuickActionDelegate` kept `flashlightOn = false` on every start, so after a recreate or a switch from the system tile the first tap re-sent the same state. It now mirrors `CameraManager.TorchCallback` (registered in `attach`, unregistered in `onDestroy`). `HomeQuickActionTorchStateTest` (2 of 3 fail without it). KJ7 (dev debug, CAMERA granted by `pm grant`, revoked afterwards): torch on from the row, rotated portrait to landscape and back, the row still showed On, one tap logged "Torch for camera id 0 turned off" in `dumpsys media.camera`, 0 FATAL. Not proven on the device that the activity was recreated (the restored search text suggests it was), and the old code was not run there.
+- Accessibility snackbar: `ActHome.checkA11ySuggestion` ran on every resume, and a second Snackbar dismissed the first as CONSECUTIVE, which the callback saved as the user declining. It now skips while its snackbar is shown (`ActHomeA11ySuggestionTest`, 1 of 2 fails without it). Host test only: no screen reader was turned on on the device, and `ActHome.onResume` cannot run under Robolectric, so the test calls `checkA11ySuggestion` twice.
+- Still open: lens locks absent from backup (owner decision), orphaned per-lens prefs after import (harmless).
+- Full host suite 2242 tests, 0 failures; `lintDevDebug` 0 errors.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
