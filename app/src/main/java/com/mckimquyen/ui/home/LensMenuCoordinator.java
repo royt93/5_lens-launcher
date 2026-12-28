@@ -373,8 +373,7 @@ public final class LensMenuCoordinator {
                     host.activity().getString(R.string.lens_unfreeze_message), R.string.lens_unfreeze_positions,
                     false, () -> {
                     settings.saveLensFrozen(lens.getId(), false);
-                        AppPersistent.clearOrderForLens(lens.getId());
-                        reloadLensAfterOrderChange(lens);
+                        AppPersistent.clearOrderForLens(lens.getId(), () -> reloadLensAfterOrderChange(lens));
                     }, null);
             host.setDialog(dialog);
             dialog.show();

@@ -179,8 +179,14 @@ data class AppPersistent(
         }
 
         @JvmStatic
-        fun clearOrderForLens(lensId: String) {
-            persist { clearOrderForLens(lensId) }
+        fun clearOrderForLens(lensId: String, onDone: Runnable) {
+            ApplicationScope.scope.launch(Dispatchers.Main.immediate) { clearOrderForLensGuarded(lensId, onDone) }
+        }
+
+        /** [onDone] runs only after the write landed, so a reload from Room cannot read the old order. */
+        internal suspend fun clearOrderForLensGuarded(lensId: String, onDone: Runnable) = runGuarded {
+            withContext(Dispatchers.IO) { dao().clearOrderForLens(lensId) }
+            onDone.run()
         }
 
         @JvmOverloads
