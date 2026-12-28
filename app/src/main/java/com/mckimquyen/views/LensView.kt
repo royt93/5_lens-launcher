@@ -346,6 +346,7 @@ class LensView : View {
         private set
 
     private var mActivePointerId = 0
+    private var mFirstFingerLifted = false
     private var mTouchX = -Float.MAX_VALUE
     private var mTouchY = -Float.MAX_VALUE
     private var mInsideRect = false
@@ -1872,6 +1873,7 @@ class LensView : View {
                 parent?.requestDisallowInterceptTouchEvent(true)
                 gestureState = LensGestureState.IDLE
                 mActivePointerId = event.getPointerId(0)
+                mFirstFingerLifted = false
                 mTouchX = event.x.coerceAtLeast(0.0f)
                 mTouchY = event.y.coerceAtLeast(0.0f)
                 mTouchDownX = event.x
@@ -1968,7 +1970,8 @@ class LensView : View {
                     return true
                 }
                 // The first finger lifted: its successor is now pointer 0, and following it would teleport the lens.
-                if (event.findPointerIndex(mActivePointerId) < 0) return true
+                // A flag, not an id lookup, because Android reuses the freed id for the next finger down.
+                if (mFirstFingerLifted) return true
                 if (mLongPressTriggered) {
                     mCurrentTapEligible = false
                     mCurrentTapSecond = false
@@ -2113,6 +2116,7 @@ class LensView : View {
             }
 
             MotionEvent.ACTION_POINTER_UP -> {
+                if (event.getPointerId(event.actionIndex) == mActivePointerId) mFirstFingerLifted = true
                 if (!reduceMotion) {
                     val remaining = event.pointerCount - 1
                     gestureState = resolvePointerUp(gestureState, remaining)

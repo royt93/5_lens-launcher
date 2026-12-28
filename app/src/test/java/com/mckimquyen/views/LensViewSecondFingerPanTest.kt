@@ -36,6 +36,7 @@ class LensViewSecondFingerPanTest {
         const val PAN_STEPS = 12
         const val PAN_STEP_PX = 6f
         const val SECOND_FINGER_FRACTION = 0.9f
+        const val THIRD_FINGER_FRACTION = 0.1f
         const val MOVE_INTERVAL_MS = 16L
         const val SETTLE_STEP_MS = 100L
         const val MAX_DRIFT_PX = 20f
@@ -118,5 +119,30 @@ class LensViewSecondFingerPanTest {
 
         assertEquals("lens x must not jump to the second finger", beforeX, afterX, MAX_DRIFT_PX)
         assertEquals("lens y must not jump to the second finger", beforeY, afterY, MAX_DRIFT_PX)
+    }
+
+    @Test
+    fun aNewFingerThatReusesTheFirstIdDoesNotMoveTheLensEither() {
+        var firstX = view.width / 2f
+        var firstY = view.height / 2f
+        send(MotionEvent.ACTION_DOWN, Triple(FIRST_ID, firstX, firstY))
+        repeat(PAN_STEPS) {
+            firstX += PAN_STEP_PX
+            firstY += PAN_STEP_PX
+            send(MotionEvent.ACTION_MOVE, Triple(FIRST_ID, firstX, firstY))
+        }
+        val first = Triple(FIRST_ID, firstX, firstY)
+        val second = Triple(SECOND_ID, view.width * SECOND_FINGER_FRACTION, view.height * SECOND_FINGER_FRACTION)
+        send(pointerAction(MotionEvent.ACTION_POINTER_DOWN, 1), first, second)
+        send(pointerAction(MotionEvent.ACTION_POINTER_UP, 0), first, second)
+        val (beforeX, beforeY) = view.touchCoordinatesForTest()
+
+        val third = Triple(FIRST_ID, view.width * THIRD_FINGER_FRACTION, view.height * THIRD_FINGER_FRACTION)
+        send(pointerAction(MotionEvent.ACTION_POINTER_DOWN, 1), second, third)
+        send(MotionEvent.ACTION_MOVE, second, third)
+        val (afterX, afterY) = view.touchCoordinatesForTest()
+
+        assertEquals("lens x must not follow a reused id", beforeX, afterX, MAX_DRIFT_PX)
+        assertEquals("lens y must not follow a reused id", beforeY, afterY, MAX_DRIFT_PX)
     }
 }
