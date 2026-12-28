@@ -3,6 +3,7 @@ package com.mckimquyen.util
 import android.content.Intent
 import androidx.core.net.toUri
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -147,5 +148,21 @@ class PolaroidExportHelperTest {
         assertEquals("image/png", intent.type)
         assertEquals(uri, intent.getParcelableExtra(Intent.EXTRA_STREAM))
         assertTrue((intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0)
+    }
+
+    @Test
+    fun `runExportGuarded returns the uri when the export succeeds`() {
+        val uri = "content://x/polaroid/ok.png".toUri()
+        assertEquals(uri, PolaroidExportHelper.runExportGuarded { uri })
+    }
+
+    @Test
+    fun `runExportGuarded turns an OutOfMemoryError into null`() {
+        assertNull(PolaroidExportHelper.runExportGuarded { throw OutOfMemoryError("framed bitmap") })
+    }
+
+    @Test
+    fun `runExportGuarded turns an IO failure into null`() {
+        assertNull(PolaroidExportHelper.runExportGuarded { throw java.io.IOException("disk full") })
     }
 }

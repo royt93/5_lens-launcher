@@ -185,6 +185,18 @@ object PolaroidExportHelper {
     fun exportAsync(lensView: LensView, lensName: String, context: Context, onDone: (Uri?) -> Unit) =
         exportAsync(lensView, lensName, "", context, onDone)
 
+    /** Runs [block]; any failure, including an OutOfMemoryError from the framed bitmap, becomes `null`. */
+    @androidx.annotation.VisibleForTesting
+    internal fun runExportGuarded(block: () -> Uri): Uri? = try {
+        block()
+    } catch (error: OutOfMemoryError) {
+        Logger.e("PolaroidExportHelper: export out of memory", error)
+        null
+    } catch (error: Exception) {
+        Logger.e("PolaroidExportHelper: export failed", error)
+        null
+    }
+
     /** [optical] is the pre-formatted optical line ([PolaroidCaptionFormatter.opticalLine]); blank keeps the old caption. */
     @JvmStatic
     fun exportAsync(lensView: LensView, lensName: String, optical: String, context: Context, onDone: (Uri?) -> Unit) {
@@ -213,18 +225,17 @@ object PolaroidExportHelper {
         val fileName = sanitizeFileName(lensName)
         ApplicationScope.scope.launch(Dispatchers.IO) {
             val uri = try {
-                val layout = calculatePolaroidLayout(
-                    contentBitmap.width,
-                    contentBitmap.height,
-                    if (caption.line3.isEmpty()) 2 else CAPTION_LINES_WITH_OPTICAL
-                )
-                val framed = renderFrame(contentBitmap, layout, caption)
-                val file = writeToCache(appContext, framed, fileName)
-                framed.recycle()
-                FileProvider.getUriForFile(appContext, "${appContext.packageName}.fileprovider", file)
-            } catch (error: Exception) {
-                Logger.e("PolaroidExportHelper: export failed", error)
-                null
+                runExportGuarded {
+                    val layout = calculatePolaroidLayout(
+                        contentBitmap.width,
+                        contentBitmap.height,
+                        if (caption.line3.isEmpty()) 2 else CAPTION_LINES_WITH_OPTICAL
+                    )
+                    val framed = renderFrame(contentBitmap, layout, caption)
+                    val file = writeToCache(appContext, framed, fileName)
+                    framed.recycle()
+                    FileProvider.getUriForFile(appContext, "${appContext.packageName}.fileprovider", file)
+                }
             } finally {
                 contentBitmap.recycle()
             }
