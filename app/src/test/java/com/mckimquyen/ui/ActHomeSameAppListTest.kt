@@ -2,6 +2,7 @@ package com.mckimquyen.ui
 
 import com.mckimquyen.app.RApplication
 import com.mckimquyen.model.App
+import com.mckimquyen.model.PinnedZone
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -32,5 +33,30 @@ class ActHomeSameAppListTest {
     @Test
     fun anIconCacheKeyChangeIsNotTheSameList() {
         assertFalse(home.isSameAppList(listOf(app(iconCacheKey = "pack1#1")), listOf(app(iconCacheKey = "pack2#1"))))
+    }
+
+    @Test
+    fun aFavouriteChangeIsNotTheSameList() {
+        assertFalse(home.isSameAppList(listOf(app()), listOf(app().copyWithOrganization(true, null, PinnedZone.NONE))))
+    }
+
+    @Test
+    fun aFolderChangeIsNotTheSameList() {
+        assertFalse(home.isSameAppList(listOf(app()), listOf(app().copyWithOrganization(false, "Work", PinnedZone.NONE))))
+    }
+
+    @Test
+    fun aPinnedZoneChangeIsNotTheSameList() {
+        assertFalse(home.isSameAppList(listOf(app()), listOf(app().copyWithOrganization(false, null, PinnedZone.START))))
+    }
+
+    @Test
+    fun anOrderChangeIsNotTheSameList() {
+        assertFalse(home.isSameAppList(listOf(app()), listOf(app().copyWithOrder(3))))
+    }
+
+    @Test
+    fun aPaletteColorChangeIsNotTheSameList() {
+        assertFalse(home.isSameAppList(listOf(app()), listOf(app().copyWithPaletteColor(0x123456))))
     }
 }

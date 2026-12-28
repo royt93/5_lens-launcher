@@ -1016,6 +1016,12 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
                     || app1.isVisible() != app2.isVisible()
                     || app1.isOpened() != app2.isOpened()
                     || app1.getOpenCount() != app2.getOpenCount()
+                    // The lens acts on these (pin, unpin, favourite, folder), so a stale copy writes the old values back.
+                    || app1.isFavorite() != app2.isFavorite()
+                    || !Objects.equals(app1.getFolderName(), app2.getFolderName())
+                    || app1.getPinnedZone() != app2.getPinnedZone()
+                    || app1.getOrderNumber() != app2.getOrderNumber()
+                    || app1.getPaletteColor() != app2.getPaletteColor()
                     // UI-024: a badge-count-only change must still trigger a re-render, or
                     // AppEventManager.notifyAppsEdited() silently never reaches LensView/AppAdapter.
                     || app1.getNotificationCount() != app2.getNotificationCount()) {
