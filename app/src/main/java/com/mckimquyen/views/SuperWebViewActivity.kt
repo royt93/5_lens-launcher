@@ -26,6 +26,9 @@ import com.mckimquyen.util.UIUtils
 import com.mckimquyen.util.isAllowedWebViewUrl
 import com.mckimquyen.ui.ActBase
 
+/** Subresource failures (an image, script or font) must not hide a page that did load. */
+internal fun shouldShowErrorLayout(request: WebResourceRequest?): Boolean = request?.isForMainFrame != false
+
 class SuperWebViewActivity : ActBase() {
     companion object {
         const val KEY_TITLE = "KEY_TITLE"
@@ -208,6 +211,7 @@ class SuperWebViewActivity : ActBase() {
             view: WebView?, request: WebResourceRequest?, error: WebResourceError?,
         ) {
             super.onReceivedError(view, request, error)
+            if (!shouldShowErrorLayout(request)) return
             webView.visibility = View.GONE
             errorLayout.visibility = View.VISIBLE
             retryButton.setOnClickListener {
