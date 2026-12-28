@@ -55,6 +55,9 @@ interface AppPersistentDao {
     @Query("SELECT IDENTIFIER AS identifier, MAX(OPEN_COUNT) AS openCount FROM APP_PERSISTENT GROUP BY IDENTIFIER")
     suspend fun getGlobalOpenCounts(): List<GlobalOpenCount>
 
+    @Query("SELECT IDENTIFIER AS identifier, MAX(NOTIFICATION_COUNT) AS count FROM APP_PERSISTENT GROUP BY IDENTIFIER")
+    suspend fun getGlobalNotificationCounts(): List<GlobalNotificationCount>
+
     @Query("UPDATE APP_PERSISTENT SET ORDER_NUMBER = :orderNumber WHERE LENS_ID = :lensId AND IDENTIFIER = :identifier")
     suspend fun updateOrder(lensId: String, identifier: String, orderNumber: Int)
 
@@ -230,6 +233,9 @@ interface AppPersistentDao {
 
 /** Rows deleted per statement by [AppPersistentDao.pruneProfileRows]; SQLite limits bound variables. */
 private const val PRUNE_CHUNK = 500
+
+/** Projection for [AppPersistentDao.getGlobalNotificationCounts]. */
+data class GlobalNotificationCount(val identifier: String, val count: Int)
 
 /** Projection for [AppPersistentDao.getGlobalOpenCounts]. */
 data class GlobalOpenCount(val identifier: String, val openCount: Long)

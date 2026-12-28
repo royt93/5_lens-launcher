@@ -259,6 +259,9 @@ object UtilApp {
         // or an older row that lags behind, must still show the same count as every other lens.
         val globalOpenCounts = dao.getGlobalOpenCounts().associate { it.identifier to it.openCount }
 
+        // A badge is written to every row of the app but only a lens that already has a row is updated, so it is global too.
+        val globalNotificationCounts = dao.getGlobalNotificationCounts().associate { it.identifier to it.count }
+
         val lockedIdentifiers = dao.getLockedIdentifiers().toHashSet()
 
         val apps = ArrayList<App>(shells.size)
@@ -275,7 +278,7 @@ object UtilApp {
                     folderName = persistent?.folderName,
                     pinnedZone = PinnedZone.fromStored(persistent?.pinnedZone),
                     lensId = lensId,
-                    notificationCount = persistent?.notificationCount ?: 0
+                    notificationCount = globalNotificationCounts[identifier] ?: persistent?.notificationCount ?: 0
                 )
             )
         }
