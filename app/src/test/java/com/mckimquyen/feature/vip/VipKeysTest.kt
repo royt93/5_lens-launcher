@@ -101,4 +101,10 @@ class VipKeysTest {
 
     private fun alternatingCase(value: String): String =
         value.mapIndexed { index, ch -> if (index % 2 == 0) ch.lowercaseChar() else ch.uppercaseChar() }.joinToString("")
+
+    @Test
+    fun blankBuildCodesAreNotRedeemable() {
+        assertEquals(emptyMap<String, Int>(), VipKeys.codeMap("", "  "))
+        assertEquals(mapOf("ABC" to 3), VipKeys.codeMap("", " abc "))
+    }
 }
