@@ -804,13 +804,13 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
             // Update UI from the result, not from the pre-toggle value, so the row cannot drift from state.
             if (!updatedApp.isVisible()) {
                 // Đang visible -> chuyển sang hidden
-                Snackbar.make(cvAppContainer, mApp.getLabel() + " is now hidden", Snackbar.LENGTH_LONG).show();
+                Snackbar.make(cvAppContainer, mContext.getString(R.string.app_now_hidden, mApp.getLabel()), Snackbar.LENGTH_LONG).show();
                 ivAppHide.setImageResource(R.drawable.ic_visibility_off_24dp);
                 ivAppHide.setColorFilter(resolveDynamicPrimaryColor(mContext));
                 ivAppHide.setContentDescription(mContext.getString(R.string.desc_show_app, mApp.getLabel()));
             } else {
                 // Đang hidden -> chuyển sang visible
-                Snackbar.make(cvAppContainer, mApp.getLabel() + " is now visible", Snackbar.LENGTH_LONG).show();
+                Snackbar.make(cvAppContainer, mContext.getString(R.string.app_now_visible, mApp.getLabel()), Snackbar.LENGTH_LONG).show();
                 ivAppHide.setImageResource(R.drawable.ic_visibility_24dp);
                 ivAppHide.setColorFilter(resolveDynamicOnSurfaceVariantColor(mContext));
                 ivAppHide.setContentDescription(mContext.getString(R.string.desc_hide_app, mApp.getLabel()));
@@ -852,10 +852,10 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
                             boolean isNowOpened = updatedApp.isOpened();
                             if (isAppOpened) {
                                 // Đang unlocked -> chuyển sang locked
-                                Snackbar.make(cvAppContainer, label + " is now locked", Snackbar.LENGTH_LONG).show();
+                                Snackbar.make(cvAppContainer, mContext.getString(R.string.app_now_locked, label), Snackbar.LENGTH_LONG).show();
                             } else {
                                 // Đang locked -> chuyển sang unlocked
-                                Snackbar.make(cvAppContainer, label + " is now unlocked", Snackbar.LENGTH_LONG).show();
+                                Snackbar.make(cvAppContainer, mContext.getString(R.string.app_now_unlocked, label), Snackbar.LENGTH_LONG).show();
                             }
                             btAppLock.setImageResource(lockIconResFor(isNowOpened));
                             btAppLock.setColorFilter(isNowOpened ? resolveDynamicOnSurfaceVariantColor(mContext) : resolveDynamicPrimaryColor(mContext));

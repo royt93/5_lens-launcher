@@ -351,4 +351,8 @@
     <string name="privacy_options_title">プライバシー オプション</string>
     <string name="privacy_options_summary">広告の同意設定を確認または変更</string>
     <string name="select_wallpaper">壁紙を選択</string>
+    <string name="app_now_hidden">%1$s を非表示にしました</string>
+    <string name="app_now_visible">%1$s を表示しました</string>
+    <string name="app_now_locked">%1$s をロックしました</string>
+    <string name="app_now_unlocked">%1$s のロックを解除しました</string>
 </resources>

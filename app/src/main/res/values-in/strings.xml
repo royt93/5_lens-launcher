@@ -351,4 +351,8 @@
     <string name="privacy_options_title">Opsi privasi</string>
     <string name="privacy_options_summary">Tinjau atau ubah persetujuan iklan Anda</string>
     <string name="select_wallpaper">Pilih wallpaper</string>
+    <string name="app_now_hidden">%1$s sekarang disembunyikan</string>
+    <string name="app_now_visible">%1$s sekarang terlihat</string>
+    <string name="app_now_locked">%1$s sekarang dikunci</string>
+    <string name="app_now_unlocked">%1$s sekarang tidak dikunci</string>
 </resources>

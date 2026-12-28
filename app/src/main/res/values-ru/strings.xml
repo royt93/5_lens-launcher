@@ -366,4 +366,8 @@
     <string name="privacy_options_title">Параметры конфиденциальности</string>
     <string name="privacy_options_summary">Просмотр или изменение согласия на рекламу</string>
     <string name="select_wallpaper">Выбрать обои</string>
+    <string name="app_now_hidden">%1$s теперь скрыто</string>
+    <string name="app_now_visible">%1$s теперь видно</string>
+    <string name="app_now_locked">%1$s теперь заблокировано</string>
+    <string name="app_now_unlocked">%1$s теперь разблокировано</string>
 </resources>

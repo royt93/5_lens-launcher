@@ -351,4 +351,8 @@
     <string name="privacy_options_title">개인정보 보호 옵션</string>
     <string name="privacy_options_summary">광고 동의 확인 또는 변경</string>
     <string name="select_wallpaper">배경화면 선택</string>
+    <string name="app_now_hidden">%1$s 앱을 숨겼습니다</string>
+    <string name="app_now_visible">%1$s 앱을 표시합니다</string>
+    <string name="app_now_locked">%1$s 앱을 잠갔습니다</string>
+    <string name="app_now_unlocked">%1$s 앱의 잠금을 해제했습니다</string>
 </resources>

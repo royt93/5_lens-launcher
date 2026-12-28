@@ -356,4 +356,8 @@
     <string name="privacy_options_title">Datenschutzoptionen</string>
     <string name="privacy_options_summary">Einwilligung für Werbung prüfen oder ändern</string>
     <string name="select_wallpaper">Hintergrund auswählen</string>
+    <string name="app_now_hidden">%1$s ist jetzt ausgeblendet</string>
+    <string name="app_now_visible">%1$s ist jetzt sichtbar</string>
+    <string name="app_now_locked">%1$s ist jetzt gesperrt</string>
+    <string name="app_now_unlocked">%1$s ist jetzt entsperrt</string>
 </resources>

@@ -351,4 +351,8 @@
     <string name="privacy_options_title">隐私选项</string>
     <string name="privacy_options_summary">查看或更改广告同意设置</string>
     <string name="select_wallpaper">选择壁纸</string>
+    <string name="app_now_hidden">%1$s 已隐藏</string>
+    <string name="app_now_visible">%1$s 已显示</string>
+    <string name="app_now_locked">%1$s 已锁定</string>
+    <string name="app_now_unlocked">%1$s 已解锁</string>
 </resources>

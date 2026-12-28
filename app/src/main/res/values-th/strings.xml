@@ -351,4 +351,8 @@
     <string name="privacy_options_title">ตัวเลือกความเป็นส่วนตัว</string>
     <string name="privacy_options_summary">ตรวจสอบหรือเปลี่ยนความยินยอมโฆษณา</string>
     <string name="select_wallpaper">เลือกวอลเปเปอร์</string>
+    <string name="app_now_hidden">ซ่อน %1$s แล้ว</string>
+    <string name="app_now_visible">แสดง %1$s แล้ว</string>
+    <string name="app_now_locked">ล็อก %1$s แล้ว</string>
+    <string name="app_now_unlocked">ปลดล็อก %1$s แล้ว</string>
 </resources>

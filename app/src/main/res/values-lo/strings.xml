@@ -351,4 +351,8 @@
     <string name="privacy_options_title">ຕົວເລືອກຄວາມເປັນສ່ວນຕົວ</string>
     <string name="privacy_options_summary">ກວດສອບ ຫຼື ປ່ຽນການຍິນຍອມໂຄສະນາ</string>
     <string name="select_wallpaper">ເລືອກພາບພື້ນຫຼັງ</string>
+    <string name="app_now_hidden">%1$s ຖືກເຊື່ອງແລ້ວ</string>
+    <string name="app_now_visible">%1$s ສະແດງແລ້ວ</string>
+    <string name="app_now_locked">%1$s ຖືກລັອກແລ້ວ</string>
+    <string name="app_now_unlocked">%1$s ຖືກປົດລັອກແລ້ວ</string>
 </resources>

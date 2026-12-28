@@ -358,4 +358,8 @@
     <string name="privacy_options_title">Tùy chọn quyền riêng tư</string>
     <string name="privacy_options_summary">Xem hoặc thay đổi lựa chọn đồng ý quảng cáo</string>
     <string name="select_wallpaper">Chọn hình nền</string>
+    <string name="app_now_hidden">%1$s đã được ẩn</string>
+    <string name="app_now_visible">%1$s đã hiện lại</string>
+    <string name="app_now_locked">%1$s đã được khoá</string>
+    <string name="app_now_unlocked">%1$s đã được mở khoá</string>
 </resources>

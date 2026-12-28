@@ -361,4 +361,8 @@
     <string name="privacy_options_title">Opções de privacidade</string>
     <string name="privacy_options_summary">Revise ou altere seu consentimento de anúncios</string>
     <string name="select_wallpaper">Selecionar papel de parede</string>
+    <string name="app_now_hidden">%1$s agora está oculto</string>
+    <string name="app_now_visible">%1$s agora está visível</string>
+    <string name="app_now_locked">%1$s agora está bloqueado</string>
+    <string name="app_now_unlocked">%1$s agora está desbloqueado</string>
 </resources>
