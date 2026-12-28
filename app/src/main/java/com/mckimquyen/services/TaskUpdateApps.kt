@@ -139,8 +139,18 @@ class TaskUpdateApps @JvmOverloads constructor(
             scope.launch {
                 _state.value = AppRefreshState.Loading(generation)
                 try {
-                    val snapshot = withContext(ioDispatcher) { block() }
+                    var attempt = 0
+                    var baseVersion = RAppsSingleton.instance.snapshotVersion
+                    var snapshot = withContext(ioDispatcher) { block() }
                     ensureActive()
+                    // A pin, hide or lock changes the singleton before its Room write lands, so a result read earlier would undo it.
+                    // Re-reading Room over the scanned shells is cheap; a full PackageManager scan is only repeated when there are none.
+                    while (++attempt < MAX_STALE_RETRIES && RAppsSingleton.instance.snapshotVersion != baseVersion) {
+                        baseVersion = RAppsSingleton.instance.snapshotVersion
+                        val previous = snapshot
+                        snapshot = withContext(ioDispatcher) { previous.shells?.let { remergeShells(it) } ?: block() }
+                        ensureActive()
+                    }
                     withContext(mainDispatcher) {
                         if (requestedGeneration.get() == generation) {
                             commit(generation, snapshot)
@@ -184,6 +194,12 @@ class TaskUpdateApps @JvmOverloads constructor(
         return stripIcons(loadedApps)
     }
 
+    private suspend fun remergeShells(shells: List<App>): AppRefreshSnapshot {
+        val utilSettings = UtilSettings(appContext)
+        val lensId = utilSettings.getString(UtilSettings.KEY_ACTIVE_LENS_ID) ?: LensWorkspace.DEFAULT_LENS_ID
+        return stripIcons(UtilApp.mergeLensPersistence(shells, lensId, utilSettings.sortType)).copy(shells = shells)
+    }
+
     private fun stripIcons(loadedApps: List<App>): AppRefreshSnapshot = AppRefreshSnapshot.fromLoaded(loadedApps)
 
     private fun commit(generation: Long, snapshot: AppRefreshSnapshot) {
@@ -199,5 +215,6 @@ class TaskUpdateApps @JvmOverloads constructor(
 
     companion object {
         const val PACKAGE_EVENT_DEBOUNCE_MS = 150L
+        const val MAX_STALE_RETRIES = 3
     }
 }

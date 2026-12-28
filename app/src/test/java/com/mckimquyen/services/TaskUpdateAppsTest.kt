@@ -62,6 +62,47 @@ class TaskUpdateAppsTest {
     }
 
     @Test
+    fun `a pin made while the scan was reading is not overwritten by the scan result`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        RAppsSingleton.instance.apps = arrayListOf(app("one"))
+        val calls = AtomicInteger(0)
+        val task = task(dispatcher) {
+            val call = calls.incrementAndGet()
+            if (call == 1) {
+                // The user pins while this scan has already read Room: the singleton moves first, Room is written later.
+                RAppsSingleton.instance.updateOrganization("one", "one.Main", true, null, com.mckimquyen.model.PinnedZone.START)
+                AppRefreshSnapshot(listOf(app("one")))
+            } else {
+                AppRefreshSnapshot(listOf(app("one").copyWithOrganization(true, null, com.mckimquyen.model.PinnedZone.START)))
+            }
+        }
+
+        task.execute()
+        advanceUntilIdle()
+
+        assertEquals("positive control: the stale first result was discarded and the scan ran again", 2, calls.get())
+        assertEquals(com.mckimquyen.model.PinnedZone.START, RAppsSingleton.instance.apps!!.single().pinnedZone)
+    }
+
+    @Test
+    fun `a scan that keeps losing to changes still commits after the retry limit`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        RAppsSingleton.instance.apps = arrayListOf(app("one"))
+        val calls = AtomicInteger(0)
+        val task = task(dispatcher) {
+            calls.incrementAndGet()
+            RAppsSingleton.instance.updateOrganization("one", "one.Main", true, null, com.mckimquyen.model.PinnedZone.NONE)
+            AppRefreshSnapshot(listOf(app("scanned")))
+        }
+
+        task.execute()
+        advanceUntilIdle()
+
+        assertEquals("retries are bounded", 3, calls.get())
+        assertEquals("the list is never left empty or stale forever", listOf("scanned"), RAppsSingleton.instance.apps!!.map { it.packageName })
+    }
+
+    @Test
     fun `new request cancels old generation and only newest result commits`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val calls = AtomicInteger(0)
