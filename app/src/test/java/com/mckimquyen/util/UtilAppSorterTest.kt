@@ -45,6 +45,34 @@ class UtilAppSorterTest {
         assertEquals(listOf("alpha", "Beta", "Gamma"), sorted(SortType.LABEL_ASCENDING, *plain))
 
     @Test
+    fun `app name ascending puts an accented letter next to its base letter`() {
+        val previous = java.util.Locale.getDefault()
+        java.util.Locale.setDefault(java.util.Locale.FRANCE)
+        try {
+            assertEquals(
+                listOf("Apple", "Élan", "Zoom"),
+                sorted(SortType.LABEL_ASCENDING, app("Zoom"), app("Élan"), app("Apple"))
+            )
+        } finally {
+            java.util.Locale.setDefault(previous)
+        }
+    }
+
+    @Test
+    fun `app name ascending keeps a Turkish dotless i in its alphabetical place`() {
+        val previous = java.util.Locale.getDefault()
+        java.util.Locale.setDefault(java.util.Locale.forLanguageTag("tr-TR"))
+        try {
+            assertEquals(
+                listOf("Ibis", "Jazz"),
+                sorted(SortType.LABEL_ASCENDING, app("Jazz"), app("Ibis"))
+            )
+        } finally {
+            java.util.Locale.setDefault(previous)
+        }
+    }
+
+    @Test
     fun `app name descending is the reverse`() =
         assertEquals(listOf("Gamma", "Beta", "alpha"), sorted(SortType.LABEL_DESCENDING, *plain))
 

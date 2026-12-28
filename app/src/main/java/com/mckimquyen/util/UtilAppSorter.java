@@ -53,7 +53,9 @@ public class UtilAppSorter {
     }
 
     private static void sortByLabelAscending(ArrayList<App> apps) {
-        apps.sort(Comparator.comparing(app -> app.getLabel().toString().toLowerCase(java.util.Locale.getDefault())));
+        java.text.Collator collator = java.text.Collator.getInstance(java.util.Locale.getDefault());
+        collator.setStrength(java.text.Collator.SECONDARY);
+        apps.sort(Comparator.comparing(app -> app.getLabel().toString(), collator));
     }
 
     private static void sortByLabelDescending(ArrayList<App> apps) {
