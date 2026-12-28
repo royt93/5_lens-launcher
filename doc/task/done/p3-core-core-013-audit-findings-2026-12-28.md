@@ -26,6 +26,17 @@
 - `LensManagementActivity` group assign/ungroup swallowed `CancellationException`. Fixed in `62107fde` by reusing `runGuarded`; no activity-level host test (cancellation semantics covered by `SafeLaunchTest`).
 - Hardcoded "Select Wallpaper" chooser title. Fixed in `45c776bc` (16 locales, AI translation).
 
+## Round 3 (views, services, model, ActHome, vip, adt)
+- `ui/ActHome.java` `isSameAppList` ignored `lensId` and `iconCacheKey`, so a switch to a duplicated lens skipped the update and later pin, hide and lock writes went to the previous lens. Fixed in `c5e088c6` (`ActHomeSameAppListTest`, 2 of 3 fail without it).
+- App lock was written and read per lens, so a lens with no row or an older copy launched a locked app without the biometric prompt. Owner chose a global lock: `e9c7b103` writes every lens row and overlays any lock in `mergeLensPersistence` (`AppLockAcrossLensesTest`, 2 of 2 fail without it). Existing per-lens locks now apply everywhere.
+- `SuperWebViewActivity.onReceivedError` hid the page for subresource failures. Fixed in `89b719db` via `shouldShowErrorLayout` (JVM test; the Robolectric WebView is unsupported).
+- `LensView.requestIconReload` re-decoded an unloadable icon on every frame. Fixed in `2d8f9630` (failed keys cleared by `setApps`, 1 of 3 fails without it).
+- `UtilAppSorter` lower-cased labels instead of using a collator (accented and Turkish labels misplaced): `2b8559a5`.
+- VIP dates used a fixed `dd/MM/yyyy HH:mm`: `a41e77c6`. The 3-day progress fallback when `grantedAt` is missing was not changed (speculative).
+- Four hardcoded English snackbars in `AppAdapter`: `6be84440` (17 locales, AI translation, `AppRowSnackbarStringsTest`).
+- Not changed: icon bitmaps kept in `TaskUpdateApps.lastShells` and icon scaling on the main thread. Estimated only; measure on the TECNO first.
+- Full host suite 2207 tests, 0 failures; `lintDevDebug` 0 errors. No device run.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
