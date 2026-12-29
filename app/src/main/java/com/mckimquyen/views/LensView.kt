@@ -1242,6 +1242,7 @@ class LensView : View {
             )
             popupMenu.inflate(R.menu.menu_search_result)
             popupMenu.menu.findItem(R.id.menuItemUnpin).isVisible = app.pinnedZone != PinnedZone.NONE
+            UtilApp.hidePackageActionsForOtherUsers(popupMenu.menu, app)
             popupMenu.menu.findItem(R.id.menuItemHideFromLens).isVisible = true
             popupMenu.menu.findItem(R.id.menuItemMoveToLens).isVisible = mHasOtherLenses
             popupMenu.menu.findItem(R.id.menuItemRemoveFromLens).isVisible =

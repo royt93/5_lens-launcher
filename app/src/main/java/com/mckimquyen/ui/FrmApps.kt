@@ -301,7 +301,7 @@ class FrmApps : Fragment(), AppsInterface, AppAdapter.SelectionListener, ActionM
      * several launcher components (Room stores per-component identity, uninstall is per-package).
      */
     private fun confirmAndUninstallSelected() {
-        val packages = appAdapter?.selectedApps.orEmpty().mapNotNull { it.packageName?.toString() }.distinct()
+        val packages = UtilApp.uninstallablePackages(appAdapter?.selectedApps.orEmpty().toList())
         if (packages.isEmpty()) return
         val context = context ?: return
         pendingUninstallDialog = MaterialAlertDialogBuilder(context, R.style.MaterialYouDialogTheme)

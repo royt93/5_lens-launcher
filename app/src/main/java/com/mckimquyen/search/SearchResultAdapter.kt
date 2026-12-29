@@ -187,6 +187,12 @@ class SearchResultAdapter @JvmOverloads constructor(
 
         private fun bindShortcuts(app: App) {
             val packageName = app.packageName.toString()
+            // The shortcut query and the cache are keyed by package name for the personal user; a work row would show or start the personal app's shortcuts.
+            if (!UtilApp.canUsePackageActions(app)) {
+                shortcutsRow.removeAllViews()
+                shortcutsRow.visibility = View.GONE
+                return
+            }
             val cachedShortcuts = shortcutCache.get(packageName)
             if (cachedShortcuts != null) {
                 renderShortcuts(cachedShortcuts)
@@ -256,6 +262,7 @@ class SearchResultAdapter @JvmOverloads constructor(
             popupMenu.menu.findItem(R.id.menuItemUnpin).isVisible =
                 !isRecentPanel && app.pinnedZone != PinnedZone.NONE
             popupMenu.menu.findItem(R.id.menuItemElementUninstall).isVisible = !isRecentPanel
+            UtilApp.hidePackageActionsForOtherUsers(popupMenu.menu, app)
             // FISH-021: removing from a lens only makes sense on the lens grid itself.
             popupMenu.menu.findItem(R.id.menuItemRemoveFromLens).isVisible = false
             popupMenu.menu.findItem(R.id.menuItemRemoveFromRecent).isVisible = isRecentPanel

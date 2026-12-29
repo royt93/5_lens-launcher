@@ -823,6 +823,8 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
                 if (lockItem != null) lockItem.setVisible(false);
             }
 
+            UtilApp.hidePackageActionsForOtherUsers(popupMenu.getMenu(), mApp);
+
             popupMenu.getMenu().findItem(R.id.menuItemFavorite).setTitle(
                     mApp.isFavorite()
                             ? R.string.organization_remove_favorite

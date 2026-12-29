@@ -444,6 +444,25 @@ object UtilApp {
     }
 
     /**
+     * `package:` intents and the shortcut query name a package without a user, and the system resolves that for the personal user.
+     * A row of another profile must not offer them, or the action lands on the personal copy of the same package.
+     */
+    @JvmStatic
+    fun canUsePackageActions(app: App): Boolean = app.userId == AppIdentity.PRIMARY_USER_ID
+
+    @JvmStatic
+    fun hidePackageActionsForOtherUsers(menu: android.view.Menu, app: App) {
+        if (canUsePackageActions(app)) return
+        menu.findItem(R.id.menuItemElementAppInfo)?.isVisible = false
+        menu.findItem(R.id.menuItemElementUninstall)?.isVisible = false
+    }
+
+    /** Distinct package names of the personal copies among [apps], in order; other profiles' rows are left out. */
+    @JvmStatic
+    fun uninstallablePackages(apps: List<App>): List<String> =
+        apps.filter(::canUsePackageActions).mapNotNull { it.packageName?.toString() }.distinct()
+
+    /**
      * SEARCH-003: shared with AppAdapter so search-result row actions and the Apps-tab popup
      * menu build the exact same "app info" intent instead of two copies drifting apart.
      */
