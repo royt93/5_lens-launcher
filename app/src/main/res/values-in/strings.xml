@@ -32,7 +32,7 @@
     <string name="setting_quick_action_calculator">Tampilkan kalkulator</string>
     <string name="setting_quick_action_unit">Tampilkan konverter satuan</string>
     <string name="setting_quick_action_timer">Tampilkan timer</string>
-    <string name="setting_quick_action_battery">Tampilkan %% baterai</string>
+    <string name="setting_quick_action_battery" formatted="false">Tampilkan % baterai</string>
     <string name="setting_quick_action_settings_shortcut">Tampilkan pintasan pengaturan</string>
     <string name="setting_show_new_app_tag">Tampilkan Label Aplikasi Baru</string>
     <string name="setting_show_notification_badges">Tampilkan lencana notifikasi</string>

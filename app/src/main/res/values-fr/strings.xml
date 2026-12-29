@@ -32,7 +32,7 @@
     <string name="setting_quick_action_calculator">Afficher la calculatrice</string>
     <string name="setting_quick_action_unit">Afficher le convertisseur d\'unités</string>
     <string name="setting_quick_action_timer">Afficher le minuteur</string>
-    <string name="setting_quick_action_battery">Afficher le %% de batterie</string>
+    <string name="setting_quick_action_battery" formatted="false">Afficher le % de batterie</string>
     <string name="setting_quick_action_settings_shortcut">Afficher les raccourcis des paramètres</string>
     <string name="setting_show_new_app_tag">Afficher le badge de nouvelle appli</string>
     <string name="setting_show_notification_badges">Afficher les badges de notification</string>

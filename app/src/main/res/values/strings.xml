@@ -38,7 +38,7 @@
     <string name="setting_quick_action_calculator">Show Calculator</string>
     <string name="setting_quick_action_unit">Show Unit Converter</string>
     <string name="setting_quick_action_timer">Show Timer</string>
-    <string name="setting_quick_action_battery">Show Battery %%</string>
+    <string name="setting_quick_action_battery" formatted="false">Show Battery %</string>
     <string name="setting_quick_action_settings_shortcut">Show Settings Shortcuts</string>
     <string name="setting_show_new_app_tag">Show New App Tag</string>
     <string name="setting_show_notification_badges">Show notification badges</string>

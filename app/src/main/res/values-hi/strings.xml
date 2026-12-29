@@ -32,7 +32,7 @@
     <string name="setting_quick_action_calculator">कैलकुलेटर दिखाएं</string>
     <string name="setting_quick_action_unit">इकाई परिवर्तक दिखाएं</string>
     <string name="setting_quick_action_timer">टाइमर दिखाएं</string>
-    <string name="setting_quick_action_battery">बैटरी %% दिखाएं</string>
+    <string name="setting_quick_action_battery" formatted="false">बैटरी % दिखाएं</string>
     <string name="setting_quick_action_settings_shortcut">सेटिंग्स शॉर्टकट दिखाएं</string>
     <string name="setting_show_new_app_tag">नया ऐप टैग दिखाएं</string>
     <string name="setting_show_notification_badges">सूचना बैज दिखाएं</string>
