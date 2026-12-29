@@ -37,7 +37,7 @@
     </plurals>
     <string name="vip_activation_failed_message">Aktivierung von VIP fehlgeschlagen. Bitte überprüfen Sie Ihre Netzwerkverbindung oder versuchen Sie es erneut.</string>
     <string name="vip_invalid_key_message">Der eingegebene VIP-Code ist ungültig oder wurde bereits verwendet. Bitte überprüfen Sie ihn und versuchen Sie es erneut.</string>
-    <string name="vip_ad_reward_failed_message">Videoanzeige konnte nicht geladen werden. Bitte überprüfen Sie Ihre Verbindung oder versuchen Sie es später noch einmal.</string>
+    <string name="vip_ad_reward_failed_message">Belohnung nicht erhalten. Sehen Sie sich die Anzeige vollständig an oder überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
     <string name="vip_ad_disabled_active">Werbefreiheit aktiviert</string>
     <string name="vip_features_title">Exklusive VIP-Privilegien</string>
     <string name="vip_feature_no_ads_title">Komplett werbefrei</string>

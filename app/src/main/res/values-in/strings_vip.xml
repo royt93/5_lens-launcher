@@ -35,7 +35,7 @@
     </plurals>
     <string name="vip_activation_failed_message">Gagal mengaktifkan VIP. Silakan periksa koneksi jaringan Anda atau coba lagi.</string>
     <string name="vip_invalid_key_message">Kode VIP yang Anda masukkan tidak valid atau sudah digunakan. Silakan verifikasi dan coba lagi.</string>
-    <string name="vip_ad_reward_failed_message">Tidak dapat memuat iklan video. Silakan periksa koneksi Anda atau coba lagi nanti.</string>
+    <string name="vip_ad_reward_failed_message">Hadiah tidak diterima. Tonton iklan sampai selesai, atau periksa koneksi Anda lalu coba lagi.</string>
     <string name="vip_ad_disabled_active">Bebas Iklan Diaktifkan</string>
     <string name="vip_features_title">Hak Istimewa VIP Eksklusif</string>
     <string name="vip_feature_no_ads_title">Sepenuhnya Bebas Iklan</string>

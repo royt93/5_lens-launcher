@@ -41,7 +41,7 @@
     </plurals>
     <string name="vip_activation_failed_message">Не удалось активировать VIP статус. Проверьте сетевое подключение или повторите попытку.</string>
     <string name="vip_invalid_key_message">Введенный VIP код недействителен или уже использован. Проверьте его и повторите попытку.</string>
-    <string name="vip_ad_reward_failed_message">Не удалось загрузить видеорекламу. Проверьте подключение или повторите попытку позже.</string>
+    <string name="vip_ad_reward_failed_message">Награда не получена. Досмотрите рекламу до конца или проверьте подключение и повторите попытку.</string>
     <string name="vip_ad_disabled_active">Режим без рекламы активирован</string>
     <string name="vip_features_title">Эксклюзивные VIP привилегии</string>
     <string name="vip_feature_no_ads_title">Полное отсутствие рекламы</string>

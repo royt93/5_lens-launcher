@@ -39,7 +39,7 @@
     </plurals>
     <string name="vip_activation_failed_message">Failed to activate VIP. Please check your network connection or try again.</string>
     <string name="vip_invalid_key_message">The VIP code you entered is invalid or has already been used. Please verify and try again.</string>
-    <string name="vip_ad_reward_failed_message">Could not load video advertisement. Please check your connection or try again later.</string>
+    <string name="vip_ad_reward_failed_message">Reward not received. Watch the full ad to earn it, or check your connection and try again.</string>
     <string name="vip_ad_disabled_active">Ad-Free Activated</string>
     <string name="vip_features_title">Exclusive VIP Privileges</string>
     <string name="vip_feature_no_ads_title">Completely Ad-Free</string>
