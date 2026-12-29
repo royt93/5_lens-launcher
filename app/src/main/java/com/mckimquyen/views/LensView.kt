@@ -1344,7 +1344,10 @@ class LensView : View {
         val executor = mFocusRingExecutor
             ?: java.util.concurrent.Executors.newSingleThreadExecutor().also { mFocusRingExecutor = it }
         executor.execute {
-            val shortcuts = try {
+            // The shortcut query and startShortcut name the package for the personal user only; a work row has no ring.
+            val shortcuts = if (!UtilApp.canUsePackageActions(app)) {
+                emptyList()
+            } else try {
                 shortcutProviderForTest?.invoke(context, packageName)
                     ?: AppShortcutsProvider.shortcutsFor(context, packageName)
             } catch (e: Exception) {

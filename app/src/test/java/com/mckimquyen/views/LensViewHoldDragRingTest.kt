@@ -41,6 +41,7 @@ class LensViewHoldDragRingTest {
         const val RING_WAIT_MS = 3_000L
         const val POLL_MS = 10L
         const val IDLE_STEP_MS = 20L
+        const val WORK_USER = 10
     }
 
     private lateinit var view: LensView
@@ -196,5 +197,39 @@ class LensViewHoldDragRingTest {
         send(MotionEvent.ACTION_UP, heldCentre.first, heldCentre.second)
         assertTrue(shortcutsRun.isEmpty())
         assertEquals(listOf(0), menusOpened)
+    }
+
+    private fun workFirstApps() = ArrayList((0 until APP_COUNT).map { i ->
+        App(
+            id = i, packageName = "com.hold.t$i", name = "T$i", label = "T $i", iconCacheKey = "holdt#$i",
+            userId = if (i == 0) WORK_USER else 0
+        )
+    })
+
+    @Test
+    fun holdingAWorkProfileIconNeverAsksForShortcutsOfThePersonalApp() {
+        var asked = 0
+        view.shortcutProviderForTest = { _, pkg -> asked++; listOf(QuickShortcut("a", pkg, "Label a", null)) }
+        view.setApps(workFirstApps())
+        view.draw(Canvas())
+        holdTheIcon()
+        waitUntil { menusOpened.isNotEmpty() }
+        assertEquals("the personal app's shortcuts must not be queried for a work row", 0, asked)
+        assertFalse("no ring for a work row", view.isFocusRingActiveForTest())
+        assertEquals("the app menu opens instead", listOf(0), menusOpened)
+    }
+
+    @Test
+    fun holdingAPersonalIconStillRaisesTheRingWhenAWorkRowExists() {
+        view.shortcutProviderForTest = { _, pkg -> listOf(QuickShortcut("a", pkg, "Label a", null)) }
+        view.setApps(workFirstApps())
+        view.draw(Canvas())
+        val bounds = Rect()
+        assertTrue("positive control: the second cell has bounds", view.getAppBounds(1, bounds))
+        downTime = SystemClock.uptimeMillis()
+        send(MotionEvent.ACTION_DOWN, bounds.exactCenterX(), bounds.exactCenterY())
+        view.draw(Canvas())
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ViewConfiguration.getLongPressTimeout() + 200L))
+        assertTrue("the ring appears for a personal row", waitUntil { view.isFocusRingActiveForTest() })
     }
 }
