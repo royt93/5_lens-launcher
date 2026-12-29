@@ -164,6 +164,13 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - Pixel restored: debug build reinstalled, default launcher `nexuslauncher`, animation scales 1.0.
 - CORE-014 closed by the owner's choice, with the stated limit (no work profile on any attached phone); moved to `done/`.
 
+## Round 19 (release blockers) and the Cancel tap on the Pixel
+- Read-only audit focused on what would block a release: 2 candidates, 1 CONFIRMED but cosmetic. No defect found in the manifest, backup rules, R8 rules, Room migrations (11 to 14 now compared with `11.json` to `14.json`, which closes the round 9 gap), placeholders in the 17 locales, dynamic receivers, or the DEBUG-gated paths.
+- CONFIRMED and fixed: the label `setting_quick_action_battery` carried a doubled `%%` in 8 locales (en, fr, es, hi, it, in, ko, pt). It is set as plain text and never passes through `String.format`, so Settings showed "Show Battery %%" in the release build too. Now one sign, with `formatted="false"` because lint reads a lone `%` as a format spec. `BatteryToggleLabelTest` (4 tests): 3 failed before. The similar `lens_hood_value_format` goes through `getString(..., value)` and is correct. Host suite 2273 tests, 0 failures; lint 0 errors, 9 warnings.
+- PLAUSIBLE, informational: `versionCode 20261224` has not changed since 12-23 while several AABs were built at it. If that code is already on Play, the next upload is refused. The owner said not to remind about the build and Console, so no action.
+- The share sheet after Cancel on the Pixel release: reproduced twice. Tapping Cancel at y 2005 (inside the Cancel button, which spans y 1921 to 2089) opened the system share sheet for `polaroid/Lens_1.png`; tapping Cancel at y 1940 closed the dialog and showed the language sheet only, no share. The Share lens image button on the Lens tab sits under the dialog at about the same height. The log names the app as the source of the chooser (`START ... CHOOSER ... from uid ... com.mckimquyen.lenslauncher`). The Cancel handler in code only saves the flag and calls `checkShowLanguagePicker`, so the share is not from that handler. The best reading is that the tap also reached the Share button under the dialog, but I could not show it: a third try (a 150 ms press at y 2005) was not read before I put the device back. This is not proven to be an app defect or an adb injection effect, and a real finger may behave differently. Left open.
+- Pixel restored: debug build, default launcher `nexuslauncher`, animation scales 1.0, 0 FATAL.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
