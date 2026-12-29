@@ -1,0 +1,2 @@
+app-production-release.aab: dex 8.43 MB (floor 10.0, enforced: False), scores {'shrinking': 60.2, 'optimization': 59.29, 'obfuscation': 59.66}
+OK
