@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | bug, plan before code (R16) |
-| Status | inprogress: option 1 chosen by the owner 2026-12-29 and implemented, device check on a work profile still missing |
+| Status | done 2026-12-29 by the owner's choice, with a limit: no device had a work profile, so only host tests prove it |
 | Priority | P3 |
 | Evidence | E1: code reading in round 15 of `doc/task/done/p3-core-core-013-audit-findings-2026-12-28.md`; no work profile available to reproduce on a device |
 | Epic | Robustness |
@@ -32,6 +32,10 @@ Failure: the same package in both profiles, tap Uninstall on the work row, the s
 - Full host suite 2264 tests, 0 failures; lint 0 errors.
 - Added after the round 16 audit: the lens hold ring (`LensView.beginFocusRingLoad`) had the same problem and now skips work rows (`LensViewHoldDragRingTest`, 2 new tests). Host suite 2266 tests, 0 failures.
 - Not done: no work profile exists on any attached device, so nothing was seen on a screen; the Pixel `2B051FDH3006MU` was asleep behind a lock screen and was not unlocked.
+
+## Closed 2026-12-29 (owner choice, with a limit)
+- The owner chose to close this story although the last criterion (a device check on a phone with a work profile) was not met: none of the TECNO KJ7, Pixel or A50s has one. The result stands on host tests (`UtilAppPackageActionsTest`, `LensViewHoldDragRingTest`, `BulkUninstallWorkStringTest`, full suite 2269 tests, 0 failures) and was never seen on a screen with a work row. If a phone with a work profile turns up, re-open and check: no App info or Uninstall entry on a work row in the Apps tab, search results and lens long-press, no shortcut chips or hold ring, and the bulk Uninstall message on a work-only selection.
+- Also changed in this story: the lens hold ring and the silent bulk Uninstall (see the sections above and `p3-core-core-013-audit-findings-2026-12-28.md` rounds 16 and 17).
 
 ## Acceptance criteria
 
