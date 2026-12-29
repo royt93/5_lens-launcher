@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Type | bug, plan before code (R16) |
-| Status | todo, waiting for the owner's choice below |
+| Status | inprogress: option 1 chosen by the owner 2026-12-29 and implemented, device check on a work profile still missing |
 | Priority | P3 |
 | Evidence | E1: code reading in round 15 of `doc/task/done/p3-core-core-013-audit-findings-2026-12-28.md`; no work profile available to reproduce on a device |
 | Epic | Robustness |
@@ -25,6 +25,12 @@ Failure: the same package in both profiles, tap Uninstall on the work row, the s
 1. Hide for work rows: no Uninstall or App info entry when `app.isWorkProfile`, chips only for the primary user. Smallest diff (menu builders, one guard in the shortcut provider), no new API; the work app can still be managed from the work profile itself. Loses two actions for work apps.
 2. Route through `LauncherApps`: `startAppDetailsActivity(component, userHandle, ...)` for App info, user-aware shortcut query, cache key `userId:package`. Keeps the actions for work apps. Needs `LauncherAppsDirectory.handleOf(userId)` at five call sites, and the uninstall of a work app has no public one-call API (it needs the managed profile's own settings), so Uninstall would still be hidden or opened through App info.
 3. Leave as is and document: no change, the risk stays for users with a work profile.
+
+## Done 2026-12-29 (option 1, hide for other users)
+- `UtilApp.canUsePackageActions`, `hidePackageActionsForOtherUsers` and `uninstallablePackages`; the guard is wired into the Apps tab row menu (`AppAdapter`), the search result menu and its shortcut chips (`SearchResultAdapter`), the lens long-press menu (`LensView`) and the bulk uninstall in `FrmApps`. A row whose `userId` is not the primary user loses App info and Uninstall, gets no shortcut chips, and is left out of bulk uninstall.
+- `UtilAppPackageActionsTest` (6 tests). It was red by compilation first; a mutation (guard removed from `LensView`) turns it red. Three of the checks read the source for the call sites, so they prove the wiring, not the on-screen menu of the Apps tab and search rows.
+- Full host suite 2264 tests, 0 failures; lint 0 errors.
+- Not done: no work profile exists on any attached device, so nothing was seen on a screen; the Pixel `2B051FDH3006MU` was asleep behind a lock screen and was not unlocked.
 
 ## Acceptance criteria
 
