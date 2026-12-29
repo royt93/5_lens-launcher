@@ -290,8 +290,8 @@ class SettingsDialogCoordinator {
                 onAgree()
             },
             onClickButton2 = Runnable {
+                // onDismiss below runs right after this and calls onCancel; calling it here too opened the language sheet twice.
                 utilSettings.save(UtilSettings.KEY_READ_POLICY, true)
-                onCancel()
             },
             isCancelable = false,
             onDismiss = Runnable {
