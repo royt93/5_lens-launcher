@@ -302,8 +302,14 @@ class FrmApps : Fragment(), AppsInterface, AppAdapter.SelectionListener, ActionM
      */
     private fun confirmAndUninstallSelected() {
         val packages = UtilApp.uninstallablePackages(appAdapter?.selectedApps.orEmpty().toList())
-        if (packages.isEmpty()) return
         val context = context ?: return
+        if (packages.isEmpty()) {
+            // Only work-profile rows were selected: they are skipped on purpose (see UtilApp.uninstallablePackages), so say why nothing happens.
+            if (!appAdapter?.selectedApps.isNullOrEmpty()) {
+                android.widget.Toast.makeText(context, R.string.bulk_uninstall_work_profile, android.widget.Toast.LENGTH_LONG).show()
+            }
+            return
+        }
         pendingUninstallDialog = MaterialAlertDialogBuilder(context, R.style.MaterialYouDialogTheme)
             .setTitle(R.string.bulk_uninstall_confirm_title)
             .setMessage(resources.getQuantityString(R.plurals.bulk_uninstall_confirm_message, packages.size, packages.size))

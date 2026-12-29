@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">सभी चुनें</string>
     <string name="menu_bulk_unhide">दिखाएँ</string>
     <string name="menu_bulk_uninstall">अनइंस्टॉल करें</string>
+    <string name="bulk_uninstall_work_profile">वर्क प्रोफ़ाइल के ऐप्स यहाँ से अनइंस्टॉल नहीं किए जा सकते। वर्क प्रोफ़ाइल से ही अनइंस्टॉल करें।</string>
     <string name="setting_launcher_mode">लॉन्चर मोड</string>
     <string name="setting_lens_physics_presets">मूवमेंट फील</string>
     <string name="lens_physics_save_custom_preset_description">मौजूदा सेटिंग्स को कस्टम प्रीसेट के रूप में सहेजें</string>

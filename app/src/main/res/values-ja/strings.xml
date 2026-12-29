@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">すべて選択</string>
     <string name="menu_bulk_unhide">表示</string>
     <string name="menu_bulk_uninstall">アンインストール</string>
+    <string name="bulk_uninstall_work_profile">仕事用プロファイルのアプリはここからアンインストールできません。仕事用プロファイルで操作してください。</string>
     <string name="setting_launcher_mode">ランチャーモード</string>
     <string name="setting_lens_physics_presets">動きの感触</string>
     <string name="lens_physics_save_custom_preset_description">現在の設定をカスタムプリセットとして保存</string>

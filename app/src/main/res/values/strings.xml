@@ -227,6 +227,7 @@
     <string name="menu_bulk_unhide">Unhide</string>
     <string name="menu_bulk_pin">Pin</string>
     <string name="menu_bulk_uninstall">Uninstall</string>
+    <string name="bulk_uninstall_work_profile">Apps from a work profile cannot be uninstalled from here. Use the work profile itself.</string>
     <string name="bulk_uninstall_confirm_title">Uninstall apps</string>
     <plurals name="bulk_uninstall_confirm_message">
         <item quantity="one">You will be asked to confirm uninstalling %1$d app.</item>

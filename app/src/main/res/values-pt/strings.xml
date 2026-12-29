@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">Selecionar tudo</string>
     <string name="menu_bulk_unhide">Mostrar</string>
     <string name="menu_bulk_uninstall">Desinstalar</string>
+    <string name="bulk_uninstall_work_profile">Apps do perfil de trabalho não podem ser desinstalados daqui. Use o próprio perfil de trabalho.</string>
     <string name="setting_launcher_mode">Modo do launcher</string>
     <string name="setting_lens_physics_presets">Sensação de movimento</string>
     <string name="lens_physics_save_custom_preset_description">Salvar configurações atuais como predefinição personalizada</string>

@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">ເລືອກທັງໝົດ</string>
     <string name="menu_bulk_unhide">ສະແດງ</string>
     <string name="menu_bulk_uninstall">ຖອນການຕິດຕັ້ງ</string>
+    <string name="bulk_uninstall_work_profile">ບໍ່ສາມາດຖອນຕິດຕັ້ງແອັບຂອງໂປຣໄຟລ໌ວຽກຈາກບ່ອນນີ້ໄດ້. ກະລຸນາໃຊ້ໂປຣໄຟລ໌ວຽກເອງ.</string>
     <string name="setting_launcher_mode">ໂໝດລອນເຊີ</string>
     <string name="setting_lens_physics_presets">ຄວາມຮູ້ສຶກການເຄື່ອນໄຫວ</string>
     <string name="lens_physics_save_custom_preset_description">ບັນທຶກການຕັ້ງຄ່າປັດຈຸບັນເປັນພຣີເຊັດແບບກຳນົດເອງ</string>

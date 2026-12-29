@@ -212,6 +212,7 @@
     <string name="menu_bulk_select_all">Chọn tất cả</string>
     <string name="menu_bulk_unhide">Hiện</string>
     <string name="menu_bulk_uninstall">Gỡ cài đặt</string>
+    <string name="bulk_uninstall_work_profile">Không thể gỡ ứng dụng của hồ sơ công việc từ đây. Hãy dùng chính hồ sơ công việc.</string>
     <string name="setting_lens_physics_presets">Cảm giác chuyển động</string>
     <string name="lens_physics_save_custom_preset_description">Lưu cài đặt hiện tại thành preset Tùy chỉnh</string>
     <string name="lens_physics_custom_preset_saved">Đã lưu preset Tùy chỉnh</string>

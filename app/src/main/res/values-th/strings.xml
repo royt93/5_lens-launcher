@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">เลือกทั้งหมด</string>
     <string name="menu_bulk_unhide">แสดง</string>
     <string name="menu_bulk_uninstall">ถอนการติดตั้ง</string>
+    <string name="bulk_uninstall_work_profile">ไม่สามารถถอนการติดตั้งแอปของโปรไฟล์งานจากที่นี่ได้ โปรดใช้โปรไฟล์งานโดยตรง</string>
     <string name="setting_launcher_mode">โหมดลอนเชอร์</string>
     <string name="setting_lens_physics_presets">ความรู้สึกการเคลื่อนไหว</string>
     <string name="lens_physics_save_custom_preset_description">บันทึกการตั้งค่าปัจจุบันเป็นพรีเซ็ตกำหนดเอง</string>

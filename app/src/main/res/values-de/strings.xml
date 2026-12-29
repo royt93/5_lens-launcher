@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">Alle auswählen</string>
     <string name="menu_bulk_unhide">Einblenden</string>
     <string name="menu_bulk_uninstall">Deinstallieren</string>
+    <string name="bulk_uninstall_work_profile">Apps aus dem Arbeitsprofil können hier nicht deinstalliert werden. Nutze dafür das Arbeitsprofil selbst.</string>
     <string name="setting_launcher_mode">Launcher-Modus</string>
     <string name="setting_lens_physics_presets">Bewegungsgefühl</string>
     <string name="lens_physics_save_custom_preset_description">Aktuelle Einstellungen als benutzerdefiniertes Preset speichern</string>

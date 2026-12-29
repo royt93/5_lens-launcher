@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">Pilih semua</string>
     <string name="menu_bulk_unhide">Tampilkan</string>
     <string name="menu_bulk_uninstall">Copot pemasangan</string>
+    <string name="bulk_uninstall_work_profile">Aplikasi profil kerja tidak dapat dihapus dari sini. Gunakan profil kerja itu sendiri.</string>
     <string name="setting_launcher_mode">Mode Launcher</string>
     <string name="setting_lens_physics_presets">Nuansa gerakan</string>
     <string name="lens_physics_save_custom_preset_description">Simpan pengaturan saat ini sebagai preset Kustom</string>

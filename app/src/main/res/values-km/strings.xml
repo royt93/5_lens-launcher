@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">ជ្រើសរើសទាំងអស់</string>
     <string name="menu_bulk_unhide">បង្ហាញ</string>
     <string name="menu_bulk_uninstall">លុបកម្មវិធី</string>
+    <string name="bulk_uninstall_work_profile">មិនអាចលុបកម្មវិធីនៃប្រូហ្វាល់ការងារពីទីនេះបានទេ។ សូមប្រើប្រូហ្វាល់ការងារផ្ទាល់។</string>
     <string name="setting_launcher_mode">របៀបឡាន់ឆឺរ</string>
     <string name="setting_lens_physics_presets">អារម្មណ៍នៃចលនា</string>
     <string name="lens_physics_save_custom_preset_description">រក្សាទុកការកំណត់បច្ចុប្បន្នជាការកំណត់ជាមុនតាមបំណង</string>

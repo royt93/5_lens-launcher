@@ -195,6 +195,7 @@
     <string name="menu_bulk_select_all">Tout sélectionner</string>
     <string name="menu_bulk_unhide">Afficher</string>
     <string name="menu_bulk_uninstall">Désinstaller</string>
+    <string name="bulk_uninstall_work_profile">Les applis du profil professionnel ne peuvent pas être désinstallées d\'ici. Utilisez le profil professionnel.</string>
     <string name="setting_launcher_mode">Mode du launcher</string>
     <string name="setting_lens_physics_presets">Ressenti du mouvement</string>
     <string name="lens_physics_save_custom_preset_description">Enregistrer les réglages actuels comme préréglage personnalisé</string>
