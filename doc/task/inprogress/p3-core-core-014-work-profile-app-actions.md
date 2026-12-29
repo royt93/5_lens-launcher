@@ -30,6 +30,7 @@ Failure: the same package in both profiles, tap Uninstall on the work row, the s
 - `UtilApp.canUsePackageActions`, `hidePackageActionsForOtherUsers` and `uninstallablePackages`; the guard is wired into the Apps tab row menu (`AppAdapter`), the search result menu and its shortcut chips (`SearchResultAdapter`), the lens long-press menu (`LensView`) and the bulk uninstall in `FrmApps`. A row whose `userId` is not the primary user loses App info and Uninstall, gets no shortcut chips, and is left out of bulk uninstall.
 - `UtilAppPackageActionsTest` (6 tests). It was red by compilation first; a mutation (guard removed from `LensView`) turns it red. Three of the checks read the source for the call sites, so they prove the wiring, not the on-screen menu of the Apps tab and search rows.
 - Full host suite 2264 tests, 0 failures; lint 0 errors.
+- Added after the round 16 audit: the lens hold ring (`LensView.beginFocusRingLoad`) had the same problem and now skips work rows (`LensViewHoldDragRingTest`, 2 new tests). Host suite 2266 tests, 0 failures.
 - Not done: no work profile exists on any attached device, so nothing was seen on a screen; the Pixel `2B051FDH3006MU` was asleep behind a lock screen and was not unlocked.
 
 ## Acceptance criteria
