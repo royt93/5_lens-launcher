@@ -332,7 +332,14 @@ class LensManagementActivity : ActBase() {
         }
     }
 
+    @androidx.annotation.VisibleForTesting
+    internal fun openLensSettingsForTest(lens: LensWorkspace) = openLensSettings(lens)
+
     private fun openLensSettings(lens: LensWorkspace) {
+        if (lensLockStore.isLocked(lens.id)) {
+            Toast.makeText(this, R.string.lens_locked_message, Toast.LENGTH_LONG).show()
+            return
+        }
         startActivity(
             android.content.Intent(this, LensSettingsActivity::class.java)
                 .putExtra(LensSettingsActivity.EXTRA_LENS_ID, lens.id)
