@@ -216,6 +216,14 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - Final AAB and APK at `445a0a9b`: build OK, signing contract OK, no password in the log, `check_r8_margin.py`: DEX 8.44 MB, 60.21 / 59.29 / 59.66. Hashes (first 16 hex): AAB `fa8f6ca6ac74bf34`, APK `cf7fb0371930c4d2`; dex files `classes.dex` `5a5e4172258cb627`, `classes2.dex` `2b2207f6b18ed4d6`. These differ from the AAB and APK of `135b94ef` (`85af243e8c33e09c`, `54868ef6c076eb86`) although `git diff 135b94ef..HEAD` shows no change outside `doc/` and `audit_report/`; the earlier dex hashes were not saved, so whether the content is identical or only the packaging differs was not checked. A signed bundle is not guaranteed to be byte-identical between builds.
 - Pixel restored: debug build, default launcher `nexuslauncher`, animation scales 1.0, 0 FATAL.
 
+## Round 27 (signed release 2026.12.29 smoke on A50s)
+
+- Device `R58MA6WYRPE` (Galaxy A50s), signed release `2026.12.29`. Terms dialog shown on first run with a banner Test Ad under it (`evidence/round13/a50s_release_20261229_terms.png`).
+- Interstitial: full-screen Test Ad with a Close countdown button (`a50s_release_20261229_interstitial.png`).
+- Rewarded: VIP screen, "Watch ad" opened `AdActivity` with Test Ad label and a 5 s countdown. First Back was ignored while the countdown ran. The second Back came after the 5 s had passed, so the reward was already earned: dialog "Congratulations! VIP has been successfully activated for 3 days", VIP active until `1/1/27 21:49` (`a50s_release_20261229_rewarded_vip_granted.png`).
+- NOT proven: closing the rewarded ad before the reward on A50s. `a50s_release_20261229_rewarded_closed_early.png` was taken while the ad was still on screen, so it only shows the ad, not the early-close outcome. The early-close result stays as measured on the Pixel in round 26.
+- VIP revoked through "Revoke VIP" afterwards, screen back to "Free account". 0 FATAL in the crash buffer.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
