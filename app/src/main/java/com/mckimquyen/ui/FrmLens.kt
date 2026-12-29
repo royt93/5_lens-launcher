@@ -190,7 +190,7 @@ class FrmLens : Fragment(), LensInterface {
         }
         swLensTiltParallax?.setOnCheckedChangeListener(tiltParallaxListener)
         btnShareLens = view.findViewById(R.id.btnShareLens)
-        btnShareLens?.setOnClickListener { shareLensImage() }
+        btnShareLens?.setOnClickListener(com.mckimquyen.ext.SafeClickListener(com.mckimquyen.ext.AD_ACTION_CLICK_INTERVAL_MS) { shareLensImage() })
     }
 
     private fun shareLensImage() {

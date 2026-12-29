@@ -142,6 +142,8 @@ class UtilSettings(context: Context) {
         const val KEY_PENDING_DISTORTION_FACTOR = "pending_distortion_factor"
         // FISH-013: auto-export request survives here if process dies before export resolves.
         const val KEY_PENDING_AUTO_EXPORT_LENS = "pending_auto_export_lens"
+        const val KEY_PENDING_AUTO_EXPORT_LENS_AT = "pending_auto_export_lens_at"
+        const val PENDING_AUTO_EXPORT_MAX_AGE_MS = 10L * 60L * 1000L
         const val KEY_SCALE_FACTOR = "scale_factor"
         const val KEY_ANIMATION_TIME = "animation_time"
         // FISH-015: the single user-saved "Custom" preset slot. Distortion follows
@@ -776,15 +778,33 @@ class UtilSettings(context: Context) {
      *  key - which Android flushes on a normal app-stop/process-death sequence, but not against a
      *  raw SIGKILL landing in the narrow pre-flush window. Accepted precedent, not a regression. */
     fun hasPendingAutoExportLens(): Boolean {
-        return readBoolean(KEY_PENDING_AUTO_EXPORT_LENS, false)
+        if (!readBoolean(KEY_PENDING_AUTO_EXPORT_LENS, false)) return false
+        val madeAt = runCatching { prefs.getLong(KEY_PENDING_AUTO_EXPORT_LENS_AT, 0L) }.getOrDefault(0L)
+        val age = System.currentTimeMillis() - madeAt
+        // A request left behind by a killed run must not open the share sheet days later; a flag with no time (older build) cannot be trusted either.
+        if (madeAt <= 0L || age < 0L || age > PENDING_AUTO_EXPORT_MAX_AGE_MS) {
+            clearPendingAutoExportLens()
+            return false
+        }
+        return true
     }
 
     fun setPendingAutoExportLens(value: Boolean) {
-        save(KEY_PENDING_AUTO_EXPORT_LENS, value)
+        if (!value) {
+            clearPendingAutoExportLens()
+            return
+        }
+        prefs.edit {
+            putBoolean(KEY_PENDING_AUTO_EXPORT_LENS, true)
+            putLong(KEY_PENDING_AUTO_EXPORT_LENS_AT, System.currentTimeMillis())
+        }
     }
 
     fun clearPendingAutoExportLens() {
-        prefs.edit { remove(KEY_PENDING_AUTO_EXPORT_LENS) }
+        prefs.edit {
+            remove(KEY_PENDING_AUTO_EXPORT_LENS)
+            remove(KEY_PENDING_AUTO_EXPORT_LENS_AT)
+        }
     }
 
     /** SEARCH-009: persistent search filter preset for SearchView filter chips. */
