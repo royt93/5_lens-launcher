@@ -34,6 +34,7 @@ class LensSettingsHiddenAppsTest {
     private val settings get() = UtilSettings(RuntimeEnvironment.getApplication())
     private lateinit var controller: ActivityController<LensSettingsActivity>
     private val shown = App(label = "Shown", packageName = "com.test.shown", name = "Main")
+    private val elsewhere = App(label = "Elsewhere", packageName = "com.test.elsewhere", name = "Main")
     private val hidden = App(label = "Hidden", packageName = "com.test.hidden", name = "Main")
 
     @Before
@@ -46,7 +47,7 @@ class LensSettingsHiddenAppsTest {
             dao.insert(AppPersistent.defaults("com.test.hidden", "Main", LENS).copy(orderNumber = 0, appVisible = false))
             dao.insert(AppPersistent.defaults("com.test.shown", "Main", LENS).copy(orderNumber = 1))
         }
-        RAppsSingleton.instance.apps = arrayListOf(shown, hidden)
+        RAppsSingleton.instance.apps = arrayListOf(shown, hidden, elsewhere)
         settings.saveLensAppScope(LENS, LensAppScope.SELECTED)
         settings.saveLensAppSelection(LENS, setOf(shown.identifier, hidden.identifier))
         controller = Robolectric.buildActivity(

@@ -118,6 +118,22 @@ class LensAppScopeEditorTest {
     }
 
     @Test
+    fun `ticking every app again returns the lens to everything`() {
+        editor.applyShown(lens, setOf("a-A", "b-B"), setOf("a-A"), all)
+        assertEquals("positive control", LensAppScope.SELECTED, settings.getLensAppScope(lens))
+
+        assertEquals("apps installed later must appear again", LensAppScope.ALL, editor.applyShown(lens, setOf("a-A", "b-B"), setOf("a-A", "b-B"), all))
+        assertEquals(emptySet<String>(), settings.getLensAppSelection(lens))
+    }
+
+    @Test
+    fun `ticking every shown app keeps an unshown app out when it was not in the lens`() {
+        editor.apply(lens, setOf("a-A"))
+        assertEquals(LensAppScope.SELECTED, editor.applyShown(lens, setOf("a-A", "b-B"), setOf("a-A", "b-B"), all))
+        assertEquals(setOf("a-A", "b-B"), settings.getLensAppSelection(lens))
+    }
+
+    @Test
     fun `unticking every shown app shows everything instead of a blank lens`() {
         editor.apply(lens, setOf("a-A", "c-C"))
         assertEquals(LensAppScope.ALL, editor.applyShown(lens, setOf("a-A", "b-B"), emptySet(), all))

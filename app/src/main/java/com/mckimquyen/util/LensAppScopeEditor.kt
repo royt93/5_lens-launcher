@@ -23,13 +23,13 @@ class LensAppScopeEditor(private val settings: UtilSettings) {
         apply(lensId, effectiveIds(lensId, allIds) - ids)
 
     /**
-     * The result of a checklist that listed only [shownIds]: an app it did not list keeps its place in the lens, and a lens that shows
-     * everything stays that way while nothing is unticked, so apps installed later still appear.
+     * The result of a checklist that listed only [shownIds]: an app it did not list keeps its place in the lens. A lens left with every
+     * installed app shows everything, so apps installed later appear too.
      */
     fun applyShown(lensId: String?, shownIds: Set<String>, picked: Set<String>, allIds: Set<String>): LensAppScope {
-        val showsEverything = settings.getLensAppScope(lensId) == LensAppScope.ALL && picked.containsAll(shownIds)
-        if (picked.isEmpty() || showsEverything) return apply(lensId, emptySet())
-        return apply(lensId, effectiveIds(lensId, allIds) - shownIds + picked)
+        val selection = effectiveIds(lensId, allIds) - shownIds + picked
+        val everything = selection.containsAll(allIds + shownIds)
+        return apply(lensId, if (picked.isEmpty() || everything) emptySet() else selection)
     }
 
     /** Replaces the selection. An empty result means "show everything", never a blank lens. */
