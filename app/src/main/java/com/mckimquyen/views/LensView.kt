@@ -1956,23 +1956,22 @@ class LensView : View {
                 mFirstEmptyTap = null
                 mCurrentTapEligible = false
                 mCurrentTapSecond = false
-                if (!reduceMotion) {
-                    val nextState = resolvePointerDown(gestureState, event.pointerCount)
-                    if (nextState == LensGestureState.PINCHING) {
-                        gestureState = LensGestureState.PINCHING
-                        // FISH-008 Phase 2: a confirmed pinch must never be interrupted by a
-                        // ViewPager2 ancestor paging to the next lens.
-                        parent?.requestDisallowInterceptTouchEvent(true)
-                        mLongPressArmed = false
-                        mLongPressHandler.removeCallbacks(mLongPressRunnable)
-                        // FISH-031: a ring raised just before the second finger landed must not stay drawn
-                        // (or runnable) through the pinch.
-                        resetFocusRing()
-                        mSelectIndex = -1
-                        mRectToSelect = null
-                        invalidate()
-                        return true
-                    }
+                // Also with reduced motion, where the pinch changes nothing: otherwise the first finger pans on and opens an app when lifted.
+                val nextState = resolvePointerDown(gestureState, event.pointerCount)
+                if (nextState == LensGestureState.PINCHING) {
+                    gestureState = LensGestureState.PINCHING
+                    // FISH-008 Phase 2: a confirmed pinch must never be interrupted by a
+                    // ViewPager2 ancestor paging to the next lens.
+                    parent?.requestDisallowInterceptTouchEvent(true)
+                    mLongPressArmed = false
+                    mLongPressHandler.removeCallbacks(mLongPressRunnable)
+                    // FISH-031: a ring raised just before the second finger landed must not stay drawn
+                    // (or runnable) through the pinch.
+                    resetFocusRing()
+                    mSelectIndex = -1
+                    mRectToSelect = null
+                    invalidate()
+                    return true
                 }
                 true
             }
@@ -2131,10 +2130,7 @@ class LensView : View {
 
             MotionEvent.ACTION_POINTER_UP -> {
                 if (event.getPointerId(event.actionIndex) == mActivePointerId) mFirstFingerLifted = true
-                if (!reduceMotion) {
-                    val remaining = event.pointerCount - 1
-                    gestureState = resolvePointerUp(gestureState, remaining)
-                }
+                gestureState = resolvePointerUp(gestureState, event.pointerCount - 1)
                 true
             }
 

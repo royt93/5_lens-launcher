@@ -35,6 +35,7 @@ class LensViewSecondFingerPanTest {
         const val ICON_PX = 48
         const val PAN_STEPS = 12
         const val PAN_STEP_PX = 6f
+        const val SECOND_FINGER_GAP_PX = 60f
         const val SECOND_FINGER_FRACTION = 0.9f
         const val SETTLE_MS = 1_500L
         const val SETTLE_STEP_MS_LONG = 100L
@@ -158,8 +159,48 @@ class LensViewSecondFingerPanTest {
         }
     }
 
-    /** Pans away from the icon nearest the centre and back onto it, so a lift launches exactly that app. */
-    private fun panFirstFinger(): Triple<Int, Float, Float> {
+    /** Two fingers spread and close again, the first one ending on the icon it started on. */
+    private fun pinchFromAnIcon() {
+        val start = iconNearestCentre()
+        val x = start.exactCenterX()
+        val y = start.exactCenterY()
+        fun fingers(spread: Float) = arrayOf(
+            Triple(FIRST_ID, x - spread, y - spread), Triple(SECOND_ID, x + SECOND_FINGER_GAP_PX + spread, y + SECOND_FINGER_GAP_PX + spread)
+        )
+        send(MotionEvent.ACTION_DOWN, fingers(0f)[0])
+        send(pointerAction(MotionEvent.ACTION_POINTER_DOWN, 1), *fingers(0f))
+        ((1..PAN_STEPS) + (PAN_STEPS - 1 downTo 0)).forEach { send(MotionEvent.ACTION_MOVE, *fingers(PAN_STEP_PX * it)) }
+        send(pointerAction(MotionEvent.ACTION_POINTER_UP, 1), *fingers(0f))
+        send(MotionEvent.ACTION_UP, fingers(0f)[0])
+        settle()
+    }
+
+    @Test
+    fun aPinchOpensNoApp() {
+        pinchFromAnIcon()
+        assertTrue("got $launched", launched.isEmpty())
+    }
+
+    @Test
+    fun aPinchOpensNoAppWhileAnimationsAreOff() {
+        android.provider.Settings.Global.putFloat(
+            RuntimeEnvironment.getApplication().contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f
+        )
+        assertTrue(
+            "positive control: motion is reduced",
+            com.mckimquyen.util.LensPhysicsPolicy.shouldReduceLensMotion(RuntimeEnvironment.getApplication())
+        )
+        send(MotionEvent.ACTION_UP, panFirstFinger())
+        settle()
+        assertEquals("positive control: one finger still opens an app", 1, launched.size)
+        launched.clear()
+        downTime = now
+
+        pinchFromAnIcon()
+        assertTrue("two fingers must never open an app (got $launched)", launched.isEmpty())
+    }
+
+    private fun iconNearestCentre(): android.graphics.Rect {
         val bounds = android.graphics.Rect()
         var bestDistance = Float.MAX_VALUE
         val candidate = android.graphics.Rect()
@@ -172,6 +213,12 @@ class LensViewSecondFingerPanTest {
             if (d < bestDistance) { bestDistance = d; bounds.set(candidate) }
         }
         assertTrue("positive control: a cell has bounds", bestDistance < Float.MAX_VALUE)
+        return bounds
+    }
+
+    /** Pans away from the icon nearest the centre and back onto it, so a lift launches exactly that app. */
+    private fun panFirstFinger(): Triple<Int, Float, Float> {
+        val bounds = iconNearestCentre()
         val startX = bounds.exactCenterX()
         val startY = bounds.exactCenterY()
         send(MotionEvent.ACTION_DOWN, Triple(FIRST_ID, startX, startY))
