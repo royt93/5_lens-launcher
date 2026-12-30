@@ -18,6 +18,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -25,19 +26,22 @@ import org.robolectric.annotation.Config
 class ActHomePinchSnackbarTest {
 
     private lateinit var settings: UtilSettings
+    private lateinit var controller: ActivityController<ActHome>
     private lateinit var home: ActHome
 
     @Before
     fun setUp() {
         settings = UtilSettings(RuntimeEnvironment.getApplication())
         runBlocking { AppDatabase.getInstance().lensWorkspaceDao().insertIfAbsent(LensWorkspace.createDefault()) }
-        home = Robolectric.buildActivity(ActHome::class.java).create().start().postCreate(null).visible().get()
+        controller = Robolectric.buildActivity(ActHome::class.java).create().start().postCreate(null).visible()
+        home = controller.get()
         settings.saveDistortionFactor(LENS_A, SAVED)
         settings.saveDistortionFactor(LENS_B, SAVED)
     }
 
     @After
     fun tearDown() {
+        controller.stop().destroy()
         listOf(LENS_A, LENS_B).forEach(settings::deleteLensSettings)
     }
 
