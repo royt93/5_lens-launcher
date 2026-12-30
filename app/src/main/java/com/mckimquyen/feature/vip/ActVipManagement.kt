@@ -356,6 +356,8 @@ class ActVipManagement : ActBase() {
         if (!AdManager.isVipByKeyActive()) {
             vipPrefs.clearGrantedAtMs()
             vipPrefs.clearVipDays()
+            // The SDK caches isVIPMember() and does not drop the cache on expiry; clearing the expired key does.
+            AdManager.clearVipByKey()
         }
         bindUi()
     }

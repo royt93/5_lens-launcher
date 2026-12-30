@@ -40,6 +40,7 @@ class ActVipManagementStaleVipTest {
 
     @After
     fun tearDown() {
+        clearSdkVipCache()
         setSdkAppPreferences(null)
     }
 
@@ -96,10 +97,25 @@ class ActVipManagementStaleVipTest {
         assertEquals(0, prefs.getVipDays())
     }
 
+    @Test
+    fun `VIP that expires while the screen is open returns it to the free state`() {
+        setSdkVipUntil(FUTURE_UNTIL_MS)
+        clearSdkVipCache()
+        val activity = Robolectric.buildActivity(ActVipManagement::class.java).setup().get()
+        val button = activity.findViewById<View>(R.id.btnWatchAdVip)
+        assertFalse("positive control: VIP is on when the screen opens", button.isEnabled)
+
+        setSdkVipUntil(EXPIRED_UNTIL_MS)
+        activity.onVipCountdownFinished()
+
+        assertTrue("the watch-ad button must come back once VIP expired", button.isEnabled)
+    }
+
     private companion object {
         const val SDK_PREFS_FILE = "loitp_admob"
         const val KEY_VIP_UNTIL = "keyVipByKeyUntil"
         const val FUTURE_UNTIL_MS = 4_102_444_800_000L
+        const val EXPIRED_UNTIL_MS = 1_000L
         const val GRANTED_AT_MS = 1_700_000_000_000L
     }
 }
