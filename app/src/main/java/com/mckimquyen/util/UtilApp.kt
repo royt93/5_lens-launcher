@@ -140,7 +140,7 @@ object UtilApp {
 
             // Get icon bitmap (use icon pack if available)
             val defaultBitmap = UtilBitmap.packageNameToBitmap(packageManager, packageName, iconResId)
-            val icon = selectedIconPack?.getIconForPackage(packageName, defaultBitmap) ?: defaultBitmap
+            val icon = selectedIconPack?.getIconFor(packageName, name, defaultBitmap) ?: defaultBitmap
 
             val iconCacheKey = BitmapCache.buildKey(
                 packageName = packageName,
@@ -377,7 +377,7 @@ object UtilApp {
         val iconPacks = manager.getAvailableIconPacksWithIcons(false, application)
         val selectedPackageName = settings.iconPackPackageName(iconPacks)
         val selectedIconPack = findIconPackByPackage(iconPacks, selectedPackageName)
-        selectedIconPack?.getIconForPackage(packageName, defaultBitmap) ?: defaultBitmap
+        selectedIconPack?.getIconFor(packageName, componentName, defaultBitmap) ?: defaultBitmap
     }
 
     /**

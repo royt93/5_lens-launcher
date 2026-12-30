@@ -257,11 +257,17 @@ public class UtilIconPackManager {
          * Get custom icon for a package, or generate one from default bitmap
          */
         public synchronized Bitmap getIconForPackage(String appPackageName, Bitmap defaultBitmap) {
+            return getIconFor(appPackageName, null, defaultBitmap);
+        }
+
+        /** [activityName] tells the launcher entries of one package apart; null means the package's main entry. */
+        public synchronized Bitmap getIconFor(String appPackageName, @androidx.annotation.Nullable String activityName, Bitmap defaultBitmap) {
             if (!mLoaded) {
                 load();
             }
 
-            String componentName = getComponentName(appPackageName);
+            String componentName = activityName == null ? getComponentName(appPackageName)
+                    : new android.content.ComponentName(appPackageName, activityName).toString();
             if (componentName == null || mIconPackRes == null) {
                 return generateBitmap(defaultBitmap);
             }
