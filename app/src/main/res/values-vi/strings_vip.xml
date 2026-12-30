@@ -38,6 +38,7 @@
     <string name="vip_activation_failed_message">Kích hoạt VIP không thành công. Vui lòng kiểm tra lại mã hoặc kết nối mạng.</string>
     <string name="vip_invalid_key_message">Mã VIP bạn nhập không hợp lệ hoặc đã được sử dụng. Vui lòng kiểm tra và thử lại.</string>
     <string name="vip_ad_reward_failed_message">Chưa nhận được phần thưởng. Hãy xem hết quảng cáo để nhận, hoặc kiểm tra kết nối mạng rồi thử lại.</string>
+    <string name="vip_reward_none_title">Chưa có thưởng</string>
     <string name="vip_ad_disabled_active">Đã kích hoạt Không quảng cáo</string>
     <string name="vip_features_title">Quyền lợi thành viên VIP</string>
     <string name="vip_feature_no_ads_title">Trải nghiệm không quảng cáo</string>

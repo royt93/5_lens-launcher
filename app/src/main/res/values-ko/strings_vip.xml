@@ -36,6 +36,7 @@
     <string name="vip_activation_failed_message">VIP 활성화에 실패했습니다. 네트워크 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="vip_invalid_key_message">입력한 VIP 코드가 유효하지 않거나 이미 사용되었습니다. 확인 후 다시 시도해 주세요.</string>
     <string name="vip_ad_reward_failed_message">보상을 받지 못했습니다. 광고를 끝까지 시청하거나 네트워크 연결을 확인한 뒤 다시 시도해 주세요.</string>
+    <string name="vip_reward_none_title">보상 없음</string>
     <string name="vip_ad_disabled_active">광고 없음 활성화됨</string>
     <string name="vip_features_title">VIP 독점 혜택</string>
     <string name="vip_feature_no_ads_title">완전한 광고 제거</string>

@@ -36,6 +36,7 @@
     <string name="vip_activation_failed_message">การเปิดใช้งาน VIP ล้มเหลว กรุณาตรวจสอบการเชื่อมต่อเครือข่ายของคุณหรือลองอีกครั้ง</string>
     <string name="vip_invalid_key_message">รหัส VIP ที่คุณป้อนไม่ถูกต้องหรือถูกใช้งานไปแล้ว กรุณาตรวจสอบและลองใหม่อีกครั้ง</string>
     <string name="vip_ad_reward_failed_message">ไม่ได้รับรางวัล กรุณาดูโฆษณาจนจบ หรือตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="vip_reward_none_title">ไม่ได้รับรางวัล</string>
     <string name="vip_ad_disabled_active">เปิดใช้งานโหมดปลอดโฆษณาแล้ว</string>
     <string name="vip_features_title">สิทธิพิเศษระดับ VIP</string>
     <string name="vip_feature_no_ads_title">ปลอดโฆษณาโดยสิ้นเชิง</string>

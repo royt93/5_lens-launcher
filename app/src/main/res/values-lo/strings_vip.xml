@@ -36,6 +36,7 @@
     <string name="vip_activation_failed_message">ການເປີດໃຊ້ VIP ຫຼົ້ມເຫຼວ. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ເຄືອຂ່າຍຂອງທ່ານ ຫຼື ລອງໃໝ່ອີກຄັ້ງ.</string>
     <string name="vip_invalid_key_message">ລະຫັດ VIP ທີ່ທ່ານປ້ອນບໍ່ຖືກຕ້ອງ ຫຼື ຖືກໃຊ້ໄປແລ້ວ. ກະລຸນາກວດສອບ ແລະ ລອງໃໝ່.</string>
     <string name="vip_ad_reward_failed_message">ບໍ່ໄດ້ຮັບລາງວັນ. ກະລຸນາເບິ່ງໂຄສະນາຈົບ ຫຼື ກວດສອບການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.</string>
+    <string name="vip_reward_none_title">ບໍ່ມີລາງວັນ</string>
     <string name="vip_ad_disabled_active">ເປີດໃຊ້ໂໝດປອດໂຄສະນາແລ້ວ</string>
     <string name="vip_features_title">ສິດທິພິເສດລະດັບ VIP</string>
     <string name="vip_feature_no_ads_title">ປອດໂຄສະນາໂດຍສິ້ນເຊີງ</string>

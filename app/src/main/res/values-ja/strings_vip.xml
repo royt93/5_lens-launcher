@@ -36,6 +36,7 @@
     <string name="vip_activation_failed_message">VIPの有効化に失敗しました。ネットワーク接続を確認するか、もう一度お試しください。</string>
     <string name="vip_invalid_key_message">入力されたVIPコードが無効か、すでに使用されています。確認してもう一度お試しください。</string>
     <string name="vip_ad_reward_failed_message">報酬を受け取れませんでした。広告を最後まで視聴するか、接続を確認してもう一度お試しください。</string>
+    <string name="vip_reward_none_title">報酬なし</string>
     <string name="vip_ad_disabled_active">広告非表示が有効になりました</string>
     <string name="vip_features_title">VIP専用特典</string>
     <string name="vip_feature_no_ads_title">完全広告非表示</string>

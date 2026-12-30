@@ -161,7 +161,7 @@ class ActVipManagement : ActBase() {
                 when (rewardedOutcome(earned, screenAlive = !isGone())) {
                     RewardedOutcome.GRANT_AND_SHOW -> grantRewardedVip(screenAlive = true)
                     RewardedOutcome.GRANT_SILENTLY -> grantRewardedVip(screenAlive = false)
-                    RewardedOutcome.SHOW_FAILURE -> showMaterialDialog(R.string.vip_failed_title, R.string.vip_ad_reward_failed_message)
+                    RewardedOutcome.SHOW_FAILURE -> showMaterialDialog(R.string.vip_reward_none_title, R.string.vip_ad_reward_failed_message)
                     RewardedOutcome.IGNORE -> Unit
                 }
             }
@@ -201,7 +201,7 @@ class ActVipManagement : ActBase() {
             }
             handleVipSuccess(REWARDED_VIP_DAYS, screenAlive)
         } else if (screenAlive) {
-            showMaterialDialog(R.string.vip_failed_title, R.string.vip_ad_reward_failed_message)
+            showMaterialDialog(R.string.vip_reward_none_title, R.string.vip_ad_reward_failed_message)
         }
     }
 

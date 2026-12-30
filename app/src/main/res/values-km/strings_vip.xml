@@ -36,6 +36,7 @@
     <string name="vip_activation_failed_message">មិនអាចបើកដំណើរការ VIP បានទេ។ សូមពិនិត្យមើលការភ្ជាប់បណ្តាញរបស់អ្នក ឬព្យាយាមម្តងទៀត។</string>
     <string name="vip_invalid_key_message">កូដ VIP ដែលអ្នកបានបញ្ចូលមិនត្រឹមត្រូវ ឬត្រូវបានប្រើប្រាស់រួចហើយ។ សូមផ្ទៀងផ្ទាត់ ហើយព្យាយាមម្តងទៀត។</string>
     <string name="vip_ad_reward_failed_message">មិនបានទទួលរង្វាន់ទេ។ សូមមើលការផ្សាយពាណិជ្ជកម្មឱ្យចប់ ឬពិនិត្យការភ្ជាប់ រួចព្យាយាមម្តងទៀត។</string>
+    <string name="vip_reward_none_title">គ្មានរង្វាន់</string>
     <string name="vip_ad_disabled_active">បានបើកដំណើរការគ្មានការផ្សាយពาណិជ្ជកម្ម</string>
     <string name="vip_features_title">ឯកសិទ្ធិ VIP ផ្តាច់មុខ</string>
     <string name="vip_feature_no_ads_title">គ្មានការផ្សាយពាណិជ្ជកម្មទាំងស្រុង</string>

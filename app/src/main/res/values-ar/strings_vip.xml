@@ -46,6 +46,7 @@
     <string name="vip_activation_failed_message">فشل تفعيل VIP. يرجى التحقق من اتصال الشبكة أو المحاولة مرة أخرى.</string>
     <string name="vip_invalid_key_message">رمز VIP الذي أدخلته غير صالح أو تم استخدامه بالفعل. يرجى التحقق والمحاولة مرة أخرى.</string>
     <string name="vip_ad_reward_failed_message">لم يتم استلام المكافأة. شاهد الإعلان كاملًا للحصول عليها، أو تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="vip_reward_none_title">لا توجد مكافأة</string>
     <string name="vip_ad_disabled_active">تم تفعيل خيار بدون إعلانات</string>
     <string name="vip_features_title">ميزات VIP الحصرية</string>
     <string name="vip_feature_no_ads_title">خالٍ تمامًا من الإعلانات</string>

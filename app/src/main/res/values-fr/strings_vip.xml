@@ -40,6 +40,7 @@
     <string name="vip_activation_failed_message">Échec de l\'activation du VIP. Veuillez vérifier votre connexion réseau ou réessayer.</string>
     <string name="vip_invalid_key_message">Le code VIP saisi est invalide ou a déjà été utilisé. Veuillez vérifier et réessayer.</string>
     <string name="vip_ad_reward_failed_message">Récompense non reçue. Regardez la publicité en entier pour l\'obtenir, ou vérifiez votre connexion et réessayez.</string>
+    <string name="vip_reward_none_title">Pas de récompense</string>
     <string name="vip_ad_disabled_active">Sans publicité activé</string>
     <string name="vip_features_title">Privilèges VIP exclusifs</string>
     <string name="vip_feature_no_ads_title">Totalement sans publicité</string>

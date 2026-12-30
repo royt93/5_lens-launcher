@@ -38,6 +38,7 @@
     <string name="vip_activation_failed_message">VIP सक्रिय करने में विफल। कृपया अपना नेटवर्क कनेक्शन जांचें या पुनः प्रयास करें।</string>
     <string name="vip_invalid_key_message">आपके द्वारा दर्ज किया गया VIP कोड अमान्य है या पहले ही उपयोग किया जा चुका है। कृपया सत्यापित करें और पुनः प्रयास करें।</string>
     <string name="vip_ad_reward_failed_message">इनाम नहीं मिला। इनाम पाने के लिए विज्ञापन पूरा देखें, या अपना कनेक्शन जांचकर फिर से प्रयास करें।</string>
+    <string name="vip_reward_none_title">इनाम नहीं मिला</string>
     <string name="vip_ad_disabled_active">विज्ञापन-मुक्त सक्रिय किया गया</string>
     <string name="vip_features_title">विशेष VIP विशेषाधिकार</string>
     <string name="vip_feature_no_ads_title">पूरी तरह से विज्ञापन-मुक्त</string>
