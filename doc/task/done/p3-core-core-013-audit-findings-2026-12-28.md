@@ -369,6 +369,15 @@ The owner picked every item: the 3 serious ones, the 5 small ones and the 8 susp
 - CONFIRMED, older: `values-land` and `values-w*` dimensions are not applied after a rotation on screens that handle `configChanges` themselves; `EXTRA_MANAGE_LENS_ID` turns group edit mode on again after a recreate; VIP dialogs are not dismissed with their screen.
 - PLAUSIBLE: granting only approximate location hides the Wi-Fi name row with no way to settings; an empty app chooser says "Failed to Load Apps" also when every app is hidden; confirming the chooser unchanged can widen a lens whose excluded apps are all hidden; the badge broadcast waits for every pending write, not only its own.
 
+### Round 33, fixes
+
+The owner picked every item.
+
+- 8 items fixed, each with a test (`git log 0bd8bcbd..ad3d7c38`).
+- Root cause of the rotation item was wider than reported: `BaseActivity` copied the whole configuration into its override, so Home, Settings, About, the web view and VIP kept portrait orientation, width and dimensions after a rotation. It now overrides only the language and the font scale (`2afba75b`); preview height, app columns and home list padding are also read again (`78854270`).
+- Test note: in Robolectric `setQualifiers` alone does not update resources that have an override; `ui/RotateForTest.kt` repeats the dispatch a device does.
+- Host suite 2384 tests, 0 failures in three full runs. Lint 0 errors, 9 warnings.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
