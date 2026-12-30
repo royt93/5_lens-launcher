@@ -181,12 +181,12 @@ data class AppPersistent(
             name: String?,
             count: Int,
             userId: Int = AppIdentity.PRIMARY_USER_ID
-        ) {
-            if (packageName.isNullOrBlank() || name.isNullOrBlank()) return
+        ): Job? {
+            if (packageName.isNullOrBlank() || name.isNullOrBlank()) return null
             val clamped = count.coerceIn(0, MAX_STORED_NOTIFICATION_COUNT)
             RAppsSingleton.instance.updateAppState(packageName, name, notificationCount = clamped, userId = userId)
             val defaults = defaults(packageName, name, userId = userId)
-            persistLatest("badge", defaults.identifier) { setNotificationCount(defaults, clamped) }
+            return persistLatest("badge", defaults.identifier) { setNotificationCount(defaults, clamped) }
         }
 
         @JvmStatic

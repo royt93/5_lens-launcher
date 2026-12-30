@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.mckimquyen.app.ApplicationScope
 import com.mckimquyen.app.RAppsSingleton
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import com.mckimquyen.model.AppPersistent
 
@@ -53,13 +54,13 @@ class BadgeCountReceiver : BroadcastReceiver() {
         }
         if (names.isEmpty()) return
         val count = parseBadgeCount(com.mckimquyen.util.SafeIntentExtras.extras(intent))
-        names.forEach { AppPersistent.setNotificationCount(packageName, it, count) }
-        // The broadcast may be the only reason the process runs: keep it until the write has landed. Null when called directly.
+        val writes = names.mapNotNull { AppPersistent.setNotificationCount(packageName, it, count) }
+        // The broadcast may be the only reason the process runs: keep it until its own writes have landed. Null when called directly.
         val pending: PendingResult? = goAsync()
         if (pending != null) {
             ApplicationScope.scope.launch {
                 try {
-                    AppPersistent.awaitPendingWrites()
+                    writes.joinAll()
                 } finally {
                     pending.finish()
                 }

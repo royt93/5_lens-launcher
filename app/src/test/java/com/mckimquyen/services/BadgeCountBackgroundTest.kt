@@ -32,6 +32,42 @@ class BadgeCountBackgroundTest {
     }
 
     @Test
+    fun `another slow write does not hold the broadcast`() {
+        AppDatabase.init(context)
+        RAppsSingleton.instance.apps = arrayListOf(App(label = "Mail", packageName = "com.badge.mail", name = "Main"))
+        val pending = com.mckimquyen.model.AppPersistent::class.java.getDeclaredField("pendingWrites")
+            .apply { isAccessible = true }.get(null)
+        @Suppress("UNCHECKED_CAST")
+        val jobs = pending as MutableSet<kotlinx.coroutines.Job>
+        val stuck = kotlinx.coroutines.Job()
+        jobs.add(stuck)
+        try {
+            val result = send(3)
+            assertTrue("the badge is written, so the broadcast is over", result.future.isDone)
+        } finally {
+            jobs.remove(stuck)
+            stuck.complete()
+        }
+    }
+
+    private fun send(count: Int): org.robolectric.shadows.ShadowBroadcastPendingResult {
+        ContextCompat.registerReceiver(context, receiver, IntentFilter(BadgeCountReceiver.ACTION_BADGE_COUNT_UPDATE), ContextCompat.RECEIVER_EXPORTED)
+        context.sendBroadcast(
+            Intent(BadgeCountReceiver.ACTION_BADGE_COUNT_UPDATE)
+                .putExtra(BadgeCountReceiver.EXTRA_PACKAGE_NAME, "com.badge.mail")
+                .putExtra(BadgeCountReceiver.EXTRA_COUNT, count)
+        )
+        shadowOf(Looper.getMainLooper()).idle()
+        val result = shadowOf(shadowOf(receiver).originalPendingResult)
+        val deadline = System.currentTimeMillis() + 3_000
+        while (!result.future.isDone && System.currentTimeMillis() < deadline) {
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(10)
+        }
+        return result
+    }
+
+    @Test
     fun `the broadcast stays open until the badge is written`() {
         AppDatabase.init(context)
         RAppsSingleton.instance.apps = arrayListOf(App(label = "Mail", packageName = "com.badge.mail", name = "Main"))
