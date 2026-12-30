@@ -279,7 +279,10 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         adView = adVipDelegate.getBannerView();
         bindToolbarVipBadge();
         PostAdTarget waitingTarget = PostAdNavigation.INSTANCE.attach(postAdListener);
-        if (waitingTarget != null) navigateAfterAd(waitingTarget);
+        if (waitingTarget != null) {
+            navigateAfterAd(waitingTarget);
+            if (isFinishing()) return;
+        }
 
         // 1. Show Terms and Privacy Policy dialog only once per session
         if (utilSettings != null && !hasShownTermsDialog) {
@@ -382,6 +385,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
     private final PostAdNavigation.Listener postAdListener = this::navigateAfterAd;
 
     private void finishAdNavigation(PostAdTarget target) {
+        if (isFinishing()) return;
         if (ActivityKt.isGone(this)) {
             PostAdNavigation.INSTANCE.dispatch(target);
         } else {

@@ -19,16 +19,16 @@ object PostAdNavigation {
     private var pending: PostAdTarget? = null
     private var pendingAtMs = 0L
 
-    @Synchronized
     @JvmOverloads
     fun dispatch(target: PostAdTarget, nowMs: Long = SystemClock.elapsedRealtime()) {
-        val live = listener
-        if (live != null) {
-            live.onTarget(target)
-        } else {
-            pending = target
-            pendingAtMs = nowMs
+        val live = synchronized(this) {
+            listener ?: run {
+                pending = target
+                pendingAtMs = nowMs
+                null
+            }
         }
+        live?.onTarget(target)
     }
 
     /** Registers the live screen and returns a target that was waiting for it, unless it went stale. */

@@ -32,6 +32,35 @@ class ActSettingsPostAdNavigationTest {
         assertEquals(ActAbout::class.java.name, started?.component?.className)
     }
 
+    private fun ActSettings.finishAdNavigation(target: PostAdTarget) {
+        ActSettings::class.java.getDeclaredMethod("finishAdNavigation", PostAdTarget::class.java)
+            .apply { isAccessible = true }.invoke(this, target)
+    }
+
+    @Test
+    fun `callback of a recreated screen leaves the target for the next screen`() {
+        val controller = Robolectric.buildActivity(ActSettings::class.java).setup()
+        val old = controller.get()
+        controller.pause().stop().destroy()
+
+        old.finishAdNavigation(PostAdTarget.ABOUT)
+
+        val sink = PostAdNavigation.Listener { }
+        assertEquals(PostAdTarget.ABOUT, PostAdNavigation.attach(sink))
+    }
+
+    @Test
+    fun `callback of a screen that is finishing drops the target`() {
+        val controller = Robolectric.buildActivity(ActSettings::class.java).setup()
+        val old = controller.get()
+        old.finish()
+
+        old.finishAdNavigation(PostAdTarget.ABOUT)
+
+        val sink = PostAdNavigation.Listener { }
+        assertNull(PostAdNavigation.attach(sink))
+    }
+
     @Test
     fun `a paused screen no longer takes targets live`() {
         val controller = Robolectric.buildActivity(ActSettings::class.java).setup()
