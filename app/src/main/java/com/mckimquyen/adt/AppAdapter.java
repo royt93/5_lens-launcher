@@ -946,7 +946,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
                     return;
                 }
                 UtilApp.launchComponent(
-                        mContext,
+                        mActivityContext,
                         Objects.requireNonNull(mApp.getPackageName()).toString(),
                         Objects.requireNonNull(mApp.getLabel()).toString(),
                         Objects.requireNonNull(mApp.getName()).toString(),
