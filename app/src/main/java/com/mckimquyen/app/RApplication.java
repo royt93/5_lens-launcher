@@ -180,6 +180,7 @@ public class RApplication extends android.app.Application {
         registerPackageChangeReceiver();
         registerLocaleChangeReceiver();
         registerProfileChangeReceiver();
+        registerProfilePackageCallback();
 
         // CORE-002: evict icon cache under memory pressure (onTrimMemory/onLowMemory)
         registerComponentCallbacks(iconCacheMemoryCallbacks);
@@ -229,6 +230,14 @@ public class RApplication extends android.app.Application {
             filter.addAction(action);
         }
         registerReceiver(profileReceiver, filter);
+    }
+
+    private void registerProfilePackageCallback() {
+        android.content.pm.LauncherApps launcherApps = getSystemService(android.content.pm.LauncherApps.class);
+        if (launcherApps == null) return;
+        launcherApps.registerCallback(
+                new com.mckimquyen.services.ProfilePackageCallback(android.os.Process.myUserHandle()),
+                new android.os.Handler(android.os.Looper.getMainLooper()));
     }
 
     @androidx.annotation.VisibleForTesting
