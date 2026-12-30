@@ -378,6 +378,14 @@ The owner picked every item.
 - Test note: in Robolectric `setQualifiers` alone does not update resources that have an override; `ui/RotateForTest.kt` repeats the dispatch a device does.
 - Host suite 2384 tests, 0 failures in three full runs. Lint 0 errors, 9 warnings.
 
+## Round 34 (rotation audit, signed release smoke on A50s)
+
+- Pushed `dev` at `a5301a19` to `origin` on the owner's pick.
+- Audit of everything that depends on the screen configuration: sizes, columns and margins that differ by orientation or width are all read again after a rotation, except `activity_horizontal_margin` on the About header icon (16dp against 32dp at 600dp and wider). Cosmetic, left as is.
+- In-app dark mode resolves the same before and after the override change (temporary host probe on `bb86f2a6` and on the fix).
+- Signed `productionRelease` on A50s (Android 11, font scale 1.3): lens preview 630px in landscape and 945px in portrait, matching 240dp and 360dp; app list 1 column in portrait, 2 in landscape; Home search bar and lens bounds after a rotation equal a cold start in the same orientation; About and VIP rotate correctly; Vietnamese and dark mode survive a rotation; search opens Calendar. 0 app crashes, 0 ANR.
+- Not covered on device: home list mode padding (host test only).
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
