@@ -370,7 +370,7 @@ public final class LensViewHolder {
                 View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         view.setOnCurvatureAdjustedListener((curvature, finished) -> {
             if (finished) {
-                host.offerPinchConfirmation(curvature);
+                host.offerPinchConfirmation(view.getLensId(), curvature);
             }
         });
         // FISH-008 Phase 3: the dots indicator - the menu's only other entry point - is hidden
@@ -461,7 +461,7 @@ public final class LensViewHolder {
         if (!resurrectPromptedLensIds.add(lens.getId())) return;
         Float pending = utilSettings().getPendingDistortionFactor(lens.getId());
         if (pending != null) {
-            host.offerPinchConfirmation(pending);
+            host.offerPinchConfirmation(lens.getId(), pending);
         }
     }
 

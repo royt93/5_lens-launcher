@@ -605,6 +605,7 @@ class LensView : View {
         set(value) {
             if (field != value) {
                 field = value
+                liveDistortionFactor = null
                 dropRing()
                 mSmartFocusCols = -1
                 mSmartFocusRows = -1

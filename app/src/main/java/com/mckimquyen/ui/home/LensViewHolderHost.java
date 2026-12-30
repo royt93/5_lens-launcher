@@ -36,7 +36,7 @@ public interface LensViewHolderHost {
 
     void refreshHiddenRecovery();
 
-    void offerPinchConfirmation(float curvature);
+    void offerPinchConfirmation(String lensId, float curvature);
 
     void offerLensMenu(View anchor);
 

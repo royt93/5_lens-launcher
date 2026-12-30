@@ -52,7 +52,7 @@ class ActHomePinchWidgetTest {
     fun pinchCompletion_showsSnackbarWithFormattedCurvature() {
         val scenario = ActivityScenario.launch(ActHome::class.java)
         scenario.onActivity { activity ->
-            activity.showPinchCurvatureSnackbar(3.2f)
+            activity.showPinchCurvatureSnackbar(LensWorkspace.DEFAULT_LENS_ID, 3.2f)
 
             val snackbar = activity.pinchCurvatureSnackbar
             assertNotNull("Pinch confirmation snackbar must be created", snackbar)
@@ -66,7 +66,7 @@ class ActHomePinchWidgetTest {
         val scenario = ActivityScenario.launch(ActHome::class.java)
         scenario.onActivity { activity ->
             activity.lensViews.liveDistortionFactor = 3.8f
-            activity.showPinchCurvatureSnackbar(3.8f)
+            activity.showPinchCurvatureSnackbar(LensWorkspace.DEFAULT_LENS_ID, 3.8f)
 
             val snackbar = activity.pinchCurvatureSnackbar
             assertNotNull(snackbar)
@@ -94,7 +94,7 @@ class ActHomePinchWidgetTest {
 
         scenario.onActivity { activity ->
             activity.lensViews.liveDistortionFactor = 4.2f
-            activity.showPinchCurvatureSnackbar(4.2f)
+            activity.showPinchCurvatureSnackbar(LensWorkspace.DEFAULT_LENS_ID, 4.2f)
 
             val snackbar = activity.pinchCurvatureSnackbar
             assertNotNull(snackbar)

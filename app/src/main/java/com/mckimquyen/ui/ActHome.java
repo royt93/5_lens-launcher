@@ -919,36 +919,44 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
     @androidx.annotation.VisibleForTesting
     Snackbar pinchCurvatureSnackbar;
 
+    private String pinchCurvatureLensId;
+
+    /** The message belongs to the lens that was pinched: the user may swipe to another page before answering it. */
     @androidx.annotation.VisibleForTesting
-    void showPinchCurvatureSnackbar(float curvature) {
-        if (pinchCurvatureSnackbar != null && pinchCurvatureSnackbar.isShown()) {
-            pinchCurvatureSnackbar.dismiss();
-        }
+    void showPinchCurvatureSnackbar(String lensId, float curvature) {
         String label = getString(R.string.setting_distortion_factor);
         String message = getString(R.string.pinch_curvature_preview, label, curvature);
         View root = findViewById(R.id.rootLayout);
         if (root == null) return;
+        LensView pinchedPage = lensViews;
+        pinchCurvatureLensId = lensId;
         pinchCurvatureSnackbar = Snackbar.make(root, message, Snackbar.LENGTH_LONG)
                 .setAction(R.string.pinch_save_default, v -> {
-                    // FISH-008 Phase 3: commitLiveDistortionFactor() already persists to the
-                    // currently-viewed page's own lens (LensView.lensId) - a second explicit
-                    // write to the global key here was redundant and, once lensId is real, wrong
-                    // (it would leak this lens's curvature into the shared default).
-                    if (lensViews != null) {
-                        lensViews.commitLiveDistortionFactor();
+                    if (showsLens(pinchedPage, lensId)) {
+                        pinchedPage.commitLiveDistortionFactor();
+                    } else {
+                        utilSettings.saveDistortionFactor(lensId, curvature);
+                        utilSettings.clearPendingDistortionFactor(lensId);
                     }
                 })
                 .addCallback(new Snackbar.Callback() {
                     @Override
                     public void onDismissed(Snackbar transientBottomBar, int event) {
-                        if (event != DISMISS_EVENT_ACTION) {
-                            if (lensViews != null) {
-                                lensViews.resetLiveDistortionFactor();
-                            }
+                        if (event == DISMISS_EVENT_ACTION) return;
+                        // A newer pinch on the same lens replaced this message; its value is still waiting for an answer.
+                        if (transientBottomBar != pinchCurvatureSnackbar && lensId.equals(pinchCurvatureLensId)) return;
+                        if (showsLens(pinchedPage, lensId)) {
+                            pinchedPage.resetLiveDistortionFactor();
+                        } else {
+                            utilSettings.clearPendingDistortionFactor(lensId);
                         }
                     }
                 });
         pinchCurvatureSnackbar.show();
+    }
+
+    private static boolean showsLens(LensView page, String lensId) {
+        return page != null && lensId.equals(page.getLensId());
     }
 
     // DISPLAY-001: this is the live, continuously-dragged fisheye grid — the one screen
@@ -1163,7 +1171,7 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
     @Override public ArrayList<App> appsForLens(String lensId) { return scopedApps(lensId); }
     @Override public boolean isSearchShowing() { return searchView != null && searchView.isShowing(); }
     @Override public void refreshHiddenRecovery() { updateHiddenRecoveryButton(); }
-    @Override public void offerPinchConfirmation(float curvature) { showPinchCurvatureSnackbar(curvature); }
+    @Override public void offerPinchConfirmation(String lensId, float curvature) { showPinchCurvatureSnackbar(lensId, curvature); }
     @Override public void offerLensMenu(View anchor) { lensMenu.showLensManagementMenu(anchor); }
     @Override public void dismissLensMenu() { lensMenu.dismissLensManagementMenu(); }
     @Override public View lensMenuAnchorAt(View lens, float x, float y) { return lensMenu.anchorAtPressedPoint(lens, x, y); }
