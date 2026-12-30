@@ -1,0 +1,6 @@
+A50s SM-A507FN, Android 11, debug build of 5086797e, animation scales 0.0 as found
+1) navigationIconsContrastWithTheActualBottomInsetBackground(com.mckimquyen.ui.SystemChromeContrastWidgetTest)
+2) aPinchStopsTheLagAndSnapsTheCentreToTheFinger(com.mckimquyen.views.LensViewInertiaIntegrationTest)
+3) aRealPanLagsTheVisualCentreBehindTheFingerAndTheRedrawLoopSettlesAfterTheFingerStops(com.mckimquyen.views.LensViewInertiaIntegrationTest)
+Tests run: 275,  Failures: 3
+Inertia classes with scales 1.0: pass. SystemChromeContrast navigation case: navigation bar inset is 0 on this phone.

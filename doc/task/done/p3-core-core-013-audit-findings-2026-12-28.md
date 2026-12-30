@@ -334,6 +334,25 @@ The owner asked to fix all six. Each had a failing host test first.
 - Noted, older than this round: with the phone dark and the app set to Light or Auto, the header is a deeper red than with the phone light.
 - Open, waiting for the owner: two screenshots already in this public repository show personal data: `evidence/icon004_01_management.png` (name of a Google account) and `evidence/round13/pixel_release_terms_cancelled.png` (share sheet with names of contacts and part of an e-mail address).
 
+### Round 32, device run on the A50s and the three audit reports
+
+The owner switched every session to the A50s `R58MA6WYRPE` (Android 11).
+
+- Debug build of `5086797e`: 275 related instrumented tests, 272 pass (`evidence/round13/a50s_20261230_round32_androidtest.txt`). The two inertia cases need animations: the phone has all three scales at 0.0; they pass at 1.0, and the scales were put back. The navigation-bar contrast case measures a bar that is 0 px high on this phone (hidden gesture bar), so it was not judged.
+- Signed release `fef52a8af3db4350`: first run, Terms cancel, language sheet, Auto night mode, home lens and its app checklist, add a lens, lens management, 5 cold starts, 0 FATAL. Data cleared afterwards, Samsung launcher set as default home again.
+
+Three read-only reviewers, nothing changed, waiting for the owner. Re-read in the code and confirmed:
+
+- A locked app cannot be opened or unlocked any more once no strong biometric is enrolled (`ext/Biometric.kt` allows no device PIN).
+- `LensAppScopeEditor.applyShown` (gap of round 31): a hidden app outside the selection keeps the lens on a fixed list even with every box ticked.
+- `LensAppScopeEditor.add`: "Add to lens" turns a lens that shows everything into a fixed list.
+- A permanently denied permission: the flashlight, Wi-Fi name and contact rows do nothing, no way to app settings.
+- `rateApp` crashes when neither a market nor a browser app exists.
+- Calculator and unit conversion print `0` for very small results.
+- The web links in Settings do nothing, silently, without a browser.
+
+PLAUSIBLE, not proven: `°C`/`°F` queries are not converted; a badge sent to a stopped app may be lost before it is stored; a process kill right after an import can bring back the old layout; a renamed lens keeps its old shortcut label until home starts; a swipe while a multi-lens share is loading may draw the wrong page; a two-finger touch with reduced motion can show the curvature message again; the keyboard may drop a pinned focus; the "Choose apps" dialog in lens settings shows the wrong text after a failed scan.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
