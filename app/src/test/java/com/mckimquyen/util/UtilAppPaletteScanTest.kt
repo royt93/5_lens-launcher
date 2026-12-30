@@ -183,6 +183,49 @@ class UtilAppPaletteScanTest {
         assertEquals(shells.single { it.packageName == PKG_B }.paletteColor, storedB?.paletteColor)
     }
 
+    private suspend fun scanOne(lastUpdate: Long): com.mckimquyen.model.App {
+        val context = RuntimeEnvironment.getApplication()
+        val pm = Mockito.mock(PackageManager::class.java)
+        val resources = Mockito.mock(Resources::class.java)
+        val app = Mockito.mock(Application::class.java)
+        Mockito.`when`(app.applicationContext).thenReturn(context)
+        Mockito.`when`(app.packageManager).thenReturn(pm)
+        Mockito.`when`(app.resources).thenReturn(resources)
+        Mockito.`when`(resources.getStringArray(R.array.icon_pack_launchers)).thenReturn(emptyArray())
+        val activities = listOf(launcherActivity(PKG_A))
+        Mockito.`when`(pm.queryIntentActivities(any(Intent::class.java), anyInt())).thenAnswer { call ->
+            if (call.getArgument<Intent>(0).action == Intent.ACTION_MAIN) activities else emptyList<ResolveInfo>()
+        }
+        val ai = ApplicationInfo().apply { packageName = PKG_A; icon = 1 }
+        val pi = PackageInfo().apply { packageName = PKG_A; firstInstallTime = 1L; lastUpdateTime = lastUpdate }
+        Mockito.`when`(pm.getApplicationInfo(PKG_A, PackageManager.GET_META_DATA)).thenReturn(ai)
+        Mockito.`when`(pm.getPackageInfo(PKG_A, 0)).thenReturn(pi)
+        Mockito.`when`(pm.getResourcesForApplication(ai)).thenReturn(context.resources)
+        Mockito.`when`(pm.getApplicationIcon(anyString())).thenReturn(BitmapDrawable(context.resources, dummyBitmap))
+        return UtilApp.getAppShells(pm, context, app, UtilSettings.DEFAULT_ICON_PACK_PACKAGE_NAME).single()
+    }
+
+    @Test
+    fun aChangedIconGetsANewColourAndAnUnchangedOneKeepsTheStoredColour() = runBlocking {
+        val singleton = com.mckimquyen.app.RAppsSingleton.instance
+        val before = singleton.apps
+        try {
+            val dao = db.appPersistentDao()
+            dao.insert(AppPersistent.defaults(PKG_A, COMPONENT).copy(paletteColor = COLOR_A))
+            val first = scanOne(lastUpdate = 1L)
+            assertEquals("positive control: the stored colour is used", COLOR_A, first.paletteColor)
+            singleton.apps = arrayListOf(first)
+
+            assertEquals("same icon, no new colour", COLOR_A, scanOne(lastUpdate = 1L).paletteColor)
+
+            val updated = scanOne(lastUpdate = 2L)
+            assertTrue("the icon changed, so the old colour must go", updated.paletteColor != COLOR_A)
+            assertEquals(updated.paletteColor, dao.findByIdentifier(updated.identifier)?.paletteColor)
+        } finally {
+            singleton.apps = before
+        }
+    }
+
     private fun launcherActivity(pkg: String): ResolveInfo {
         val appInfo = ApplicationInfo().apply { packageName = pkg }
         val info = ActivityInfo().apply {

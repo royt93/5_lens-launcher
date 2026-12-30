@@ -114,6 +114,8 @@ object UtilApp {
             if (!paletteColors.containsKey(row.identifier)) paletteColors[row.identifier] = row.paletteColor
         }
         val pendingPalettes = ArrayList<AppPersistent>()
+        // ponytail: an icon that changed while this process was dead keeps its old colour until the next change; storing the key in Room would close that.
+        val previousIconKeys = RAppsSingleton.instance.apps.orEmpty().associate { it.identifier to it.iconCacheKey }
 
         for ((index, resolveInfo) in availableActivities.withIndex()) {
             // Extract install date and package version/update token
@@ -145,7 +147,7 @@ object UtilApp {
             // updatePaletteColor) - look it up regardless of which lens's row holds it.
             val identifier = AppPersistent.generateIdentifier(packageName, name)
             var paletteColor = paletteColors[identifier] ?: 0
-            if (paletteColor == 0 && icon != null) {
+            if (icon != null && (paletteColor == 0 || iconChanged(previousIconKeys[identifier], iconCacheKey))) {
                 paletteColor = UtilColor.getPaletteColorFromBitmap(icon)
                 if (paletteColor != 0) {
                     paletteColors[identifier] = paletteColor
@@ -170,11 +172,20 @@ object UtilApp {
         shells += loadProfileShells(
             packageManager, context ?: application, firstId = shells.size,
             iconPack = selectedIconPack, iconPackToken = iconPackToken,
-            paletteColors = paletteColors, pendingPalettes = pendingPalettes
+            paletteColors = paletteColors, pendingPalettes = pendingPalettes, previousIconKeys = previousIconKeys
         )
         if (pendingPalettes.isNotEmpty()) persistentDao.setPaletteColors(pendingPalettes)
         return shells
     }
+
+    private fun iconChanged(previousKey: String?, key: String): Boolean = previousKey != null && previousKey != key
+
+    private fun profileIconKey(entry: ProfileAppEntry, iconPackToken: String): String = BitmapCache.buildKey(
+        packageName = entry.packageName,
+        componentName = entry.name,
+        versionToken = entry.versionToken,
+        iconPackToken = iconPackToken
+    )
 
     /**
      * FEAT-012: apps of every profile other than the user running this app, listed through [LauncherApps] and
@@ -188,7 +199,8 @@ object UtilApp {
         iconPack: UtilIconPackManager.IconPack?,
         iconPackToken: String,
         paletteColors: MutableMap<String, Int>,
-        pendingPalettes: MutableList<AppPersistent>
+        pendingPalettes: MutableList<AppPersistent>,
+        previousIconKeys: Map<String, String>
     ): List<App> {
         if (context == null) return emptyList()
         return try {
@@ -212,18 +224,12 @@ object UtilApp {
                     badged?.let { UtilBitmap.drawableToBitmap(it) }
                         ?: UtilBitmap.packageNameToBitmap(packageManager, entry.packageName)
                 },
-                cacheKeyFor = { entry ->
-                    BitmapCache.buildKey(
-                        packageName = entry.packageName,
-                        componentName = entry.name,
-                        versionToken = entry.versionToken,
-                        iconPackToken = iconPackToken
-                    )
-                },
+                cacheKeyFor = { entry -> profileIconKey(entry, iconPackToken) },
                 paletteFor = { entry, icon ->
                     val identifier = entry.identifier
                     var color = paletteColors[identifier] ?: 0
-                    if (color == 0 && icon != null) {
+                    val iconKey = AppIdentity.cacheKeySegment(profileIconKey(entry, iconPackToken), entry.userId)
+                    if (icon != null && (color == 0 || iconChanged(previousIconKeys[identifier], iconKey))) {
                         color = UtilColor.getPaletteColorFromBitmap(icon)
                         if (color != 0) {
                             paletteColors[identifier] = color
