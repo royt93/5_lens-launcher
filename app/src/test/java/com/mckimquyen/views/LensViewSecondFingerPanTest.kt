@@ -198,6 +198,7 @@ class LensViewSecondFingerPanTest {
 
         pinchFromAnIcon()
         assertTrue("two fingers must never open an app (got $launched)", launched.isEmpty())
+        org.junit.Assert.assertNull("the pinch itself stays off with reduced motion", view.liveDistortionFactor)
     }
 
     private fun iconNearestCentre(): android.graphics.Rect {
