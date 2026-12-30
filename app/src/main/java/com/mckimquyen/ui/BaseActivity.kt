@@ -1,5 +1,6 @@
 package com.mckimquyen.ui
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
@@ -47,12 +48,16 @@ open class BaseActivity : AppCompatActivity() {
      */
     protected open fun wantsHighRefreshRate(): Boolean = false
 
+    // Language splits are disabled in app/build.gradle (bundle.language.enableSplit), as in LocaleHelper.
+    @SuppressLint("AppBundleLocaleChanges")
     override fun attachBaseContext(context: Context) {
         val localeContext = com.mckimquyen.util.LocaleHelper.onAttach(context)
         val systemFontScale = context.resources.configuration.fontScale
         val clampedFontScale = clampFontScale(systemFontScale)
-        val override = Configuration(localeContext.resources.configuration).apply {
+        // Only what this app overrides: a full copy would also freeze orientation and width on screens that are not recreated.
+        val override = Configuration().apply {
             fontScale = clampedFontScale
+            setLocales(localeContext.resources.configuration.locales)
         }
         applyOverrideConfiguration(override)
         super.attachBaseContext(localeContext)
