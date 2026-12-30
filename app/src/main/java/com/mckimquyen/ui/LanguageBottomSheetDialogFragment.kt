@@ -1,6 +1,7 @@
 package com.mckimquyen.ui
 
 import android.animation.ObjectAnimator
+import android.content.DialogInterface
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -91,6 +92,12 @@ class LanguageBottomSheetDialogFragment : BottomSheetDialogFragment() {
                 dialog?.window?.let { WindowCompat.getInsetsController(it, etSearch).show(WindowInsetsCompat.Type.ime()) }
             }
         }
+    }
+
+    /** Closed by the user without a choice: the current language stays and the first-launch offer must not return on every resume. */
+    override fun onCancel(dialog: DialogInterface) {
+        super.onCancel(dialog)
+        context?.let(LocaleHelper::setLanguageSelected)
     }
 
     override fun onPause() {
