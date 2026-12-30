@@ -13,7 +13,8 @@ class ResetValueLabelsTest {
     private val labels = ResetValueLabels(
         haptic = { "H:${it.name}" },
         sort = { "S:${it.name}" },
-        background = { "B:${it.name}" }
+        background = { "B:${it.name}" },
+        nightMode = { "N:$it" }
     )
 
     @Test fun hapticIntensityUsesTheTranslatedWordForItsOrdinal() {
@@ -37,9 +38,12 @@ class ResetValueLabelsTest {
         assertNull(labels.labelFor(UtilSettings.KEY_HAPTIC_INTENSITY, -1))
     }
 
+    @Test fun nightModeUsesTheLabelOfTheStoredMode() {
+        assertEquals("N:2", labels.labelFor(UtilSettings.KEY_NIGHT_MODE, 2))
+    }
+
     @Test fun otherKeysAreNotTouched() {
         assertNull(labels.labelFor(UtilSettings.KEY_SEARCH_HINT_TEXT, "Find apps"))
-        assertNull(labels.labelFor(UtilSettings.KEY_NIGHT_MODE, 2))
     }
 
     @Test fun theFormatterPrefersTheLabelAndKeepsItsOldBehaviourWhenThereIsNone() {

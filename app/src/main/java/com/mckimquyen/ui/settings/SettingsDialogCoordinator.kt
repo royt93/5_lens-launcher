@@ -180,15 +180,12 @@ class SettingsDialogCoordinator {
     ) {
         dismissNightModeDialog()
         val arrAvailableNightMode = activity.resources.getStringArray(R.array.night_modes)
-        val nightModes = ArrayList<String>().apply { addAll(arrAvailableNightMode) }
-        val selectedNightMode = UtilNightModeUtil.getNightModeDisplayName(utilSettings.nightMode)
-        val selectedIndex = nightModes.indexOf(selectedNightMode)
+        val selectedIndex = UtilNightModeUtil.rowOf(utilSettings.nightMode)
 
         dlgNightMode = MaterialAlertDialogBuilder(activity, R.style.MaterialYouDialogTheme)
             .setTitle(R.string.setting_night_mode)
             .setSingleChoiceItems(arrAvailableNightMode, selectedIndex) { dialog, which ->
-                val selection = nightModes[which]
-                val mode = UtilNightModeUtil.getNightModeFromDisplayName(selection)
+                val mode = UtilNightModeUtil.modeAt(which)
                 utilSettings.save(UtilSettings.KEY_NIGHT_MODE, mode)
                 onNightModeSelected(mode)
                 dialog.dismiss()

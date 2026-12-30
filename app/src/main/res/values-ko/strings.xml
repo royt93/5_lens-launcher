@@ -356,6 +356,12 @@
     <string name="app_now_visible">%1$s 앱을 표시합니다</string>
     <string name="app_now_locked">%1$s 앱을 잠갔습니다</string>
     <string name="app_now_unlocked">%1$s 앱의 잠금을 해제했습니다</string>
+    <string name="night_mode_light">밝게</string>
+    <string name="night_mode_dark">어둡게</string>
+    <string name="night_mode_auto">자동</string>
+    <string name="night_mode_follow_system">시스템 설정 따름</string>
+    <string name="background_wallpaper">배경화면</string>
+    <string name="background_color">색상</string>
     <string name="lock_app_question">%1$s 앱을 잠글까요?</string>
     <string name="unlock_app_question">%1$s 앱의 잠금을 해제할까요?</string>
 </resources>

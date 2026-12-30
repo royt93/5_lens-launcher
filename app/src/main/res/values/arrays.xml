@@ -7,15 +7,15 @@
     </array>
 
     <array name="backgrounds">
-        <item>Wallpaper</item>
-        <item>Color</item>
+        <item>@string/background_wallpaper</item>
+        <item>@string/background_color</item>
     </array>
 
     <array name="night_modes">
-        <item>Light</item>
-        <item>Dark</item>
-        <item>Auto</item>
-        <item>Follow System</item>
+        <item>@string/night_mode_light</item>
+        <item>@string/night_mode_dark</item>
+        <item>@string/night_mode_auto</item>
+        <item>@string/night_mode_follow_system</item>
     </array>
 
 </resources>

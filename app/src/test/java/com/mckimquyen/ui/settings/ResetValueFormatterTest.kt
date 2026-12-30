@@ -26,11 +26,9 @@ class ResetValueFormatterTest {
     }
 
     @Test
-    fun `haptic intensity and night mode keep readable names`() {
+    fun `haptic intensity keeps readable names`() {
         assertEquals("Light", formatter.format("haptic_intensity", 0))
         assertEquals("Strong", formatter.format("haptic_intensity", 2))
-        assertEquals("Dark", formatter.format("night_mode", 2))
-        assertEquals("Light", formatter.format("night_mode", 1))
     }
 
     @Test

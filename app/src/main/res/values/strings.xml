@@ -406,6 +406,12 @@
     <string name="app_now_visible">%1$s is now visible</string>
     <string name="app_now_locked">%1$s is now locked</string>
     <string name="app_now_unlocked">%1$s is now unlocked</string>
+    <string name="night_mode_light">Light</string>
+    <string name="night_mode_dark">Dark</string>
+    <string name="night_mode_auto">Auto</string>
+    <string name="night_mode_follow_system">Follow System</string>
+    <string name="background_wallpaper">Wallpaper</string>
+    <string name="background_color">Color</string>
     <string name="lock_app_question">Lock %1$s?</string>
     <string name="unlock_app_question">Unlock %1$s?</string>
 </resources>

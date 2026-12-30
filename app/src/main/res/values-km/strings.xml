@@ -356,6 +356,12 @@
     <string name="app_now_visible">%1$s បង្ហាញឥឡូវនេះ</string>
     <string name="app_now_locked">%1$s ត្រូវបានចាក់សោឥឡូវនេះ</string>
     <string name="app_now_unlocked">%1$s ត្រូវបានដោះសោឥឡូវនេះ</string>
+    <string name="night_mode_light">ភ្លឺ</string>
+    <string name="night_mode_dark">ងងឹត</string>
+    <string name="night_mode_auto">ស្វ័យប្រវត្តិ</string>
+    <string name="night_mode_follow_system">តាមប្រព័ន្ធ</string>
+    <string name="background_wallpaper">ផ្ទាំងរូបភាព</string>
+    <string name="background_color">ពណ៌</string>
     <string name="lock_app_question">ចាក់សោ %1$s?</string>
     <string name="unlock_app_question">ដោះសោ %1$s?</string>
 </resources>

@@ -356,6 +356,12 @@
     <string name="app_now_visible">%1$s sekarang terlihat</string>
     <string name="app_now_locked">%1$s sekarang dikunci</string>
     <string name="app_now_unlocked">%1$s sekarang tidak dikunci</string>
+    <string name="night_mode_light">Terang</string>
+    <string name="night_mode_dark">Gelap</string>
+    <string name="night_mode_auto">Otomatis</string>
+    <string name="night_mode_follow_system">Ikuti sistem</string>
+    <string name="background_wallpaper">Wallpaper</string>
+    <string name="background_color">Warna</string>
     <string name="lock_app_question">Kunci %1$s?</string>
     <string name="unlock_app_question">Buka kunci %1$s?</string>
 </resources>

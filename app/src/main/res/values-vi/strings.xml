@@ -363,6 +363,12 @@
     <string name="app_now_visible">%1$s đã hiện lại</string>
     <string name="app_now_locked">%1$s đã được khoá</string>
     <string name="app_now_unlocked">%1$s đã được mở khoá</string>
+    <string name="night_mode_light">Sáng</string>
+    <string name="night_mode_dark">Tối</string>
+    <string name="night_mode_auto">Tự động</string>
+    <string name="night_mode_follow_system">Theo hệ thống</string>
+    <string name="background_wallpaper">Ảnh nền</string>
+    <string name="background_color">Màu sắc</string>
     <string name="lock_app_question">Khóa %1$s?</string>
     <string name="unlock_app_question">Mở khóa %1$s?</string>
 </resources>

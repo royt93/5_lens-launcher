@@ -356,6 +356,12 @@
     <string name="app_now_visible">%1$s ສະແດງແລ້ວ</string>
     <string name="app_now_locked">%1$s ຖືກລັອກແລ້ວ</string>
     <string name="app_now_unlocked">%1$s ຖືກປົດລັອກແລ້ວ</string>
+    <string name="night_mode_light">ສະຫວ່າງ</string>
+    <string name="night_mode_dark">ມືດ</string>
+    <string name="night_mode_auto">ອັດຕະໂນມັດ</string>
+    <string name="night_mode_follow_system">ຕາມລະບົບ</string>
+    <string name="background_wallpaper">ຮູບພື້ນຫຼັງ</string>
+    <string name="background_color">ສີ</string>
     <string name="lock_app_question">ລັອກ %1$s ບໍ?</string>
     <string name="unlock_app_question">ປົດລັອກ %1$s ບໍ?</string>
 </resources>

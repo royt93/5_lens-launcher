@@ -356,6 +356,12 @@
     <string name="app_now_visible">%1$s 已显示</string>
     <string name="app_now_locked">%1$s 已锁定</string>
     <string name="app_now_unlocked">%1$s 已解锁</string>
+    <string name="night_mode_light">浅色</string>
+    <string name="night_mode_dark">深色</string>
+    <string name="night_mode_auto">自动</string>
+    <string name="night_mode_follow_system">跟随系统</string>
+    <string name="background_wallpaper">壁纸</string>
+    <string name="background_color">颜色</string>
     <string name="lock_app_question">锁定%1$s？</string>
     <string name="unlock_app_question">解锁%1$s？</string>
 </resources>

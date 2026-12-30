@@ -361,6 +361,12 @@
     <string name="app_now_visible">%1$s ist jetzt sichtbar</string>
     <string name="app_now_locked">%1$s ist jetzt gesperrt</string>
     <string name="app_now_unlocked">%1$s ist jetzt entsperrt</string>
+    <string name="night_mode_light">Hell</string>
+    <string name="night_mode_dark">Dunkel</string>
+    <string name="night_mode_auto">Automatisch</string>
+    <string name="night_mode_follow_system">Wie System</string>
+    <string name="background_wallpaper">Hintergrundbild</string>
+    <string name="background_color">Farbe</string>
     <string name="lock_app_question">%1$s sperren?</string>
     <string name="unlock_app_question">%1$s entsperren?</string>
 </resources>

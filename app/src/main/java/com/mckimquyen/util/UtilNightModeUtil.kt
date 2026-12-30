@@ -1,32 +1,29 @@
 package com.mckimquyen.util
 
+import android.content.res.Resources
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.AppCompatDelegate.NightMode
+import com.mckimquyen.R
 
-/**
- * Utility for converting between night mode values and display names
- */
+/** The night modes offered to the user, in the order of the rows of R.array.night_modes. */
 object UtilNightModeUtil {
 
-    private const val DISPLAY_NAME_LIGHT = "Light"
-    private const val DISPLAY_NAME_DARK = "Dark"
-    private const val DISPLAY_NAME_AUTO = "Auto"
-    private const val DISPLAY_NAME_FOLLOW_SYSTEM = "Follow System"
+    private val MODES = intArrayOf(
+        AppCompatDelegate.MODE_NIGHT_NO,
+        AppCompatDelegate.MODE_NIGHT_YES,
+        AppCompatDelegate.MODE_NIGHT_AUTO_TIME,
+        AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+    )
 
+    /** A mode without a row of its own reads as Follow System. */
     @JvmStatic
-    fun getNightModeDisplayName(@NightMode nightMode: Int): String = when (nightMode) {
-        AppCompatDelegate.MODE_NIGHT_NO -> DISPLAY_NAME_LIGHT
-        AppCompatDelegate.MODE_NIGHT_YES -> DISPLAY_NAME_DARK
-        AppCompatDelegate.MODE_NIGHT_AUTO_TIME -> DISPLAY_NAME_AUTO
-        else -> DISPLAY_NAME_FOLLOW_SYSTEM
-    }
+    fun rowOf(@NightMode nightMode: Int): Int = MODES.indexOf(nightMode).takeIf { it >= 0 } ?: MODES.lastIndex
 
     @JvmStatic
     @NightMode
-    fun getNightModeFromDisplayName(displayName: String?): Int = when (displayName) {
-        DISPLAY_NAME_LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
-        DISPLAY_NAME_DARK -> AppCompatDelegate.MODE_NIGHT_YES
-        DISPLAY_NAME_AUTO -> AppCompatDelegate.MODE_NIGHT_AUTO_TIME
-        else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-    }
+    fun modeAt(row: Int): Int = MODES.getOrElse(row) { AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM }
+
+    @JvmStatic
+    fun getNightModeDisplayName(resources: Resources, @NightMode nightMode: Int): String =
+        resources.getStringArray(R.array.night_modes)[rowOf(nightMode)]
 }

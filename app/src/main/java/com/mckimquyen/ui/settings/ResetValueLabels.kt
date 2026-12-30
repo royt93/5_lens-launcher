@@ -13,12 +13,14 @@ import com.mckimquyen.util.UtilSettings
 class ResetValueLabels(
     private val haptic: (HapticIntensity) -> String,
     private val sort: (SortType) -> String,
-    private val background: (BackgroundMode) -> String
+    private val background: (BackgroundMode) -> String,
+    private val nightMode: (Int) -> String
 ) {
     fun labelFor(key: String, value: Any): String? = when {
         key == UtilSettings.KEY_HAPTIC_INTENSITY && value is Int -> HapticIntensity.entries.getOrNull(value)?.let(haptic)
         key == UtilSettings.KEY_SORT_TYPE_NAME && value is String -> SortType.entries.firstOrNull { it.name == value }?.let(sort)
         key == UtilSettings.KEY_BACKGROUND_MODE && value is String -> BackgroundMode.entries.firstOrNull { it.name == value }?.let(background)
+        key == UtilSettings.KEY_NIGHT_MODE && value is Int -> nightMode(value)
         else -> null
     }
 }

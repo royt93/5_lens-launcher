@@ -467,7 +467,7 @@ class FrmSettings : Fragment(), SettingsInterface {
                 cachedHomeLauncherLabel.orEmpty()
             }
             tvSelectedHomeLauncher.setTextIfChanged(homeLauncher)
-            tvSelectedNightMode.setTextIfChanged(UtilNightModeUtil.getNightModeDisplayName(us.nightMode))
+            tvSelectedNightMode.setTextIfChanged(UtilNightModeUtil.getNightModeDisplayName(resources, us.nightMode))
 
             // Background setup
             if (us.backgroundMode == BackgroundMode.COLOR) {

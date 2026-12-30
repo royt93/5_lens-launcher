@@ -371,6 +371,12 @@
     <string name="app_now_visible">%1$s теперь видно</string>
     <string name="app_now_locked">%1$s теперь заблокировано</string>
     <string name="app_now_unlocked">%1$s теперь разблокировано</string>
+    <string name="night_mode_light">Светлая</string>
+    <string name="night_mode_dark">Тёмная</string>
+    <string name="night_mode_auto">Автоматически</string>
+    <string name="night_mode_follow_system">Как в системе</string>
+    <string name="background_wallpaper">Обои</string>
+    <string name="background_color">Цвет</string>
     <string name="lock_app_question">Заблокировать %1$s?</string>
     <string name="unlock_app_question">Разблокировать %1$s?</string>
 </resources>

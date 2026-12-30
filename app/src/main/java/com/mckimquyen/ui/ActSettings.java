@@ -457,7 +457,8 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
                         : intensity == com.mckimquyen.util.HapticIntensity.MEDIUM ? R.string.haptic_intensity_medium
                         : R.string.haptic_intensity_strong),
                 sortType -> getString(sortType.getDisplayNameResId()),
-                mode -> mode.ordinal() < backgroundNames.length ? backgroundNames[mode.ordinal()] : mode.name());
+                mode -> mode.ordinal() < backgroundNames.length ? backgroundNames[mode.ordinal()] : mode.name(),
+                nightMode -> UtilNightModeUtil.getNightModeDisplayName(getResources(), nightMode));
         ResetValueFormatter formatter = new ResetValueFormatter(
                 getString(R.string.reset_value_on), getString(R.string.reset_value_off),
                 getString(R.string.setting_search_hint_default), value -> getString(R.string.unit_ms_format, value),

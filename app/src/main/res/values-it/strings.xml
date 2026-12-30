@@ -366,6 +366,12 @@
     <string name="app_now_visible">%1$s ora è visibile</string>
     <string name="app_now_locked">%1$s ora è bloccata</string>
     <string name="app_now_unlocked">%1$s ora è sbloccata</string>
+    <string name="night_mode_light">Chiaro</string>
+    <string name="night_mode_dark">Scuro</string>
+    <string name="night_mode_auto">Automatico</string>
+    <string name="night_mode_follow_system">Come il sistema</string>
+    <string name="background_wallpaper">Immagine di sfondo</string>
+    <string name="background_color">Colore</string>
     <string name="lock_app_question">Bloccare %1$s?</string>
     <string name="unlock_app_question">Sbloccare %1$s?</string>
 </resources>

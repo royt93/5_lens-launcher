@@ -361,6 +361,12 @@
     <string name="app_now_visible">%1$s अब दिखाई दे रहा है</string>
     <string name="app_now_locked">%1$s अब लॉक है</string>
     <string name="app_now_unlocked">%1$s अब अनलॉक है</string>
+    <string name="night_mode_light">लाइट</string>
+    <string name="night_mode_dark">डार्क</string>
+    <string name="night_mode_auto">ऑटो</string>
+    <string name="night_mode_follow_system">सिस्टम के अनुसार</string>
+    <string name="background_wallpaper">वॉलपेपर</string>
+    <string name="background_color">रंग</string>
     <string name="lock_app_question">%1$s को लॉक करें?</string>
     <string name="unlock_app_question">%1$s को अनलॉक करें?</string>
 </resources>
