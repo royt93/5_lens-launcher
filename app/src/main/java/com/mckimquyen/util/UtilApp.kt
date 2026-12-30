@@ -180,10 +180,14 @@ object UtilApp {
             iconPack = selectedIconPack, iconPackToken = iconPackToken,
             paletteColors = paletteColors, pendingPalettes = pendingPalettes, paletteIconKeys = paletteIconKeys
         )
-        if (pendingPalettes.isNotEmpty()) persistentDao.setPaletteColors(pendingPalettes)
+        // A colour that cannot be stored (full disk) is only a sort hint: the scan goes on and the next one computes it again.
+        var coloursStored = true
+        if (pendingPalettes.isNotEmpty()) {
+            AppPersistent.runGuarded({ coloursStored = false }) { persistentDao.setPaletteColors(pendingPalettes) }
+        }
         // After the colours, so a crash in between only means computing them again.
         val currentIconKeys = shells.filter { it.icon != null && it.paletteColor != 0 }.associate { it.identifier to it.iconCacheKey }
-        if (currentIconKeys != paletteIconKeys) {
+        if (coloursStored && currentIconKeys != paletteIconKeys) {
             paletteKeyPrefs?.edit {
                 clear()
                 currentIconKeys.forEach { (id, key) -> putString(id, key) }

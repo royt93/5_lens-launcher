@@ -244,6 +244,20 @@ class UtilAppPaletteScanTest {
         }
     }
 
+    @Test
+    fun aFailedColourWriteDoesNotLoseTheAppList() = runBlocking {
+        db.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER disk_full BEFORE INSERT ON APP_PERSISTENT BEGIN SELECT RAISE(ABORT, 'disk full'); END"
+        )
+
+        val app = scanOne(lastUpdate = 1L)
+
+        assertEquals("the app must still be listed", PKG_A, app.packageName)
+        db.openHelper.writableDatabase.execSQL("DROP TRIGGER disk_full")
+        val again = scanOne(lastUpdate = 1L)
+        assertEquals("the colour is stored by the next scan", again.paletteColor, db.appPersistentDao().findByIdentifier(again.identifier)?.paletteColor)
+    }
+
     private fun launcherActivity(pkg: String): ResolveInfo {
         val appInfo = ApplicationInfo().apply { packageName = pkg }
         val info = ActivityInfo().apply {
