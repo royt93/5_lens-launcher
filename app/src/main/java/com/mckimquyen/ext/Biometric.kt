@@ -10,18 +10,22 @@ import androidx.core.content.ContextCompat
 import com.mckimquyen.R
 
 object Biometric {
+    // WEAK, not STRONG: STRONG together with DEVICE_CREDENTIAL is not supported on API 28 and 29.
+    private const val ALLOWED_AUTHENTICATORS =
+        BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+
     /**
-     * Checks if biometric authentication is available on the device.
-     * Uses BIOMETRIC_STRONG for enhanced security.
+     * Whether an app can be locked or unlocked: a biometric or the device screen lock. The screen lock counts so that an app locked
+     * while a fingerprint was enrolled stays reachable after the fingerprint is gone.
      *
      * @param c Context
-     * @return true if biometric authentication is available and enrolled, false otherwise
+     * @return true if the user can be authenticated, false otherwise
      */
     fun isHaveBiometric(
         c: Context
     ): Boolean {
         val biometricManager = BiometricManager.from(c)
-        return biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+        return biometricManager.canAuthenticate(ALLOWED_AUTHENTICATORS) ==
                 BiometricManager.BIOMETRIC_SUCCESS
     }
 
@@ -37,7 +41,8 @@ object Biometric {
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
             .setTitle(a.getString(R.string.verify_your_identity))
             .setDescription(description)
-            .setNegativeButtonText(a.getString(R.string.cancel)).build()
+            // No negative button: the system refuses one when the screen lock is allowed.
+            .setAllowedAuthenticators(ALLOWED_AUTHENTICATORS).build()
         instanceOfBiometricPrompt(
             activity = a,
             packageName = packageName,

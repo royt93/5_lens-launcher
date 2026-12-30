@@ -514,6 +514,11 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
         // ====================================================================
         // CONSTRUCTOR
         // ====================================================================
+        /** A locked app always keeps its control: without it a phone that lost its authentication could never unlock it. */
+        private boolean canToggleLock(App app) {
+            return mIsHaveBiometric || !app.isOpened();
+        }
+
         public AppViewHolder(View itemView, Context context, AppAdapter adapter) {
             super(itemView);
             // Keep both contexts: ApplicationContext for general use, Activity for biometric
@@ -590,7 +595,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
             // ================================================================
             // LOCK BUTTON STATE (Chỉ hiển thị nếu device có biometric)
             // ================================================================
-            if (this.mIsHaveBiometric) {
+            if (canToggleLock(mApp)) {
                 boolean isAppOpened = mApp.isOpened();
                 btAppLock.setVisibility(View.VISIBLE);
 
@@ -635,7 +640,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
             } else {
                 // App thông thường -> hiển thị đầy đủ controls
                 ivAppHide.setVisibility(View.VISIBLE);
-                if (mIsHaveBiometric) {
+                if (canToggleLock(mApp)) {
                     btAppLock.setVisibility(View.VISIBLE);
                 } else {
                     btAppLock.setVisibility(View.GONE);
@@ -772,7 +777,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.AppViewHolder> {
                     hideItem.setTitle(mApp.isVisible() ? R.string.menu_bulk_hide : R.string.menu_bulk_unhide);
                     hideItem.setIcon(mApp.isVisible() ? R.drawable.ic_visibility_off_24dp : R.drawable.ic_visibility_24dp);
                 }
-                if (lockItem != null && mIsHaveBiometric) {
+                if (lockItem != null && canToggleLock(mApp)) {
                     lockItem.setVisible(true);
                     lockItem.setTitle(mApp.isOpened() ? R.string.lock : R.string.unlock);
                     lockItem.setIcon(lockIconResFor(mApp.isOpened()));
