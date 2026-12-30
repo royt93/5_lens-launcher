@@ -209,8 +209,8 @@ object QuickActionEngine {
     internal fun resolveUnitConversion(raw: String): QuickAction.Info? {
         val match = UNIT_CONVERSION_PATTERN.matchEntire(raw.trim()) ?: return null
         val amount = match.groupValues[1].toDoubleOrNull() ?: return null
-        val fromUnit = AppSearchEngine.normalize(match.groupValues[2]).replace(" ", "")
-        val toUnit = AppSearchEngine.normalize(match.groupValues[3]).replace(" ", "")
+        val fromUnit = AppSearchEngine.normalize(match.groupValues[2]).replace(" ", "").replace("°", "")
+        val toUnit = AppSearchEngine.normalize(match.groupValues[3]).replace(" ", "").replace("°", "")
 
         val result = when {
             fromUnit in TEMPERATURE_UNITS || toUnit in TEMPERATURE_UNITS ->
