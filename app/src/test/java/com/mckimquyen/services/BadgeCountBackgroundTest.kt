@@ -3,6 +3,7 @@ package com.mckimquyen.services
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Looper
+import androidx.core.content.ContextCompat
 import com.mckimquyen.app.RAppsSingleton
 import com.mckimquyen.model.App
 import com.mckimquyen.model.AppDatabase
@@ -34,7 +35,7 @@ class BadgeCountBackgroundTest {
     fun `the broadcast stays open until the badge is written`() {
         AppDatabase.init(context)
         RAppsSingleton.instance.apps = arrayListOf(App(label = "Mail", packageName = "com.badge.mail", name = "Main"))
-        context.registerReceiver(receiver, IntentFilter(BadgeCountReceiver.ACTION_BADGE_COUNT_UPDATE))
+        ContextCompat.registerReceiver(context, receiver, IntentFilter(BadgeCountReceiver.ACTION_BADGE_COUNT_UPDATE), ContextCompat.RECEIVER_EXPORTED)
 
         context.sendBroadcast(
             Intent(BadgeCountReceiver.ACTION_BADGE_COUNT_UPDATE)
