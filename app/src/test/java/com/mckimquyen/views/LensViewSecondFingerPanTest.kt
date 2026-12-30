@@ -201,6 +201,20 @@ class LensViewSecondFingerPanTest {
         org.junit.Assert.assertNull("the pinch itself stays off with reduced motion", view.liveDistortionFactor)
     }
 
+    @Test
+    fun aTwoFingerTouchWhileAnimationsAreOffReportsNoCurvature() {
+        android.provider.Settings.Global.putFloat(
+            RuntimeEnvironment.getApplication().contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f
+        )
+        var finished = 0
+        view.onCurvatureAdjustedListener = OnCurvatureAdjustedListener { _, done -> if (done) finished++ }
+        view.restoreLiveDistortionFactor(3f)
+
+        pinchFromAnIcon()
+
+        assertEquals("nothing was pinched, so there is nothing to save", 0, finished)
+    }
+
     private fun iconNearestCentre(): android.graphics.Rect {
         val bounds = android.graphics.Rect()
         var bestDistance = Float.MAX_VALUE

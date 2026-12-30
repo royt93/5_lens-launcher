@@ -2183,7 +2183,8 @@ class LensView : View {
                     mSelectIndex = -1
                     mTouchX = -Float.MAX_VALUE
                     mTouchY = -Float.MAX_VALUE
-                    liveDistortionFactor?.let(::reportPinchFinished)
+                    // With reduced motion the pinch changes nothing, so a value still pending from before is not reported again.
+                    if (!reduceMotion) liveDistortionFactor?.let(::reportPinchFinished)
                     invalidate()
                     return true
                 }
