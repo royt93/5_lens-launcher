@@ -332,7 +332,7 @@ The owner asked to fix all six. Each had a failing host test first.
 - The night mode row "Auto" was stored but read back as Follow System since 2024-09-09. Fixed (`3e13f883`). Anyone who had picked Auto will now see the app follow the time of day.
 - Signed release on the Pixel with every fix up to `3e13f883` (APK `fef52a8af3db4350`): Auto at 17:16 stays light while the phone is dark, Follow System goes dark (`evidence/round13/pixel_release_20261230_auto_night_mode.png`); search pull-down reopened the previous app 0 of 3; untick and tick an app; share two lenses (sheet opened, nothing sent); rotation with a pinned focus; add and delete a lens; About after a labelled Test Ad; 5 cold starts; 0 FATAL (`pixel_release_20261230_round32_smoke.png`). Not tried: a locked app (needs a real fingerprint).
 - Noted, older than this round: with the phone dark and the app set to Light or Auto, the header is a deeper red than with the phone light.
-- Open, waiting for the owner: two screenshots already in this public repository show personal data: `evidence/icon004_01_management.png` (name of a Google account) and `evidence/round13/pixel_release_terms_cancelled.png` (share sheet with names of contacts and part of an e-mail address).
+- Deleted by owner decision (see the fixes below): two screenshots in this public repository show personal data: `evidence/icon004_01_management.png` (name of a Google account) and `evidence/round13/pixel_release_terms_cancelled.png` (share sheet with names of contacts and part of an e-mail address).
 
 ### Round 32, device run on the A50s and the three audit reports
 
@@ -352,6 +352,22 @@ Three read-only reviewers, nothing changed, waiting for the owner. Re-read in th
 - The web links in Settings do nothing, silently, without a browser.
 
 PLAUSIBLE, not proven: `°C`/`°F` queries are not converted; a badge sent to a stopped app may be lost before it is stored; a process kill right after an import can bring back the old layout; a renamed lens keeps its old shortcut label until home starts; a swipe while a multi-lens share is loading may draw the wrong page; a two-finger touch with reduced motion can show the curvature message again; the keyboard may drop a pinned focus; the "Choose apps" dialog in lens settings shows the wrong text after a failed scan.
+
+### Round 32, fixes
+
+The owner picked every item: the 3 serious ones, the 5 small ones and the 8 suspicions; the two screenshots were deleted in a new commit (`4d868e4f`, they stay in earlier history).
+
+- 15 items fixed, each with a failing test first (`git log 4d868e4f..dc4b6bbd`). Locked apps: the screen lock (or any biometric) now opens and unlocks them, and a locked row keeps its control. Lens: ticking or adding every app means "everything". Also: blocked permission offers app settings, a link with no handler shows a message, tiny calculator results, degree signs, "Not set" for no home app, badge broadcast held until stored, import recovery marker cleared once written, shortcut renamed, swiped page skipped in a share, no repeated curvature message, right title for an empty app chooser.
+- The 16th, "the keyboard drops a pinned focus", is not real: on the A50s the pinned lens differs by 0.05% of pixels before and after the keyboard (a new notification badge).
+- Host suite 2373 tests, 0 failures in three full runs. Lint 0 errors, 9 warnings.
+- A50s: 348 related instrumented tests, 14 failed: 3 asserted the old lock rule (updated), the rest came from animation scales at 0.0 and from another session running its tests on the same phone at the same time. The 9 classes concerned rerun alone with scales at 1.0: 69 tests OK; scales put back to 0.0.
+- Signed release `5612f60919649be0` on the A50s: first run, "Not set", Auto night mode, home lens, app chooser, add a lens, calculator `1/100000` gives `0.00001`, About after a labelled Test Ad, 5 cold starts, 0 FATAL. Data cleared, Samsung launcher default again.
+
+### Round 33, read-only audit (nothing changed, waiting for the owner)
+
+- CONFIRMED, introduced by round 32: `UtilLauncher.getNameHomeLauncher` reads "Not set" through the Application, so on API 25 to 32 it shows in the phone's language, not the language picked in the app.
+- CONFIRMED, older: `values-land` and `values-w*` dimensions are not applied after a rotation on screens that handle `configChanges` themselves; `EXTRA_MANAGE_LENS_ID` turns group edit mode on again after a recreate; VIP dialogs are not dismissed with their screen.
+- PLAUSIBLE: granting only approximate location hides the Wi-Fi name row with no way to settings; an empty app chooser says "Failed to Load Apps" also when every app is hidden; confirming the chooser unchanged can widen a lens whose excluded apps are all hidden; the badge broadcast waits for every pending write, not only its own.
 
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
