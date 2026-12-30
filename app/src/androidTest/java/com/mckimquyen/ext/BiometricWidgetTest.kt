@@ -29,7 +29,9 @@ class BiometricWidgetTest {
     fun isHaveBiometric_matchesBiometricManagerDirectly() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val expected = BiometricManager.from(context)
-            .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+            .canAuthenticate(
+                BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+            ) ==
             BiometricManager.BIOMETRIC_SUCCESS
 
         assertEquals(expected, Biometric.isHaveBiometric(context))

@@ -135,7 +135,9 @@ class AppAdapterWidgetTest {
 
         scenario.onActivity { activity ->
             val hasBiometric = BiometricManager.from(activity)
-                .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+                .canAuthenticate(
+                BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+            ) ==
                 BiometricManager.BIOMETRIC_SUCCESS
 
             val recyclerView = RecyclerView(activity)
@@ -157,7 +159,7 @@ class AppAdapterWidgetTest {
 
             if (!hasBiometric) {
                 assertEquals(View.GONE, unlockedLockView.visibility)
-                assertEquals(View.GONE, lockedLockView.visibility)
+                assertEquals("a locked app keeps its unlock control", View.VISIBLE, lockedLockView.visibility)
                 return@onActivity
             }
 
@@ -184,7 +186,9 @@ class AppAdapterWidgetTest {
 
         scenario.onActivity { activity ->
             val hasBiometric = BiometricManager.from(activity)
-                .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+                .canAuthenticate(
+                BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+            ) ==
                 BiometricManager.BIOMETRIC_SUCCESS
 
             val recyclerView = RecyclerView(activity)
