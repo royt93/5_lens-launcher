@@ -364,4 +364,6 @@
     <string name="background_color">ពណ៌</string>
     <string name="lock_app_question">ចាក់សោ %1$s?</string>
     <string name="unlock_app_question">ដោះសោ %1$s?</string>
+    <string name="permission_blocked_message">ការអនុញ្ញាតនេះត្រូវបានបិទសម្រាប់កម្មវិធីបើកដំណើរការ។</string>
+    <string name="permission_blocked_open_settings">ការកំណត់កម្មវិធី</string>
 </resources>

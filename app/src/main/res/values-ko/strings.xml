@@ -364,4 +364,6 @@
     <string name="background_color">색상</string>
     <string name="lock_app_question">%1$s 앱을 잠글까요?</string>
     <string name="unlock_app_question">%1$s 앱의 잠금을 해제할까요?</string>
+    <string name="permission_blocked_message">런처에서 이 권한이 꺼져 있습니다.</string>
+    <string name="permission_blocked_open_settings">앱 설정</string>
 </resources>

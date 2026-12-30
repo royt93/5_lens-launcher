@@ -19,6 +19,7 @@ import android.widget.Toast;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.mckimquyen.R;
 import com.mckimquyen.search.ContactSearchResult;
 import com.mckimquyen.search.QuickAction;
@@ -174,8 +175,12 @@ public final class HomeQuickActionDelegate {
     public void onPermissionResult(int requestCode, String[] permissions, int[] grantResults) {
         String flagKey = flagKeyFor(requestCode);
         if (flagKey != null) {
-            com.mckimquyen.search.PermissionAskedFlags.recordResult(activity(), flagKey, permissions, grantResults,
+            boolean refused = com.mckimquyen.search.PermissionAskedFlags.recordResult(activity(), flagKey, permissions, grantResults,
                     permissionFor(requestCode));
+            // No rationale after a refusal means Android will not show its dialog again.
+            if (refused && !ActivityCompat.shouldShowRequestPermissionRationale(activity(), permissionFor(requestCode))) {
+                offerAppSettings();
+            }
         }
         switch (routePermissionResult(requestCode, isGranted(grantResults))) {
             case TOGGLE_FLASHLIGHT:
@@ -190,6 +195,13 @@ public final class HomeQuickActionDelegate {
             default:
                 break;
         }
+    }
+
+    private void offerAppSettings() {
+        Activity activity = activity();
+        Snackbar.make(activity.findViewById(android.R.id.content), R.string.permission_blocked_message, Snackbar.LENGTH_LONG)
+                .setAction(R.string.permission_blocked_open_settings, v -> com.mckimquyen.ext.ContextKt.launchSystemSetting(activity, activity.getPackageName()))
+                .show();
     }
 
     public static PermissionAction routePermissionResult(int requestCode, boolean granted) {

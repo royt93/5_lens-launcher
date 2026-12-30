@@ -371,4 +371,6 @@
     <string name="background_color">Màu sắc</string>
     <string name="lock_app_question">Khóa %1$s?</string>
     <string name="unlock_app_question">Mở khóa %1$s?</string>
+    <string name="permission_blocked_message">Quyền này đang bị tắt đối với launcher.</string>
+    <string name="permission_blocked_open_settings">Cài đặt ứng dụng</string>
 </resources>

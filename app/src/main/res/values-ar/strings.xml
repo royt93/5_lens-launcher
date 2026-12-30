@@ -395,4 +395,6 @@
     <string name="background_color">لون</string>
     <string name="lock_app_question">هل تريد قفل %1$s؟</string>
     <string name="unlock_app_question">هل تريد فتح قفل %1$s؟</string>
+    <string name="permission_blocked_message">هذا الإذن متوقف لهذا المشغّل.</string>
+    <string name="permission_blocked_open_settings">إعدادات التطبيق</string>
 </resources>

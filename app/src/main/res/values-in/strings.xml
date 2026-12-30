@@ -364,4 +364,6 @@
     <string name="background_color">Warna</string>
     <string name="lock_app_question">Kunci %1$s?</string>
     <string name="unlock_app_question">Buka kunci %1$s?</string>
+    <string name="permission_blocked_message">Izin ini dinonaktifkan untuk peluncur.</string>
+    <string name="permission_blocked_open_settings">Setelan aplikasi</string>
 </resources>

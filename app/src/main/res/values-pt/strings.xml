@@ -374,4 +374,6 @@
     <string name="background_color">Cor</string>
     <string name="lock_app_question">Bloquear %1$s?</string>
     <string name="unlock_app_question">Desbloquear %1$s?</string>
+    <string name="permission_blocked_message">Essa permissão está desativada para o launcher.</string>
+    <string name="permission_blocked_open_settings">Configurações do app</string>
 </resources>

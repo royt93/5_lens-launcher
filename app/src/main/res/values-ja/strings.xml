@@ -364,4 +364,6 @@
     <string name="background_color">色</string>
     <string name="lock_app_question">%1$s をロックしますか？</string>
     <string name="unlock_app_question">%1$s のロックを解除しますか？</string>
+    <string name="permission_blocked_message">このランチャーではこの権限がオフになっています。</string>
+    <string name="permission_blocked_open_settings">アプリの設定</string>
 </resources>

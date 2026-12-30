@@ -369,4 +369,6 @@
     <string name="background_color">रंग</string>
     <string name="lock_app_question">%1$s को लॉक करें?</string>
     <string name="unlock_app_question">%1$s को अनलॉक करें?</string>
+    <string name="permission_blocked_message">लॉन्चर के लिए यह अनुमति बंद है।</string>
+    <string name="permission_blocked_open_settings">ऐप सेटिंग</string>
 </resources>

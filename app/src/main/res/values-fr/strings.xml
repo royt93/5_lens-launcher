@@ -374,4 +374,6 @@
     <string name="background_color">Couleur</string>
     <string name="lock_app_question">Verrouiller %1$s ?</string>
     <string name="unlock_app_question">Déverrouiller %1$s ?</string>
+    <string name="permission_blocked_message">Cette autorisation est désactivée pour le lanceur.</string>
+    <string name="permission_blocked_open_settings">Paramètres de l\'appli</string>
 </resources>

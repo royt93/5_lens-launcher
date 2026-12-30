@@ -364,4 +364,6 @@
     <string name="background_color">ສີ</string>
     <string name="lock_app_question">ລັອກ %1$s ບໍ?</string>
     <string name="unlock_app_question">ປົດລັອກ %1$s ບໍ?</string>
+    <string name="permission_blocked_message">ການອະນຸຍາດນີ້ຖືກປິດສຳລັບລອນເຊີ.</string>
+    <string name="permission_blocked_open_settings">ການຕັ້ງຄ່າແອັບ</string>
 </resources>
