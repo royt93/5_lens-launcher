@@ -13,11 +13,14 @@ import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.mckimquyen.R;
 import com.mckimquyen.adt.LensPagerAdapter;
+import com.mckimquyen.app.RAppsSingleton;
 import com.mckimquyen.app.RApplication;
+import com.mckimquyen.model.App;
 import com.mckimquyen.model.AppPersistent;
 import com.mckimquyen.model.LensWorkspace;
 import com.mckimquyen.model.OrderCommitOutcome;
 import com.mckimquyen.util.LensLabelResolver;
+import com.mckimquyen.util.LensOrder;
 import com.mckimquyen.util.LensShortcuts;
 import com.mckimquyen.util.UtilSettings;
 import com.mckimquyen.views.LensView;
@@ -345,7 +348,9 @@ public final class LensViewHolder {
         // FISH-035: a finished ring rotation is written first; only a confirmed write freezes the lens and is adopted.
         view.setOnRingRotatedListener(request -> {
             final LensView source = view;
-            AppPersistent.commitAppOrderBatch(request.getApps(), request.getLensId(), outcome -> {
+            List<App> order = LensOrder.keepUnshownInPlace(
+                    request.getApps(), RAppsSingleton.getInstance().getApps(), request.getLensId());
+            AppPersistent.commitAppOrderBatch(order, request.getLensId(), outcome -> {
                 boolean committed = outcome == OrderCommitOutcome.COMMITTED;
                 UtilSettings settings = utilSettings();
                 if (committed && settings != null) {

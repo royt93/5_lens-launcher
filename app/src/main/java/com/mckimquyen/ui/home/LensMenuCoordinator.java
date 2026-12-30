@@ -28,6 +28,7 @@ import com.mckimquyen.ui.dialog.LensDialogs;
 import com.mckimquyen.util.ApertureRevealHelper;
 import com.mckimquyen.util.LensAppScope;
 import com.mckimquyen.util.LensAppScopeEditor;
+import com.mckimquyen.util.LensOrder;
 import com.mckimquyen.util.LensProfile;
 import com.mckimquyen.util.PolaroidCaptionFormatter;
 import com.mckimquyen.util.PolaroidContactSheetLayout;
@@ -381,7 +382,8 @@ public final class LensMenuCoordinator {
         }
         LensView view = host.activeLensView();
         if (view == null) return;
-        AppPersistent.setAppOrderBatch(new ArrayList<>(view.getDisplayedApps()), lens.getId());
+        AppPersistent.setAppOrderBatch(LensOrder.keepUnshownInPlace(
+                view.getDisplayedApps(), RAppsSingleton.getInstance().getApps(), lens.getId()), lens.getId());
         settings.saveLensFrozen(lens.getId(), true);
         view.refreshSmartFocus();
     }
@@ -636,8 +638,6 @@ public final class LensMenuCoordinator {
         dialog.show();
     }
 
-    public void showHiddenLensAppsDialog(String lensId) {
-        Activity activity = host.activity();
     private static Set<String> installedAppIds() {
         Set<String> ids = new HashSet<>();
         List<App> installed = RAppsSingleton.getInstance().getApps();
@@ -645,6 +645,8 @@ public final class LensMenuCoordinator {
         return ids;
     }
 
+    public void showHiddenLensAppsDialog(String lensId) {
+        Activity activity = host.activity();
         UtilSettings settings = host.settings();
         if (settings == null) return;
         Set<String> hidden = settings.getLensHiddenAppIds(lensId);

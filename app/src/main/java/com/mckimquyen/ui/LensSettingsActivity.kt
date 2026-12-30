@@ -34,6 +34,7 @@ import com.mckimquyen.util.LensAppScopeEditor
 import com.mckimquyen.util.LensFreezeEditor
 import com.mckimquyen.util.LensHood
 import com.mckimquyen.util.LensOpticalProfileIo
+import com.mckimquyen.util.LensOrder
 import com.mckimquyen.util.OpticalProfileApplyResult
 import com.mckimquyen.util.OpticalProfileReadResult
 import com.mckimquyen.util.LensProfile
@@ -298,8 +299,8 @@ class LensSettingsActivity : ActBase() {
         setEnabled(false)
         lifecycleScope.launch {
             try {
-                val displayed = if (frozen) displayedTargetApps(id, settings) else emptyList()
-                withContext(Dispatchers.IO) { LensFreezeEditor(AppDatabase.getInstance(), settings).setFrozen(id, frozen, displayed) }
+                val ordered = if (frozen) orderedTargetApps(id, settings) else emptyList()
+                withContext(Dispatchers.IO) { LensFreezeEditor(AppDatabase.getInstance(), settings).setFrozen(id, frozen, ordered) }
                 val active = settings.getString(UtilSettings.KEY_ACTIVE_LENS_ID) ?: LensWorkspace.DEFAULT_LENS_ID
                 if (id == active) (application as? RApplication)?.appRefreshPipeline?.switchLens(id)
                 AppEventManager.notifyLensScopeChanged(id)
@@ -312,10 +313,14 @@ class LensSettingsActivity : ActBase() {
         }
     }
 
-    private suspend fun displayedTargetApps(id: String, settings: UtilSettings): List<App> {
+    private suspend fun orderedTargetApps(id: String, settings: UtilSettings): List<App> {
         val merged = withContext(Dispatchers.IO) {
             UtilApp.mergeLensPersistence(RAppsSingleton.instance.apps.orEmpty(), id, settings.sortType)
         }
+        return LensOrder.keepUnshownInPlace(displayedApps(merged, id, settings), merged, id)
+    }
+
+    private fun displayedApps(merged: List<App>, id: String, settings: UtilSettings): List<App> {
         val visible = LensAppScope.filter(merged.filter { it.isVisible }, settings.getLensAppScope(id),
             settings.getLensAppSelection(id), settings.getLensHiddenAppIds(id))
         if (!settings.isSmartFocusBias(id)) return visible
