@@ -1,0 +1,5 @@
+Pixel 2B051FDH3006MU, debug 2026.12.29, 2026-12-30. Steps: tap About (interstitial), set system font_scale 1.0 -> 1.3 while AdActivity is on screen, Back after 3 s.
+Positive control (events log): wm_relaunch_activity ... com.mckimquyen.ui.ActSettings while AdActivity on top, so the activity was recreated.
+New code (HEAD):  after closing the ad -> com.mckimquyen.ui.ActAbout.
+Old code (ActSettings.java from 6d9cc1ed^, same build otherwise): after closing the ad -> com.mckimquyen.ui.ActSettings (About never opened).
+0 FATAL in both runs. font_scale restored to 1.0.
