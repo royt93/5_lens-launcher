@@ -224,6 +224,14 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - NOT proven: closing the rewarded ad before the reward on A50s. `a50s_release_20261229_rewarded_closed_early.png` was taken while the ad was still on screen, so it only shows the ad, not the early-close outcome. The early-close result stays as measured on the Pixel in round 26.
 - VIP revoked through "Revoke VIP" afterwards, screen back to "Free account". 0 FATAL in the crash buffer.
 
+## Round 28 (fixes for the round 26 PLAUSIBLE items and the early-close wording)
+
+- Early close of the rewarded ad (owner picked the neutral wording): `vip_ad_reward_failed_message` now reads "Reward not received. Watch the full ad to earn it, or check your connection and try again." in all 17 locales (AI translation, no native review). It covers both a closed ad and a failed load, so the dialog no longer says the video could not load when the user closed it. Commit `d1fcc8d6`. Not run on a device after the change.
+- PLAUSIBLE (1), stale VIP button: a tap on "Watch ad" now reads `AdManager.isVIPMember()` first and refreshes the screen if VIP is already on. Test `ActVipManagementStaleVipTest` (the SDK caches the VIP flag in `cachedVipStatus`, so the test clears that static to model a change made elsewhere).
+- PLAUSIBLE (2), clock set back: `onVipCountdownFinished` clears the granted date and days only when `isVipByKeyActive()` is false; otherwise the dates stay. Same test class. Mutation check: with both guards removed 2 of 3 tests fail, with the fix 3 pass. Commit `1cce3eb2`.
+- PLAUSIBLE (3), interstitial then recreate: the callbacks in `ActSettings` used to skip the screen change when the activity was gone. They now hand the target (`HOME` or `ABOUT`) to `PostAdNavigation`; the live `ActSettings` takes it on `onResume` (a target older than 30 s is dropped; `onPause` detaches). Tests `PostAdNavigationTest` (6) and `ActSettingsPostAdNavigationTest` (2); removing the `onResume` hand-over makes the activity test fail. Commit `6d9cc1ed`. Only host tests; not seen on a device, and a real recreate during an ad was not reproduced.
+- Host suite 2294 tests, 0 failures; lint 0 errors, 9 warnings. No AAB or device run in this round.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
