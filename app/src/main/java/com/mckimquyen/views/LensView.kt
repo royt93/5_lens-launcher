@@ -729,6 +729,7 @@ class LensView : View {
     // icon returns to), not the live magnified rect, so it does not depend on animation state.
     private var mQuickActionsAnchor: View? = null
     private var mQuickActionsMenu: PopupMenu? = null
+    private var mMoveTargetDialog: androidx.appcompat.app.AlertDialog? = null
     private var mIsDetachingFromWindow = false
 
     @androidx.annotation.VisibleForTesting
@@ -1321,10 +1322,11 @@ class LensView : View {
         LensWorkspace.loadAll { lenses ->
             val targets = moveTargets(lenses, lensId)
             if (targets.isEmpty() || !isAttachedToWindow) return@loadAll
-            com.mckimquyen.ui.dialog.LensDialogs.singleChoice(
+            mMoveTargetDialog?.dismiss()
+            mMoveTargetDialog = com.mckimquyen.ui.dialog.LensDialogs.singleChoice(
                 context, R.string.move_to_lens_title, targets.map { it.name },
                 { which -> moveAppToLens(app, targets[which].id, targets[which].name) }, null
-            ).show()
+            ).also { it.show() }
         }
     }
 
@@ -1555,10 +1557,10 @@ class LensView : View {
         super.onSizeChanged(w, h, oldw, oldh)
         if (w != oldw || h != oldh) {
             mGridCache.clear()
-            mAccessibilityHelper?.invalidateRoot()
-            invalidate()
             // A new width lays the grid out again (rotation, fold, split screen), so the pinned point is another place, possibly off screen.
             if (mFocusLockPinned && (w != oldw || mFocusLockY >= h)) clearFocusLock()
+            mAccessibilityHelper?.invalidateRoot()
+            invalidate()
         }
     }
 
@@ -3136,6 +3138,8 @@ class LensView : View {
             mQuickActionsMenu?.dismiss()
             removeQuickActionsAnchor()
             mQuickActionsMenu = null
+            mMoveTargetDialog?.dismiss()
+            mMoveTargetDialog = null
             // Fix BUG-05: Cancel animation đang chạy để tránh AnimationListener callback
             // vào LensView (inner class giữ outer reference) sau khi view bị detach/destroy
             clearAnimation()
