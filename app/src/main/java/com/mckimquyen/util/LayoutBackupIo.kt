@@ -109,15 +109,15 @@ object LayoutBackupIo {
     @JvmStatic
     fun bootstrapWorkspace(context: Context) {
         val appContext = context.applicationContext
-        ApplicationScope.scope.launch(Dispatchers.IO) {
-            WorkspaceImportRecovery.recoverPending(
-                WorkspaceBackupRoomStore(appContext),
-                LocalWorkspaceBackups(LocalWorkspaceBackups.defaultDirectory(appContext))
-            )
-            val dao = AppDatabase.getInstance().lensWorkspaceDao()
-            dao.insertIfAbsent(LensWorkspace.createDefault())
-            dao.normalizeOrderIndices()
-        }
+        ApplicationScope.scope.launch(Dispatchers.IO) { bootstrapWorkspaceNow(appContext) }
+    }
+
+    internal suspend fun bootstrapWorkspaceNow(appContext: Context) {
+        WorkspaceImportRecovery.recoverPending(
+            WorkspaceBackupRoomStore(appContext),
+            LocalWorkspaceBackups(LocalWorkspaceBackups.defaultDirectory(appContext))
+        )
+        LensWorkspace.seedDefaultIfAbsentNow()
     }
 
     @JvmStatic

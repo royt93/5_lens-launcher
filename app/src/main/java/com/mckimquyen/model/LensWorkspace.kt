@@ -49,11 +49,6 @@ data class LensWorkspace(
          * always has at least one lens to page. Existing installs already have this row from
          * the migration; [insertIfAbsent]'s IGNORE conflict strategy makes this a no-op there.
          */
-        @JvmStatic
-        fun seedDefaultIfAbsent() {
-            ApplicationScope.scope.launch(Dispatchers.IO) { seedDefaultIfAbsentNow() }
-        }
-
         internal suspend fun seedDefaultIfAbsentNow() = AppPersistent.runGuarded {
             val dao = AppDatabase.getInstance().lensWorkspaceDao()
             dao.insertIfAbsent(createDefault())

@@ -82,6 +82,21 @@ class LensWorkspaceGuardedTest {
     }
 
     @Test
+    fun `startup bootstrap on a broken database does not throw`() = runBlocking {
+        breakDatabase()
+        com.mckimquyen.util.LayoutBackupIo.bootstrapWorkspaceNow(RuntimeEnvironment.getApplication())
+    }
+
+    @Test
+    fun `startup bootstrap seeds the default lens when the database works`() = runBlocking {
+        com.mckimquyen.util.LayoutBackupIo.bootstrapWorkspaceNow(RuntimeEnvironment.getApplication())
+        assertEquals(
+            listOf(LensWorkspace.DEFAULT_LENS_ID),
+            AppDatabase.getInstance().lensWorkspaceDao().getAll().map(LensWorkspace::id)
+        )
+    }
+
+    @Test
     fun `loadAll delivers the lenses when the database works`() = runBlocking {
         AppDatabase.getInstance().lensWorkspaceDao().insertOrUpdate(LensWorkspace("a", "A", 0))
         LensWorkspace.loadAllGuarded(onLenses)
