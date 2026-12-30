@@ -386,6 +386,15 @@ The owner picked every item.
 - Signed `productionRelease` on A50s (Android 11, font scale 1.3): lens preview 630px in landscape and 945px in portrait, matching 240dp and 360dp; app list 1 column in portrait, 2 in landscape; Home search bar and lens bounds after a rotation equal a cold start in the same orientation; About and VIP rotate correctly; Vietnamese and dark mode survive a rotation; search opens Calendar. 0 app crashes, 0 ANR.
 - Not covered on device: home list mode padding (host test only).
 
+## Round 35 (About margin, backup/restore and pin audit)
+
+- About header icon margin is read again after a rotation, test first (`ea44cdd1`).
+- Audit of backup export/import, rollback and startup recovery, and of the pin writes. Export and import limits agree (names 64 against 512, order indices normalised, an empty SELECTED lens cannot be written, physics values stay in range). No data loss found in the normal paths.
+- Left as is, all narrow (A and B reproduced with a temporary host probe, C from reading the code):
+  - A. If the process dies between the Room write and the preference write of an import, startup recovery keeps a row the failed import added for an app that had none, so that app stays as the import set it (for example hidden).
+  - B. A legacy schema-v1 import that runs before the app list is loaded reports success and imports nothing.
+  - C. An import replaces the content of a locked lens without asking to unlock it; the lock itself and app locks are kept.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
