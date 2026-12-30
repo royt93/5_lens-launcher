@@ -103,6 +103,8 @@ class FrmSettings : Fragment(), SettingsInterface {
     @androidx.annotation.VisibleForTesting
     internal var searchHintDialog: androidx.appcompat.app.AlertDialog? = null
 
+    private var launcherModeDialog: androidx.appcompat.app.AlertDialog? = null
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -576,7 +578,7 @@ class FrmSettings : Fragment(), SettingsInterface {
         val currentIndex = modes.indexOf(currentMode).coerceAtLeast(0)
         val itemLabels = modes.map { getString(it.displayNameResId) }.toTypedArray()
 
-        com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.MaterialYouDialogTheme)
+        launcherModeDialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.MaterialYouDialogTheme)
             .setTitle(R.string.setting_launcher_mode)
             .setSingleChoiceItems(itemLabels, currentIndex) { dialog, which ->
                 val selectedMode = modes[which]
@@ -736,6 +738,8 @@ class FrmSettings : Fragment(), SettingsInterface {
         // UI-028: a still-showing dialog would keep the destroyed Activity's decor view alive.
         searchHintDialog?.dismiss()
         searchHintDialog = null
+        launcherModeDialog?.dismiss()
+        launcherModeDialog = null
         utilSettings = null
         super.onDestroyView()
     }

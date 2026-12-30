@@ -239,7 +239,7 @@ class SettingsDialogCoordinator {
         val selectedIndex = findColorIndex(currentHex)
         val adapter = createColorAdapter(activity)
 
-        MaterialAlertDialogBuilder(activity, R.style.MaterialYouDialogTheme)
+        dlgBackground = MaterialAlertDialogBuilder(activity, R.style.MaterialYouDialogTheme)
             .setTitle(R.string.setting_background)
             .setSingleChoiceItems(adapter, selectedIndex) { dialog, which ->
                 val selectedHex = COLOR_HEXES[which]
