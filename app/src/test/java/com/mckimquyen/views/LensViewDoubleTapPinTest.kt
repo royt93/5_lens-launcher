@@ -97,6 +97,33 @@ class LensViewDoubleTapPinTest {
         return r.exactCenterX() to r.exactCenterY()
     }
 
+    private fun resize(width: Int, height: Int) = view.layout(0, 0, width, height)
+
+    @Test
+    fun rotatingTheScreenDropsThePin() {
+        build(FEW_APPS)
+        resize(SIZE_PX, 2 * SIZE_PX)
+        view.toggleFocusLockAtForTest(SIZE_PX / 2f, SIZE_PX / 2f)
+        assertTrue("positive control: pinned", view.isFocusPinnedForTest())
+
+        resize(2 * SIZE_PX, SIZE_PX)
+
+        assertFalse("the point now belongs to another place on the grid", view.isFocusPinnedForTest())
+    }
+
+    @Test
+    fun aHeightChangeKeepsAPinThatIsStillOnScreenAndDropsOneThatIsNot() {
+        build(FEW_APPS)
+        resize(SIZE_PX, 2 * SIZE_PX)
+        view.toggleFocusLockAtForTest(SIZE_PX / 2f, SIZE_PX / 2f)
+
+        resize(SIZE_PX, SIZE_PX)
+        assertTrue("still visible, for example while the keyboard is up", view.isFocusPinnedForTest())
+
+        resize(SIZE_PX, SIZE_PX / 4)
+        assertFalse("off screen", view.isFocusPinnedForTest())
+    }
+
     @Test
     fun twoQuickTapsOnEmptySpacePinTheFocusThere() {
         build(FEW_APPS)

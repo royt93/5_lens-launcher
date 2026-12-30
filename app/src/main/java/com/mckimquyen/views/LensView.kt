@@ -1557,6 +1557,8 @@ class LensView : View {
             mGridCache.clear()
             mAccessibilityHelper?.invalidateRoot()
             invalidate()
+            // A new width lays the grid out again (rotation, fold, split screen), so the pinned point is another place, possibly off screen.
+            if (mFocusLockPinned && (w != oldw || mFocusLockY >= h)) clearFocusLock()
         }
     }
 
