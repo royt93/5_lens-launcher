@@ -354,6 +354,7 @@ class LensManagementActivity : ActBase() {
             R.string.lens_group_error_blank,
             { name ->
                 LensWorkspace.renameLens(lens, name) { lenses ->
+                    com.mckimquyen.util.LensShortcuts.refresh(applicationContext, lenses)
                     if (!isFinishing && !isDestroyed) {
                         refreshAfterLensChange(lenses)
                         confirmHaptic(lensOperationFeedback())
