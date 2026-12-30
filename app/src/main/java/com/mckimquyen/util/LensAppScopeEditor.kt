@@ -16,20 +16,22 @@ class LensAppScopeEditor(private val settings: UtilSettings) {
             LensAppScope.SELECTED -> settings.getLensAppSelection(lensId)
         }
 
-    fun add(lensId: String?, ids: Set<String>, allIds: Set<String>): LensAppScope =
-        apply(lensId, effectiveIds(lensId, allIds) + ids)
+    /** A lens left with every installed app keeps showing everything, so apps installed later appear too. */
+    fun add(lensId: String?, ids: Set<String>, allIds: Set<String>): LensAppScope {
+        val selection = effectiveIds(lensId, allIds) + ids
+        return apply(lensId, if (selection.containsAll(allIds)) emptySet() else selection)
+    }
 
     fun remove(lensId: String?, ids: Set<String>, allIds: Set<String>): LensAppScope =
         apply(lensId, effectiveIds(lensId, allIds) - ids)
 
     /**
-     * The result of a checklist that listed only [shownIds]: an app it did not list keeps its place in the lens. A lens left with every
-     * installed app shows everything, so apps installed later appear too.
+     * The result of a checklist that listed only [shownIds]: an app it did not list keeps its place in the lens. Ticking every listed
+     * app means "show everything", so a hidden app left out earlier returns too and apps installed later appear.
      */
     fun applyShown(lensId: String?, shownIds: Set<String>, picked: Set<String>, allIds: Set<String>): LensAppScope {
-        val selection = effectiveIds(lensId, allIds) - shownIds + picked
-        val everything = selection.containsAll(allIds + shownIds)
-        return apply(lensId, if (picked.isEmpty() || everything) emptySet() else selection)
+        val everything = picked.isEmpty() || picked.containsAll(shownIds)
+        return apply(lensId, if (everything) emptySet() else effectiveIds(lensId, allIds) - shownIds + picked)
     }
 
     /** Replaces the selection. An empty result means "show everything", never a blank lens. */

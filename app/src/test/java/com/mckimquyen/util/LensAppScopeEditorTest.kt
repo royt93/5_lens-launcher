@@ -78,9 +78,15 @@ class LensAppScopeEditorTest {
     }
 
     @Test
-    fun `add on an ALL lens keeps every app selected`() {
-        assertEquals(LensAppScope.SELECTED, editor.add(lens, setOf("a-A"), all))
-        assertEquals(all, settings.getLensAppSelection(lens))
+    fun `add on an ALL lens leaves it showing everything`() {
+        assertEquals("a fixed list would hide apps installed later", LensAppScope.ALL, editor.add(lens, setOf("a-A"), all))
+        assertEquals(emptySet<String>(), settings.getLensAppSelection(lens))
+    }
+
+    @Test
+    fun `adding the last missing app shows everything`() {
+        editor.apply(lens, setOf("a-A", "b-B"))
+        assertEquals(LensAppScope.ALL, editor.add(lens, setOf("c-C"), all))
     }
 
     @Test
@@ -127,10 +133,10 @@ class LensAppScopeEditorTest {
     }
 
     @Test
-    fun `ticking every shown app keeps an unshown app out when it was not in the lens`() {
+    fun `ticking every shown app shows everything even if a hidden app was left out`() {
         editor.apply(lens, setOf("a-A"))
-        assertEquals(LensAppScope.SELECTED, editor.applyShown(lens, setOf("a-A", "b-B"), setOf("a-A", "b-B"), all))
-        assertEquals(setOf("a-A", "b-B"), settings.getLensAppSelection(lens))
+        assertEquals("apps installed later must appear", LensAppScope.ALL, editor.applyShown(lens, setOf("a-A", "b-B"), setOf("a-A", "b-B"), all))
+        assertEquals(emptySet<String>(), settings.getLensAppSelection(lens))
     }
 
     @Test
