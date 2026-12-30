@@ -382,7 +382,7 @@ public final class LensMenuCoordinator {
         }
         LensView view = host.activeLensView();
         if (view == null) return;
-        AppPersistent.setAppOrderBatch(LensOrder.keepUnshownInPlace(
+        AppPersistent.setAppOrderBatch(LensOrder.keepNumberedInPlace(
                 view.getDisplayedApps(), RAppsSingleton.getInstance().getApps(), lens.getId()), lens.getId());
         settings.saveLensFrozen(lens.getId(), true);
         view.refreshSmartFocus();

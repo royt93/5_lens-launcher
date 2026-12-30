@@ -348,7 +348,7 @@ public final class LensViewHolder {
         // FISH-035: a finished ring rotation is written first; only a confirmed write freezes the lens and is adopted.
         view.setOnRingRotatedListener(request -> {
             final LensView source = view;
-            List<App> order = LensOrder.keepUnshownInPlace(
+            List<App> order = LensOrder.keepNumberedInPlace(
                     request.getApps(), RAppsSingleton.getInstance().getApps(), request.getLensId());
             AppPersistent.commitAppOrderBatch(order, request.getLensId(), outcome -> {
                 boolean committed = outcome == OrderCommitOutcome.COMMITTED;

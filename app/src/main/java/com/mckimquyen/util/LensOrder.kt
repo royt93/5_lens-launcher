@@ -3,6 +3,13 @@ package com.mckimquyen.util
 import com.mckimquyen.model.App
 
 object LensOrder {
+    /** For freezing or rotating what a lens shows: an unshown app that never had a number cannot collide, so it stays without one. */
+    @JvmStatic
+    fun keepNumberedInPlace(shown: List<App>, snapshot: List<App>?, lensId: String): List<App> {
+        val shownIds = shown.mapTo(HashSet()) { it.identifier }
+        return keepUnshownInPlace(shown, snapshot?.filter { it.orderNumber >= 0 || it.identifier in shownIds }, lensId)
+    }
+
     /**
      * The whole lens in the order to number it when only [shown] was arranged. Numbering just the shown apps 0..n-1 would collide with the stored
      * numbers of the others (hidden, or outside the lens's scope) and shuffle them once they are shown again, so each of those stays right behind

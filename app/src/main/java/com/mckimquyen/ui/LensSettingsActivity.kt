@@ -317,7 +317,7 @@ class LensSettingsActivity : ActBase() {
         val merged = withContext(Dispatchers.IO) {
             UtilApp.mergeLensPersistence(RAppsSingleton.instance.apps.orEmpty(), id, settings.sortType)
         }
-        return LensOrder.keepUnshownInPlace(displayedApps(merged, id, settings), merged, id)
+        return LensOrder.keepNumberedInPlace(displayedApps(merged, id, settings), merged, id)
     }
 
     private fun displayedApps(merged: List<App>, id: String, settings: UtilSettings): List<App> {

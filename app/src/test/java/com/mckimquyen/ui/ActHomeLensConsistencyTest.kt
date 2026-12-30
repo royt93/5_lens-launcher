@@ -152,6 +152,22 @@ class ActHomeLensConsistencyTest {
     }
 
     @Test
+    fun `freezing positions gives no number to an unshown app that never had one`() {
+        val unnumbered = hidden.copyWithOrder(-1)
+        RAppsSingleton.instance.apps = arrayListOf(first, unnumbered, last)
+        runBlocking {
+            AppDatabase.getInstance().appPersistentDao().setOrders(
+                listOf(AppPersistent.defaults(hidden.packageName.toString(), "Main").copy(orderNumber = -1))
+            )
+        }
+        home.setActiveLensView(page())
+
+        home.onLensMenuItemSelected(ActHome.MENU_ID_FREEZE_LENS, 0)
+
+        assertEquals(listOf("hidden" to -1, "first" to 0, "last" to 1), storedOrder())
+    }
+
+    @Test
     fun `rotating a ring keeps a hidden app right behind the app it followed`() {
         val view = page()
         holder.bindLensView(view, lens)
