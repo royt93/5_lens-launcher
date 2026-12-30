@@ -366,4 +366,5 @@
     <string name="unlock_app_question">%1$s のロックを解除しますか？</string>
     <string name="permission_blocked_message">このランチャーではこの権限がオフになっています。</string>
     <string name="permission_blocked_open_settings">アプリの設定</string>
+    <string name="home_launcher_not_set">未設定</string>
 </resources>

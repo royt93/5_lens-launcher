@@ -376,4 +376,5 @@
     <string name="unlock_app_question">Desbloquear %1$s?</string>
     <string name="permission_blocked_message">Essa permissão está desativada para o launcher.</string>
     <string name="permission_blocked_open_settings">Configurações do app</string>
+    <string name="home_launcher_not_set">Não definido</string>
 </resources>

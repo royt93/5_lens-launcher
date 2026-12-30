@@ -397,4 +397,5 @@
     <string name="unlock_app_question">هل تريد فتح قفل %1$s؟</string>
     <string name="permission_blocked_message">هذا الإذن متوقف لهذا المشغّل.</string>
     <string name="permission_blocked_open_settings">إعدادات التطبيق</string>
+    <string name="home_launcher_not_set">غير محدد</string>
 </resources>

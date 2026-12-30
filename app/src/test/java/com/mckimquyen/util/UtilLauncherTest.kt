@@ -67,6 +67,12 @@ class UtilLauncherTest {
     }
 
     @Test
+    fun `without a default home app the system chooser is not shown as its name`() {
+        homeResolvedTo("android", label = "Complete action using")
+        assertEquals("Not set", UtilLauncher.getNameHomeLauncher(application))
+    }
+
+    @Test
     fun `the home launcher name is the label of whichever activity the home intent resolves to`() {
         homeResolvedTo("com.other.launcher", label = "Other Home")
 

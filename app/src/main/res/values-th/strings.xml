@@ -366,4 +366,5 @@
     <string name="unlock_app_question">ปลดล็อก %1$s ไหม</string>
     <string name="permission_blocked_message">สิทธิ์นี้ถูกปิดสำหรับตัวเรียกใช้</string>
     <string name="permission_blocked_open_settings">การตั้งค่าแอป</string>
+    <string name="home_launcher_not_set">ไม่ได้ตั้งค่า</string>
 </resources>

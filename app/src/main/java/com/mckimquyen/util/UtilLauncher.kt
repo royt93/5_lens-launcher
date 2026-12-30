@@ -11,6 +11,7 @@ import com.mckimquyen.ui.ActFakeLauncher
  * Utility for managing launcher related operations
  */
 object UtilLauncher {
+    private const val SYSTEM_PACKAGE = "android"
 
     private const val ACTION_HOME_SETTINGS = "android.settings.HOME_SETTINGS"
 
@@ -61,7 +62,10 @@ object UtilLauncher {
             @Suppress("DEPRECATION")
             application.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
         }
-        return res?.activityInfo?.loadLabel(application.packageManager)?.toString() ?: ""
+        val info = res?.activityInfo ?: return ""
+        // With no default chosen the home intent resolves to the system's own chooser, whose label is not a launcher.
+        return if (info.packageName == SYSTEM_PACKAGE) application.getString(com.mckimquyen.R.string.home_launcher_not_set)
+        else info.loadLabel(application.packageManager).toString()
     }
 
     @JvmStatic
