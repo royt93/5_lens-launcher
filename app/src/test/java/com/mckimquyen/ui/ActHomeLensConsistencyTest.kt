@@ -18,6 +18,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -71,6 +72,8 @@ class ActHomeLensConsistencyTest {
     fun tearDown() {
         controller.stop().destroy()
         settings.deleteLensSettings(lens.id)
+        settings.deleteLensSettings(SECOND)
+        settings.save(UtilSettings.KEY_ACTIVE_LENS_ID, lens.id)
         RAppsSingleton.instance.clearAllData()
     }
 
@@ -178,7 +181,36 @@ class ActHomeLensConsistencyTest {
         assertEquals(listOf("last" to 0, "first" to 1, "hidden" to 2), storedOrder())
     }
 
+    /** Starts home the way it starts after the process died with a pinch on the second lens still unanswered. */
+    private fun restartWithPendingPinchOnSecondLens(): LensView {
+        controller.stop().destroy()
+        runBlocking { dao.insertOrUpdate(LensWorkspace(SECOND, "Work", orderIndex = 1)) }
+        settings.saveDistortionFactor(SECOND, SAVED_CURVATURE)
+        settings.savePendingDistortionFactor(SECOND, PINCHED_CURVATURE)
+        settings.save(UtilSettings.KEY_ACTIVE_LENS_ID, SECOND)
+        controller = Robolectric.buildActivity(ActHome::class.java).create().start().postCreate(null).visible()
+        home = controller.get()
+        waitFor("the second lens page") { holder.pager().currentItem == 1 && holder.lensViewAt(1)?.liveDistortionFactor != null }
+        waitFor("the curvature message") { home.pinchCurvatureSnackbar?.isShown == true }
+        return requireNotNull(holder.lensViewAt(1))
+    }
+
+    @Test
+    fun `ignoring the curvature message after a process death undoes the pinch on screen`() {
+        val page = restartWithPendingPinchOnSecondLens()
+        assertEquals("positive control: the pinch was restored", PINCHED_CURVATURE, page.liveDistortionFactor ?: 0f, DELTA)
+
+        requireNotNull(home.pinchCurvatureSnackbar).dismiss()
+        waitFor("the message to go") { settings.getPendingDistortionFactor(SECOND) == null }
+
+        assertNull("the discarded curvature must not stay on screen", page.liveDistortionFactor)
+        assertEquals(SAVED_CURVATURE, settings.getDistortionFactor(SECOND), DELTA)
+    }
+
     private companion object {
+        const val SAVED_CURVATURE = 2.5f
+        const val PINCHED_CURVATURE = 3.9f
+        const val DELTA = 0.001f
         const val SECOND = "work"
         const val WAIT_MS = 5_000L
         const val POLL_MS = 10L

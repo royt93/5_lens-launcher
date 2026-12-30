@@ -939,8 +939,9 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
         pinchCurvatureLensId = lensId;
         pinchCurvatureSnackbar = Snackbar.make(root, message, Snackbar.LENGTH_LONG)
                 .setAction(R.string.pinch_save_default, v -> {
-                    if (showsLens(pinchedPage, lensId)) {
-                        pinchedPage.commitLiveDistortionFactor();
+                    LensView page = pageShowing(lensId, pinchedPage);
+                    if (page != null) {
+                        page.commitLiveDistortionFactor();
                     } else {
                         utilSettings.saveDistortionFactor(lensId, curvature);
                         utilSettings.clearPendingDistortionFactor(lensId);
@@ -952,14 +953,25 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
                         if (event == DISMISS_EVENT_ACTION) return;
                         // A newer pinch on the same lens replaced this message; its value is still waiting for an answer.
                         if (transientBottomBar != pinchCurvatureSnackbar && lensId.equals(pinchCurvatureLensId)) return;
-                        if (showsLens(pinchedPage, lensId)) {
-                            pinchedPage.resetLiveDistortionFactor();
+                        LensView page = pageShowing(lensId, pinchedPage);
+                        if (page != null) {
+                            page.resetLiveDistortionFactor();
                         } else {
                             utilSettings.clearPendingDistortionFactor(lensId);
                         }
                     }
                 });
         pinchCurvatureSnackbar.show();
+    }
+
+    /** A message restored after a process death is offered before its page becomes the active one, so the page is looked up when it is answered. */
+    private LensView pageShowing(String lensId, LensView pinchedPage) {
+        if (showsLens(pinchedPage, lensId)) return pinchedPage;
+        for (int i = 0; i < lensHolder.currentLenses().size(); i++) {
+            LensView page = lensHolder.lensViewAt(i);
+            if (showsLens(page, lensId)) return page;
+        }
+        return null;
     }
 
     private static boolean showsLens(LensView page, String lensId) {
