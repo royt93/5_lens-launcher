@@ -184,9 +184,8 @@ data class AppPersistent(
             if (packageName.isNullOrBlank() || name.isNullOrBlank()) return
             val clamped = count.coerceIn(0, MAX_STORED_NOTIFICATION_COUNT)
             RAppsSingleton.instance.updateAppState(packageName, name, notificationCount = clamped, userId = userId)
-            persist {
-                setNotificationCount(defaults(packageName, name, userId = userId), clamped)
-            }
+            val defaults = defaults(packageName, name, userId = userId)
+            persistLatest("badge", defaults.identifier) { setNotificationCount(defaults, clamped) }
         }
 
         @JvmStatic
