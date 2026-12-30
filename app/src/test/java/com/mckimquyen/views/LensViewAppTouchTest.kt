@@ -45,6 +45,7 @@ class LensViewAppTouchTest {
         const val STEP_MS = 16L
         const val SETTLE_MS = 1_500L
         const val SETTLE_STEP_MS = 100L
+        const val SLOW_PULL_STEPS = 60
     }
 
     private val launched = ArrayList<String>()
@@ -200,6 +201,21 @@ class LensViewAppTouchTest {
         drag(fromX = view.width / 2f, fromY = 10f, dx = 0f, dy = 300f)
         assertEquals("one pull, one search", 1, searches)
         assertTrue("a search pull must not launch an app (got $launched)", launched.isEmpty())
+    }
+
+    @Test
+    fun aSearchPullAfterAnEarlierLaunchDoesNotReopenThatApp() {
+        val (down, x, y) = panOutAndBackOntoAnIcon()
+        send(down, MotionEvent.ACTION_UP, x, y)
+        settle()
+        assertEquals("positive control: the first release opens one app", 1, launched.size)
+
+        var searches = 0
+        view.onSearchSwipeDownListener = OnSearchSwipeDownListener { searches++ }
+        drag(fromX = view.width / 2f, fromY = 10f, dx = 0f, dy = 300f, steps = SLOW_PULL_STEPS)
+
+        assertEquals("positive control: the pull opened search", 1, searches)
+        assertEquals("the pull must not reopen the earlier app (got $launched)", 1, launched.size)
     }
 
     @Test

@@ -2087,6 +2087,8 @@ class LensView : View {
                     mCurrentTapEligible = false
                     mCurrentTapSecond = false
                     mMoving = true
+                    // A swipe can end this pan without a release, and its hide animation must not open the previous release's app.
+                    mHideLaunchIndex = -1
                     gestureState = LensGestureState.PANNING
                     // FISH-008 Phase 2: only claim the gesture once a pan is actually confirmed -
                     // until then a ViewPager2 ancestor is free to decide (via its own slop/
