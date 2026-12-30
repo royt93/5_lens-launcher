@@ -114,8 +114,11 @@ public class RApplication extends android.app.Application {
                 // reclaiming memory across the whole system and this process may be killed.
                 Logger.d("RApplication: BitmapCache cleared, onTrimMemory level=" + level);
                 com.mckimquyen.util.BitmapCache.INSTANCE.clear();
+            } else if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+                // Only says the UI left the screen; BackgroundCacheTrimmer already trims for that, and a second cut would leave a quarter.
+                Logger.d("RApplication: UI hidden, BitmapCache left to BackgroundCacheTrimmer");
             } else if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) {
-                // Foreground and critically low (also covers UI_HIDDEN): still potentially
+                // Foreground and critically low: still potentially
                 // visible, so clearing fully would blank every icon on screen at once.
                 // Trim hard but keep half so most of what's on screen redraws instantly.
                 Logger.d("RApplication: BitmapCache trimmed to 50%, onTrimMemory level=" + level);

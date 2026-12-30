@@ -62,19 +62,14 @@ class RApplicationMemoryTrimIntegrationTest {
     }
 
     @Test
-    fun uiHidden_trimsHarderButDoesNotClear() {
-        // Regression guard: UI_HIDDEN (20) is numerically >= RUNNING_CRITICAL (15) and fires on
-        // every ordinary backgrounding (e.g. pressing Home) - it must not be treated as the
-        // same severity as a genuine deep-background reclaim.
+    fun uiHidden_leavesTheCacheToTheBackgroundTrimmer() {
+        // UI_HIDDEN (20) is numerically >= RUNNING_CRITICAL (15) and fires on every ordinary backgrounding (e.g. pressing Home), where
+        // BackgroundCacheTrimmer already halves the cache.
         val before = BitmapCache.sizeKb()
 
         application.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN)
 
-        assertTrue(
-            "UI_HIDDEN must not clear the cache outright",
-            BitmapCache.sizeKb() > 0
-        )
-        assertTrue(BitmapCache.sizeKb() <= before)
+        assertEquals(before, BitmapCache.sizeKb())
     }
 
     @Test
