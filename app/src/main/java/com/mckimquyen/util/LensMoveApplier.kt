@@ -3,25 +3,41 @@ package com.mckimquyen.util
 import com.mckimquyen.services.AppEventManager
 import com.mckimquyen.ui.settings.ResetSnapshot
 
-/** FISH-038: writes a lens-to-lens move through [UtilSettings] and gives back an exact undo snapshot. */
+/** FISH-038: writes a lens-to-lens move through [UtilSettings] and gives back what undo needs. */
 class LensMoveApplier(private val settings: UtilSettings) {
-    class Result(val snapshot: ResetSnapshot)
+    class Result(internal val appId: String, internal val lensIds: List<String>, internal val before: ResetSnapshot, internal val after: ResetSnapshot)
 
-    /** Writes the move and returns the undo snapshot, or null when nothing was changed. */
+    /** Writes the move and returns what [undo] needs, or null when nothing was changed. */
     fun move(appId: String, sourceLensId: String, targetLensId: String): Result? {
         if (sourceLensId == targetLensId) return null
         val (newSource, newTarget) = LensMovePlan.plan(appId, stateOf(sourceLensId), stateOf(targetLensId)) ?: return null
-        val snapshot = settings.snapshotKeys(keysOf(sourceLensId) + keysOf(targetLensId))
+        val keys = keysOf(sourceLensId) + keysOf(targetLensId)
+        val before = settings.snapshotKeys(keys)
         write(sourceLensId, newSource)
         write(targetLensId, newTarget)
         AppEventManager.notifyLensScopeChanged(sourceLensId)
         AppEventManager.notifyLensScopeChanged(targetLensId)
-        return Result(snapshot)
+        return Result(appId, listOf(sourceLensId, targetLensId), before, settings.snapshotKeys(keys))
     }
 
-    /** Puts the snapshot back; false (nothing refreshed) when the write failed. */
-    fun undo(snapshot: ResetSnapshot): Boolean {
-        val restored = settings.restoreKeys(snapshot)
+    /** Takes back only this move; false (nothing refreshed) when the write failed. A key edited since the move keeps that edit. */
+    fun undo(move: Result): Boolean {
+        val now = settings.snapshotKeys(move.before.values.keys).values
+        val next = now.mapValuesTo(HashMap()) { (key, current) ->
+            val old = move.before.values[key]
+            when {
+                current == move.after.values[key] -> old
+                current is Set<*> -> if ((old as? Set<*>)?.contains(move.appId) == true) current + move.appId else current - move.appId
+                else -> current
+            }
+        }
+        move.lensIds.forEach { lensId ->
+            val scopeKey = settings.lensKey(UtilSettings.KEY_LENS_APP_SCOPE, lensId)
+            val selection = next[settings.lensKey(UtilSettings.KEY_LENS_APP_SELECTION, lensId)] as? Set<*>
+            // Same safeguard as LensAppScopeEditor.apply: an empty selection means "show everything".
+            if (next[scopeKey] == LensAppScope.SELECTED.name && selection.isNullOrEmpty()) next[scopeKey] = LensAppScope.ALL.name
+        }
+        val restored = settings.restoreKeys(ResetSnapshot(next))
         if (restored) AppEventManager.notifyLensScopeChanged(null)
         return restored
     }

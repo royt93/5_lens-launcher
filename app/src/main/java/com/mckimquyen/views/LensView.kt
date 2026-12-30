@@ -1498,7 +1498,7 @@ class LensView : View {
         val settings = mUtilSettings ?: return
         val applier = LensMoveApplier(settings)
         val result = applier.move(LensAppScope.identifierOf(app), lensId, targetLensId) ?: return
-        onAppMovedToLensListener?.onAppMoved(targetName) { applier.undo(result.snapshot) }
+        onAppMovedToLensListener?.onAppMoved(targetName) { applier.undo(result) }
     }
 
     @androidx.annotation.VisibleForTesting

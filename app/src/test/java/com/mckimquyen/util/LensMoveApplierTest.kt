@@ -78,7 +78,7 @@ class LensMoveApplierTest {
 
         val result = requireNotNull(applier.move(id, source, target))
         assertTrue(keys(target).any(raw()::contains))
-        assertTrue(applier.undo(result.snapshot))
+        assertTrue(applier.undo(result))
 
         before.forEach { (key, value) ->
             assertEquals(key, value, raw().all[key])
@@ -92,9 +92,44 @@ class LensMoveApplierTest {
 
         val result = requireNotNull(applier.move(id, source, target))
         assertEquals("keep", raw().getString(sentinel, null))
-        applier.undo(result.snapshot)
+        applier.undo(result)
 
         assertEquals("keep", raw().getString(sentinel, null))
+    }
+
+    @Test
+    fun `undo keeps an app hidden after the move`() {
+        val result = requireNotNull(applier.move(id, source, target))
+        settings.saveLensHiddenAppIds(source, settings.getLensHiddenAppIds(source) + other)
+
+        applier.undo(result)
+
+        assertEquals("only the moved app comes back", setOf(other), settings.getLensHiddenAppIds(source))
+    }
+
+    @Test
+    fun `undo keeps a selection made after the move and still returns the app`() {
+        settings.saveLensAppScope(source, LensAppScope.SELECTED)
+        settings.saveLensAppSelection(source, setOf(id))
+        val result = requireNotNull(applier.move(id, source, target))
+        LensAppScopeEditor(settings).apply(source, setOf(other))
+
+        applier.undo(result)
+
+        assertEquals(LensAppScope.SELECTED, settings.getLensAppScope(source))
+        assertEquals(setOf(other, id), settings.getLensAppSelection(source))
+    }
+
+    @Test
+    fun `undo never leaves a lens selecting nothing`() {
+        settings.saveLensAppScope(target, LensAppScope.SELECTED)
+        settings.saveLensAppSelection(target, setOf(other))
+        val result = requireNotNull(applier.move(id, source, target))
+        settings.saveLensAppSelection(target, setOf(id))
+
+        applier.undo(result)
+
+        assertEquals("an empty selection must mean everything, not a blank lens", LensAppScope.ALL, settings.getLensAppScope(target))
     }
 
     @Test
@@ -138,7 +173,7 @@ class LensMoveApplierTest {
             assertTrue("the last notified lens must be the target: $seen", seen.contains(target))
             seen.clear()
 
-            applier.undo(result.snapshot)
+            applier.undo(result)
 
             assertEquals(1, seen.size)
         } finally {
