@@ -178,7 +178,9 @@ public final class HomeQuickActionDelegate {
             boolean refused = com.mckimquyen.search.PermissionAskedFlags.recordResult(activity(), flagKey, permissions, grantResults,
                     permissionFor(requestCode));
             // No rationale after a refusal means Android will not show its dialog again.
-            if (refused && !ActivityCompat.shouldShowRequestPermissionRationale(activity(), permissionFor(requestCode))) {
+            // Approximate location only: the SSID stays unreadable and the row is not offered again, so this is the way back too.
+            boolean approximateOnly = requestCode == REQUEST_CODE_WIFI_SSID && isAnyGranted(grantResults);
+            if (refused && (approximateOnly || !ActivityCompat.shouldShowRequestPermissionRationale(activity(), permissionFor(requestCode)))) {
                 offerAppSettings();
             }
         }
@@ -195,6 +197,11 @@ public final class HomeQuickActionDelegate {
             default:
                 break;
         }
+    }
+
+    private static boolean isAnyGranted(int[] grantResults) {
+        for (int result : grantResults) if (result == PackageManager.PERMISSION_GRANTED) return true;
+        return false;
     }
 
     private void offerAppSettings() {

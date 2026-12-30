@@ -47,7 +47,10 @@ class HomeQuickActionBlockedPermissionTest {
         controller.pause().stop().destroy()
     }
 
-    private fun answerCamera(result: Int) {
+    private fun answerCamera(result: Int) =
+        answer(HomeQuickActionDelegate.REQUEST_CODE_CAMERA, arrayOf(Manifest.permission.CAMERA), intArrayOf(result))
+
+    private fun answer(requestCode: Int, permissions: Array<String>, results: IntArray) {
         val delegate = HomeQuickActionDelegate(object : HomeQuickActionHost {
             override fun activity() = this@HomeQuickActionBlockedPermissionTest.activity
             override fun searchText(): CharSequence = ""
@@ -58,8 +61,21 @@ class HomeQuickActionBlockedPermissionTest {
             "quickActionRow" to View(activity), "quickActionDivider" to View(activity),
             "tvQuickActionLabel" to TextView(activity), "tvQuickActionValue" to TextView(activity)
         ).forEach { (name, view) -> HomeQuickActionDelegate::class.java.getDeclaredField(name).apply { isAccessible = true }.set(delegate, view) }
-        delegate.onPermissionResult(HomeQuickActionDelegate.REQUEST_CODE_CAMERA, arrayOf(Manifest.permission.CAMERA), intArrayOf(result))
+        delegate.onPermissionResult(requestCode, permissions, results)
         shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    @Test
+    fun `granting only approximate location offers the app settings`() {
+        shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION, true)
+
+        answer(
+            HomeQuickActionDelegate.REQUEST_CODE_WIFI_SSID,
+            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+            intArrayOf(PackageManager.PERMISSION_DENIED, PackageManager.PERMISSION_GRANTED)
+        )
+
+        assertEquals("This permission is turned off for the launcher.", message())
     }
 
     private fun message() = activity.findViewById<TextView>(com.google.android.material.R.id.snackbar_text)?.text?.toString()
