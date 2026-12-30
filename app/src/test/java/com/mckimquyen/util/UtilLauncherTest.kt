@@ -73,6 +73,16 @@ class UtilLauncherTest {
     }
 
     @Test
+    @Config(sdk = [28])
+    fun `the not set wording follows the language picked in the app`() {
+        homeResolvedTo("android", label = "Complete action using")
+        val config = android.content.res.Configuration(application.resources.configuration).apply { setLocale(java.util.Locale("vi")) }
+        val screen = application.createConfigurationContext(config)
+
+        assertEquals("Chưa đặt", UtilLauncher.getNameHomeLauncher(application, screen))
+    }
+
+    @Test
     fun `the home launcher name is the label of whichever activity the home intent resolves to`() {
         homeResolvedTo("com.other.launcher", label = "Other Home")
 

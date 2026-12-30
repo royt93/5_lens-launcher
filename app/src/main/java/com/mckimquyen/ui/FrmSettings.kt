@@ -458,7 +458,7 @@ class FrmSettings : Fragment(), SettingsInterface {
                 val currentActivity = activity
                 val resolved = currentActivity?.let {
                     launcherResolveCountForTest++
-                    UtilLauncher.getNameHomeLauncher(it.application)
+                    UtilLauncher.getNameHomeLauncher(it.application, it)
                 }.orEmpty()
                 cachedHomeLauncherLabel = resolved
                 homeLauncherLabelDirty = false

@@ -49,7 +49,9 @@ object UtilLauncher {
         return isDefault
     }
 
-    fun getNameHomeLauncher(application: Application): String {
+    /** [textContext] is the screen asking: before API 33 only it carries the language picked in the app. */
+    @JvmOverloads
+    fun getNameHomeLauncher(application: Application, textContext: Context = application): String {
         val intent = Intent(Intent.ACTION_MAIN).apply {
             addCategory(Intent.CATEGORY_HOME)
         }
@@ -64,7 +66,7 @@ object UtilLauncher {
         }
         val info = res?.activityInfo ?: return ""
         // With no default chosen the home intent resolves to the system's own chooser, whose label is not a launcher.
-        return if (info.packageName == SYSTEM_PACKAGE) application.getString(com.mckimquyen.R.string.home_launcher_not_set)
+        return if (info.packageName == SYSTEM_PACKAGE) textContext.getString(com.mckimquyen.R.string.home_launcher_not_set)
         else info.loadLabel(application.packageManager).toString()
     }
 
