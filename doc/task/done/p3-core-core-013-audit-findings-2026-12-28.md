@@ -238,6 +238,12 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - Dialog title: the reward-not-received dialogs now use new `vip_reward_none_title` ("No reward" and 16 translations, AI translation) instead of "Failed". `vip_failed_title` stays for code activation errors. Test `VipRewardStringsTest`. Commit `390e16d9`. Seen on Pixel: closing the rewarded ad early now shows title "Chưa có thưởng" with the new message (`evidence/round13/pixel_debug_20261230_reward_none_title.png`). A cold start showed an App Open Test Ad first (closed with Back, labelled "Quảng cáo thử nghiệm").
 
 
+- Final AAB and APK at `2282dbf0` (production release): build OK, signing contract OK, `check_r8_margin.py` DEX 8.44 MB, scores 60.21 / 59.30 / 59.67. Hashes (first 16 hex): AAB `38fde5126a58556e`, APK `31e9503366c51d3a`.
+- Signed release on Pixel (debug uninstalled first, pre-approved; the app database was lost and the Terms dialog came back): the Test Ad label was on the rewarded ad. Back about 1 s after the ad appeared gave the dialog "Chưa có thưởng" with the new message (`evidence/round13/pixel_release_20261230_reward_none_title.png`). Two earlier tries let the countdown finish, so the reward was granted (VIP 3 days) and I revoked it through "Thu hồi VIP"; VIP is off. 0 FATAL.
+- NOT repeated on the release build: the About-after-recreate check. The first About tap went straight to `ActAbout` with no interstitial shown (not loaded or on cooldown), so there was no ad to recreate over; the proof of that fix stays the debug old/new comparison above.
+- During the retries one tap landed on the banner Test Ad area once and opened the store page; harmless on a Test Ad.
+- Pixel restored: debug build `2026.12.29` (data lost again, Terms dialog cancelled by adb as the owner allowed), `font_scale` 1.0, night mode `no`, animation scales 1.0, default launcher `nexuslauncher`.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
