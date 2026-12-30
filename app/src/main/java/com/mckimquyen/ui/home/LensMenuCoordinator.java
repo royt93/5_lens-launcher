@@ -515,7 +515,9 @@ public final class LensMenuCoordinator {
                 clearPendingAutoExportLensAndNotifyFailure();
                 return Unit.INSTANCE;
             }
-            PolaroidExportHelper.exportContactSheetAsync(activity, liveView, specs, liveView, activeLensId, pages::get, this::onExportDone);
+            // A swipe during the read rebinds the page to another lens; then every lens is drawn from its own temporary view.
+            LensView live = activeLensId.equals(liveView.getLensId()) ? liveView : null;
+            PolaroidExportHelper.exportContactSheetAsync(activity, liveView, specs, live, activeLensId, pages::get, this::onExportDone);
             return Unit.INSTANCE;
         });
     }

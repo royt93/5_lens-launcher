@@ -222,6 +222,28 @@ class ActHomeLensConsistencyTest {
     }
 
     @Test
+    fun `a page swiped away while the share loads is not drawn as the shared lens`() {
+        secondLensWithItsOwnOrder()
+        val view = page()
+        home.setActiveLensView(view)
+        var liveView: Any? = "not called"
+        Mockito.mockStatic(PolaroidExportHelper::class.java) { call ->
+            if (call.method.name == "exportContactSheetAsync") liveView = call.arguments[LIVE_VIEW_ARGUMENT]
+            null
+        }.use {
+            home.exportActiveLensImage()
+            shadowOf(Looper.getMainLooper()).idle()
+            val dialog = requireNotNull(home.lensDialog)
+            dialog.listView.performItemClick(null, 1, 1L)
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).performClick()
+            view.lensId = SECOND
+            waitFor("the export to start") { liveView != "not called" }
+        }
+
+        assertEquals("a page that now shows another lens must not be captured", null, liveView)
+    }
+
+    @Test
     fun `the move target chooser closes with its page`() {
         secondLensWithItsOwnOrder()
         val view = page()
@@ -264,6 +286,7 @@ class ActHomeLensConsistencyTest {
 
     private companion object {
         const val APPS_ARGUMENT = 5
+        const val LIVE_VIEW_ARGUMENT = 3
         const val SAVED_CURVATURE = 2.5f
         const val PINCHED_CURVATURE = 3.9f
         const val DELTA = 0.001f
