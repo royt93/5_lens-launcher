@@ -53,6 +53,7 @@ class ActSettingsPostAdNavigationTest {
     fun `callback of a screen that is finishing drops the target`() {
         val controller = Robolectric.buildActivity(ActSettings::class.java).setup()
         val old = controller.get()
+        controller.pause()
         old.finish()
 
         old.finishAdNavigation(PostAdTarget.ABOUT)
