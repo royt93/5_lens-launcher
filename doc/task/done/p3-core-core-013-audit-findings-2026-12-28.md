@@ -394,7 +394,7 @@ The owner picked every item.
   - A. If the process dies between the Room write and the preference write of an import, startup recovery keeps a row the failed import added for an app that had none, so that app stays as the import set it (for example hidden).
   - B. A legacy schema-v1 import that runs before the app list is loaded reports success and imports nothing.
   - C. An import replaces the content of a locked lens without asking to unlock it; the lock itself and app locks are kept.
-- Device check on A50s with a signed release built at `6a316b1f`: in "Accessible List" mode the search bar, list and first row bounds after a rotation equal a cold start, in both orientations. The About header icon takes the 64dp margin of a wide window after a rotation, so on this phone it is smaller in landscape (the same as opening the screen already rotated). 0 app crashes. Lens mode and auto-rotate restored.
+- Device check on A50s with a signed release built at `6a316b1f`: in "Accessible List" mode the search bar, list and first row bounds after a rotation equal a cold start, in both orientations. The About header icon takes the 64dp margin of a wide window after a rotation, so on this phone (891dp wide in landscape) the icon is smaller than in portrait, as `values-w820dp` asks. Opening About already in landscape was not checked. 0 app crashes. Lens mode and auto-rotate restored.
 
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
