@@ -629,7 +629,7 @@ public final class LensMenuCoordinator {
                 android.R.string.ok, indexes -> {
                     Set<String> chosen = new HashSet<>();
                     for (int index : indexes) if (index >= 0 && index < ids.length) chosen.add(ids[index]);
-                    editor.apply(lens.getId(), chosen);
+                    editor.applyShown(lens.getId(), new HashSet<>(java.util.Arrays.asList(ids)), chosen, installedAppIds());
                     return Unit.INSTANCE;
                 }, null);
         host.setDialog(dialog);
@@ -638,6 +638,13 @@ public final class LensMenuCoordinator {
 
     public void showHiddenLensAppsDialog(String lensId) {
         Activity activity = host.activity();
+    private static Set<String> installedAppIds() {
+        Set<String> ids = new HashSet<>();
+        List<App> installed = RAppsSingleton.getInstance().getApps();
+        if (installed != null) for (App app : installed) ids.add(LensAppScope.identifierOf(app));
+        return ids;
+    }
+
         UtilSettings settings = host.settings();
         if (settings == null) return;
         Set<String> hidden = settings.getLensHiddenAppIds(lensId);

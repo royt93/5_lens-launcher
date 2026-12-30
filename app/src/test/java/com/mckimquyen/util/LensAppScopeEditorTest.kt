@@ -112,6 +112,19 @@ class LensAppScopeEditorTest {
     }
 
     @Test
+    fun `unticking an app on an ALL lens keeps the apps the checklist did not show`() {
+        assertEquals(LensAppScope.SELECTED, editor.applyShown(lens, setOf("a-A", "b-B"), setOf("a-A"), all))
+        assertEquals(setOf("a-A", "c-C"), settings.getLensAppSelection(lens))
+    }
+
+    @Test
+    fun `unticking every shown app shows everything instead of a blank lens`() {
+        editor.apply(lens, setOf("a-A", "c-C"))
+        assertEquals(LensAppScope.ALL, editor.applyShown(lens, setOf("a-A", "b-B"), emptySet(), all))
+        assertEquals(emptySet<String>(), settings.getLensAppSelection(lens))
+    }
+
+    @Test
     fun `null lens id edits the default lens`() {
         editor.apply(null, setOf("a-A"))
         assertEquals(setOf("a-A"), settings.getLensAppSelection(com.mckimquyen.model.LensWorkspace.DEFAULT_LENS_ID))

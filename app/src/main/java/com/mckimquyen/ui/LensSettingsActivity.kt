@@ -268,7 +268,8 @@ class LensSettingsActivity : ActBase() {
                         if (hiddenOnly) {
                             settings.saveLensHiddenAppIds(id, settings.getLensHiddenAppIds(id) - picked)
                             AppEventManager.notifyLensScopeChanged(id)
-                        } else LensAppScopeEditor(settings).apply(id, picked)
+                        } else LensAppScopeEditor(settings)
+                            .applyShown(id, ids.toSet(), picked, targetApps.mapTo(HashSet()) { it.identifier })
                     }
                 }
             }, null)
