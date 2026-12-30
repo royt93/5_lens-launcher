@@ -830,6 +830,13 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
         if (hasFocus && searchController != null) searchController.onWindowFocusGained();
     }
 
+    /** Lenses are also added, renamed and deleted in LensManagementActivity, whose Back returns here without a new intent. */
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        refreshLensList();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
