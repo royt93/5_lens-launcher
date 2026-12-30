@@ -282,6 +282,34 @@ Three read-only reviewers; every finding was re-read in the code. The owner pick
 - Not run: release build and AAB with the 7 fixes, full androidTest suite. Pickers, undo, "Choose apps" and position numbers were not driven by hand on the device; host tests cover them.
 - Pixel restored: test APK removed, debug build of this round installed with its data cleared, default launcher `nexuslauncher`, `font_scale` 1.0.
 
+## Round 31 (two leftovers of round 30, release smoke, read-only audit, then four fixes)
+
+Leftovers of round 30:
+
+- The PLAUSIBLE curvature item was real, reproduced by a host test: after a process death the message is offered before its page is the active one, so ignoring it cleared the stored value but the lens stayed curved until the next start. Commit `487cde52`. Host test only.
+- `LanguageSheetKeyboardAfterRecreateTest` was not an app bug: on cleared app data the Terms dialog opens over the sheet after the recreate and takes the keyboard. The test now answers that dialog first. Commit `2aca41f9`.
+
+Signed release on the Pixel with the round 30 fixes and `487cde52` (APK `68bda9bad3e44ace`): deleted lens gone from home, language sheet not back after a return and a restart, search pull-down reopened the previous app 0 of 3, launcher mode picker, About after a labelled Test Ad, 5 cold starts, 0 FATAL. Not tried on it: a locked app, the curvature case. The four fixes below are newer than this APK.
+
+Three read-only reviewers. The owner picked "fix all 4" of the first report; each fix had a failing host test first.
+
+- With battery saver on, animations off or a hot device, a two-finger pinch opened the app under the first finger. Commit `ec59efd6`. Host test with real touch events; not driven by hand, adb cannot send two fingers. `LensViewPhysicsSamplingIntegrationTest` asserted the old state as a stand-in for the motion sample and now reads the sample itself (`b2e802a6`).
+- A pinned focus kept its old point after a rotation, possibly off screen. It is now dropped when the width changes or the point is off screen. Commit `7575525b`. Pixel: `evidence/round13/pixel_20261230_round31_pin_dropped_on_rotation.png`.
+- A shared sheet drew every lens with the order, pins and hidden apps of the active lens. Commit `c2fd97de`. Pixel, image built and not sent: `pixel_20261230_round31_share_sheet_own_order.png`.
+- The "Move to lens" chooser was not closed with its page (window leak). Commit `7ba81050`. Host test only.
+- Host suite 2342 tests, 0 failures in the last run. One earlier full run had a single `OutOfMemoryError` in `LayoutBackupIoBoundedReadTest`; the class passes alone 3 of 3 and three later full runs were clean. Same heap limit as noted in round 29. Lint 0 errors, 9 warnings. Pixel: 129 related instrumented tests OK.
+
+Open, re-read in the code, not changed, waiting for the owner:
+
+- `LensAppScopeEditor.applyShown` (gap left by round 30): once a lens shows selected apps, ticking every box again does not return it to "everything", so apps installed later never appear on it.
+- `UtilIconPackManager.getIconForPackage` looks an icon up by package, so with an icon pack every launcher entry of one package gets the icon of its main activity.
+- `ext/Biometric.kt`: the text of the lock prompt is hardcoded English and shows the package name.
+- `night_modes` and `backgrounds` in `arrays.xml` exist only in English. Translating `night_modes` alone would break the setting, because the picker maps the shown text back to the mode.
+- `TaskUpdateApps`: a failed app scan (full disk, broken database) leaves an empty grid with no message and no retry. PLAUSIBLE, needs such a failure.
+- `RApplication.onTrimMemory` and `BackgroundCacheTrimmer` both halve the icon cache when the app goes to the background. PLAUSIBLE: visible blank icons on return were not measured.
+
+Not run: release build and AAB with the four fixes, full androidTest suite. Pixel restored: test APK removed, debug build of this round with cleared data, rotation, `font_scale` and animation scales as before, default launcher `nexuslauncher`.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
