@@ -131,7 +131,7 @@ class LensViewPhysicsSamplingIntegrationTest {
             setAnimatorScale(REDUCED_SCALE)
             instrumentation.runOnMainSync {
                 dispatchPointerDown(downTime)
-                assertEquals("gesture must keep reduced-motion value sampled on ACTION_DOWN", LensGestureState.PINCHING, lensView.gestureState)
+                assertEquals("gesture must keep reduced-motion value sampled on ACTION_DOWN", false, sampledReduceMotion())
                 dispatch(MotionEvent.ACTION_CANCEL, downTime, downTime + EVENT_STEP_MS, 300f, 500f)
             }
 
@@ -139,7 +139,7 @@ class LensViewPhysicsSamplingIntegrationTest {
             instrumentation.runOnMainSync {
                 dispatch(MotionEvent.ACTION_DOWN, nextDownTime, nextDownTime, 300f, 500f)
                 dispatchPointerDown(nextDownTime)
-                assertEquals("next gesture must sample the new reduced-motion value", LensGestureState.IDLE, lensView.gestureState)
+                assertEquals("next gesture must sample the new reduced-motion value", true, sampledReduceMotion())
                 dispatch(MotionEvent.ACTION_CANCEL, nextDownTime, nextDownTime + EVENT_STEP_MS, 300f, 500f)
             }
 
@@ -158,13 +158,16 @@ class LensViewPhysicsSamplingIntegrationTest {
             instrumentation.runOnMainSync {
                 dispatch(MotionEvent.ACTION_DOWN, afterUpDownTime, afterUpDownTime, 300f, 500f)
                 dispatchPointerDown(afterUpDownTime)
-                assertEquals("ACTION_UP must clear the prior gesture sample", LensGestureState.IDLE, lensView.gestureState)
+                assertEquals("ACTION_UP must clear the prior gesture sample", true, sampledReduceMotion())
                 dispatch(MotionEvent.ACTION_CANCEL, afterUpDownTime, afterUpDownTime + EVENT_STEP_MS, 300f, 500f)
             }
         } finally {
             setAnimatorScale(originalScale)
         }
     }
+
+    private fun sampledReduceMotion(): Any? =
+        LensView::class.java.getDeclaredField("mGestureReduceMotion").apply { isAccessible = true }.get(lensView)
 
     private fun dispatchPointerDown(downTime: Long) {
         val properties = arrayOf(
