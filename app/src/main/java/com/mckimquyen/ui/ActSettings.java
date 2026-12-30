@@ -171,6 +171,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         AdManager.INSTANCE.setCurrentActivity(this);
         menuDispatcher = new SettingsMenuDispatcher(this);
         setupViews();
+        observeAppLoadFailure();
 
         // Observe app events using LiveData
         AppEventManager.INSTANCE.getAppsLoaded().observe(this, data -> {

@@ -8,9 +8,14 @@ import android.widget.Toast
 import androidx.annotation.LayoutRes
 import androidx.core.content.ContextCompat
 import androidx.appcompat.R as AppCompatR
+import androidx.lifecycle.asLiveData
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.snackbar.Snackbar
 import com.mckimquyen.R
+import com.mckimquyen.app.RApplication
+import com.mckimquyen.app.RAppsSingleton
 import com.mckimquyen.services.AppEventManager
+import com.mckimquyen.services.AppRefreshState
 import com.mckimquyen.util.UtilSettings
 
 open class ActBase : BaseActivity() {
@@ -37,6 +42,21 @@ open class ActBase : BaseActivity() {
             if (shouldShowSaveFailure(lastSeen, count)) {
                 lastSeen = count
                 Toast.makeText(this, R.string.error_save_failed, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    /** For the screens that list apps: a failed scan leaves them empty, so say it and offer another try. A list already shown stays as it is. */
+    protected fun observeAppLoadFailure() {
+        val pipeline = (application as? RApplication)?.appRefreshPipeline ?: return
+        var message: Snackbar? = null
+        pipeline.state.asLiveData().observe(this) { state ->
+            message?.dismiss()
+            message = null
+            if (state is AppRefreshState.Error && RAppsSingleton.instance.apps.isNullOrEmpty()) {
+                message = Snackbar.make(findViewById(android.R.id.content), R.string.error_too_many_apps, Snackbar.LENGTH_INDEFINITE)
+                    .setAction(R.string.button_retry) { pipeline.execute() }
+                    .also { it.show() }
             }
         }
     }

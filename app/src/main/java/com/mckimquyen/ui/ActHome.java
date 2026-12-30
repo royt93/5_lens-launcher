@@ -314,6 +314,8 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
         refreshLensList();
         assignApps(Objects.requireNonNull(Objects.requireNonNull(RAppsSingleton.getInstance()).getApps()));
 
+        observeAppLoadFailure();
+
         // Observe app events using LiveData
         AppEventManager.INSTANCE.getAppsLoaded().observe(this,
                 data -> assignApps(Objects.requireNonNull(RAppsSingleton.getInstance().getApps())));
