@@ -278,6 +278,8 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         adVipDelegate.onResume(this, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isVip);
         adView = adVipDelegate.getBannerView();
         bindToolbarVipBadge();
+        PostAdTarget waitingTarget = PostAdNavigation.INSTANCE.attach(postAdListener);
+        if (waitingTarget != null) navigateAfterAd(waitingTarget);
 
         // 1. Show Terms and Privacy Policy dialog only once per session
         if (utilSettings != null && !hasShownTermsDialog) {
@@ -342,6 +344,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
 
     @Override
     protected void onPause() {
+        PostAdNavigation.INSTANCE.detach(postAdListener);
         adVipDelegate.onPause();
         dismissAllDialogs();
         super.onPause();
@@ -356,10 +359,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
             if (!interstitialGate.tryAcquire()) return;
             AdManager.INSTANCE.showInterstitial(this, aBoolean -> {
                 interstitialGate.release();
-                if (ActivityKt.isGone(this)) return Unit.INSTANCE;
-                Intent homeIntent = SettingsIntentHelper.createHomeLauncherIntent();
-                startActivity(homeIntent);
-                finish();
+                finishAdNavigation(PostAdTarget.HOME);
                 return Unit.INSTANCE;
             });
         } else {
@@ -379,14 +379,32 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
 
     private final InFlightGate interstitialGate = new InFlightGate();
 
+    private final PostAdNavigation.Listener postAdListener = this::navigateAfterAd;
+
+    private void finishAdNavigation(PostAdTarget target) {
+        if (ActivityKt.isGone(this)) {
+            PostAdNavigation.INSTANCE.dispatch(target);
+        } else {
+            navigateAfterAd(target);
+        }
+    }
+
+    private void navigateAfterAd(PostAdTarget target) {
+        if (ActivityKt.isGone(this)) return;
+        if (target == PostAdTarget.HOME) {
+            startActivity(SettingsIntentHelper.createHomeLauncherIntent());
+            finish();
+        } else {
+            startActivity(SettingsIntentHelper.createAboutIntent(ActSettings.this));
+            overridePendingTransition(R.anim.a_slide_in_left, R.anim.a_slide_out_right);
+        }
+    }
+
     private final SafeClickListener aboutAdGate = new SafeClickListener(SafeClickListenerKt.AD_ACTION_CLICK_INTERVAL_MS, view -> {
         if (!interstitialGate.tryAcquire()) return Unit.INSTANCE;
         AdManager.INSTANCE.showInterstitial(this, aBoolean -> {
             interstitialGate.release();
-            if (ActivityKt.isGone(this)) return Unit.INSTANCE;
-            Intent aboutIntent = SettingsIntentHelper.createAboutIntent(ActSettings.this);
-            startActivity(aboutIntent);
-            overridePendingTransition(R.anim.a_slide_in_left, R.anim.a_slide_out_right);
+            finishAdNavigation(PostAdTarget.ABOUT);
             return Unit.INSTANCE;
         });
         return Unit.INSTANCE;
