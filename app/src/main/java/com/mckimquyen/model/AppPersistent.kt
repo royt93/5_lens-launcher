@@ -121,7 +121,8 @@ data class AppPersistent(
 
         /** Returns once every write started before this call has finished, so a read that follows sees it. */
         internal suspend fun awaitPendingWrites() {
-            pendingWrites.toList().joinAll()
+            // Not toList(): it reads the size and then the first element, and throws when that write finishes in between.
+            ArrayList(pendingWrites).joinAll()
         }
 
         /** @param onFailure runs after a real (non-cancellation) failure, before the UI is told. */
