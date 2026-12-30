@@ -72,6 +72,7 @@ fun Context?.openUrlInBrowser(
             this.startActivity(i)
         } catch (e: Exception) {
             e.printStackTrace()
+            android.widget.Toast.makeText(this, com.mckimquyen.R.string.error_app_not_found, android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 }

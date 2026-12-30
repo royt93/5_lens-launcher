@@ -195,12 +195,7 @@ fun Activity.rateApp(
         )
     } catch (e: android.content.ActivityNotFoundException) {
         e.printStackTrace()
-        this.startActivity(
-            Intent(
-                Intent.ACTION_VIEW,
-                "http://play.google.com/store/apps/details?id=$packageName".toUri()
-            )
-        )
+        openUrlInBrowser("http://play.google.com/store/apps/details?id=$packageName", null, false)
     }
 }
 
