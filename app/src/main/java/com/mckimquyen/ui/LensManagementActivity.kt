@@ -168,6 +168,8 @@ class LensManagementActivity : ActBase() {
             } else false
         }
         val manageLensId = intent.getStringExtra(EXTRA_MANAGE_LENS_ID)
+        // A one-shot request: a later recreate must not switch edit mode on again.
+        intent.removeExtra(EXTRA_MANAGE_LENS_ID)
         val restoredEditing = savedInstanceState?.getBoolean(STATE_EDITING) == true
         val restoredSelection = savedInstanceState?.getStringArrayList(STATE_SELECTED).orEmpty()
         adapter = LensGroupAdapter(
