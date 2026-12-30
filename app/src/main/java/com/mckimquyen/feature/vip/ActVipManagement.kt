@@ -45,6 +45,7 @@ class ActVipManagement : ActBase() {
     // lifecycle callback or listener that could read it can run.
     private lateinit var binding: ActVipManagementBinding
 
+    private var openDialog: androidx.appcompat.app.AlertDialog? = null
     private var countDownTimer: CountDownTimer? = null
     private var pulseAnimator: ObjectAnimator? = null
     private var shimmerAnimator: ObjectAnimator? = null
@@ -168,7 +169,7 @@ class ActVipManagement : ActBase() {
         })
 
         binding.btnRevokeVip.setOnClickListener {
-            MaterialAlertDialogBuilder(this, R.style.MaterialYouDialogTheme) // BUG-9: theme overlay provides colorSurface
+            show(MaterialAlertDialogBuilder(this, R.style.MaterialYouDialogTheme) // BUG-9: theme overlay provides colorSurface
                 .setTitle(R.string.vip_revoke_all_confirm_title)
                 .setMessage(R.string.vip_revoke_all_confirm_message)
                 .setPositiveButton(R.string.confirm) { _, _ ->
@@ -179,8 +180,7 @@ class ActVipManagement : ActBase() {
                     vipPrefs.clearVipDays()
                     bindUi()
                 }
-                .setNegativeButton(R.string.cancel, null)
-                .show()
+                .setNegativeButton(R.string.cancel, null))
         }
 
         binding.tvPrivacyPolicy.setOnClickListener {
@@ -316,7 +316,7 @@ class ActVipManagement : ActBase() {
         if (iconRes != null) {
             builder.setIcon(iconRes)
         }
-        builder.show()
+        show(builder)
     }
 
     private fun animateEnableButton(button: android.widget.Button, enabled: Boolean) {
@@ -517,7 +517,15 @@ class ActVipManagement : ActBase() {
         }
     }
 
+    private fun show(builder: MaterialAlertDialogBuilder) {
+        openDialog?.dismiss()
+        openDialog = builder.show()
+    }
+
     override fun onDestroy() {
+        // A recreate (font size, dark mode) must not leave a dialog window behind.
+        openDialog?.dismiss()
+        openDialog = null
         countDownTimer?.cancel()
         countDownTimer = null
         pulseAnimator?.cancel()
