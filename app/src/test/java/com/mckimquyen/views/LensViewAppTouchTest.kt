@@ -51,11 +51,12 @@ class LensViewAppTouchTest {
     private val launched = ArrayList<String>()
     private lateinit var view: LensView
     private lateinit var activity: Activity
+    private lateinit var apps: ArrayList<App>
 
     @Before
     fun setUp() {
         BitmapCache.init(RuntimeEnvironment.getApplication())
-        val apps = ArrayList((0 until APP_COUNT).map { i ->
+        apps = ArrayList((0 until APP_COUNT).map { i ->
             App(id = i, packageName = "com.touch.t$i", name = "T$i", label = "T $i", iconCacheKey = "toucht#$i")
         })
         val icon = Bitmap.createBitmap(ICON_PX, ICON_PX, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
@@ -64,7 +65,7 @@ class LensViewAppTouchTest {
         view = LensView(activity).apply {
             setPackageManager(activity.packageManager)
             appLauncherForTest = { pkg, _ -> launched.add(pkg) }
-            setApps(apps)
+            setApps(this@LensViewAppTouchTest.apps)
             layoutParams = FrameLayout.LayoutParams(SIZE_PX, SIZE_PX)
             activity.setContentView(this)
             measure(
@@ -216,6 +217,17 @@ class LensViewAppTouchTest {
 
         assertEquals("positive control: the pull opened search", 1, searches)
         assertEquals("the pull must not reopen the earlier app (got $launched)", 1, launched.size)
+    }
+
+    @Test
+    fun aListChangeDuringTheHideAnimationStillOpensTheReleasedApp() {
+        val (down, x, y) = panOutAndBackOntoAnIcon()
+        val selected = LensView::class.java.getDeclaredField("mSelectIndex").apply { isAccessible = true }.getInt(view)
+        assertTrue("positive control: an icon is selected", selected >= 0)
+        send(down, MotionEvent.ACTION_UP, x, y)
+        view.setApps(ArrayList(listOf(App(id = 99, packageName = "com.touch.new", name = "New", label = "New")) + apps))
+        settle()
+        assertEquals(listOf("com.touch.t$selected"), launched)
     }
 
     @Test
