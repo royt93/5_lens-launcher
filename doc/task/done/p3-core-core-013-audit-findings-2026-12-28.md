@@ -326,6 +326,14 @@ The owner asked to fix all six. Each had a failing host test first.
 - Open, older than this round: the night mode row "Auto" is stored but `UtilSettings.nightMode` reads it as Follow System (since 2024-09-09).
 - Not run: release build and AAB with these fixes, full androidTest suite. Pixel restored: test APK removed, debug build of this round with cleared data, default launcher `nexuslauncher`.
 
+## Round 32 (test heap, Auto night mode, release smoke, read-only audit)
+
+- The unit test JVM now gets a 1 GB heap (`e41ca350`); 2354 tests, 0 failures in three full runs without extra flags. Lint 0 errors, 9 warnings. Do not run `lintDevDebug` in one Gradle call with `assembleDevDebugAndroidTest`: lint crashed on a kapt stub the build was rewriting.
+- The night mode row "Auto" was stored but read back as Follow System since 2024-09-09. Fixed (`3e13f883`). Anyone who had picked Auto will now see the app follow the time of day.
+- Signed release on the Pixel with every fix up to `3e13f883` (APK `fef52a8af3db4350`): Auto at 17:16 stays light while the phone is dark, Follow System goes dark (`evidence/round13/pixel_release_20261230_auto_night_mode.png`); search pull-down reopened the previous app 0 of 3; untick and tick an app; share two lenses (sheet opened, nothing sent); rotation with a pinned focus; add and delete a lens; About after a labelled Test Ad; 5 cold starts; 0 FATAL (`pixel_release_20261230_round32_smoke.png`). Not tried: a locked app (needs a real fingerprint).
+- Noted, older than this round: with the phone dark and the app set to Light or Auto, the header is a deeper red than with the phone light.
+- Open, waiting for the owner: two screenshots already in this public repository show personal data: `evidence/icon004_01_management.png` (name of a Google account) and `evidence/round13/pixel_release_terms_cancelled.png` (share sheet with names of contacts and part of an e-mail address).
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
