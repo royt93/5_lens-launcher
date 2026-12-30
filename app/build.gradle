@@ -94,6 +94,8 @@ android {
     testOptions {
         unitTests.includeAndroidResources = true
         unitTests.all {
+            // The suite no longer fits the default 512 MB: Robolectric keeps every loaded theme and resource table.
+            maxHeapSize = "1g"
             // Robolectric loads app classes through its own loader; without this JaCoCo reports them as 0%.
             jacoco {
                 includeNoLocationClasses = true
