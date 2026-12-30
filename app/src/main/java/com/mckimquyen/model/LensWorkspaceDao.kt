@@ -104,7 +104,7 @@ interface LensWorkspaceDao {
 
         val appDao = AppDatabase.getInstance().appPersistentDao()
         val oldRows = appDao.getAllRows()
-        val preservedByIdentifier = oldRows.groupBy { it.identifier }.mapValues { (_, rows) -> rows.first() }
+        val preservedByIdentifier = globalStatsByIdentifier(oldRows)
         val retainedLensFirst = compareBy<AppPersistent>({ it.lensId !in lensIds }, { it.lensId })
         val importedIds = importedRows.mapTo(mutableSetOf()) { it.identifier }
         val importedKeys = importedRows.mapTo(mutableSetOf()) { it.lensId to it.identifier }

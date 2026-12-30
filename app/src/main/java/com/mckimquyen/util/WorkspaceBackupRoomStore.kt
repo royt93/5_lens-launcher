@@ -6,6 +6,7 @@ import com.mckimquyen.model.AppDatabase
 import com.mckimquyen.model.AppPersistent
 import com.mckimquyen.model.LayoutBackup
 import com.mckimquyen.model.LensWorkspace
+import com.mckimquyen.model.globalStatsByIdentifier
 import com.mckimquyen.services.AppRefreshState
 import com.mckimquyen.services.TaskUpdateApps
 
@@ -68,7 +69,7 @@ class WorkspaceBackupRoomStore(
         val dao = database.appPersistentDao()
         val allRows = dao.getAllRows()
         val oldDefault = allRows.filter { it.lensId == LensWorkspace.DEFAULT_LENS_ID }
-        val preservedByIdentifier = allRows.associateBy { it.identifier }
+        val preservedByIdentifier = globalStatsByIdentifier(allRows)
         val installedIds = com.mckimquyen.app.RAppsSingleton.instance.apps.orEmpty().mapTo(mutableSetOf()) {
             AppPersistent.generateIdentifier(it.packageName?.toString(), it.name?.toString())
         }

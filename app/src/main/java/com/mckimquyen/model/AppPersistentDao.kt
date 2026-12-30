@@ -234,6 +234,18 @@ interface AppPersistentDao {
 /** Rows deleted per statement by [AppPersistentDao.pruneProfileRows]; SQLite limits bound variables. */
 private const val PRUNE_CHUNK = 500
 
+/** Open count, badge and icon colour belong to the app, not to one lens; a row created later in another lens still holds zeros. */
+internal class GlobalAppStats(val openCount: Long, val notificationCount: Int, val paletteColor: Int)
+
+internal fun globalStatsByIdentifier(rows: List<AppPersistent>): Map<String, GlobalAppStats> =
+    rows.groupBy { it.identifier }.mapValues { (_, copies) ->
+        GlobalAppStats(
+            openCount = copies.maxOf { it.openCount },
+            notificationCount = copies.maxOf { it.notificationCount },
+            paletteColor = copies.firstOrNull { it.paletteColor != 0 }?.paletteColor ?: 0
+        )
+    }
+
 /** Projection for [AppPersistentDao.getGlobalNotificationCounts]. */
 data class GlobalNotificationCount(val identifier: String, val count: Int)
 
