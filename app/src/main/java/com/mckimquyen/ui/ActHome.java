@@ -543,6 +543,9 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
                 applyBottomInset(lensHolder.indicator(), lensIndicatorBaseBottomMargin + systemBars.bottom);
 
                 if (rvHomeAppList != null) {
+                    // Set at inflate only otherwise: this screen is not recreated on rotation.
+                    int listPadding = getResources().getDimensionPixelSize(R.dimen.home_list_padding_horizontal);
+                    rvHomeAppList.setPadding(listPadding, rvHomeAppList.getPaddingTop(), listPadding, rvHomeAppList.getPaddingBottom());
                     ViewGroup.MarginLayoutParams updatedListParams =
                             (ViewGroup.MarginLayoutParams) rvHomeAppList.getLayoutParams();
                     if (updatedListParams.topMargin != targetLensTopMargin

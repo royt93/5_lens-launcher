@@ -204,6 +204,12 @@ class FrmApps : Fragment(), AppsInterface, AppAdapter.SelectionListener, ActionM
         setupRecycler(apps)
     }
 
+    // ActSettings handles rotation itself, so the column count for the new width has to be read again here.
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        (rvApps?.layoutManager as? GridLayoutManager)?.spanCount = resources.getInteger(R.integer.columns_apps)
+    }
+
     override fun onDestroyView() {
         // A live ActionMode outlives the view it was started for (it belongs to the host
         // Activity) — finish it here so it never survives pointing at a torn-down adapter.

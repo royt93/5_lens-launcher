@@ -89,6 +89,13 @@ class FrmLens : Fragment(), LensInterface {
         lensViewsSettings?.lensId = activeLensId
     }
 
+    // ActSettings handles rotation itself, so the size written for landscape has to be read again here.
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val preview = lensViewsSettings ?: return
+        preview.layoutParams = preview.layoutParams.apply { height = resources.getDimensionPixelSize(R.dimen.height_lens_preview) }
+    }
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
         (context as? ActSettings)?.setLensInterface(this)

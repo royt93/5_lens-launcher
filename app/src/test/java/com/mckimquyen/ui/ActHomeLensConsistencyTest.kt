@@ -2,6 +2,7 @@ package com.mckimquyen.ui
 
 import android.content.DialogInterface
 import android.os.Looper
+import android.view.View
 import com.mckimquyen.app.RApplication
 import com.mckimquyen.app.RAppsSingleton
 import com.mckimquyen.model.App
@@ -254,6 +255,18 @@ class ActHomeLensConsistencyTest {
         val chooser = ShadowDialog.getLatestDialog()
 
         root.removeView(view)
+    @Test
+    fun `the home list takes the landscape side padding after a rotation`() {
+        val list = home.findViewById<View>(com.mckimquyen.R.id.rvHomeAppList)
+        fun px(dp: Int) = Math.round(dp * home.resources.displayMetrics.density)
+
+        rotateForTest("+w720dp-h360dp-land")
+        home.onConfigurationChanged(home.resources.configuration)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertEquals(px(64), list.paddingLeft)
+    }
+
 
         assertFalse(chooser.isShowing)
     }
