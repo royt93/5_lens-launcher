@@ -16,6 +16,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.mckimquyen.R
 import com.mckimquyen.app.RAppsSingleton
@@ -36,6 +37,8 @@ object UtilApp {
     /** Density passed to LauncherActivityInfo.getBadgedIcon; 0 means the device default. */
     private const val ICON_DENSITY_DPI = 0
 
+    /** identifier to the icon cache key its stored sort colour was computed from. */
+    private const val PALETTE_ICON_KEYS_PREFS = "palette_icon_keys"
 
     /**
      * Get all available apps for launcher, merged with one lens's layout state.
@@ -114,8 +117,8 @@ object UtilApp {
             if (!paletteColors.containsKey(row.identifier)) paletteColors[row.identifier] = row.paletteColor
         }
         val pendingPalettes = ArrayList<AppPersistent>()
-        // ponytail: an icon that changed while this process was dead keeps its old colour until the next change; storing the key in Room would close that.
-        val previousIconKeys = RAppsSingleton.instance.apps.orEmpty().associate { it.identifier to it.iconCacheKey }
+        val paletteKeyPrefs = (context ?: application)?.getSharedPreferences(PALETTE_ICON_KEYS_PREFS, Context.MODE_PRIVATE)
+        val paletteIconKeys = paletteKeyPrefs?.all.orEmpty()
 
         for ((index, resolveInfo) in availableActivities.withIndex()) {
             // Extract install date and package version/update token
@@ -147,7 +150,7 @@ object UtilApp {
             // updatePaletteColor) - look it up regardless of which lens's row holds it.
             val identifier = AppPersistent.generateIdentifier(packageName, name)
             var paletteColor = paletteColors[identifier] ?: 0
-            if (icon != null && (paletteColor == 0 || iconChanged(previousIconKeys[identifier], iconCacheKey))) {
+            if (icon != null && (paletteColor == 0 || paletteIconKeys[identifier] != iconCacheKey)) {
                 paletteColor = UtilColor.getPaletteColorFromBitmap(icon)
                 if (paletteColor != 0) {
                     paletteColors[identifier] = paletteColor
@@ -172,13 +175,19 @@ object UtilApp {
         shells += loadProfileShells(
             packageManager, context ?: application, firstId = shells.size,
             iconPack = selectedIconPack, iconPackToken = iconPackToken,
-            paletteColors = paletteColors, pendingPalettes = pendingPalettes, previousIconKeys = previousIconKeys
+            paletteColors = paletteColors, pendingPalettes = pendingPalettes, paletteIconKeys = paletteIconKeys
         )
         if (pendingPalettes.isNotEmpty()) persistentDao.setPaletteColors(pendingPalettes)
+        // After the colours, so a crash in between only means computing them again.
+        val currentIconKeys = shells.filter { it.icon != null && it.paletteColor != 0 }.associate { it.identifier to it.iconCacheKey }
+        if (currentIconKeys != paletteIconKeys) {
+            paletteKeyPrefs?.edit {
+                clear()
+                currentIconKeys.forEach { (id, key) -> putString(id, key) }
+            }
+        }
         return shells
     }
-
-    private fun iconChanged(previousKey: String?, key: String): Boolean = previousKey != null && previousKey != key
 
     private fun profileIconKey(entry: ProfileAppEntry, iconPackToken: String): String = BitmapCache.buildKey(
         packageName = entry.packageName,
@@ -200,7 +209,7 @@ object UtilApp {
         iconPackToken: String,
         paletteColors: MutableMap<String, Int>,
         pendingPalettes: MutableList<AppPersistent>,
-        previousIconKeys: Map<String, String>
+        paletteIconKeys: Map<String, *>
     ): List<App> {
         if (context == null) return emptyList()
         return try {
@@ -229,7 +238,7 @@ object UtilApp {
                     val identifier = entry.identifier
                     var color = paletteColors[identifier] ?: 0
                     val iconKey = AppIdentity.cacheKeySegment(profileIconKey(entry, iconPackToken), entry.userId)
-                    if (icon != null && (color == 0 || iconChanged(previousIconKeys[identifier], iconKey))) {
+                    if (icon != null && (color == 0 || paletteIconKeys[identifier] != iconKey)) {
                         color = UtilColor.getPaletteColorFromBitmap(icon)
                         if (color != 0) {
                             paletteColors[identifier] = color

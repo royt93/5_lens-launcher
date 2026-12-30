@@ -1,6 +1,7 @@
 package com.mckimquyen.util
 
 import android.app.Application
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
@@ -75,6 +76,11 @@ class UtilAppPaletteScanTest {
         dao.insert(AppPersistent.defaults(PKG_A, COMPONENT).copy(paletteColor = COLOR_A))
         dao.insert(AppPersistent.defaults(PKG_B, COMPONENT, SECOND_LENS).copy(paletteColor = COLOR_B))
         dao.insert(AppPersistent.defaults(PKG_C, COMPONENT).copy(paletteColor = COLOR_C))
+        context.getSharedPreferences("palette_icon_keys", Context.MODE_PRIVATE).edit().apply {
+            listOf(PKG_A, PKG_B, PKG_C).forEach { pkg ->
+                putString(AppPersistent.generateIdentifier(pkg, COMPONENT), BitmapCache.buildKey(pkg, COMPONENT, "0:2000", "system"))
+            }
+        }.commit()
 
         val pm = Mockito.mock(PackageManager::class.java)
         val resources = Mockito.mock(Resources::class.java)
@@ -206,21 +212,33 @@ class UtilAppPaletteScanTest {
     }
 
     @Test
-    fun aChangedIconGetsANewColourAndAnUnchangedOneKeepsTheStoredColour() = runBlocking {
+    fun aColourStoredBeforeIconsWereTrackedIsRecomputedOnce() = runBlocking {
+        val dao = db.appPersistentDao()
+        dao.insert(AppPersistent.defaults(PKG_A, COMPONENT).copy(paletteColor = COLOR_A))
+
+        val first = scanOne(lastUpdate = 1L)
+
+        assertTrue("nothing says which icon the old colour came from, so it must go", first.paletteColor != COLOR_A)
+        assertEquals(first.paletteColor, dao.findByIdentifier(first.identifier)?.paletteColor)
+
+        dao.updatePaletteColor(first.identifier, COLOR_A)
+        assertEquals("same icon, so the second scan reads the stored colour", COLOR_A, scanOne(lastUpdate = 1L).paletteColor)
+    }
+
+    @Test
+    fun anIconThatChangedWhileTheProcessWasDeadGetsANewColour() = runBlocking {
         val singleton = com.mckimquyen.app.RAppsSingleton.instance
         val before = singleton.apps
         try {
+            singleton.apps = arrayListOf()
             val dao = db.appPersistentDao()
-            dao.insert(AppPersistent.defaults(PKG_A, COMPONENT).copy(paletteColor = COLOR_A))
-            val first = scanOne(lastUpdate = 1L)
-            assertEquals("positive control: the stored colour is used", COLOR_A, first.paletteColor)
-            singleton.apps = arrayListOf(first)
-
-            assertEquals("same icon, no new colour", COLOR_A, scanOne(lastUpdate = 1L).paletteColor)
+            val identifier = scanOne(lastUpdate = 1L).identifier
+            dao.updatePaletteColor(identifier, COLOR_A)
 
             val updated = scanOne(lastUpdate = 2L)
+
             assertTrue("the icon changed, so the old colour must go", updated.paletteColor != COLOR_A)
-            assertEquals(updated.paletteColor, dao.findByIdentifier(updated.identifier)?.paletteColor)
+            assertEquals(updated.paletteColor, dao.findByIdentifier(identifier)?.paletteColor)
         } finally {
             singleton.apps = before
         }
