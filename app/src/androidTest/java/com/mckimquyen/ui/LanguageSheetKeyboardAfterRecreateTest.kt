@@ -7,6 +7,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mckimquyen.R
+import com.mckimquyen.util.UtilSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
@@ -39,6 +40,8 @@ class LanguageSheetKeyboardAfterRecreateTest {
         ViewCompat.getRootWindowInsets(field)?.isVisible(WindowInsetsCompat.Type.ime()) == true
 
     @Test fun theKeyboardAndFocusComeBackAfterRecreate() {
+        // On a cleared app the Terms dialog opens over the sheet again after the recreate and takes the keyboard with it.
+        UtilSettings(instrumentation.targetContext).save(UtilSettings.KEY_READ_POLICY, true)
         ActivityScenario.launch(ActSettings::class.java).use { scenario ->
             settle()
             scenario.onActivity { activity ->
