@@ -1,6 +1,7 @@
 package com.mckimquyen.util
 
 import com.mckimquyen.model.LayoutBackup
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -22,11 +23,23 @@ class WorkspaceImportRecovery(
 ) {
     suspend fun apply(backup: LayoutBackup): WorkspaceBackupImportResult = recoveryMutex.withLock {
         var checkpoint: LayoutBackup? = null
+        var checkpointFile: File? = null
         val guardedStore = object : WorkspaceBackupImportStore by store {
             override suspend fun snapshotDatabase(): Any {
                 val snapshot = store.snapshotDatabase()
-                checkpoint = writeCheckpoint()
+                checkpoint = writeCheckpoint { checkpointFile = it }
                 return snapshot
+            }
+
+            // Both writes are in: a process killed during the screen refresh must not bring the old layout back.
+            override fun replacePreferences(plan: LayoutImportApplier.WorkspacePlan) {
+                store.replacePreferences(plan)
+                backups.clearImportPending()
+            }
+
+            override suspend fun restoreDatabase(snapshot: Any) {
+                checkpointFile?.let(backups::markImportPending)
+                store.restoreDatabase(snapshot)
             }
         }
 
@@ -40,11 +53,12 @@ class WorkspaceImportRecovery(
     }
 
     /** Writes the checkpoint and returns what was read back from disk, or null if it could not be made. */
-    private suspend fun writeCheckpoint(): LayoutBackup? = try {
+    private suspend fun writeCheckpoint(onSaved: (File) -> Unit): LayoutBackup? = try {
         backups.save(currentStateJson())?.let { file ->
-        backups.markImportPending(file)
-        backups.read(file)
-    }
+            onSaved(file)
+            backups.markImportPending(file)
+            backups.read(file)
+        }
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (error: Exception) {

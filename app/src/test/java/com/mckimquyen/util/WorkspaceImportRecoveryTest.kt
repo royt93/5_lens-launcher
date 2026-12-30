@@ -88,6 +88,34 @@ class WorkspaceImportRecoveryTest {
     }
 
     @Test
+    fun `once the imported data is written a killed process no longer restores the old layout`() = runBlocking {
+        var pendingAtRefresh: File? = File("not-checked")
+        val store = object : FakeStore() {
+            override suspend fun refreshWorkspace() { pendingAtRefresh = backups.pendingCheckpoint() }
+        }
+
+        recovery(store).apply(backup("imported"))
+
+        assertEquals("the marker must be gone before the screen refresh", null, pendingAtRefresh)
+    }
+
+    @Test
+    fun `a rollback after the data was written is still protected against a kill`() = runBlocking {
+        var pendingAtRestore: File? = null
+        val store = object : FakeStore() {
+            var fail = true
+            override suspend fun refreshWorkspace() { if (fail) { fail = false; error("refresh failed") } }
+            override suspend fun restoreDatabase(snapshot: Any) { pendingAtRestore = backups.pendingCheckpoint() }
+        }
+
+        val result = recovery(store).apply(backup("imported"))
+
+        assertTrue(result is WorkspaceBackupImportResult.Failed)
+        assertTrue("the marker must be back while rolling back", pendingAtRestore != null)
+        assertEquals(null, backups.pendingCheckpoint())
+    }
+
+    @Test
     fun `a malformed or unsupported file writes no checkpoint and rotates nothing out`() = runBlocking {
         val store = FakeStore()
         backups.save(backup("existing").toJson())
