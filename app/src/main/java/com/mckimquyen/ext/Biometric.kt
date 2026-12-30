@@ -32,11 +32,7 @@ object Biometric {
         isAppLock: Boolean,
         onAuthenticationSucceeded: ((String, Boolean) -> Unit),
     ) {
-        val description = if (isAppLock) {
-            "Lock $appName?\n\npackageName: $packageName"
-        } else {
-            "Unlock $appName?\n\npackageName: $packageName"
-        }
+        val description = a.getString(if (isAppLock) R.string.lock_app_question else R.string.unlock_app_question, appName)
 
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
             .setTitle(a.getString(R.string.verify_your_identity))

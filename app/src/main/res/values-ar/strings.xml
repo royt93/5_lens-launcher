@@ -387,4 +387,6 @@
     <string name="app_now_visible">أصبح %1$s مرئيًا</string>
     <string name="app_now_locked">تم قفل %1$s</string>
     <string name="app_now_unlocked">تم فتح قفل %1$s</string>
+    <string name="lock_app_question">هل تريد قفل %1$s؟</string>
+    <string name="unlock_app_question">هل تريد فتح قفل %1$s؟</string>
 </resources>

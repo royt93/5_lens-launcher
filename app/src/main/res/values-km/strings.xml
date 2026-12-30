@@ -356,4 +356,6 @@
     <string name="app_now_visible">%1$s បង្ហាញឥឡូវនេះ</string>
     <string name="app_now_locked">%1$s ត្រូវបានចាក់សោឥឡូវនេះ</string>
     <string name="app_now_unlocked">%1$s ត្រូវបានដោះសោឥឡូវនេះ</string>
+    <string name="lock_app_question">ចាក់សោ %1$s?</string>
+    <string name="unlock_app_question">ដោះសោ %1$s?</string>
 </resources>

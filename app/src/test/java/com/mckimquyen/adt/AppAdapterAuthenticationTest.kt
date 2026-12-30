@@ -55,6 +55,7 @@ class AppAdapterAuthenticationTest {
             val activity = Mockito.mock(AppCompatActivity::class.java)
             Mockito.`when`(activity.getString(R.string.verify_your_identity)).thenReturn("Xác thực")
             Mockito.`when`(activity.getString(R.string.cancel)).thenReturn("Hủy")
+            Mockito.`when`(activity.getString(R.string.lock_app_question, "Mail")).thenReturn("Khóa Mail?")
             var events = 0
             var uiUpdated = false
             val observer = Observer<Any?> { events++ }

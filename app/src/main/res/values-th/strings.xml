@@ -356,4 +356,6 @@
     <string name="app_now_visible">แสดง %1$s แล้ว</string>
     <string name="app_now_locked">ล็อก %1$s แล้ว</string>
     <string name="app_now_unlocked">ปลดล็อก %1$s แล้ว</string>
+    <string name="lock_app_question">ล็อก %1$s ไหม</string>
+    <string name="unlock_app_question">ปลดล็อก %1$s ไหม</string>
 </resources>

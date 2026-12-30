@@ -371,4 +371,6 @@
     <string name="app_now_visible">%1$s теперь видно</string>
     <string name="app_now_locked">%1$s теперь заблокировано</string>
     <string name="app_now_unlocked">%1$s теперь разблокировано</string>
+    <string name="lock_app_question">Заблокировать %1$s?</string>
+    <string name="unlock_app_question">Разблокировать %1$s?</string>
 </resources>

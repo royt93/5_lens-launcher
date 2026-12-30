@@ -356,4 +356,6 @@
     <string name="app_now_visible">%1$s ສະແດງແລ້ວ</string>
     <string name="app_now_locked">%1$s ຖືກລັອກແລ້ວ</string>
     <string name="app_now_unlocked">%1$s ຖືກປົດລັອກແລ້ວ</string>
+    <string name="lock_app_question">ລັອກ %1$s ບໍ?</string>
+    <string name="unlock_app_question">ປົດລັອກ %1$s ບໍ?</string>
 </resources>

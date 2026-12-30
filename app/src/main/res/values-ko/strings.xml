@@ -356,4 +356,6 @@
     <string name="app_now_visible">%1$s 앱을 표시합니다</string>
     <string name="app_now_locked">%1$s 앱을 잠갔습니다</string>
     <string name="app_now_unlocked">%1$s 앱의 잠금을 해제했습니다</string>
+    <string name="lock_app_question">%1$s 앱을 잠글까요?</string>
+    <string name="unlock_app_question">%1$s 앱의 잠금을 해제할까요?</string>
 </resources>

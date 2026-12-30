@@ -366,4 +366,6 @@
     <string name="app_now_visible">%1$s ahora está visible</string>
     <string name="app_now_locked">%1$s ahora está bloqueada</string>
     <string name="app_now_unlocked">%1$s ahora está desbloqueada</string>
+    <string name="lock_app_question">¿Bloquear %1$s?</string>
+    <string name="unlock_app_question">¿Desbloquear %1$s?</string>
 </resources>

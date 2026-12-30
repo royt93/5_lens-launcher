@@ -361,4 +361,6 @@
     <string name="app_now_visible">%1$s अब दिखाई दे रहा है</string>
     <string name="app_now_locked">%1$s अब लॉक है</string>
     <string name="app_now_unlocked">%1$s अब अनलॉक है</string>
+    <string name="lock_app_question">%1$s को लॉक करें?</string>
+    <string name="unlock_app_question">%1$s को अनलॉक करें?</string>
 </resources>
