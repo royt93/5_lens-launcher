@@ -245,8 +245,9 @@ class LensSettingsActivity : ActBase() {
             else targetApps.filter { it.isVisible }
         dialog?.dismiss()
         if (apps.isEmpty()) {
-            showDialog(LensDialogs.confirm(this, R.string.lens_hidden_apps,
-                getString(R.string.lens_hidden_apps_empty), android.R.string.cancel, false, {}, null), null)
+            showDialog(LensDialogs.confirm(this, if (hiddenOnly) R.string.lens_hidden_apps else R.string.lens_choose_apps,
+                getString(if (hiddenOnly) R.string.lens_hidden_apps_empty else R.string.error_too_many_apps),
+                android.R.string.cancel, false, {}, null), null)
             return
         }
         val ids = apps.map { it.identifier }
