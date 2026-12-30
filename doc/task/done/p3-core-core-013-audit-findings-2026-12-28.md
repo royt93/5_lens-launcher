@@ -244,6 +244,23 @@ Read-only audit, 7 candidates; 4 fixed with host tests, 3 left (2 unreproduced, 
 - During the retries one tap landed on the banner Test Ad area once and opened the store page; harmless on a Test Ad.
 - Pixel restored: debug build `2026.12.29` (data lost again, Terms dialog cancelled by adb as the owner allowed), `font_scale` 1.0, night mode `no`, animation scales 1.0, default launcher `nexuslauncher`.
 
+## Round 29 (read-only audit of ads/VIP, lens/home and Room/refresh, then fixes)
+
+Three read-only reviewers; every finding was re-read in the code before it was accepted. The owner picked "fix all". Each fix had a failing host test first.
+
+- Startup: `bootstrapWorkspace` wrote to Room with no guard, so a broken or full database crashed the process at every start; the guard of `d5cada07` covered `seedDefaultIfAbsent`, which nothing called any more (removed). Commit `f24b0e09`.
+- Lens: a pull-down for search (or an edge swipe) after an earlier launch reopened that earlier app, regression of `a6a7c4b7`. Commit `994d9a73`. Proven on Pixel, old build 3 of 3 and new build 0 of 3 (`evidence/round13/pixel_20261230_search_pull_reopens_app.txt`).
+- VIP: the VIP screen kept showing VIP and a disabled watch-ad button when VIP expired while it was open, because the SDK caches `isVIPMember()`. Commit `a66e8d43`. Host test only.
+- Curvature message: a second pinch lost its value, and Save after moving to another lens acted on the wrong lens. The message now belongs to the pinched lens, and a page reused for another lens drops the unsaved value. Commit `e54a6096`.
+- Import: a v1 or v2 import could set open counts and badges to 0 when one lens row was still at zero. Commit `c44dfd34`.
+- Badge: several badge updates close together could store an older one. Was PLAUSIBLE, reproduced by a test. Commit `87ade8d4`.
+- Launch: a list change during the hide animation opened the neighbouring app. Was PLAUSIBLE, reproduced by a test. Commit `d78de69f`.
+- Work profile: a work-only app kept its old icon after an update (`6bb87ae4`), and installing or removing a work app did not refresh the grid (`805d76f6`, `LauncherApps.Callback`). Host tests with a simulated profile only: the Pixel has no work profile.
+- Sort by icon colour kept the old colour after an icon change. Commit `345c0436`. Limit: only a change seen while the process is alive is caught; colours that are already stale stay until the next icon change.
+- Host suite 2316 tests, 0 failures in two full reruns; the first full run had 12 `OutOfMemoryError` failures in three unrelated classes. The new curvature test left five home screens open and now destroys them; that this was the cause is likely, not proven. The test heap has little room left. Lint 0 errors, 9 warnings.
+- Pixel: 65 related instrumented tests OK. A first run had 16 failures because the `production` test APK was installed against the `dev` app. Not run: full androidTest suite, release build, AAB. The AAB of round 28 (`38fde5126a58556e`) does not contain these fixes.
+- Pixel restored: test APK removed, debug build of this round installed over the old one, default launcher `nexuslauncher`, `font_scale` 1.0, night mode `no`, animation scales 1.0.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.

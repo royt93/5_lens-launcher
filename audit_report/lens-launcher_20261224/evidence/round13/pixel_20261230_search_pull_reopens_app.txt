@@ -1,0 +1,5 @@
+Pixel 2B051FDH3006MU, debug 2026.12.29, 2026-12-30. Three tries per build:
+drag on the lens and release on Calculator (opens it), return to ActHome, pull down from the top (search opens, keyboard shown), Back twice.
+Old build (f2de3aa1): after search closed -> com.google.android.calculator, 3 of 3.
+New build (c34bfb62): after search closed -> com.mckimquyen.ui.ActHome, 3 of 3.
+0 FATAL in both runs.
