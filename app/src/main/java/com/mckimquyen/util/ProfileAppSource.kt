@@ -12,7 +12,9 @@ data class ProfileAppEntry(
     val userId: Int,
     val isWorkProfile: Boolean,
     /** First-install time in ms, or 0 when unknown. Filled by [LauncherAppsDirectory]. */
-    val installDate: Long = 0L
+    val installDate: Long = 0L,
+    /** Install path of the APK. It changes with every update, and PackageManager cannot read a version from another profile. */
+    val versionToken: String = ""
 ) {
     val identifier: String get() = AppIdentity.identifier(packageName, name, userId)
 }

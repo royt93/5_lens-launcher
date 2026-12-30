@@ -216,7 +216,7 @@ object UtilApp {
                     BitmapCache.buildKey(
                         packageName = entry.packageName,
                         componentName = entry.name,
-                        versionToken = versionTokenOf(packageManager, entry.packageName),
+                        versionToken = entry.versionToken,
                         iconPackToken = iconPackToken
                     )
                 },

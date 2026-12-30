@@ -47,7 +47,8 @@ class LauncherAppsDirectory(context: Context) : ProfileDirectory {
                 label = info.label,
                 userId = userId,
                 isWorkProfile = isManagedProfile(userId),
-                installDate = info.firstInstallTime
+                installDate = info.firstInstallTime,
+                versionToken = info.applicationInfo?.sourceDir.orEmpty()
             )
         }
     }
