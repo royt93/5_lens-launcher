@@ -147,6 +147,10 @@ class ActVipManagement : ActBase() {
         }
 
         binding.btnWatchAdVip.setOnClickListener(SafeClickListener(AD_ACTION_CLICK_INTERVAL_MS) {
+            if (AdManager.isVIPMember()) { // VIP can turn on while this screen is open, so the button may be stale
+                bindUi()
+                return@SafeClickListener
+            }
             if (!isNetworkAvailable()) { // BUG-7: fail fast when offline
                 Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 return@SafeClickListener
@@ -347,6 +351,15 @@ class ActVipManagement : ActBase() {
         return ((elapsed.toDouble() / total.toDouble()) * 100.0).toInt().coerceIn(0, 100)
     }
 
+    // The countdown runs on the local clock but the SDK owns the entitlement: keep the dates while it still says active.
+    internal fun onVipCountdownFinished() {
+        if (!AdManager.isVipByKeyActive()) {
+            vipPrefs.clearGrantedAtMs()
+            vipPrefs.clearVipDays()
+        }
+        bindUi()
+    }
+
     private fun startCountdownTimer(expiryMs: Long, grantedAtMs: Long) {
         countDownTimer?.cancel()
         val remainingMs = expiryMs - System.currentTimeMillis()
@@ -384,11 +397,7 @@ class ActVipManagement : ActBase() {
             }
 
             override fun onFinish() {
-                if (!isFinishing) {
-                    vipPrefs.clearGrantedAtMs()
-                    vipPrefs.clearVipDays()
-                    bindUi()
-                }
+                if (!isFinishing) onVipCountdownFinished()
             }
         }.start()
     }
