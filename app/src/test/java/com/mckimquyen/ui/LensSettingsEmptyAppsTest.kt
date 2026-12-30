@@ -26,9 +26,26 @@ class LensSettingsEmptyAppsTest {
 
     @Test
     fun `choosing apps with no app loaded says the apps failed to load`() {
+        assertEquals(RuntimeEnvironment.getApplication().getString(R.string.error_too_many_apps), messageFor(emptyList()))
+    }
+
+    @Test
+    fun `choosing apps with every app hidden says so`() {
+        val hidden = com.mckimquyen.model.App(label = "Mail", packageName = "com.test.mail", name = "Main", isVisible = false)
+        assertEquals("Every app is hidden. Show one in the Apps tab first.", messageFor(listOf(hidden)))
+    }
+
+    private fun messageFor(apps: List<com.mckimquyen.model.App>): String? {
         AppDatabase.init(RuntimeEnvironment.getApplication())
-        runBlocking { AppDatabase.getInstance().lensWorkspaceDao().insertOrUpdate(LensWorkspace("empty-lens", "Work")) }
-        RAppsSingleton.instance.clearAllData()
+        runBlocking {
+            AppDatabase.getInstance().lensWorkspaceDao().insertOrUpdate(LensWorkspace("empty-lens", "Work"))
+            apps.forEach {
+                AppDatabase.getInstance().appPersistentDao().insert(
+                    com.mckimquyen.model.AppPersistent.defaults(it.packageName.toString(), "Main", "empty-lens").copy(appVisible = false)
+                )
+            }
+        }
+        RAppsSingleton.instance.apps = ArrayList(apps)
         val controller = Robolectric.buildActivity(
             LensSettingsActivity::class.java, Intent().putExtra(LensSettingsActivity.EXTRA_LENS_ID, "empty-lens")
         ).setup()
@@ -43,8 +60,9 @@ class LensSettingsEmptyAppsTest {
         button.performClick()
         shadowOf(Looper.getMainLooper()).idle()
 
-        val message = requireNotNull(controller.get().dialogForTest).findViewById<TextView>(android.R.id.message)
-        assertEquals(controller.get().getString(R.string.error_too_many_apps), message?.text.toString())
+        val message = requireNotNull(controller.get().dialogForTest).findViewById<TextView>(android.R.id.message)?.text?.toString()
         controller.pause().stop().destroy()
+        RAppsSingleton.instance.clearAllData()
+        return message
     }
 }

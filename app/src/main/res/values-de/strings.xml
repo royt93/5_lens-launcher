@@ -372,4 +372,5 @@
     <string name="permission_blocked_message">Diese Berechtigung ist für den Launcher deaktiviert.</string>
     <string name="permission_blocked_open_settings">App-Einstellungen</string>
     <string name="home_launcher_not_set">Nicht festgelegt</string>
+    <string name="lens_every_app_hidden">Alle Apps sind ausgeblendet. Blende zuerst eine im Tab „Apps“ ein.</string>
 </resources>

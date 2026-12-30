@@ -382,4 +382,5 @@
     <string name="permission_blocked_message">Это разрешение отключено для лаунчера.</string>
     <string name="permission_blocked_open_settings">Настройки приложения</string>
     <string name="home_launcher_not_set">Не задано</string>
+    <string name="lens_every_app_hidden">Все приложения скрыты. Сначала покажите одно на вкладке «Приложения».</string>
 </resources>

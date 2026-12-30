@@ -367,4 +367,5 @@
     <string name="permission_blocked_message">ការអនុញ្ញាតនេះត្រូវបានបិទសម្រាប់កម្មវិធីបើកដំណើរការ។</string>
     <string name="permission_blocked_open_settings">ការកំណត់កម្មវិធី</string>
     <string name="home_launcher_not_set">មិនបានកំណត់</string>
+    <string name="lens_every_app_hidden">កម្មវិធីទាំងអស់ត្រូវបានលាក់។ សូមបង្ហាញមួយនៅក្នុងផ្ទាំងកម្មវិធីជាមុនសិន។</string>
 </resources>

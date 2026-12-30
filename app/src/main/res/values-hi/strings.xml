@@ -372,4 +372,5 @@
     <string name="permission_blocked_message">लॉन्चर के लिए यह अनुमति बंद है।</string>
     <string name="permission_blocked_open_settings">ऐप सेटिंग</string>
     <string name="home_launcher_not_set">सेट नहीं है</string>
+    <string name="lens_every_app_hidden">सभी ऐप्स छिपे हुए हैं। पहले ऐप्स टैब में कोई एक दिखाएँ।</string>
 </resources>

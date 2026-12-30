@@ -374,4 +374,5 @@
     <string name="permission_blocked_message">Quyền này đang bị tắt đối với launcher.</string>
     <string name="permission_blocked_open_settings">Cài đặt ứng dụng</string>
     <string name="home_launcher_not_set">Chưa đặt</string>
+    <string name="lens_every_app_hidden">Tất cả ứng dụng đang bị ẩn. Hãy hiện một app ở tab Ứng dụng trước.</string>
 </resources>

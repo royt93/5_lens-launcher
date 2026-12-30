@@ -377,4 +377,5 @@
     <string name="permission_blocked_message">Cette autorisation est désactivée pour le lanceur.</string>
     <string name="permission_blocked_open_settings">Paramètres de l\'appli</string>
     <string name="home_launcher_not_set">Non défini</string>
+    <string name="lens_every_app_hidden">Toutes les applis sont masquées. Affichez-en une dans l\'onglet Applis.</string>
 </resources>

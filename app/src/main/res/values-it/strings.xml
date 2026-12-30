@@ -377,4 +377,5 @@
     <string name="permission_blocked_message">Questa autorizzazione è disattivata per il launcher.</string>
     <string name="permission_blocked_open_settings">Impostazioni app</string>
     <string name="home_launcher_not_set">Non impostato</string>
+    <string name="lens_every_app_hidden">Tutte le app sono nascoste. Mostrane una nella scheda App.</string>
 </resources>

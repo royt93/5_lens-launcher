@@ -377,4 +377,5 @@
     <string name="permission_blocked_message">Essa permissão está desativada para o launcher.</string>
     <string name="permission_blocked_open_settings">Configurações do app</string>
     <string name="home_launcher_not_set">Não definido</string>
+    <string name="lens_every_app_hidden">Todos os apps estão ocultos. Mostre um na aba Apps primeiro.</string>
 </resources>

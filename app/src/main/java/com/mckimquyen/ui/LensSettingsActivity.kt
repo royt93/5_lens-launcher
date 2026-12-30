@@ -246,7 +246,11 @@ class LensSettingsActivity : ActBase() {
         dialog?.dismiss()
         if (apps.isEmpty()) {
             showDialog(LensDialogs.confirm(this, if (hiddenOnly) R.string.lens_hidden_apps else R.string.lens_choose_apps,
-                getString(if (hiddenOnly) R.string.lens_hidden_apps_empty else R.string.error_too_many_apps),
+                getString(when {
+                    hiddenOnly -> R.string.lens_hidden_apps_empty
+                    targetApps.isEmpty() -> R.string.error_too_many_apps
+                    else -> R.string.lens_every_app_hidden
+                }),
                 android.R.string.cancel, false, {}, null), null)
             return
         }

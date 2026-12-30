@@ -367,4 +367,5 @@
     <string name="permission_blocked_message">ການອະນຸຍາດນີ້ຖືກປິດສຳລັບລອນເຊີ.</string>
     <string name="permission_blocked_open_settings">ການຕັ້ງຄ່າແອັບ</string>
     <string name="home_launcher_not_set">ບໍ່ໄດ້ຕັ້ງ</string>
+    <string name="lens_every_app_hidden">ແອັບທັງໝົດຖືກເຊື່ອງໄວ້. ສະແດງແອັບໜຶ່ງໃນແຖບແອັບກ່ອນ.</string>
 </resources>
