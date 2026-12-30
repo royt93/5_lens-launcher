@@ -299,7 +299,7 @@ Three read-only reviewers. The owner picked "fix all 4" of the first report; eac
 - The "Move to lens" chooser was not closed with its page (window leak). Commit `7ba81050`. Host test only.
 - Host suite 2342 tests, 0 failures in the last run. One earlier full run had a single `OutOfMemoryError` in `LayoutBackupIoBoundedReadTest`; the class passes alone 3 of 3 and three later full runs were clean. Same heap limit as noted in round 29. Lint 0 errors, 9 warnings. Pixel: 129 related instrumented tests OK.
 
-Open, re-read in the code, not changed, waiting for the owner:
+Open at that point, re-read in the code; all six are fixed in the second part below:
 
 - `LensAppScopeEditor.applyShown` (gap left by round 30): once a lens shows selected apps, ticking every box again does not return it to "everything", so apps installed later never appear on it.
 - `UtilIconPackManager.getIconForPackage` looks an icon up by package, so with an icon pack every launcher entry of one package gets the icon of its main activity.
@@ -309,6 +309,22 @@ Open, re-read in the code, not changed, waiting for the owner:
 - `RApplication.onTrimMemory` and `BackgroundCacheTrimmer` both halve the icon cache when the app goes to the background. PLAUSIBLE: visible blank icons on return were not measured.
 
 Not run: release build and AAB with the four fixes, full androidTest suite. Pixel restored: test APK removed, debug build of this round with cleared data, rotation, `font_scale` and animation scales as before, default launcher `nexuslauncher`.
+
+### Round 31, second part: the six open findings
+
+The owner asked to fix all six. Each had a failing host test first.
+
+- Ticking every app again returns a narrowed lens to "everything". Commit `5c31f58d`. Pixel: untick one app gives `SELECTED` with 112 apps, ticking it again gives `ALL`.
+- With an icon pack, each launcher entry of a package gets its own icon, also when it is loaded again after leaving the cache. Commit `f9464e47`. Host test with a fake pack; no icon pack on the Pixel.
+- The lock prompt is translated and no longer shows the package name. Commit `efaf16fe`. The prompt opens on the Pixel; its text is protected from screenshots, so the wording is proven by the host test only.
+- Night mode and background names are translated, and the picker works by row instead of by the shown text. Commit `c6f6bc6c`. Pixel: `evidence/round13/pixel_20261230_round31b_night_mode_translated.png`. AI translation for 16 locales, for this and the prompt.
+- A failed app scan shows a message with a retry while the list is empty (home and settings). Commit `8c4779cd`. A sort colour that cannot be stored no longer fails the scan. Commit `e6c23fd9`. Host tests only.
+- The icon cache is cut once when the launcher is left. Commit `8437f092`. Pixel log: 7168 KB went to 1792 KB before, 3584 KB after.
+- Found on the way: `AppPersistent.awaitPendingWrites` could throw `NoSuchElementException` when a write finished at that moment, which failed a whole scan. Reproduced by a stress test. Commit `f2aec0ce`.
+- Host suite 2354 tests, 0 failures in three full runs with a 1 GB test heap passed by a temporary init script. With the default 512 MB heap the suite now fails with `OutOfMemoryError` in changing classes (three of three runs); `app/build.gradle` was not changed, the owner decides. Lint 0 errors, 9 warnings.
+- Pixel: 157 related instrumented tests, 156 pass. `AppSearchWidgetTest` had one failure ("Activity never becomes RESUMED") while another session was opening its own app on the same phone; alone it passes 3 of 3.
+- Open, older than this round: the night mode row "Auto" is stored but `UtilSettings.nightMode` reads it as Follow System (since 2024-09-09).
+- Not run: release build and AAB with these fixes, full androidTest suite. Pixel restored: test APK removed, debug build of this round with cleared data, default launcher `nexuslauncher`.
 
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.

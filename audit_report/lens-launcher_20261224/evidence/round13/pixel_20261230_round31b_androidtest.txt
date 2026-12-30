@@ -1,0 +1,4 @@
+1) recreatingActivityWhileContactLookupIsPendingKeepsRowConsistentWithQuery(com.mckimquyen.ui.AppSearchWidgetTest)
+Tests run: 157,  Failures: 1
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+AppSearchWidgetTest alone: OK (27 tests), 3 of 3
