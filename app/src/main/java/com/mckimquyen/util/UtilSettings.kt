@@ -305,6 +305,8 @@ class UtilSettings(context: Context) {
         get() = when (runCatching { prefs.getInt(KEY_NIGHT_MODE, DEFAULT_NIGHT_MODE) }.getOrDefault(DEFAULT_NIGHT_MODE)) {
             AppCompatDelegate.MODE_NIGHT_NO -> AppCompatDelegate.MODE_NIGHT_NO
             AppCompatDelegate.MODE_NIGHT_YES -> AppCompatDelegate.MODE_NIGHT_YES
+            // Deprecated by AppCompat, but still the "Auto" row the picker offers.
+            @Suppress("DEPRECATION") AppCompatDelegate.MODE_NIGHT_AUTO_TIME -> AppCompatDelegate.MODE_NIGHT_AUTO_TIME
             else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
         }
 

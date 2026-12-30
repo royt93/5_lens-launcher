@@ -26,7 +26,12 @@ class UtilSettingsNightModeTest {
     @Test
     fun `stored modes round trip`() {
         val settings = freshSettings()
-        listOf(AppCompatDelegate.MODE_NIGHT_NO, AppCompatDelegate.MODE_NIGHT_YES).forEach { mode ->
+        listOf(
+            AppCompatDelegate.MODE_NIGHT_NO,
+            AppCompatDelegate.MODE_NIGHT_YES,
+            AppCompatDelegate.MODE_NIGHT_AUTO_TIME,
+            AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        ).forEach { mode ->
             rawPrefs().edit().putInt(UtilSettings.KEY_NIGHT_MODE, mode).commit()
             assertEquals(mode, settings.nightMode)
         }

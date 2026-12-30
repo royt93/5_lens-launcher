@@ -3,7 +3,6 @@ package com.mckimquyen.ui.settings
 import android.app.Activity
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.preference.PreferenceManager
 import com.mckimquyen.R
 import com.mckimquyen.util.UtilSettings
 import org.junit.Assert.assertEquals
@@ -33,7 +32,7 @@ class NightModeLabelsTest {
         val list = requireNotNull(coordinator.dlgNightMode).listView
         list.performItemClick(null, row, row.toLong())
         controller.pause().stop().destroy()
-        return PreferenceManager.getDefaultSharedPreferences(RuntimeEnvironment.getApplication()).getInt(UtilSettings.KEY_NIGHT_MODE, UNSET)
+        return settings.nightMode
     }
 
     @Test
@@ -57,7 +56,6 @@ class NightModeLabelsTest {
     }
 
     private companion object {
-        const val UNSET = -99
         val LANGUAGES = listOf("ar", "de", "es", "fr", "hi", "id", "it", "ja", "km", "ko", "lo", "pt", "ru", "th", "vi", "zh")
     }
 }
