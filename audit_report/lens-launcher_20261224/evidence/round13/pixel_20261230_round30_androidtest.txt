@@ -1,0 +1,4 @@
+java.lang.AssertionError: the keyboard is visible again
+1) theKeyboardAndFocusComeBackAfterRecreate(com.mckimquyen.ui.LanguageSheetKeyboardAfterRecreateTest)
+java.lang.AssertionError: the keyboard is visible again
+Tests run: 136,  Failures: 1

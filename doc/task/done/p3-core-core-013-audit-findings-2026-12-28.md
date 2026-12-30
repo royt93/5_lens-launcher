@@ -261,6 +261,27 @@ Three read-only reviewers; every finding was re-read in the code before it was a
 - Pixel: 65 related instrumented tests OK. A first run had 16 failures because the `production` test APK was installed against the `dev` app. Not run: full androidTest suite, release build, AAB. The AAB of round 28 (`38fde5126a58556e`) does not contain these fixes.
 - Pixel restored: test APK removed, debug build of this round installed over the old one, default launcher `nexuslauncher`, `font_scale` 1.0, night mode `no`, animation scales 1.0.
 
+## Round 30 (sort colour, release smoke, read-only audit, then fixes)
+
+Three read-only reviewers; every finding was re-read in the code. The owner picked "fix all 7". Every fix had a failing host test first.
+
+- Sort colour (limit left by round 29): the icon key each colour came from is now stored in the `palette_icon_keys` preferences, so stale colours are recomputed once and an icon changed while the process was dead is caught. Commit `6905532c`. Pixel, debug build: 5 colours made wrong on purpose, 0 wrong after one start; the first scan took about 2.2 to 2.4 s against 1.7 to 1.8 s.
+- Signed release on the Pixel, built with `6905532c` and before the 7 fixes (APK `ae2753796a3ee185`): search pull-down reopened the previous app 0 of 3, sort by colour correct, About opened after a labelled Test Ad, 5 cold starts, 0 FATAL.
+- Home kept a deleted lens, and missed added or renamed ones, after Back from lens management. Reproduced on the Pixel (`evidence/round13/pixel_20261230_deleted_lens_still_on_home.png`), gone after the fix (`pixel_20261230_round30_deleted_lens_gone.png`). Commit `1d674a6b`.
+- A locked app did nothing when tapped in the Apps tab or list mode; the lens did ask for the fingerprint. Reproduced (`pixel_20261230_locked_app_dead_tap_apps_tab.png`), the prompt opens after the fix. Commit `d9ab0bb4`.
+- The first-launch language sheet came back on every resume of the settings screen until a language was picked: 3 of 3 starts on the release build (`pixel_release_20261230_language_sheet_every_start.png`), 0 of 3 after the fix (`pixel_20261230_round30_sheet_and_locked_app_fixed.png`). Commit `29e27c51`.
+- "Choose apps" dropped hidden apps from the lens for good and turned a lens showing everything into a fixed list. Commit `9e977603`.
+- Freezing positions or rotating a ring numbered only the shown apps, so a hidden app shared a number with another one. Commits `87ba5e37` and `eaccb7ef`; the second one exists because `ActHomeLensFreezeWidgetTest` on the Pixel caught the first one numbering apps that never had a position.
+- Undo of "move to lens" also dropped edits made while its message was showing. Commit `930986e0`.
+- The background colour and launcher mode pickers were not closed with their screen (window leak). Commit `c286ab49`.
+- Host suite 2335 tests, 0 failures. Lint 0 errors, 9 warnings.
+- Pixel: 136 related instrumented tests, 135 pass. `LanguageSheetKeyboardAfterRecreateTest` fails 3 of 3, and also 3 of 3 on the build before the fixes (`6905532c`), so these fixes did not cause it; the cause is not known.
+- Correction for rounds 20 and 21: "the Terms dialog is still on screen after Cancel" may have been a stale `uiautomator` dump. The dump fails while the screen animates and the old file is read again; this round it showed the dialog after a screenshot proved it was gone. Delete the file before each dump.
+- PLAUSIBLE, not changed: a curvature message restored after a process death can time out while another page is active, so the discarded curvature stays drawn until the next start (`ActHome.showPinchCurvatureSnackbar`).
+- Noted, not changed: an icon pack change recomputes the colour of every app in one scan; `palette_icon_keys` is part of the backup, harmless because the keys never match on another device.
+- Not run: release build and AAB with the 7 fixes, full androidTest suite. Pickers, undo, "Choose apps" and position numbers were not driven by hand on the device; host tests cover them.
+- Pixel restored: test APK removed, debug build of this round installed with its data cleared, default launcher `nexuslauncher`, `font_scale` 1.0.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
