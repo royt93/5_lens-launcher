@@ -144,6 +144,17 @@ class ActHomeLensConsistencyTest {
     }
 
     @Test
+    fun `confirming the app picker unchanged leaves the lens on its list`() {
+        settings.saveLensAppScope(lens.id, LensAppScope.SELECTED)
+        settings.saveLensAppSelection(lens.id, setOf(first.identifier, last.identifier))
+
+        confirmChooseApps()
+
+        assertEquals("nothing was changed", LensAppScope.SELECTED, settings.getLensAppScope(lens.id))
+        assertEquals(setOf(first.identifier, last.identifier), settings.getLensAppSelection(lens.id))
+    }
+
+    @Test
     fun `confirming the app picker unchanged keeps a lens that shows everything`() {
         confirmChooseApps()
 
@@ -245,17 +256,6 @@ class ActHomeLensConsistencyTest {
     }
 
     @Test
-    fun `the move target chooser closes with its page`() {
-        secondLensWithItsOwnOrder()
-        val view = page()
-        val root = home.findViewById<android.view.ViewGroup>(com.mckimquyen.R.id.rootLayout)
-        root.addView(view)
-        LensView::class.java.getDeclaredMethod("chooseMoveTarget", App::class.java).apply { isAccessible = true }.invoke(view, first)
-        waitFor("the chooser") { ShadowDialog.getLatestDialog()?.isShowing == true }
-        val chooser = ShadowDialog.getLatestDialog()
-
-        root.removeView(view)
-    @Test
     fun `the home list takes the landscape side padding after a rotation`() {
         val list = home.findViewById<View>(com.mckimquyen.R.id.rvHomeAppList)
         fun px(dp: Int) = Math.round(dp * home.resources.displayMetrics.density)
@@ -267,6 +267,17 @@ class ActHomeLensConsistencyTest {
         assertEquals(px(64), list.paddingLeft)
     }
 
+    @Test
+    fun `the move target chooser closes with its page`() {
+        secondLensWithItsOwnOrder()
+        val view = page()
+        val root = home.findViewById<android.view.ViewGroup>(com.mckimquyen.R.id.rootLayout)
+        root.addView(view)
+        LensView::class.java.getDeclaredMethod("chooseMoveTarget", App::class.java).apply { isAccessible = true }.invoke(view, first)
+        waitFor("the chooser") { ShadowDialog.getLatestDialog()?.isShowing == true }
+        val chooser = ShadowDialog.getLatestDialog()
+
+        root.removeView(view)
 
         assertFalse(chooser.isShowing)
     }

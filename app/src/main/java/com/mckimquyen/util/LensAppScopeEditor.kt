@@ -30,6 +30,8 @@ class LensAppScopeEditor(private val settings: UtilSettings) {
      * app means "show everything", so a hidden app left out earlier returns too and apps installed later appear.
      */
     fun applyShown(lensId: String?, shownIds: Set<String>, picked: Set<String>, allIds: Set<String>): LensAppScope {
+        // OK without a change edits nothing, even when every listed app happens to be ticked already.
+        if (picked == effectiveIds(lensId, allIds).intersect(shownIds)) return settings.getLensAppScope(lensId)
         val everything = picked.isEmpty() || picked.containsAll(shownIds)
         return apply(lensId, if (everything) emptySet() else effectiveIds(lensId, allIds) - shownIds + picked)
     }
