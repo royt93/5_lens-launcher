@@ -33,6 +33,7 @@ import com.mckimquyen.util.LensProfile;
 import com.mckimquyen.util.PolaroidCaptionFormatter;
 import com.mckimquyen.util.PolaroidContactSheetLayout;
 import com.mckimquyen.util.PolaroidExportHelper;
+import com.mckimquyen.util.UtilApp;
 import com.mckimquyen.util.UtilSettings;
 import com.mckimquyen.views.LensView;
 import com.mckimquyen.views.PointAnchor;
@@ -506,8 +507,17 @@ public final class LensMenuCoordinator {
             return;
         }
         // Two or more lenses, or one lens that is not the viewed page: the sheet path renders any lens.
-        PolaroidExportHelper.exportContactSheetAsync(activity, liveView, specs, liveView, activeLensId,
-                lensId -> LensAppScope.forLens(host.apps(), host.settings(), lensId), this::onExportDone);
+        List<String> lensIds = new ArrayList<>();
+        for (PolaroidExportHelper.LensExportSpec spec : specs) lensIds.add(spec.getLensId());
+        UtilApp.loadLensPages(lensIds, host.settings(), pages -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return Unit.INSTANCE;
+            if (pages == null) {
+                clearPendingAutoExportLensAndNotifyFailure();
+                return Unit.INSTANCE;
+            }
+            PolaroidExportHelper.exportContactSheetAsync(activity, liveView, specs, liveView, activeLensId, pages::get, this::onExportDone);
+            return Unit.INSTANCE;
+        });
     }
 
     private Unit onExportDone(Uri uri) {

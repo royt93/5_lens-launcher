@@ -10,6 +10,7 @@ import com.mckimquyen.model.AppPersistent
 import com.mckimquyen.model.LensWorkspace
 import com.mckimquyen.ui.home.LensViewHolder
 import com.mckimquyen.util.LensAppScope
+import com.mckimquyen.util.PolaroidExportHelper
 import com.mckimquyen.util.UtilSettings
 import com.mckimquyen.views.LensView
 import com.mckimquyen.views.RingRotationRequest
@@ -18,17 +19,20 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowDialog
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = RApplication::class)
@@ -181,6 +185,57 @@ class ActHomeLensConsistencyTest {
         assertEquals(listOf("last" to 0, "first" to 1, "hidden" to 2), storedOrder())
     }
 
+    private fun secondLensWithItsOwnOrder() {
+        controller.stop()
+        runBlocking {
+            dao.insertOrUpdate(LensWorkspace(SECOND, "Work", orderIndex = 1))
+            val rows = AppDatabase.getInstance().appPersistentDao()
+            rows.insert(AppPersistent.defaults(last.packageName.toString(), "Main", SECOND).copy(orderNumber = 0))
+            rows.insert(AppPersistent.defaults(hidden.packageName.toString(), "Main", SECOND).copy(orderNumber = 1))
+            rows.insert(AppPersistent.defaults(first.packageName.toString(), "Main", SECOND).copy(orderNumber = 2, appVisible = false))
+        }
+        controller.restart()
+        waitFor("the second lens") { lensNames().size == 2 }
+    }
+
+    @Test
+    fun `a shared sheet shows each lens with its own order and hidden apps`() {
+        secondLensWithItsOwnOrder()
+        home.setActiveLensView(page())
+        var appsForLens: ((String) -> ArrayList<App>)? = null
+        Mockito.mockStatic(PolaroidExportHelper::class.java) { call ->
+            @Suppress("UNCHECKED_CAST")
+            if (call.method.name == "exportContactSheetAsync") appsForLens = call.arguments[APPS_ARGUMENT] as (String) -> ArrayList<App>
+            null
+        }.use {
+            home.exportActiveLensImage()
+            shadowOf(Looper.getMainLooper()).idle()
+            val dialog = requireNotNull(home.lensDialog)
+            dialog.listView.performItemClick(null, 1, 1L)
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).performClick()
+            waitFor("the export to start") { appsForLens != null }
+        }
+
+        fun shared(lensId: String) = requireNotNull(appsForLens)(lensId).map { it.label.toString() }
+        assertEquals(listOf("first", "last"), shared(lens.id))
+        assertEquals("the second lens must not borrow the active lens's layout", listOf("last", "hidden"), shared(SECOND))
+    }
+
+    @Test
+    fun `the move target chooser closes with its page`() {
+        secondLensWithItsOwnOrder()
+        val view = page()
+        val root = home.findViewById<android.view.ViewGroup>(com.mckimquyen.R.id.rootLayout)
+        root.addView(view)
+        LensView::class.java.getDeclaredMethod("chooseMoveTarget", App::class.java).apply { isAccessible = true }.invoke(view, first)
+        waitFor("the chooser") { ShadowDialog.getLatestDialog()?.isShowing == true }
+        val chooser = ShadowDialog.getLatestDialog()
+
+        root.removeView(view)
+
+        assertFalse(chooser.isShowing)
+    }
+
     /** Starts home the way it starts after the process died with a pinch on the second lens still unanswered. */
     private fun restartWithPendingPinchOnSecondLens(): LensView {
         controller.stop().destroy()
@@ -208,6 +263,7 @@ class ActHomeLensConsistencyTest {
     }
 
     private companion object {
+        const val APPS_ARGUMENT = 5
         const val SAVED_CURVATURE = 2.5f
         const val PINCHED_CURVATURE = 3.9f
         const val DELTA = 0.001f

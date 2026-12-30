@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.mckimquyen.R
+import com.mckimquyen.app.ApplicationScope
 import com.mckimquyen.app.RAppsSingleton
 import com.mckimquyen.enums.SortType
 import com.mckimquyen.ext.Biometric
@@ -30,7 +31,9 @@ import com.mckimquyen.model.LensWorkspace
 import com.mckimquyen.model.PinnedZone
 import com.mckimquyen.services.BroadcastReceivers.AppsEditedReceiver
 import java.util.*
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 object UtilApp {
@@ -299,6 +302,30 @@ object UtilApp {
         }
         UtilAppSorter.sort(apps, sortType)
         return apps
+    }
+
+    /**
+     * The visible apps of each of [lensIds] with that lens's own order, pins and hidden apps; the loaded app list only carries those of the active lens.
+     * [onLoaded] runs on the main thread and gets null when the database read failed.
+     */
+    @JvmStatic
+    fun loadLensPages(lensIds: List<String>, settings: UtilSettings, onLoaded: (Map<String, ArrayList<App>>?) -> Unit) {
+        ApplicationScope.scope.launch(Dispatchers.Main.immediate) {
+            val pages = try {
+                withContext(Dispatchers.IO) {
+                    val installed = RAppsSingleton.instance.apps.orEmpty()
+                    lensIds.associateWith { lensId ->
+                        LensAppScope.forLens(mergeLensPersistence(installed, lensId, settings.sortType).filter { it.isVisible }, settings, lensId)
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Logger.e("UtilApp: lens pages unavailable", error)
+                null
+            }
+            onLoaded(pages)
+        }
     }
 
     /** Package version code plus last-update time, so a reinstall/downgrade with an unchanged
