@@ -23,7 +23,8 @@ class SettingsPickersClosedTest {
 
     @Test
     fun `the background colour picker closes with the other settings dialogs`() {
-        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val controller = Robolectric.buildActivity(Activity::class.java).setup()
+        val activity = controller.get()
         activity.setTheme(R.style.AppTheme_NoActionBar)
         val coordinator = SettingsDialogCoordinator()
         coordinator.showBackgroundColorDialog(activity, UtilSettings(RuntimeEnvironment.getApplication())) {}
@@ -33,11 +34,13 @@ class SettingsPickersClosedTest {
         coordinator.dismissAllDialogs()
 
         assertFalse(dialog.isShowing)
+        controller.pause().stop().destroy()
     }
 
     @Test
     fun `the launcher mode picker closes with its screen`() {
-        val activity = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
+        val controller = Robolectric.buildActivity(FragmentActivity::class.java).setup()
+        val activity = controller.get()
         activity.setTheme(R.style.AppTheme_NoActionBar)
         val fragment = FrmSettings()
         activity.supportFragmentManager.beginTransaction().add(android.R.id.content, fragment).commitNow()
@@ -48,5 +51,6 @@ class SettingsPickersClosedTest {
         activity.supportFragmentManager.beginTransaction().remove(fragment).commitNow()
 
         assertFalse(dialog.isShowing)
+        controller.pause().stop().destroy()
     }
 }

@@ -26,7 +26,8 @@ class AppAdapterLockedLaunchTest {
     fun `tapping a locked app in the list asks for authentication`() {
         val locked = App(label = "Mail", packageName = "com.test.locked", name = "Main", isOpened = false)
         RAppsSingleton.instance.apps = arrayListOf(locked)
-        val activity = Robolectric.buildActivity(AppCompatActivity::class.java).apply { get().setTheme(R.style.AppTheme_NoActionBar) }.setup().get()
+        val controller = Robolectric.buildActivity(AppCompatActivity::class.java).apply { get().setTheme(R.style.AppTheme_NoActionBar) }.setup()
+        val activity = controller.get()
         val adapter = AppAdapter(activity, arrayListOf(locked))
         val holder = adapter.onCreateViewHolder(FrameLayout(activity), 0)
         adapter.onBindViewHolder(holder, 0)
@@ -37,5 +38,6 @@ class AppAdapterLockedLaunchTest {
             assertEquals("the tap must open the prompt, not do nothing", 1, prompts.constructed().size)
             Mockito.verify(prompts.constructed().single()).authenticate(Mockito.any(BiometricPrompt.PromptInfo::class.java))
         }
+        controller.pause().stop().destroy()
     }
 }
