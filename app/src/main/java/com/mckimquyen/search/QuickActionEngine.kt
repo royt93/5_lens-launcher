@@ -52,6 +52,9 @@ sealed class QuickAction {
 }
 
 object QuickActionEngine {
+    private const val SMALL_VALUE = 0.01
+    private const val SIGNIFICANT_DIGITS = 4
+
 
     @JvmStatic
     fun resolve(context: Context, query: CharSequence?): QuickAction? {
@@ -102,6 +105,9 @@ object QuickActionEngine {
         if (value.isNaN() || value.isInfinite()) return "?"
         return if (value >= LONG_MIN_AS_DOUBLE && value < LONG_LIMIT_AS_DOUBLE && value == value.toLong().toDouble()) {
             value.toLong().toString()
+        } else if (value != 0.0 && kotlin.math.abs(value) < SMALL_VALUE) {
+            // Four decimals would show 0, or round 0.00006 up to 0.0001.
+            java.math.BigDecimal(value).round(java.math.MathContext(SIGNIFICANT_DIGITS)).stripTrailingZeros().toPlainString()
         } else {
             String.format(Locale.US, "%.4f", value).trimEnd('0').trimEnd('.')
         }
