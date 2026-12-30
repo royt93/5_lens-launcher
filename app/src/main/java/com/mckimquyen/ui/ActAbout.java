@@ -1,6 +1,7 @@
 package com.mckimquyen.ui;
 
 import android.animation.Animator;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Html;
@@ -12,6 +13,7 @@ import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
@@ -68,6 +70,14 @@ public class ActAbout extends ActBase {
 
         // Note: Intentionally NOT using OnBackPressedCallback here
         // Default back button behavior (finish()) is sufficient
+    }
+
+    // This screen is not recreated on rotation, so the margin for the new width has to be read again here.
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        int padding = getResources().getDimensionPixelSize(R.dimen.activity_horizontal_margin);
+        backdrop.setPadding(padding, padding, padding, padding);
     }
 
     private void setupStatusBarIconTint() {
