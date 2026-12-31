@@ -417,6 +417,18 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - Pixel smoke of this signed build: with "Lens 1" locked, importing a file that holds only "Lens 1" showed "Keep at least one lens unlocked" (in Vietnamese) with no unlock prompt, and both lenses stayed. 0 app crashes. An earlier attempt stopped because Chrome came to the foreground. Debug 2026.12.31 restored, exported files removed.
 - Owner decision: ship this build. Deferred to a later version: audit of search and quick actions.
 
+## Round 38 (three independent pre-release audits, permissions, broken icons)
+
+- Three read-only audits (release build and Play policy, upgrade and data loss, crash and ANR): no release-build crash or data-loss blocker.
+- Fixed: one broken icon or icon pack failed the whole app scan and left an empty Home (`5b3e703c`). Host suite 2402 and the pack-load test green, lint 0 errors, 9 warnings.
+- Privacy policy page (public Notion): no mention of contacts, camera, Wi-Fi name or AppLovin; lists permissions the app does not request (`QUERY_ALL_PACKAGES`, `MODIFY_AUDIO_SETTINGS`); its location answer predates `ACCESS_FINE_LOCATION`. Open.
+- `CAMERA` is only used for `setTorchMode`, whose documentation states no permission requirement, unlike `openCamera`. Removal is open for the owner; not yet proven on a device without the permission.
+- `READ_CONTACTS` (targetSdk 37) and `ACCESS_FINE_LOCATION` need Play Console declarations, enforced from 2027-01-27. Open, owner.
+- Interstitial shown on the way to Home from Settings may count as an ad on app exit. Open, owner.
+- Also open, minor: all scanned icons stay referenced by the refresh cache (memory, not measured); torch callback catches only `CameraAccessException`.
+- Tag `v2026.12.31` marks `4af65d23`, before the icon fix.
+- Old agent worktrees removed; uncommitted diffs saved outside the repository.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
