@@ -429,6 +429,15 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - Tag `v2026.12.31` marks `4af65d23`, before the icon fix.
 - Old agent worktrees removed; uncommitted diffs saved outside the repository.
 
+## Round 39 (permissions: camera removed, disclosures, location button)
+
+- `CAMERA` removed: the flashlight needs no permission. Proven on Pixel (release): torch on then off in `dumpsys media.camera` with no camera permission in the package.
+- A disclosure with Cancel now precedes the contacts and location prompts, in 17 languages. Pixel: the contacts one showed and `READ_CONTACTS` stayed not granted.
+- Android 17: precise location only through the system location button (`onlyForLocationButton`), using the platform `android.app.permissionui` API because `androidx.core.locationbutton` 1.0.0-alpha01 needs AGP 9.1. Device test: the system draws the button; 31 device tests green.
+- The contact search row was English only; now translated.
+- Host suite 2411, 0 failures; lint 0 errors, 9 warnings. Tests red first; removing the disclosure step turns 5 of them red.
+- **Not proven:** granting through the button and the Wi-Fi name appearing afterwards (the owner had not tapped it).
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.

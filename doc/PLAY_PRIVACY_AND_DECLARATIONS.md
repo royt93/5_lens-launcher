@@ -1,18 +1,17 @@
 # Fisheye Launcher: chính sách riêng tư và khai báo Google Play
 
-Soạn 2026-12-31 cho bản `2026.12.31`. Đọc lại trước khi đăng: đây không phải tư vấn pháp lý, và không bảo đảm Google duyệt.
+Soạn 2026-12-31 cho bản `2026.12.31` (đã cập nhật: bỏ quyền camera, thêm location button và hộp giải thích). Đọc lại trước khi đăng: đây không phải tư vấn pháp lý, và không bảo đảm Google duyệt.
 
 ## 0. Nói thẳng trước
 
 | Quyền | Khả năng qua | Lý do |
 |---|---|---|
-| Camera (đèn pin) | Cao | Không thuộc nhóm phải khai báo |
 | Danh bạ | **Không chắc** | Danh sách trường hợp được phép không có "tìm kiếm trong launcher" |
-| Vị trí chính xác (tên Wi-Fi) | **Thấp sau 27/01/2027** | Với app nhắm Android 17, dùng một lần phải qua "location button" |
+| Vị trí chính xác (tên Wi-Fi) | Khá hơn trước, chưa chắc | Đã dùng location button, đúng yêu cầu cho dùng một lần |
 
+- Quyền camera đã bỏ: đèn pin không cần.
 - Hạn bắt buộc của hai khai báo là **27/01/2027**. Có gia hạn: danh bạ 30 ngày, vị trí 60 ngày.
 - Tài liệu chính thức **không nhắc video**. Nếu form trong Console hỏi, dùng kịch bản ở mục 5.
-- Để giữ tên Wi-Fi lâu dài, cần đổi sang location button trong bản sau. Chưa kiểm được là nút đó có đọc được tên Wi-Fi.
 
 ## 1. Chính sách riêng tư (dán vào Notion)
 
@@ -28,8 +27,8 @@ Fisheye Launcher is a home screen app. It has no user account and we run no serv
 - Installed apps (name, icon, package): to show and search them.
 - Your layout and settings (order, pinned, hidden and locked apps, lenses, search history, open counts).
 - Contacts (name and phone number), only if you allow it: to show matching contacts when you search. Choosing a result opens your dialer. Contacts are not stored or sent by the app.
-- Precise location permission, only if you allow it: Android requires it to show the name of the connected Wi-Fi network in search. The app does not read, store or send your coordinates.
-- Camera permission, only if you allow it: to switch the flashlight. The app takes no photos or videos.
+- Precise location, only when you tap the location button: Android requires it to show the name of the connected Wi-Fi network in search. The access ends with the session. The app does not read, store or send your coordinates.
+- Flashlight: switched without any camera permission. The app takes no photos or videos.
 - Fingerprint or screen lock: handled by Android to unlock locked apps and lenses. The app never receives biometric data.
 
 **Advertising**
@@ -73,8 +72,8 @@ Fisheye Launcher là ứng dụng màn hình chính. Ứng dụng không có tà
 - Danh sách ứng dụng đã cài (tên, biểu tượng, mã gói): để hiển thị và tìm kiếm.
 - Bố cục và cài đặt (thứ tự, ứng dụng ghim, ẩn, khoá, thấu kính, lịch sử tìm kiếm, số lần mở).
 - Danh bạ (tên và số điện thoại), chỉ khi bạn cho phép: để hiện liên hệ khớp khi tìm kiếm. Chạm vào kết quả sẽ mở trình quay số. Ứng dụng không lưu và không gửi danh bạ đi.
-- Quyền vị trí chính xác, chỉ khi bạn cho phép: Android bắt buộc quyền này để hiện tên mạng Wi-Fi đang kết nối trong ô tìm kiếm. Ứng dụng không đọc, lưu hay gửi toạ độ.
-- Quyền camera, chỉ khi bạn cho phép: để bật tắt đèn pin. Ứng dụng không chụp ảnh, không quay video.
+- Vị trí chính xác, chỉ khi bạn bấm nút vị trí: Android bắt buộc quyền này để hiện tên mạng Wi-Fi đang kết nối trong ô tìm kiếm. Quyền hết khi phiên kết thúc. Ứng dụng không đọc, lưu hay gửi toạ độ.
+- Đèn pin: bật tắt không cần quyền camera. Ứng dụng không chụp ảnh, không quay video.
 - Vân tay hoặc khoá màn hình: do Android xử lý để mở ứng dụng và thấu kính bị khoá. Ứng dụng không nhận dữ liệu sinh trắc.
 
 **Quảng cáo**
@@ -136,24 +135,21 @@ Vì sao Contact Picker không đủ:
 
 Nhóm: "Other".
 
-> The only use is showing the name of the connected Wi-Fi network when the user searches for it in the launcher. Android returns the network name only to apps holding precise location. The app never reads coordinates, and the permission is requested only when the user taps that search result.
-
-Câu hỏi vì sao không dùng location button: trả lời thật là **chưa tích hợp**. Đừng khai là nút không làm được, vì chưa thử.
+> The only use is showing the name of the connected Wi-Fi network when the user searches for it in the launcher. Android returns the network name only to apps holding precise location. The permission is declared with onlyForLocationButton: the app explains the use, then the user taps the system location button, which grants access for that session only. The app never reads coordinates.
 
 ## 5. Kịch bản video (chỉ khi Console yêu cầu), dưới 60 giây
 
 1. Mở launcher, chạm ô tìm kiếm.
 2. Gõ tên một liên hệ thử, chạm dòng xin quyền, hộp thoại hệ thống hiện ra, chọn cho phép.
 3. Kết quả liên hệ hiện ra, chạm vào, trình quay số mở.
-4. Quay lại, gõ `wifi`, chạm dòng xin quyền vị trí, cho phép, tên mạng hiện ra.
+4. Quay lại, gõ `wifi name`, chạm dòng xin quyền, hộp giải thích hiện ra, bấm nút vị trí, tên mạng hiện ra.
 
 Dùng liên hệ và tên Wi-Fi giả.
 
-## 6. Việc nên sửa trong app (bản sau, chưa làm)
+## 6. Còn lại
 
-- Câu giải thích trước khi xin danh bạ chỉ có "Use Contacts for this search", chỉ tiếng Anh. Google yêu cầu nói rõ đọc gì và dùng làm gì. Thêm câu "chỉ dùng trên máy, không gửi đi" và dịch đủ ngôn ngữ.
-- Đổi tên Wi-Fi sang location button.
-- Bỏ quyền camera (đèn pin không cần).
+- **Chưa xem tận mắt:** bấm nút vị trí rồi tên Wi-Fi hiện ra. Đã kiểm trên Pixel là hệ thống vẽ được nút.
+- Khi nâng Android Gradle Plugin lên 9.1, đổi sang thư viện `androidx.core.locationbutton`.
 
 ## Nguồn
 
