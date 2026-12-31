@@ -8,6 +8,7 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.content.res.AssetManager
+import android.content.res.Resources.NotFoundException
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -39,6 +40,7 @@ class IconPackPerEntryTest {
     private val context = RuntimeEnvironment.getApplication()
     private lateinit var application: RApplication
     private lateinit var packageManager: PackageManager
+    private lateinit var packResources: Resources
     private lateinit var database: AppDatabase
 
     private fun drawable(color: Int) =
@@ -58,7 +60,7 @@ class IconPackPerEntryTest {
             "<item component=\"ComponentInfo{$APP/$cls}\" drawable=\"$icon\"/>"
         }
         val assets = mock<AssetManager> { on { open("appfilter.xml") } doAnswer { ByteArrayInputStream(filter.toByteArray()) } }
-        val packResources = mock<Resources> {
+        packResources = mock<Resources> {
             on { getIdentifier(any(), any(), any()) } doReturn 0
             on { getIdentifier(eq("main_icon"), any(), any()) } doReturn 1
             on { getIdentifier(eq("camera_icon"), any(), any()) } doReturn 2
@@ -115,6 +117,36 @@ class IconPackPerEntryTest {
     fun `an icon loaded again after it left the cache is the same one`() = runBlocking {
         val icons = listOf(MAIN, CAMERA, OTHER).map { UtilApp.loadSingleAppIcon(application, APP, 0, it) }
         assertEquals(listOf(Color.RED, Color.GREEN, Color.BLUE), icons.map(::colour))
+    }
+
+    @Test
+    fun `a pack that throws for one drawable keeps that app with its own icon`() = runBlocking {
+        org.mockito.Mockito.`when`(packResources.getDrawable(eq(1), org.mockito.kotlin.anyOrNull()))
+            .thenThrow(NotFoundException("broken pack entry"))
+
+        val shells = UtilApp.getAppShells(packageManager, context, application, PACK)
+
+        assertEquals(listOf(Color.BLUE, Color.GREEN, Color.BLUE), listOf(MAIN, CAMERA, OTHER).map { cls -> colour(shells.single { it.name == cls }.icon) })
+        assertEquals(Color.BLUE, colour(UtilApp.loadSingleAppIcon(application, APP, 0, MAIN)))
+    }
+
+    @Test
+    fun `an app whose own icon cannot be drawn does not empty the whole list`() = runBlocking {
+        org.mockito.Mockito.`when`(packageManager.getApplicationIcon(APP)).thenThrow(IllegalStateException("broken drawable"))
+        org.mockito.Mockito.`when`(packageManager.getResourcesForApplication(org.mockito.kotlin.any<ApplicationInfo>()))
+            .thenThrow(RuntimeException("broken resources"))
+
+        val shells = UtilApp.getAppShells(packageManager, context, application, PACK)
+
+        assertEquals(3, shells.size)
+    }
+
+    @Test
+    fun `an icon too large for memory does not empty the whole list`() = runBlocking {
+        org.mockito.Mockito.`when`(packageManager.getResourcesForApplication(org.mockito.kotlin.any<ApplicationInfo>()))
+            .thenThrow(OutOfMemoryError("huge icon"))
+
+        assertEquals(3, UtilApp.getAppShells(packageManager, context, application, PACK).size)
     }
 
     private companion object {

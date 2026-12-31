@@ -117,6 +117,8 @@ public class UtilIconPackManager {
                 Log.d(TAG, "Cannot parse icon pack appfilter.xml");
             } catch (IOException e) {
                 Log.e(TAG, "IO error loading icon pack", e);
+            } catch (RuntimeException e) {
+                Log.e(TAG, "Broken icon pack: " + mPackageName, e);
             }
             // A failed load is remembered too: retrying per app icon re-parses the pack hundreds of times.
             mLoaded = true;

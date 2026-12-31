@@ -139,8 +139,8 @@ object UtilApp {
             val iconResId = resolveInfo.activityInfo.iconResource
 
             // Get icon bitmap (use icon pack if available)
-            val defaultBitmap = UtilBitmap.packageNameToBitmap(packageManager, packageName, iconResId)
-            val icon = selectedIconPack?.getIconFor(packageName, name, defaultBitmap) ?: defaultBitmap
+            val defaultBitmap = iconOrNull(packageName) { UtilBitmap.packageNameToBitmap(packageManager, packageName, iconResId) }
+            val icon = iconOrNull(packageName) { selectedIconPack?.getIconFor(packageName, name, defaultBitmap) } ?: defaultBitmap
 
             val iconCacheKey = BitmapCache.buildKey(
                 packageName = packageName,
@@ -236,9 +236,11 @@ object UtilApp {
                 entries = entries,
                 firstId = firstId,
                 iconFor = { entry ->
-                    val badged = directory.badgedIcon(entry.packageName, entry.name, entry.userId, ICON_DENSITY_DPI)
-                    badged?.let { UtilBitmap.drawableToBitmap(it) }
-                        ?: UtilBitmap.packageNameToBitmap(packageManager, entry.packageName)
+                    iconOrNull(entry.packageName) {
+                        val badged = directory.badgedIcon(entry.packageName, entry.name, entry.userId, ICON_DENSITY_DPI)
+                        badged?.let { UtilBitmap.drawableToBitmap(it) }
+                            ?: UtilBitmap.packageNameToBitmap(packageManager, entry.packageName)
+                    }
                 },
                 cacheKeyFor = { entry -> profileIconKey(entry, iconPackToken) },
                 paletteFor = { entry, icon ->
@@ -369,11 +371,13 @@ object UtilApp {
         // FEAT-012: a work app is always shown with the system's work badge (see loadProfileShells), so an evicted
         // work icon must come back badged too, not as the plain icon of the same package in the primary user.
         if (userId != AppIdentity.PRIMARY_USER_ID && componentName != null) {
-            LauncherAppsDirectory(application).badgedIcon(packageName, componentName, userId, ICON_DENSITY_DPI)
-                ?.let { return@withContext UtilBitmap.drawableToBitmap(it) }
+            iconOrNull(packageName) {
+                LauncherAppsDirectory(application).badgedIcon(packageName, componentName, userId, ICON_DENSITY_DPI)
+                    ?.let { UtilBitmap.drawableToBitmap(it) }
+            }?.let { return@withContext it }
         }
         val packageManager = application.packageManager
-        val defaultBitmap = UtilBitmap.packageNameToBitmap(packageManager, packageName, iconResId)
+        val defaultBitmap = iconOrNull(packageName) { UtilBitmap.packageNameToBitmap(packageManager, packageName, iconResId) }
             ?: return@withContext null
         val settings = UtilSettings(application)
         val manager = (application as? com.mckimquyen.app.RApplication)?.iconPackManager
@@ -381,8 +385,20 @@ object UtilApp {
         val iconPacks = manager.getAvailableIconPacksWithIcons(false, application)
         val selectedPackageName = settings.iconPackPackageName(iconPacks)
         val selectedIconPack = findIconPackByPackage(iconPacks, selectedPackageName)
-        selectedIconPack?.getIconFor(packageName, componentName, defaultBitmap) ?: defaultBitmap
+        iconOrNull(packageName) { selectedIconPack?.getIconFor(packageName, componentName, defaultBitmap) } ?: defaultBitmap
     }
+
+    /** Another app's drawable or a third-party icon pack may throw anything; one bad icon must not fail the whole list. */
+    private inline fun iconOrNull(packageName: String, load: () -> android.graphics.Bitmap?): android.graphics.Bitmap? =
+        try {
+            load()
+        } catch (error: Exception) {
+            Logger.e("UtilApp: icon failed for $packageName", error)
+            null
+        } catch (error: OutOfMemoryError) {
+            Logger.e("UtilApp: icon too large for $packageName", error)
+            null
+        }
 
     /**
      * Launch app component with optional biometric authentication

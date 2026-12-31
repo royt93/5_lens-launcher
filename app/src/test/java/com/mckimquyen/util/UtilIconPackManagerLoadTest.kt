@@ -89,4 +89,23 @@ class UtilIconPackManagerLoadTest {
 
         verify(pm, times(1)).getResourcesForApplication(PACK)
     }
+
+    @Test
+    fun `a pack that throws while loading is remembered as broken instead of parsed again for every app`() {
+        var lookups = 0
+        val packageManager = org.mockito.Mockito.mock(android.content.pm.PackageManager::class.java) { call ->
+            if (call.method.name == "getResourcesForApplication") {
+                lookups++
+                throw IllegalStateException("broken pack")
+            }
+            null
+        }
+        val application = org.mockito.Mockito.mock(Application::class.java)
+        org.mockito.Mockito.`when`(application.packageManager).thenReturn(packageManager)
+        val pack = IconPackOf(managerFor(application))
+
+        repeat(3) { pack.getIconFor(APP, "$APP.Main", null) }
+
+        org.junit.Assert.assertEquals(1, lookups)
+    }
 }
