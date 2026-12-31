@@ -3,6 +3,7 @@ package com.mckimquyen.ui
 import android.content.DialogInterface
 import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -268,6 +269,22 @@ class ActHomeLensConsistencyTest {
         shadowOf(Looper.getMainLooper()).idle()
 
         assertEquals(px(64), list.paddingLeft)
+    }
+
+    @Test
+    fun `the grid ends above the lens name once a second lens exists`() {
+        val pager = home.findViewById<View>(com.mckimquyen.R.id.lensPager)
+        val label = home.findViewById<View>(com.mckimquyen.R.id.tvLensName)
+        fun bottomMargin(view: View) = (view.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin
+        assertEquals("a single lens keeps the full height", 0, bottomMargin(pager))
+
+        runBlocking { dao.insertOrUpdate(LensWorkspace(SECOND, "Work", orderIndex = 1)) }
+        holder.refreshLensList()
+        waitFor("the second lens") { lensNames().size == 2 }
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertTrue(label.measuredHeight > 0)
+        assertEquals(bottomMargin(label) + label.measuredHeight, bottomMargin(pager))
     }
 
     @Test

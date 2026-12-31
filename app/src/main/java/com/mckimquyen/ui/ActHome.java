@@ -529,14 +529,23 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
                 int targetLensSideMargin = Math.max(systemBars.left, contentMaxWidthMargin);
                 int targetLensRightMargin = Math.max(systemBars.right, contentMaxWidthMargin);
 
+                // The lens name and dots are overlaid on the bottom of the pager; keep the grid above them.
+                int lensBottomMargin = systemBars.bottom;
+                View lensName = lensHolder.nameLabel();
+                if (lensName != null && lensName.getVisibility() == View.VISIBLE) {
+                    int unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+                    lensName.measure(unspecified, unspecified);
+                    lensBottomMargin += lensNameBaseBottomMargin + lensName.getMeasuredHeight();
+                }
+
                 ViewGroup.MarginLayoutParams updatedLensParams =
                         (ViewGroup.MarginLayoutParams) lensHolder.pager().getLayoutParams();
                 if (updatedLensParams.topMargin != targetLensTopMargin
-                        || updatedLensParams.bottomMargin != systemBars.bottom
+                        || updatedLensParams.bottomMargin != lensBottomMargin
                         || updatedLensParams.leftMargin != targetLensSideMargin
                         || updatedLensParams.rightMargin != targetLensRightMargin) {
                     updatedLensParams.topMargin = targetLensTopMargin;
-                    updatedLensParams.bottomMargin = systemBars.bottom;
+                    updatedLensParams.bottomMargin = lensBottomMargin;
                     updatedLensParams.leftMargin = targetLensSideMargin;
                     updatedLensParams.rightMargin = targetLensRightMargin;
                     lensHolder.pager().setLayoutParams(updatedLensParams);

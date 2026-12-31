@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -221,7 +222,10 @@ public final class LensViewHolder {
         boolean visible = com.mckimquyen.ui.home.LensViewHolder.chromeVisible(
                 isCleanMode, isList, isSearchShowing, currentLenses != null ? currentLenses.size() : 0);
 
-        lensPageIndicator.setVisibility(visible ? View.VISIBLE : View.GONE);
+        int visibility = visible ? View.VISIBLE : View.GONE;
+        // The grid's bottom margin depends on the chrome, so the insets pass has to run again.
+        if (lensPageIndicator.getVisibility() != visibility) ViewCompat.requestApplyInsets(lensPageIndicator);
+        lensPageIndicator.setVisibility(visibility);
         if (tvLensName != null) {
             tvLensName.setVisibility(visible ? View.VISIBLE : View.GONE);
             if (visible && currentLenses != null) {
