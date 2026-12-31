@@ -453,12 +453,20 @@ public final class HomeQuickActionDelegate {
         showDisclosure(builder.setView(holder));
     }
 
+    /** The explanation belongs to the search row: left open it would still ask after the user went elsewhere. */
+    public void onSearchClosed() {
+        if (disclosure != null) disclosure.dismiss();
+    }
+
     private void onLocationButtonResult(Boolean granted) {
         if (disclosure != null) disclosure.dismiss();
         if (granted == null) {
             Toast.makeText(activity(), R.string.location_button_unavailable, Toast.LENGTH_LONG).show();
         } else if (granted) {
             updateQuickAction(host.searchText());
+        } else {
+            // Android stops showing its own prompt after repeated refusals, so this is the way back.
+            offerAppSettings();
         }
     }
 

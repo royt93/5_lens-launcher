@@ -187,6 +187,38 @@ class PermissionDisclosureTest {
         assertEquals("Cho phép danh bạ", contactButton.text.toString())
     }
 
+    private fun answerLocationButton(granted: Boolean) {
+        var answer: ((Boolean?) -> Unit)? = null
+        delegate.locationButtonFactoryForTest = java.util.function.BiFunction { _, onResult -> answer = { onResult.accept(it) }; View(activity) }
+        offerWifi()
+        row.performClick()
+        idle()
+        requireNotNull(answer)(granted)
+        idle()
+    }
+
+    @Test
+    fun `refusing the location button offers the app settings`() {
+        answerLocationButton(false)
+
+        val snackbar = activity.findViewById<android.view.ViewGroup>(android.R.id.content)
+            .findViewById<TextView>(com.google.android.material.R.id.snackbar_text)
+        assertEquals(activity.getString(R.string.permission_blocked_message), snackbar?.text.toString())
+    }
+
+    @Test
+    fun `leaving the search closes the explanation`() {
+        offerContacts()
+        contactButton.performClick()
+        idle()
+
+        delegate.onSearchClosed()
+        idle()
+
+        assertFalse(dialog()?.isShowing == true)
+        assertNull(requested())
+    }
+
     @Test
     fun `the flashlight needs no permission`() {
         searchText = "flashlight"

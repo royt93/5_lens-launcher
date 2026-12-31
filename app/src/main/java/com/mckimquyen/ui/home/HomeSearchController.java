@@ -235,6 +235,7 @@ public final class HomeSearchController {
             } else if (newState == SearchView.TransitionState.HIDING) {
                 setSearchSystemBarsHarmonized(false);
             } else if (newState == SearchView.TransitionState.HIDDEN) {
+                host.quickActions().onSearchClosed();
                 host.refreshModeVisibility();
             }
         };
