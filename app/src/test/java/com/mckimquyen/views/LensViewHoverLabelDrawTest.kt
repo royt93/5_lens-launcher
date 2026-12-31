@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Looper
 import android.os.SystemClock
+import android.text.SpannableString
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
@@ -104,6 +105,20 @@ class LensViewHoverLabelDrawTest {
         }
         assertTrue("positive control: a cell has bounds", bestDistance < Float.MAX_VALUE)
         return best
+    }
+
+    @Test
+    fun `a label with markup is drawn instead of crashing the launcher`() {
+        view.setApps(ArrayList((0 until APP_COUNT).map { i ->
+            App(id = i, packageName = "com.hover.t$i", name = "T$i", label = SpannableString("T $i"), iconCacheKey = "hovert#$i")
+        }))
+        view.draw(Canvas())
+        holdOnTheCentreIcon(pan = true)
+        val canvas = TextCanvas()
+
+        view.draw(canvas)
+
+        assertEquals("positive control: a label was drawn", 1, shownLabels(canvas).size)
     }
 
     private fun shownLabels(canvas: TextCanvas) = canvas.texts.filter { it in labels }

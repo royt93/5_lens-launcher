@@ -2837,7 +2837,7 @@ class LensView : View {
                     rect?.let { r ->
                         mPaintText?.let { p ->
                             val labelY = r.top - resources.getDimension(R.dimen.margin_lens_text)
-                            canvas.drawText(app.label as String, r.centerX(), labelY, p)
+                            canvas.drawText(app.label.toString(), r.centerX(), labelY, p)
                             if (NeighbourLabels.shouldApply(
                                     neighbourLabelsEnabled,
                                     us.getBoolean(UtilSettings.KEY_SHOW_NAME_APP_HOVER),
@@ -2848,7 +2848,7 @@ class LensView : View {
                                 val cols = mGridCache.grid?.itemCountHorizontal ?: 0
                                 val n = NeighbourLabels.neighbours(mSelectIndex, cols, list.size, mNeighbourScratch)
                                 val gapPx = NeighbourLabels.GAP_DP * resources.displayMetrics.density
-                                val selectedWidth = p.measureText(app.label as String)
+                                val selectedWidth = p.measureText(app.label.toString())
                                 val previousAlpha = p.alpha
                                 p.alpha = NeighbourLabels.ALPHA
                                 for (slot in 0 until n) {
@@ -3027,7 +3027,7 @@ class LensView : View {
         UtilApp.launchComponent(
             context,
             app.packageName as String?,
-            app.label as String?,
+            app.label.toString(),
             app.name as String?,
             this,
             bounds,

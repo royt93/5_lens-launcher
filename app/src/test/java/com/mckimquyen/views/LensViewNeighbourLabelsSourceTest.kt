@@ -33,7 +33,7 @@ class LensViewNeighbourLabelsSourceTest {
     }
 
     @Test fun theMainLabelIsStillDrawnFirstAndUnchanged() {
-        val main = drawAppName.indexOf("app.label as String")
+        val main = drawAppName.indexOf("app.label.toString()")
         val neighbours = drawAppName.indexOf("NeighbourLabels.neighbours(")
         assertTrue(main in 0 until neighbours)
         assertTrue(drawAppName.contains("r.top - resources.getDimension(R.dimen.margin_lens_text)"))
