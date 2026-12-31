@@ -456,6 +456,13 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - Host suite 2419, 0 failures; lint 0 errors, 9 warnings.
 - AAB built at `d93345a7`, split by bundletool for Pixel, installed (base + arm64 + xxxhdpi). Home, search, flashlight on/off and Settings open; 0 app crashes, 0 ANR. Signed with the test key, not Play's signature. Pixel debug build restored.
 
+## Round 42 (launch ad removed)
+
+- Owner picked: no app open ad when Settings first opens (`8be842b2`), so none can arrive over the home screen. Banner, About and Show apps interstitials, resume app open and rewarded are unchanged.
+- Test red first; host suite 2420, 0 failures in five full runs; lint 0 errors, 9 warnings. One earlier run failed because the new test left its screen resumed; fixed in the test.
+- AAB and APKs rebuilt at `8be842b2`. **Not run on a device yet:** the Pixel left adb before install.
+- Still open: the About interstitial can also arrive after leaving (needs a resumed check in the ad wrapper).
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
