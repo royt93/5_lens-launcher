@@ -15,6 +15,7 @@ class WorkspaceBackupRoomSnapshot(val lenses: List<LensWorkspace>, val rows: Lis
 class WorkspaceBackupRoomStore(
     context: Context,
     private val refreshPipeline: TaskUpdateApps? = (context.applicationContext as? RApplication)?.appRefreshPipeline,
+    private val authenticatedLensIds: Set<String> = emptySet(),
     private val installedLegacyIds: () -> Set<String> = {
         LayoutBackupIo.installedLegacyApps(context.applicationContext).mapTo(HashSet()) { it.identifier }
     }
@@ -30,7 +31,13 @@ class WorkspaceBackupRoomStore(
 
     override fun snapshotPreferences(): Any = settings.snapshotWorkspacePreferences()
 
+    override suspend fun validateImport(plan: LayoutImportApplier.WorkspacePlan) {
+        val required = LayoutBackupIo.lockedImportLensIds(appContext, plan.schemaVersion)
+        check(authenticatedLensIds.containsAll(required)) { "Locked lenses require authentication before import" }
+    }
+
     override suspend fun replaceDatabase(plan: LayoutImportApplier.WorkspacePlan) {
+        validateImport(plan)
         replaceDatabase(plan, preserveExistingLayout = true)
     }
 
@@ -76,6 +83,7 @@ class WorkspaceBackupRoomStore(
         require(plan.lenses.single().id == LensWorkspace.DEFAULT_LENS_ID) {
             "V1 backup must target the default lens"
         }
+        validateImport(plan)
         val dao = database.appPersistentDao()
         val allRows = dao.getAllRows()
         val oldDefault = allRows.filter { it.lensId == LensWorkspace.DEFAULT_LENS_ID }

@@ -131,6 +131,21 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
                 if (uri != null) onLayoutImportUriPicked(uri);
             });
 
+    private final com.mckimquyen.util.SystemLensUnlockAuthenticator systemLensUnlockAuthenticator =
+            new com.mckimquyen.util.SystemLensUnlockAuthenticator();
+    private final ActivityResultLauncher<Intent> lensCredentialLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> systemLensUnlockAuthenticator.onCredentialResult(result.getResultCode() == RESULT_OK));
+    {
+        systemLensUnlockAuthenticator.setCredentialLauncher(intent -> {
+            lensCredentialLauncher.launch(intent);
+            return Unit.INSTANCE;
+        });
+    }
+
+    @androidx.annotation.VisibleForTesting
+    com.mckimquyen.util.LensUnlockAuthenticator lensUnlockAuthenticatorForTest;
+
     private ArrayList<App> listApp;
     private AlertDialog dlgSortType;
     private AlertDialog dlgIconPack;
@@ -685,12 +700,36 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
                 .setOnClickListener(view -> {
                     layoutImportDialog = null;
                     previewDialog.dismiss();
-                    LayoutBackupIo.applyWorkspaceAsync(this, backup, this::onWorkspaceImportResult);
+                    confirmImportAccess(backup);
                 }));
         previewDialog.setOnDismissListener(dialog -> {
             if (layoutImportDialog == previewDialog) layoutImportDialog = null;
         });
         previewDialog.show();
+    }
+
+    private void confirmImportAccess(LayoutBackup backup) {
+        LayoutBackupIo.lockedImportLensIdsAsync(this, backup, (lockedIds, lockedNames) -> {
+            if (isFinishing() || isDestroyed()) return Unit.INSTANCE;
+            if (lockedIds == null) {
+                Toast.makeText(this, R.string.layout_import_workspace_failed, Toast.LENGTH_SHORT).show();
+            } else if (lockedIds.isEmpty()) {
+                LayoutBackupIo.applyWorkspaceAsync(this, backup, this::onWorkspaceImportResult);
+            } else {
+                com.mckimquyen.util.LensUnlockAuthenticator authenticator = lensUnlockAuthenticatorForTest != null
+                        ? lensUnlockAuthenticatorForTest : systemLensUnlockAuthenticator;
+                authenticator.authenticate(this, lockedNames, result -> {
+                    if (isFinishing() || isDestroyed()) return Unit.INSTANCE;
+                    if (result == com.mckimquyen.util.LensUnlockResult.SUCCESS) {
+                        LayoutBackupIo.applyWorkspaceAsync(this, backup, lockedIds, this::onWorkspaceImportResult);
+                    } else if (result != com.mckimquyen.util.LensUnlockResult.CANCELLED) {
+                        Toast.makeText(this, R.string.lens_locked_message, Toast.LENGTH_LONG).show();
+                    }
+                    return Unit.INSTANCE;
+                });
+            }
+            return Unit.INSTANCE;
+        });
     }
 
     private Unit onWorkspaceImportResult(WorkspaceBackupImportResult result) {

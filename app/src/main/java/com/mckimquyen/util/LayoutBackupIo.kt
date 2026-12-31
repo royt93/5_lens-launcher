@@ -142,12 +142,40 @@ object LayoutBackupIo {
         LensWorkspace.seedDefaultIfAbsentNow()
     }
 
+    internal suspend fun lockedImportLensIds(context: Context, schemaVersion: Int): Set<String> {
+        val ids = if (schemaVersion == LayoutBackup.SCHEMA_VERSION_V1) setOf(LensWorkspace.DEFAULT_LENS_ID)
+        else AppDatabase.getInstance().lensWorkspaceDao().getAll().mapTo(HashSet()) { it.id }
+        return LensLockStore(context).lockedLensIds(ids)
+    }
+
     @JvmStatic
-    fun applyWorkspaceAsync(context: Context, backup: LayoutBackup, onResult: (WorkspaceBackupImportResult) -> Unit) {
+    fun lockedImportLensIdsAsync(context: Context, backup: LayoutBackup, onResult: (Set<String>?, String) -> Unit) {
+        val appContext = context.applicationContext
+        ApplicationScope.scope.launch(Dispatchers.IO) {
+            val ids = try {
+                lockedImportLensIds(appContext, backup.schemaVersion)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Logger.e("LayoutBackupIo: lens lock query failed", error)
+                null
+            }
+            val names = if (ids.isNullOrEmpty()) "" else AppDatabase.getInstance().lensWorkspaceDao().getAll()
+                .filter { it.id in ids }.joinToString { it.name }
+            withContext(Dispatchers.Main) { onResult(ids, names) }
+        }
+    }
+
+    @JvmStatic
+    fun applyWorkspaceAsync(context: Context, backup: LayoutBackup, onResult: (WorkspaceBackupImportResult) -> Unit) =
+        applyWorkspaceAsync(context, backup, emptySet(), onResult)
+
+    @JvmStatic
+    fun applyWorkspaceAsync(context: Context, backup: LayoutBackup, authenticatedLensIds: Set<String>, onResult: (WorkspaceBackupImportResult) -> Unit) {
         val appContext = context.applicationContext
         // DB-009: every import first checkpoints the current workspace into rotating app-private snapshots.
         val recovery = WorkspaceImportRecovery(
-            WorkspaceBackupRoomStore(appContext),
+            WorkspaceBackupRoomStore(appContext, authenticatedLensIds = authenticatedLensIds.toSet()),
             LocalWorkspaceBackups(LocalWorkspaceBackups.defaultDirectory(appContext))
         ) { currentWorkspaceJson(appContext) }
         ApplicationScope.scope.launch(Dispatchers.IO) {

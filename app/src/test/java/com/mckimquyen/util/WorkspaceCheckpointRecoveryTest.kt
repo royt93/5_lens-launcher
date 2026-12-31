@@ -134,6 +134,18 @@ class WorkspaceCheckpointRecoveryTest {
         assertNull(backups.pendingCheckpoint())
     }
 
+    @Test
+    fun `v2 import cannot delete a locked lens without authentication`() = runBlocking {
+        val db = requireNotNull(database)
+        db.lensWorkspaceDao().insertIfAbsent(LensWorkspace("locked", "Locked", 1))
+        LensLockStore(RuntimeEnvironment.getApplication()).saveLocked("locked", true)
+
+        val result = WorkspaceBackupImportCoordinator(store()).apply(checkpoint)
+
+        assertTrue(result is WorkspaceBackupImportResult.Failed)
+        assertNotNull(db.lensWorkspaceDao().findById("locked"))
+    }
+
     companion object {
         private const val PACKAGE = "com.example.checkpoint"
         private const val COMPONENT = "com.example.checkpoint.Main"

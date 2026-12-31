@@ -77,6 +77,22 @@ class WorkspaceLegacyImportTest {
         assertNull(requireNotNull(database).appPersistentDao().findByIdentifier(AppPersistent.generateIdentifier(PACKAGE, COMPONENT)))
     }
 
+    @Test
+    fun `legacy import cannot write into a locked default lens without authentication`() = runBlocking {
+        installComponent()
+        LensLockStore(app).saveLocked(LensWorkspace.DEFAULT_LENS_ID, true)
+        val room = WorkspaceBackupRoomStore(app, null)
+        val guarded = object : WorkspaceBackupImportStore by room {
+            override suspend fun refreshWorkspace() = Unit
+        }
+
+        val result = WorkspaceBackupImportCoordinator(guarded).apply(backup)
+
+        assertTrue("a locked lens must reject an unauthenticated write", result is WorkspaceBackupImportResult.Failed)
+        assertNull(requireNotNull(database).appPersistentDao().findByIdentifier(AppPersistent.generateIdentifier(PACKAGE, COMPONENT)))
+        assertTrue(LensLockStore(app).isLocked(LensWorkspace.DEFAULT_LENS_ID))
+    }
+
     companion object {
         private const val PACKAGE = "com.example.legacy"
         private const val COMPONENT = "com.example.legacy.Main"

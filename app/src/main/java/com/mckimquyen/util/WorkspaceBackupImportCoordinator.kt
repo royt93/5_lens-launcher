@@ -5,6 +5,7 @@ import com.mckimquyen.model.LayoutBackupParseResult
 import kotlinx.coroutines.CancellationException
 
 interface WorkspaceBackupImportStore {
+    suspend fun validateImport(plan: LayoutImportApplier.WorkspacePlan) = Unit
     suspend fun snapshotDatabase(): Any
     fun snapshotPreferences(): Any
     suspend fun replaceDatabase(plan: LayoutImportApplier.WorkspacePlan)
@@ -36,6 +37,14 @@ class WorkspaceBackupImportCoordinator(private val store: WorkspaceBackupImportS
             }
         } catch (error: IllegalArgumentException) {
             return WorkspaceBackupImportResult.Malformed
+        }
+
+        try {
+            store.validateImport(plan)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            return WorkspaceBackupImportResult.Failed(error)
         }
 
         if (backup.schemaVersion == LayoutBackup.SCHEMA_VERSION_V1) {
