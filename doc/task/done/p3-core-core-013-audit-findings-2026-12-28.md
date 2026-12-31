@@ -460,7 +460,7 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 
 - Owner picked: no app open ad when Settings first opens (`8be842b2`), so none can arrive over the home screen. Banner, About and Show apps interstitials, resume app open and rewarded are unchanged.
 - Test red first; host suite 2420, 0 failures in five full runs; lint 0 errors, 9 warnings. One earlier run failed because the new test left its screen resumed; fixed in the test.
-- AAB and APKs rebuilt at `8be842b2`. **Not run on a device yet:** the Pixel left adb before install.
+- AAB and APKs rebuilt at `8be842b2`. OPPO CPH1989 (Android 11): 48 ad, overlay, settings and search device tests pass. Signed release: three later openings of Settings watched 14 s each showed no full-screen ad, the banner loaded, and the About interstitial still appeared; 0 crashes, 0 ANR. Launcher removed, the earlier test APK restored. The launch ad was not reproduced on the old build on this phone.
 - Still open: the About interstitial can also arrive after leaving (needs a resumed check in the ad wrapper).
 
 ## Acceptance criteria
