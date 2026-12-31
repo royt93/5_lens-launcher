@@ -72,7 +72,7 @@ class ActSettingsLegacyPreviewTest {
     }
 
     /** Confirms a v2 import that replaces a locked default lens and answers the unlock prompt with [answer]. */
-    private fun importOverLockedLens(answer: LensUnlockResult?, check: (AppDatabase, () -> Int) -> Unit) = runBlocking {
+    private fun importOverLockedLens(answer: LensUnlockResult?, keepsOpenLens: Boolean = true, check: (AppDatabase, () -> Int) -> Unit) = runBlocking {
         val app = RuntimeEnvironment.getApplication()
         val database = Room.inMemoryDatabaseBuilder(app, AppDatabase::class.java).build()
         val field = AppDatabase::class.java.getDeclaredField("INSTANCE").apply { isAccessible = true }
@@ -95,10 +95,12 @@ class ActSettingsLegacyPreviewTest {
                     }
                 }
                 val lens = LayoutBackupLens(LensWorkspace.DEFAULT_LENS_ID, IMPORTED_NAME, 0, LensAppScope.ALL, emptySet(), false, emptyList())
-                activity.showLayoutImportPreview(LayoutBackup(2, 0L, lenses = listOf(lens), activeLensId = LensWorkspace.DEFAULT_LENS_ID))
+                val open = LayoutBackupLens("open", "Open", 1, LensAppScope.ALL, emptySet(), false, emptyList())
+                val lenses = if (keepsOpenLens) listOf(lens, open) else listOf(lens)
+                activity.showLayoutImportPreview(LayoutBackup(2, 0L, lenses = lenses, activeLensId = LensWorkspace.DEFAULT_LENS_ID))
                 shadowOf(Looper.getMainLooper()).idle()
                 activity.layoutImportDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
-                waitFor("the unlock prompt") { requests > 0 }
+                if (keepsOpenLens) waitFor("the unlock prompt") { requests > 0 }
                 if (answer == null) controller.pause().stop().destroy()
                 check(database) { requests }
                 assertTrue("the lock itself is never lifted by an import", locks.isLocked(LensWorkspace.DEFAULT_LENS_ID))
@@ -141,6 +143,16 @@ class ActSettingsLegacyPreviewTest {
             requireNotNull(heldCallback)(LensUnlockResult.SUCCESS)
             Thread.sleep(LATE_WRITE_MS)
             shadowOf(Looper.getMainLooper()).idle()
+            assertEquals(LensWorkspace.DEFAULT_LENS_NAME, defaultName(database))
+        }
+    }
+
+    @Test
+    fun `a file that would leave only locked lenses is refused without asking to unlock`() {
+        val refused = RuntimeEnvironment.getApplication().getString(R.string.lens_lock_last_unlocked)
+        importOverLockedLens(LensUnlockResult.SUCCESS, keepsOpenLens = false) { database, requests ->
+            waitFor("the refusal") { ShadowToast.getTextOfLatestToast() == refused }
+            assertEquals(0, requests())
             assertEquals(LensWorkspace.DEFAULT_LENS_NAME, defaultName(database))
         }
     }

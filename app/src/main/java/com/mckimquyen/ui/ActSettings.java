@@ -709,6 +709,12 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
     }
 
     private void confirmImportAccess(LayoutBackup backup) {
+        // Refused before the unlock prompt: unlocking would not make this file importable.
+        if (LayoutBackupIo.leavesOnlyLockedLenses(this,
+                backup.getLenses().stream().map(lens -> lens.getId()).collect(java.util.stream.Collectors.toList()))) {
+            Toast.makeText(this, R.string.lens_lock_last_unlocked, Toast.LENGTH_LONG).show();
+            return;
+        }
         LayoutBackupIo.lockedImportLensIdsAsync(this, backup, (lockedIds, lockedNames) -> {
             if (isFinishing() || isDestroyed()) return Unit.INSTANCE;
             if (lockedIds == null) {

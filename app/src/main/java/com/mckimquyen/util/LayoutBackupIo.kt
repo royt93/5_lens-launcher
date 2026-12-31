@@ -148,6 +148,11 @@ object LayoutBackupIo {
         return LensLockStore(context).lockedLensIds(ids)
     }
 
+    /** The lock screens always keep one lens open, and an import must not break that. A v1 file removes no lens. */
+    @JvmStatic
+    fun leavesOnlyLockedLenses(context: Context, importedLensIds: List<String>): Boolean =
+        importedLensIds.isNotEmpty() && LensLockStore(context).lockedLensIds(importedLensIds.toSet()).size == importedLensIds.size
+
     @JvmStatic
     fun lockedImportLensIdsAsync(context: Context, backup: LayoutBackup, onResult: (Set<String>?, String) -> Unit) {
         val appContext = context.applicationContext

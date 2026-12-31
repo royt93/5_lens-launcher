@@ -34,6 +34,10 @@ class WorkspaceBackupRoomStore(
     override suspend fun validateImport(plan: LayoutImportApplier.WorkspacePlan) {
         val required = LayoutBackupIo.lockedImportLensIds(appContext, plan.schemaVersion)
         check(authenticatedLensIds.containsAll(required)) { "Locked lenses require authentication before import" }
+        check(
+            plan.schemaVersion == LayoutBackup.SCHEMA_VERSION_V1 ||
+                !LayoutBackupIo.leavesOnlyLockedLenses(appContext, plan.lenses.map { it.id })
+        ) { "An import must keep at least one lens unlocked" }
     }
 
     override suspend fun replaceDatabase(plan: LayoutImportApplier.WorkspacePlan) {

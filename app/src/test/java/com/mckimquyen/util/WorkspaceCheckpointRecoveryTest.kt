@@ -146,6 +146,25 @@ class WorkspaceCheckpointRecoveryTest {
         assertNotNull(db.lensWorkspaceDao().findById("locked"))
     }
 
+    @Test
+    fun `an import may not leave only locked lenses even after authentication`() = runBlocking {
+        val db = requireNotNull(database)
+        db.lensWorkspaceDao().insertIfAbsent(LensWorkspace("work", "Work", 1))
+        val locks = LensLockStore(RuntimeEnvironment.getApplication())
+        locks.saveLocked(LensWorkspace.DEFAULT_LENS_ID, true)
+        val authenticated = WorkspaceBackupRoomStore(
+            RuntimeEnvironment.getApplication(), null, authenticatedLensIds = setOf(LensWorkspace.DEFAULT_LENS_ID)
+        )
+        try {
+            val result = WorkspaceBackupImportCoordinator(authenticated).apply(checkpoint)
+
+            assertTrue("the file holds only the locked default lens", result is WorkspaceBackupImportResult.Failed)
+            assertNotNull(db.lensWorkspaceDao().findById("work"))
+        } finally {
+            locks.delete(LensWorkspace.DEFAULT_LENS_ID)
+        }
+    }
+
     companion object {
         private const val PACKAGE = "com.example.checkpoint"
         private const val COMPONENT = "com.example.checkpoint.Main"
