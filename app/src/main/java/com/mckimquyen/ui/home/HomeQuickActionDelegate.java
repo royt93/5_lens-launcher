@@ -53,6 +53,12 @@ public final class HomeQuickActionDelegate {
     private static final int LOCATION_BUTTON_MARGIN_DP = 24;
 
     private androidx.appcompat.app.AlertDialog disclosure;
+    /** The filter changes asynchronously, so its new value can only be read a moment later. */
+    private static final long DND_SETTLE_MS = 500L;
+    /** The Do Not Disturb page has no public constant; sound settings is the fallback. */
+    private static final String ACTION_DND_MODES = "android.settings.ZEN_MODE_SETTINGS";
+    private final android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private Runnable dndCheck;
 
     /** Stands in for the platform button, which only exists on Android 17 devices. */
     @androidx.annotation.VisibleForTesting
@@ -165,6 +171,7 @@ public final class HomeQuickActionDelegate {
 
     /** ActHome.onDestroy lines for the contact controller. */
     public void onDestroy() {
+        cancelDndCheck();
         if (disclosure != null) disclosure.dismiss();
         disclosure = null;
         if (callbackManager != null) {
@@ -382,6 +389,28 @@ public final class HomeQuickActionDelegate {
                 ? android.app.NotificationManager.INTERRUPTION_FILTER_ALL
                 : android.app.NotificationManager.INTERRUPTION_FILTER_NONE);
         updateQuickAction(host.searchText());
+        cancelDndCheck();
+        dndCheck = () -> {
+            if (activity().isFinishing() || activity().isDestroyed()) return;
+            updateQuickAction(host.searchText());
+            // Android 15+ only lifts this app's own rule: Do Not Disturb set by the system stays on.
+            if (currentlyOn && notificationManager.getCurrentInterruptionFilter()
+                    != android.app.NotificationManager.INTERRUPTION_FILTER_ALL) {
+                openDndModes();
+            }
+        };
+        mainHandler.postDelayed(dndCheck, DND_SETTLE_MS);
+    }
+
+    private void openDndModes() {
+        if (!startQuickActionIntent(activity(), new Intent(ACTION_DND_MODES))) {
+            startQuickActionIntent(activity(), new Intent(android.provider.Settings.ACTION_SOUND_SETTINGS));
+        }
+    }
+
+    private void cancelDndCheck() {
+        if (dndCheck != null) mainHandler.removeCallbacks(dndCheck);
+        dndCheck = null;
     }
 
     public void updateContactAction(CharSequence query) {
@@ -455,6 +484,7 @@ public final class HomeQuickActionDelegate {
 
     /** The explanation belongs to the search row: left open it would still ask after the user went elsewhere. */
     public void onSearchClosed() {
+        cancelDndCheck();
         if (disclosure != null) disclosure.dismiss();
     }
 
