@@ -396,6 +396,19 @@ The owner picked every item.
   - C. An import replaces the content of a locked lens without asking to unlock it; the lock itself and app locks are kept.
 - Device check on A50s with a signed release built at `6a316b1f`: in "Accessible List" mode the search bar, list and first row bounds after a rotation equal a cold start, in both orientations. The About header icon takes the 64dp margin of a wide window after a rotation, so on this phone (891dp wide in landscape) the icon is smaller than in portrait, as `values-w820dp` asks. Opening About already in landscape was not checked. 0 app crashes. Lens mode and auto-rotate restored.
 
+## Round 36 (the three round 35 import findings, Pixel)
+
+The owner picked all three fixes and chose "unlock, then import everything" for locked lenses.
+
+- A. Startup recovery and the rollback fallback now use `restoreCheckpoint`: a primary-user row absent from the checkpoint loses the order, hidden, favourite, folder and pin state the failed import gave it. Open counts, badges, colours, app locks and work-profile rows are kept.
+- B. A schema-v1 import and its preview ask PackageManager which components are installed, off the main thread, instead of reading the in-memory list. A failed query is reported as a failed import.
+- C. An import that would replace a locked lens (v1: the default lens; v2: any locked lens) asks for authentication first. Cancel, error or a closed screen writes nothing; the store also refuses an unauthenticated write. The lock itself stays.
+- Known limit, unchanged class behaviour: if the screen is recreated while the system credential screen is up (API 25 to 29 path), the answer is dropped and nothing is imported.
+- Known limit: a work-profile row whose lens the failed import deleted was moved to the default lens and stays there; portable checkpoints do not carry work-profile rows.
+- Tests were red before each fix. Device tests that faked installed apps through the in-memory list now pass the list to the store; `GlobalStatsSurviveImportTest` had become vacuous and has a positive control again.
+- Pixel 7 Pro (API 37): 36 import tests passed on the debug build. Signed release: Accessible List bounds after rotation equal a cold start in landscape and portrait, About rotates, layout export saved a 36 KB file, 0 app crashes, 0 ANR.
+- Not proven on a device: importing over a locked lens in the signed release. Facebook came to the foreground at the file picker, apparently because the phone was being used, so the UI run stopped there; the debug build (no app data, as before) was restored and the exported file removed.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.

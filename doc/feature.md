@@ -1,5 +1,9 @@
 # Feature tracker
 
+## ✅ Implemented — CORE-013 round 36 (2026-12-31)
+
+- Owner chọn sửa khôi phục nhập dở, nhập file v1 khi danh sách ứng dụng chưa tải, xác thực trước nhập thay/xoá lens khoá; huỷ xác thực không ghi dữ liệu. Kiểm liên quan và bản release trên Pixel `2B051FDH3006MU`, không dùng A50s/TECNO. Kế hoạch đã duyệt; test đỏ trước từng sửa, không tự commit/push. Xong phần code và test; còn một smoke chưa làm: nhập vào lens khoá trên bản release Pixel (owner đang dùng máy). Chưa commit.
+
 ## 🟡 In progress — CORE-013 round 11 (2026-12-28)
 
 - Owner chọn dựng test thứ tự app ẩn, sửa nếu tái hiện được, ghi kết quả rồi dừng audit. Test đã tái hiện thứ tự bị đổi khi hiện lại app; bản sửa đánh số cả app ẩn theo lens. Đã smoke trên A50s `R58MA6WYRPE` (owner chọn máy này): ẩn, di chuyển, hiện lại giữ đúng thứ tự trong Room, 0 FATAL; chưa chạy bản cũ trên máy. TECNO KJ7 chưa kết nối, việc dọn lens và badge thử vẫn chờ máy đó; chưa thử xóa lens kèm xoay. Bằng chứng: `doc/task/done/p3-core-core-013-audit-findings-2026-12-28.md`.
