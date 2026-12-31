@@ -198,7 +198,7 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
 
         AppEventManager.INSTANCE.getNightModeChanged().observe(this, data -> updateNightMode());
 
-        checkShowAd(savedInstanceState == null);
+        checkShowAd();
     }
 
     private void setupViews() {
@@ -890,8 +890,11 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
         }
     }
 
-    private void checkShowAd(boolean showSplash) {
+    // No launch ad: the SDK would show it even after the user had left for the home screen, which Play forbids.
+    // ponytail: turn it back on once AdmobApplovinWrapper checks that the screen is still resumed.
+    private void checkShowAd() {
+        if (flAdOpenApp != null) flAdOpenApp.setVisibility(View.GONE);
         boolean isNet = SettingsAdVipDelegate.isNetworkConnected(this);
-        adVipDelegate.checkShowAd(this, flAdOpenApp, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isNet, AdSdkInitializer.isStarted(), showSplash);
+        adVipDelegate.checkShowAd(this, flAdOpenApp, findViewById(R.id.bannerContainer), findViewById(R.id.tvLabelAd), isNet, AdSdkInitializer.isStarted(), false);
     }
 }
