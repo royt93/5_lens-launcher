@@ -8,6 +8,7 @@ interface WorkspaceBackupImportStore {
     suspend fun snapshotDatabase(): Any
     fun snapshotPreferences(): Any
     suspend fun replaceDatabase(plan: LayoutImportApplier.WorkspacePlan)
+    suspend fun restoreCheckpoint(plan: LayoutImportApplier.WorkspacePlan) = replaceDatabase(plan)
     suspend fun applyLegacyV1(plan: LayoutImportApplier.WorkspacePlan)
     fun replacePreferences(plan: LayoutImportApplier.WorkspacePlan)
     suspend fun restoreDatabase(snapshot: Any)

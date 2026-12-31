@@ -28,6 +28,12 @@ class WorkspaceBackupRoomStore(
     override fun snapshotPreferences(): Any = settings.snapshotWorkspacePreferences()
 
     override suspend fun replaceDatabase(plan: LayoutImportApplier.WorkspacePlan) {
+        replaceDatabase(plan, preserveExistingLayout = true)
+    }
+
+    override suspend fun restoreCheckpoint(plan: LayoutImportApplier.WorkspacePlan) = replaceDatabase(plan, preserveExistingLayout = false)
+
+    private suspend fun replaceDatabase(plan: LayoutImportApplier.WorkspacePlan, preserveExistingLayout: Boolean) {
         require(plan.schemaVersion == LayoutBackup.CURRENT_SCHEMA_VERSION)
         database.lensWorkspaceDao().replaceWorkspace(
             plan.lenses.map { LensWorkspace(it.id, it.name, it.orderIndex, groupName = it.groupName) },
@@ -47,7 +53,8 @@ class WorkspaceBackupRoomStore(
                     )
                 }
             },
-            installedIdentifiers = installedIdentifiers()
+            installedIdentifiers = installedIdentifiers(),
+            preserveExistingLayout = preserveExistingLayout
         )
     }
 

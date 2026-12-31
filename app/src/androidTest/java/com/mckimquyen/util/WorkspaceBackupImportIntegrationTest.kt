@@ -779,13 +779,18 @@ class WorkspaceBackupImportIntegrationTest {
         try {
             val real = WorkspaceBackupRoomStore(context)
             var replaceCalls = 0
+            var checkpointRestores = 0
             val failingFirstThenBroken = object : WorkspaceBackupImportStore by real {
                 override fun replacePreferences(plan: LayoutImportApplier.WorkspacePlan) = error("injected prefs failure")
-                // Rollback of the first attempt must fail; the checkpoint restore (second replace) must work.
+                // Rollback of the first attempt must fail; the checkpoint restore must work.
                 override suspend fun restoreDatabase(snapshot: Any) = error("injected rollback failure")
                 override suspend fun replaceDatabase(plan: LayoutImportApplier.WorkspacePlan) {
                     replaceCalls++
                     real.replaceDatabase(plan)
+                }
+                override suspend fun restoreCheckpoint(plan: LayoutImportApplier.WorkspacePlan) {
+                    checkpointRestores++
+                    real.restoreCheckpoint(plan)
                 }
                 override fun restorePreferences(snapshot: Any): Boolean = false
             }
@@ -805,7 +810,8 @@ class WorkspaceBackupImportIntegrationTest {
             assertEquals("Keep", database.appPersistentDao().findByIdentifier("work", "com.example.work-com.example.work.Main")?.folderName)
             assertEquals("work", settings.getString(UtilSettings.KEY_ACTIVE_LENS_ID))
             assertTrue(settings.isLensFrozen("work"))
-            assertEquals(2, replaceCalls)
+            assertEquals(1, replaceCalls)
+            assertEquals(1, checkpointRestores)
         } finally {
             dir.deleteRecursively()
         }

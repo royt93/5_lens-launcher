@@ -92,7 +92,8 @@ interface LensWorkspaceDao {
     suspend fun replaceWorkspace(
         workspaces: List<LensWorkspace>,
         importedRows: List<AppPersistent>,
-        installedIdentifiers: Set<String>? = null
+        installedIdentifiers: Set<String>? = null,
+        preserveExistingLayout: Boolean = true
     ) {
         require(workspaces.isNotEmpty()) { "Workspace must contain at least the default lens" }
         require(workspaces.count { it.id == LensWorkspace.DEFAULT_LENS_ID } == 1) {
@@ -127,7 +128,18 @@ interface LensWorkspaceDao {
                 // never carry) keeps the row it had, in the lens it had; if the import removed that lens the row moves to the default lens, so no row is left
                 // pointing at a lens that no longer exists. Only an app that is no longer installed is parked invisibly with its stats, as the v2 spec says.
                 // null = the installed set is unknown, which must never hide anything.
-                if (installedIdentifiers == null || old.identifier in installedIdentifiers) {
+                if (!preserveExistingLayout && AppIdentity.userIdOf(old.identifier) == AppIdentity.PRIMARY_USER_ID) {
+                    old.copy(
+                        id = null,
+                        orderNumber = -1,
+                        appVisible = true,
+                        appOpened = true,
+                        isFavorite = false,
+                        folderName = null,
+                        pinnedZone = PinnedZone.NONE.name,
+                        lensId = old.lensId.takeIf { it in lensIds } ?: LensWorkspace.DEFAULT_LENS_ID
+                    )
+                } else if (!preserveExistingLayout || installedIdentifiers == null || old.identifier in installedIdentifiers) {
                     old.copy(id = null, lensId = old.lensId.takeIf { it in lensIds } ?: LensWorkspace.DEFAULT_LENS_ID)
                 } else old.copy(
                     id = null,

@@ -71,7 +71,7 @@ class WorkspaceImportRecovery(
         original: WorkspaceBackupImportResult.RecoveryRequired
     ): WorkspaceBackupImportResult = try {
         val plan = LayoutImportApplier.planV2(saved)
-        store.replaceDatabase(plan)
+        store.restoreCheckpoint(plan)
         store.replacePreferences(plan)
         store.refreshWorkspace()
         WorkspaceBackupImportResult.Recovered(original.cause)
@@ -98,7 +98,7 @@ class WorkspaceImportRecovery(
             }
             try {
                 val plan = LayoutImportApplier.planV2(saved)
-                store.replaceDatabase(plan)
+                store.restoreCheckpoint(plan)
                 store.replacePreferences(plan)
                 store.refreshWorkspace()
                 backups.clearImportPending()
