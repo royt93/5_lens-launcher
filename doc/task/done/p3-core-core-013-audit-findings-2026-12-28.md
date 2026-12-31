@@ -448,6 +448,14 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - Upgrade on Pixel: a build from `release20260406` with icon size 40 and two hidden apps, then `install -r` of the 2026.12.31 release APK, both signed with the debug key. Size and hidden apps kept, language sheet shown once, Home opened, 0 app crashes, 0 ANR. Not the Play-signed build; whether `release20260406` is what Play serves is not verified.
 - Release notes: `doc/RELEASE_NOTES_2026.12.31.md`.
 
+## Round 41 (more audits, location fixes, AAB check)
+
+- Fixed: a refused location button offers App settings, the disclosure closes with search, the system button is resized with its host. 2413 host tests green, 32 device tests green. Removing the resize turns the new device test red.
+- Three independent audits: ads/VIP, lens drawing/touch, search/settings. No rendering or search release blocker. App open splash may appear over Home if the user leaves Settings while it loads; in app code and SDK 1.8.5 there is no resumed-state guard. The owner answered "close ads by adb", which is a test instruction, not a code fix. Still open.
+- Fixed on the owner's pick: a label with markup no longer crashes LensView; Do Not Disturb re-reads its late change and opens settings if the system keeps it on; the icon cache makes room for the app list up to one quarter of the heap. Above that cap the reload loop still exists (512 icons at 128 MB memory class), left open.
+- Host suite 2419, 0 failures; lint 0 errors, 9 warnings.
+- AAB built at `d93345a7`, split by bundletool for Pixel, installed (base + arm64 + xxxhdpi). Home, search, flashlight on/off and Settings open; 0 app crashes, 0 ANR. Signed with the test key, not Play's signature. Pixel debug build restored.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
