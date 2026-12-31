@@ -407,7 +407,8 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - Known limit: a work-profile row whose lens the failed import deleted was moved to the default lens and stays there; portable checkpoints do not carry work-profile rows.
 - Tests were red before each fix. Device tests that faked installed apps through the in-memory list now pass the list to the store; `GlobalStatsSurviveImportTest` had become vacuous and has a positive control again.
 - Pixel 7 Pro (API 37): 36 import tests passed on the debug build. Signed release: Accessible List bounds after rotation equal a cold start in landscape and portrait, About rotates, layout export saved a 36 KB file, 0 app crashes, 0 ANR.
-- Not proven on a device: importing over a locked lens in the signed release. Facebook came to the foreground at the file picker, apparently because the phone was being used, so the UI run stopped there; the debug build (no app data, as before) was restored and the exported file removed.
+- Locked import on the signed release (Pixel, built at `be09b97b`): a 2-lens file over 3 lenses with "Lens 1" locked. Cancel at the system prompt left all 3 lenses; the prompt named "Lens 1"; after the owner's fingerprint the workspace had the file's 2 lenses and "Lens 1" was still locked. 0 app crashes. An earlier attempt stopped because Facebook came to the foreground at the file picker. Debug build restored, exported files removed.
+- Independent read-only review of the diff: no serious defect. The unlock prompt now names the locked lenses (it showed "Import layout") and the cancel test waits for a late write. Known limit, older than this change: if the file drops every unlocked lens, the only lens left is the locked one; it can be unlocked in lens management.
 
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.

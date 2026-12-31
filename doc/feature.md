@@ -2,7 +2,7 @@
 
 ## ✅ Implemented — CORE-013 round 36 (2026-12-31)
 
-- Owner chọn sửa khôi phục nhập dở, nhập file v1 khi danh sách ứng dụng chưa tải, xác thực trước nhập thay/xoá lens khoá; huỷ xác thực không ghi dữ liệu. Kiểm liên quan và bản release trên Pixel `2B051FDH3006MU`, không dùng A50s/TECNO. Kế hoạch đã duyệt; test đỏ trước từng sửa, không tự commit/push. Xong phần code và test; còn một smoke chưa làm: nhập vào lens khoá trên bản release Pixel (owner đang dùng máy). Chưa commit.
+- Owner chọn sửa khôi phục nhập dở, nhập file v1 khi danh sách ứng dụng chưa tải, xác thực trước nhập thay/xoá lens khoá; huỷ xác thực không ghi dữ liệu. Kiểm liên quan và bản release trên Pixel `2B051FDH3006MU`, không dùng A50s/TECNO. Kế hoạch đã duyệt; test đỏ trước từng sửa, không tự commit/push. Đã commit, push và kiểm huỷ/mở khoá rồi nhập trên bản release Pixel.
 
 ## 🟡 In progress — CORE-013 round 11 (2026-12-28)
 
