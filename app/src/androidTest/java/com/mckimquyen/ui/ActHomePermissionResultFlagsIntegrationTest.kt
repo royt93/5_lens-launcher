@@ -24,7 +24,6 @@ class ActHomePermissionResultFlagsIntegrationTest {
     @get:org.junit.Rule val deviceStateGuard = com.mckimquyen.testing.DeviceStateGuard()
 
     private companion object {
-        const val REQUEST_CODE_CAMERA = 1001
         const val REQUEST_CODE_WIFI_SSID = 1002
         const val REQUEST_CODE_CONTACTS = 1003
     }
@@ -58,12 +57,6 @@ class ActHomePermissionResultFlagsIntegrationTest {
 
         deliver(REQUEST_CODE_CONTACTS, arrayOf(Manifest.permission.READ_CONTACTS), intArrayOf(PackageManager.PERMISSION_GRANTED))
         assertFalse(settings.getBoolean(UtilSettings.KEY_CONTACTS_PERMISSION_REQUESTED))
-    }
-
-    @Test
-    fun deniedCameraResultSetsTheFlag() {
-        deliver(REQUEST_CODE_CAMERA, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))
-        assertTrue(settings.getBoolean(UtilSettings.KEY_FLASHLIGHT_PERMISSION_REQUESTED))
     }
 
     @Test

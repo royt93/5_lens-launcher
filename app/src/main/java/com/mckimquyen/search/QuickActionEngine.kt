@@ -372,20 +372,9 @@ object QuickActionEngine {
         "den pin", "flashlight", "flash light", "torch", "bat den pin", "tat den pin"
     )
 
-    /**
-     * SEARCH-004: unlike every other resolver here, this one has a permission gate with memory -
-     * if [UtilSettings.KEY_FLASHLIGHT_PERMISSION_REQUESTED] is already true and CAMERA still
-     * isn't granted, the owner said no once already, so this silently stops offering the action
-     * (falls through to normal search) instead of nagging on every matching keystroke.
-     */
-    internal fun resolveFlashlightToggle(context: Context, raw: String): QuickAction.FlashlightToggle? {
-        if (AppSearchEngine.normalize(raw) !in FLASHLIGHT_KEYWORDS) return null
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-            PackageManager.PERMISSION_GRANTED
-        val alreadyAsked = PermissionAskedFlags.isAsked(context, UtilSettings.KEY_FLASHLIGHT_PERMISSION_REQUESTED)
-        if (!granted && alreadyAsked) return null
-        return QuickAction.FlashlightToggle(raw.trim())
-    }
+    /** SEARCH-004: CameraManager.setTorchMode needs no permission, so the action is always offered. */
+    internal fun resolveFlashlightToggle(context: Context, raw: String): QuickAction.FlashlightToggle? =
+        if (AppSearchEngine.normalize(raw) in FLASHLIGHT_KEYWORDS) QuickAction.FlashlightToggle(raw.trim()) else null
 
     // ==================================================================== Wifi SSID
 

@@ -47,8 +47,11 @@ class HomeQuickActionBlockedPermissionTest {
         controller.pause().stop().destroy()
     }
 
-    private fun answerCamera(result: Int) =
-        answer(HomeQuickActionDelegate.REQUEST_CODE_CAMERA, arrayOf(Manifest.permission.CAMERA), intArrayOf(result))
+    private fun refuseLocation() = answer(
+        HomeQuickActionDelegate.REQUEST_CODE_WIFI_SSID,
+        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+        intArrayOf(PackageManager.PERMISSION_DENIED, PackageManager.PERMISSION_DENIED)
+    )
 
     private fun answer(requestCode: Int, permissions: Array<String>, results: IntArray) {
         val delegate = HomeQuickActionDelegate(object : HomeQuickActionHost {
@@ -82,7 +85,7 @@ class HomeQuickActionBlockedPermissionTest {
 
     @Test
     fun `a permission refused for good offers the app settings`() {
-        answerCamera(PackageManager.PERMISSION_DENIED)
+        refuseLocation()
 
         assertEquals("This permission is turned off for the launcher.", message())
         activity.findViewById<View>(com.google.android.material.R.id.snackbar_action).performClick()
@@ -92,9 +95,9 @@ class HomeQuickActionBlockedPermissionTest {
 
     @Test
     fun `a first refusal stays quiet`() {
-        shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.CAMERA, true)
+        shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION, true)
 
-        answerCamera(PackageManager.PERMISSION_DENIED)
+        refuseLocation()
 
         assertNull(message())
     }

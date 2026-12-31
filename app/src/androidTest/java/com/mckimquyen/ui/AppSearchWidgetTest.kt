@@ -755,12 +755,8 @@ class AppSearchWidgetTest {
     // ==================================================================== SEARCH-004
 
     /** SEARCH-004: camera already granted - the row shows the toggle's current (off) state. */
-    @get:org.junit.Rule
-    val cameraPermissionRule: androidx.test.rule.GrantPermissionRule =
-        androidx.test.rule.GrantPermissionRule.grant(android.Manifest.permission.CAMERA)
-
     @Test
-    fun flashlightQuickActionShowsOffStateWhenCameraAlreadyGranted() {
+    fun flashlightQuickActionShowsOffStateWithoutAnyPermission() {
         ActivityScenario.launch(ActHome::class.java).use { scenario ->
             var searchView: SearchView? = null
             scenario.onActivity { activity ->

@@ -35,10 +35,6 @@
     <!-- Quyền rung phản hồi khi người dùng kích hoạt thao tác VIP/launcher -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- SEARCH-004: bật/tắt đèn pin từ quick action tìm kiếm. Yêu cầu runtime, chỉ hỏi lần đầu
-         gõ "đèn pin"/"flashlight" (ActHome.toggleFlashlight). CameraManager.setTorchMode() đòi
-         hỏi quyền này dù không thật sự mở camera preview. -->
-    <uses-permission android:name="android.permission.CAMERA" />
 
     <!-- SEARCH-004: xem tên mạng WiFi đang kết nối từ quick action tìm kiếm. Yêu cầu bình thường
          (không cần runtime prompt), nhưng WifiManager.getConnectionInfo().getSSID() chỉ trả về

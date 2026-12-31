@@ -13,17 +13,8 @@ public class HomeQuickActionLogicTest {
     @Test
     public void requestCodesKeepTheirPublishedValues() {
         // Instrumentation tests drive onRequestPermissionsResult with these literals.
-        assertEquals(1001, HomeQuickActionDelegate.REQUEST_CODE_CAMERA);
         assertEquals(1002, HomeQuickActionDelegate.REQUEST_CODE_WIFI_SSID);
         assertEquals(1003, HomeQuickActionDelegate.REQUEST_CODE_CONTACTS);
-    }
-
-    @Test
-    public void cameraResultTogglesOnlyWhenGranted() {
-        assertEquals(HomeQuickActionDelegate.PermissionAction.TOGGLE_FLASHLIGHT,
-                HomeQuickActionDelegate.routePermissionResult(HomeQuickActionDelegate.REQUEST_CODE_CAMERA, true));
-        assertEquals(HomeQuickActionDelegate.PermissionAction.REFRESH_QUICK_ACTION,
-                HomeQuickActionDelegate.routePermissionResult(HomeQuickActionDelegate.REQUEST_CODE_CAMERA, false));
     }
 
     @Test
@@ -52,10 +43,6 @@ public class HomeQuickActionLogicTest {
 
     @Test
     public void everyKnownRequestCodeMapsToItsFlagKeyAndPermission() {
-        assertEquals("flashlight_permission_requested",
-                HomeQuickActionDelegate.flagKeyFor(HomeQuickActionDelegate.REQUEST_CODE_CAMERA));
-        assertEquals("android.permission.CAMERA",
-                HomeQuickActionDelegate.permissionFor(HomeQuickActionDelegate.REQUEST_CODE_CAMERA));
         assertEquals("wifi_ssid_permission_requested",
                 HomeQuickActionDelegate.flagKeyFor(HomeQuickActionDelegate.REQUEST_CODE_WIFI_SSID));
         assertEquals("android.permission.ACCESS_FINE_LOCATION",

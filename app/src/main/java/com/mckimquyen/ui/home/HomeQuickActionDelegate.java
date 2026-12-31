@@ -43,12 +43,11 @@ public final class HomeQuickActionDelegate {
     private com.mckimquyen.search.ContactSearchController contactSearchController;
 
     // SEARCH-004: request codes for the permission-gated quick actions. Tests send these literals.
-    public static final int REQUEST_CODE_CAMERA = 1001;
     public static final int REQUEST_CODE_WIFI_SSID = 1002;
     public static final int REQUEST_CODE_CONTACTS = 1003;
 
     /** What ActHome must do after a permission dialog answered. */
-    public enum PermissionAction { TOGGLE_FLASHLIGHT, REFRESH_QUICK_ACTION, REFRESH_CONTACT, NONE }
+    public enum PermissionAction { REFRESH_QUICK_ACTION, REFRESH_CONTACT, NONE }
 
     public HomeQuickActionDelegate(HomeQuickActionHost host) {
         this.host = host;
@@ -185,9 +184,6 @@ public final class HomeQuickActionDelegate {
             }
         }
         switch (routePermissionResult(requestCode, isGranted(grantResults))) {
-            case TOGGLE_FLASHLIGHT:
-                performFlashlightToggle();
-                break;
             case REFRESH_QUICK_ACTION:
                 updateQuickAction(host.searchText());
                 break;
@@ -212,9 +208,7 @@ public final class HomeQuickActionDelegate {
     }
 
     public static PermissionAction routePermissionResult(int requestCode, boolean granted) {
-        if (requestCode == REQUEST_CODE_CAMERA) {
-            return granted ? PermissionAction.TOGGLE_FLASHLIGHT : PermissionAction.REFRESH_QUICK_ACTION;
-        } else if (requestCode == REQUEST_CODE_WIFI_SSID) {
+        if (requestCode == REQUEST_CODE_WIFI_SSID) {
             return PermissionAction.REFRESH_QUICK_ACTION;
         } else if (requestCode == REQUEST_CODE_CONTACTS) {
             return PermissionAction.REFRESH_CONTACT;
@@ -224,7 +218,6 @@ public final class HomeQuickActionDelegate {
 
     /** SharedPreferences key remembering that this permission was already asked; null for an unknown code. */
     public static String flagKeyFor(int requestCode) {
-        if (requestCode == REQUEST_CODE_CAMERA) return UtilSettings.KEY_FLASHLIGHT_PERMISSION_REQUESTED;
         if (requestCode == REQUEST_CODE_WIFI_SSID) return UtilSettings.KEY_WIFI_SSID_PERMISSION_REQUESTED;
         if (requestCode == REQUEST_CODE_CONTACTS) return UtilSettings.KEY_CONTACTS_PERMISSION_REQUESTED;
         return null;
@@ -232,7 +225,6 @@ public final class HomeQuickActionDelegate {
 
     /** The permission whose answer decides the flag; null for an unknown code. */
     public static String permissionFor(int requestCode) {
-        if (requestCode == REQUEST_CODE_CAMERA) return Manifest.permission.CAMERA;
         if (requestCode == REQUEST_CODE_WIFI_SSID) return Manifest.permission.ACCESS_FINE_LOCATION;
         if (requestCode == REQUEST_CODE_CONTACTS) return Manifest.permission.READ_CONTACTS;
         return null;
@@ -300,7 +292,7 @@ public final class HomeQuickActionDelegate {
             tvQuickActionLabel.setText(toggle.getLabel());
             tvQuickActionValue.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
             tvQuickActionValue.setText(onOffLabelRes(flashlightOn));
-            quickActionRow.setOnClickListener(v -> toggleFlashlight());
+            quickActionRow.setOnClickListener(v -> performFlashlightToggle());
         } else if (action instanceof QuickAction.WifiSsidPermissionRequest permissionRequest) {
             tvQuickActionLabel.setText(permissionRequest.getLabel());
             tvQuickActionValue.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
@@ -321,16 +313,6 @@ public final class HomeQuickActionDelegate {
         }
     }
 
-    private void toggleFlashlight() {
-        if (ContextCompat.checkSelfPermission(activity(), Manifest.permission.CAMERA)
-                != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(
-                activity(), new String[]{Manifest.permission.CAMERA}, REQUEST_CODE_CAMERA);
-            return;
-        }
-        performFlashlightToggle();
-    }
-
     public void performFlashlightToggle() {
         CameraManager cameraManager = (CameraManager) activity().getSystemService(Context.CAMERA_SERVICE);
         try {
@@ -343,7 +325,7 @@ public final class HomeQuickActionDelegate {
             cameraManager.setTorchMode(torchCameraId, nextState);
             flashlightOn = nextState;
             updateQuickAction(host.searchText());
-        } catch (CameraAccessException e) {
+        } catch (CameraAccessException | SecurityException e) {
             Toast.makeText(activity(), R.string.error_no_flashlight, Toast.LENGTH_SHORT).show();
         }
     }

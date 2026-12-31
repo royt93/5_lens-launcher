@@ -309,26 +309,10 @@ class QuickActionEngineTest {
     }
 
     @Test
-    fun `flashlight toggle resolves when camera permission is granted`() {
-        grant(android.Manifest.permission.CAMERA)
-        val result = QuickActionEngine.resolveFlashlightToggle(context(), "flashlight")
-        assertEquals(QuickAction.FlashlightToggle("flashlight"), result)
-    }
-
-    @Test
-    fun `flashlight toggle still resolves the first time permission is denied - so it can be requested`() {
+    fun `flashlight toggle needs no permission, even after an old refusal`() {
         deny(android.Manifest.permission.CAMERA)
-        com.mckimquyen.util.UtilSettings(context())
-            .save(com.mckimquyen.util.UtilSettings.KEY_FLASHLIGHT_PERMISSION_REQUESTED, false)
-        val result = QuickActionEngine.resolveFlashlightToggle(context(), "đèn pin")
-        assertEquals(QuickAction.FlashlightToggle("đèn pin"), result)
-    }
-
-    @Test
-    fun `flashlight toggle silently stops offering itself once permission was already denied once`() {
-        deny(android.Manifest.permission.CAMERA)
-        com.mckimquyen.search.PermissionAskedFlags.markAsked(context(), com.mckimquyen.util.UtilSettings.KEY_FLASHLIGHT_PERMISSION_REQUESTED)
-        assertNull(QuickActionEngine.resolveFlashlightToggle(context(), "flashlight"))
+        com.mckimquyen.search.PermissionAskedFlags.markAsked(context(), "flashlight_permission_requested")
+        assertEquals(QuickAction.FlashlightToggle("đèn pin"), QuickActionEngine.resolveFlashlightToggle(context(), "đèn pin"))
     }
 
     // ==================================================================== Wifi SSID (SEARCH-004)
