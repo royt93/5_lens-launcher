@@ -386,4 +386,9 @@
     <string name="permission_disclosure_contacts_message">Fisheye Launcher читает имена и номера телефонов из контактов, чтобы показывать совпадения при поиске. Они остаются на этом устройстве и никуда не отправляются.</string>
     <string name="permission_disclosure_location_message">Чтобы показать название вашей сети Wi-Fi, Android требует доступ к точному местоположению. Fisheye Launcher не читает, не хранит и не отправляет ваше местоположение. Рекламные партнёры в приложении тоже могут использовать местоположение, пока доступ разрешён.</string>
     <string name="location_button_unavailable">Не удалось показать кнопку местоположения.</string>
+    <string name="contact_search_permission_label">Поиск по контактам</string>
+    <string name="contact_search_permission_rationale">Использовать контакты для этого поиска</string>
+    <string name="contact_search_allow">Разрешить контакты</string>
+    <string name="contact_search_call">Позвонить</string>
+    <string name="contact_search_message">Написать</string>
 </resources>

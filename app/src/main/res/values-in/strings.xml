@@ -371,4 +371,9 @@
     <string name="permission_disclosure_contacts_message">Fisheye Launcher membaca nama dan nomor telepon di kontak untuk menampilkan hasil yang cocok saat Anda mencari. Data tetap di perangkat ini dan tidak dikirim ke mana pun.</string>
     <string name="permission_disclosure_location_message">Android memerlukan akses lokasi akurat untuk menampilkan nama jaringan Wi-Fi Anda. Fisheye Launcher tidak membaca, menyimpan, atau mengirim lokasi Anda. Mitra iklan di aplikasi ini juga dapat menggunakan lokasi selama akses diberikan.</string>
     <string name="location_button_unavailable">Tombol lokasi tidak dapat ditampilkan.</string>
+    <string name="contact_search_permission_label">Cari kontak</string>
+    <string name="contact_search_permission_rationale">Gunakan Kontak untuk pencarian ini</string>
+    <string name="contact_search_allow">Izinkan Kontak</string>
+    <string name="contact_search_call">Telepon</string>
+    <string name="contact_search_message">Pesan</string>
 </resources>

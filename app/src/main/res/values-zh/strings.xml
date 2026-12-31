@@ -371,4 +371,9 @@
     <string name="permission_disclosure_contacts_message">Fisheye Launcher 会读取通讯录中的姓名和电话号码，以便在你搜索时显示匹配结果。数据只保留在本设备上，不会发送到任何地方。</string>
     <string name="permission_disclosure_location_message">Android 需要精确位置权限才能显示你的 Wi-Fi 网络名称。Fisheye Launcher 不会读取、保存或发送你的位置。在授权期间，应用中的广告合作伙伴也可能使用位置信息。</string>
     <string name="location_button_unavailable">无法显示位置按钮。</string>
+    <string name="contact_search_permission_label">搜索联系人</string>
+    <string name="contact_search_permission_rationale">本次搜索使用通讯录</string>
+    <string name="contact_search_allow">允许访问通讯录</string>
+    <string name="contact_search_call">呼叫</string>
+    <string name="contact_search_message">发消息</string>
 </resources>

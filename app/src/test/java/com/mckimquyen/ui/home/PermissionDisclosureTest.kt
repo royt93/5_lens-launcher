@@ -180,6 +180,14 @@ class PermissionDisclosureTest {
     }
 
     @Test
+    @Config(qualifiers = "vi")
+    fun `the contact row is in the user's language`() {
+        offerContacts()
+
+        assertEquals("Cho phép danh bạ", contactButton.text.toString())
+    }
+
+    @Test
     fun `the flashlight needs no permission`() {
         searchText = "flashlight"
         delegate.updateQuickAction(searchText)

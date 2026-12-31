@@ -381,4 +381,9 @@
     <string name="permission_disclosure_contacts_message">Fisheye Launcher lit les noms et numéros de téléphone de vos contacts pour afficher les correspondances pendant la recherche. Ils restent sur cet appareil et ne sont envoyés nulle part.</string>
     <string name="permission_disclosure_location_message">Android a besoin de la position précise pour afficher le nom de votre réseau Wi-Fi. Fisheye Launcher ne lit, ne stocke ni n\'envoie votre position. Les partenaires publicitaires de l\'appli peuvent aussi utiliser la position tant que l\'accès est accordé.</string>
     <string name="location_button_unavailable">Impossible d\'afficher le bouton de localisation.</string>
+    <string name="contact_search_permission_label">Rechercher des contacts</string>
+    <string name="contact_search_permission_rationale">Utiliser les contacts pour cette recherche</string>
+    <string name="contact_search_allow">Autoriser les contacts</string>
+    <string name="contact_search_call">Appeler</string>
+    <string name="contact_search_message">Message</string>
 </resources>

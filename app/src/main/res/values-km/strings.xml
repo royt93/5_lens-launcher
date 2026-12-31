@@ -371,4 +371,9 @@
     <string name="permission_disclosure_contacts_message">Fisheye Launcher អានឈ្មោះ និងលេខទូរសព្ទក្នុងបញ្ជីទំនាក់ទំនង ដើម្បីបង្ហាញលទ្ធផលដែលត្រូវគ្នាពេលអ្នកស្វែងរក។ ទិន្នន័យនៅលើឧបករណ៍នេះ ហើយមិនត្រូវបានផ្ញើទៅណាទេ។</string>
     <string name="permission_disclosure_location_message">Android ត្រូវការសិទ្ធិចូលប្រើទីតាំងជាក់លាក់ ដើម្បីបង្ហាញឈ្មោះបណ្ដាញ Wi-Fi របស់អ្នក។ Fisheye Launcher មិនអាន មិនរក្សាទុក ឬផ្ញើទីតាំងរបស់អ្នកទេ។ ដៃគូផ្សាយពាណិជ្ជកម្មក្នុងកម្មវិធីក៏អាចប្រើទីតាំងផងដែរ ខណៈពេលដែលសិទ្ធិត្រូវបានផ្ដល់។</string>
     <string name="location_button_unavailable">មិនអាចបង្ហាញប៊ូតុងទីតាំងបានទេ។</string>
+    <string name="contact_search_permission_label">ស្វែងរកទំនាក់ទំនង</string>
+    <string name="contact_search_permission_rationale">ប្រើទំនាក់ទំនងសម្រាប់ការស្វែងរកនេះ</string>
+    <string name="contact_search_allow">អនុញ្ញាតទំនាក់ទំនង</string>
+    <string name="contact_search_call">ហៅ</string>
+    <string name="contact_search_message">ផ្ញើសារ</string>
 </resources>

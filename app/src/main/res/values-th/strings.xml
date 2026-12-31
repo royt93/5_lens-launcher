@@ -371,4 +371,9 @@
     <string name="permission_disclosure_contacts_message">Fisheye Launcher อ่านชื่อและหมายเลขโทรศัพท์ในรายชื่อติดต่อเพื่อแสดงผลที่ตรงกันขณะคุณค้นหา ข้อมูลอยู่ในอุปกรณ์นี้และไม่ถูกส่งไปที่ใด</string>
     <string name="permission_disclosure_location_message">Android ต้องใช้สิทธิ์เข้าถึงตำแหน่งที่แม่นยำเพื่อแสดงชื่อเครือข่าย Wi-Fi ของคุณ Fisheye Launcher ไม่อ่าน ไม่เก็บ และไม่ส่งตำแหน่งของคุณ พาร์ทเนอร์โฆษณาในแอปอาจใช้ตำแหน่งด้วยขณะที่ได้รับสิทธิ์</string>
     <string name="location_button_unavailable">ไม่สามารถแสดงปุ่มตำแหน่งได้</string>
+    <string name="contact_search_permission_label">ค้นหารายชื่อติดต่อ</string>
+    <string name="contact_search_permission_rationale">ใช้รายชื่อติดต่อสำหรับการค้นหานี้</string>
+    <string name="contact_search_allow">อนุญาตรายชื่อติดต่อ</string>
+    <string name="contact_search_call">โทร</string>
+    <string name="contact_search_message">ส่งข้อความ</string>
 </resources>
