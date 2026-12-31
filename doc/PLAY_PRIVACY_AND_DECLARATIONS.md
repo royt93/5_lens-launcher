@@ -148,7 +148,7 @@ Dùng liên hệ và tên Wi-Fi giả.
 
 ## 6. Còn lại
 
-- **Chưa xem tận mắt:** bấm nút vị trí rồi tên Wi-Fi hiện ra. Đã kiểm trên Pixel là hệ thống vẽ được nút.
+- Đã kiểm trên Pixel (Android 17): bấm nút vị trí thì tên Wi-Fi hiện ra; đóng app thì quyền tự hết.
 - Khi nâng Android Gradle Plugin lên 9.1, đổi sang thư viện `androidx.core.locationbutton`.
 
 ## Nguồn
