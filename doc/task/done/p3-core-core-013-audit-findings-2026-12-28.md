@@ -439,6 +439,7 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - Pixel release, owner tapped the button: location granted, the `wifi name` row showed the real network name. The grant was gone once the app was closed, and the row offered the button again.
 - Pixel release, contacts: disclosure, then the system prompt; a matching contact appeared and opened the dialer. Permission revoked afterwards. 0 app crashes.
 - TECNO KJ7, Android 14, same signed release: disclosure, then the system prompt with Precise; "Only this time" showed the real Wi-Fi name. Flashlight on then off with no camera permission. 0 app crashes. The launcher was not installed before and was removed afterwards.
+- TECNO KJ7, Android 14, debug build: 78 related instrumented tests pass (import, backup, search, permissions, icon pack). Signed release: contacts disclosure, system prompt, a matching contact appeared and opened the dialer. 0 app crashes. Launcher removed again.
 
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
