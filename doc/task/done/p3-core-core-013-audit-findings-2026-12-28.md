@@ -463,6 +463,16 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - AAB and APKs rebuilt at `8be842b2`. OPPO CPH1989 (Android 11): 48 ad, overlay, settings and search device tests pass. Signed release: three later openings of Settings watched 14 s each showed no full-screen ad, the banner loaded, and the About interstitial still appeared; 0 crashes, 0 ANR. Launcher removed, the earlier test APK restored. The launch ad was not reproduced on the old build on this phone.
 - Still open: the About interstitial can also arrive after leaving (needs a resumed check in the ad wrapper).
 
+## Round 43 (release AAB on OPPO)
+
+- The AAB built at `8be842b2` (2026.12.31 / 20261231, sha256 `4ef45909e78e`) split by bundletool for OPPO CPH1989 (Android 11): base, arm64, xxhdpi; no language split. Signed with the test key, not Play's.
+- Passed: first launch without a full-screen ad; Thai switch (screen black for a moment while it recreates, not timed); About, with its test interstitial; lens home, app search, `12+30`.
+- Contacts: disclosure, system prompt and grant work. No result row could be checked: this phone has no contacts with a number.
+- Wi-Fi name: disclosure, system prompt, one-time grant; the row shows the connected network's name.
+- Backup: export (1 lens, 76 entries), hide one app, import the file, the app is visible again. The system file picker ignored adb taps, so the file was chosen with keyboard keys.
+- 0 app crashes. App and exported file removed afterwards.
+- Cosmetic, not changed: the contact permission row cuts its subtitle in the middle in Vietnamese.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
