@@ -28,21 +28,40 @@ internal class SystemLocationButton(
     private var session: LocationButtonSession? = null
     private var requested = false
 
+    /** Width and height last handed to the system, which draws the button at exactly that size. */
+    private var sentSize: Pair<Int, Int>? = null
+
     @get:androidx.annotation.VisibleForTesting
     val isShowingSystemButton: Boolean get() = session != null
+
+    @get:androidx.annotation.VisibleForTesting
+    val systemButtonSize: Pair<Int, Int>? get() = if (session != null) sentSize else null
 
     init {
         // Without it the dialog window sits above the surface and takes the tap.
         setZOrderOnTop(true)
-        addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> openSessionOnce() }
+        addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            openSessionOnce()
+            matchSize()
+        }
         addOnAttachStateChangeListener(object : OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(view: View) = Unit
             override fun onViewDetachedFromWindow(view: View) {
                 session?.close()
                 session = null
+                sentSize = null
                 requested = false
             }
         })
+    }
+
+    // Rotation and split screen do not recreate the host screen, so the open session has to be told.
+    private fun matchSize() {
+        val open = session ?: return
+        if (width == 0 || height == 0 || sentSize == width to height) return
+        sentSize = width to height
+        open.changeConfiguration(resources.configuration)
+        open.resize(width, height)
     }
 
     private fun openSessionOnce() {
@@ -50,6 +69,7 @@ internal class SystemLocationButton(
         val token = hostToken ?: return
         val shownOn = display ?: return
         requested = true
+        sentSize = width to height
         val request = LocationButtonRequest.Builder(width, height, resources.configuration)
             .setTextType(LocationButtonSession.TEXT_TYPE_USE_PRECISE_LOCATION)
             .build()
@@ -63,6 +83,7 @@ internal class SystemLocationButton(
                         }
                         session = opened
                         setChildSurfacePackage(opened.surfacePackage)
+                        matchSize()
                     }
 
                     override fun onPermissionResult(granted: Boolean) = onResult(granted)
