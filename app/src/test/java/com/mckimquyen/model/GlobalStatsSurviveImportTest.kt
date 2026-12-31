@@ -58,9 +58,10 @@ class GlobalStatsSurviveImportTest {
         seed(usedRow(LensWorkspace.DEFAULT_LENS_ID), freshRow("work"))
         val backup = LayoutBackup(schemaVersion = LayoutBackup.SCHEMA_VERSION_V1, exportedAt = 1L, entries = listOf(LayoutBackupEntry(PKG, NAME, 0, true, true, false, null, PinnedZone.NONE.name)))
 
-        WorkspaceBackupRoomStore(RuntimeEnvironment.getApplication()).applyLegacyV1(LayoutImportApplier.planV1(backup))
+        WorkspaceBackupRoomStore(RuntimeEnvironment.getApplication(), installedLegacyIds = { setOf(id) }).applyLegacyV1(LayoutImportApplier.planV1(backup))
 
         val default = db.appPersistentDao().findByIdentifier(LensWorkspace.DEFAULT_LENS_ID, id)
+        assertEquals("positive control: the file was applied", 0, default?.orderNumber)
         assertEquals(OPENS, default?.openCount)
         assertEquals(BADGE, default?.notificationCount)
         assertEquals(COLOR, default?.paletteColor)

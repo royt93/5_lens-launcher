@@ -87,10 +87,15 @@ class ActSettingsLegacyImportWidgetTest {
         )
 
         ActivityScenario.launch(ActSettings::class.java).use { scenario ->
-            scenario.onActivity { activity ->
-                activity.showLayoutImportPreview(legacy)
-                org.junit.Assert.assertNotNull("v1 preview must be tracked like v2", activity.layoutImportDialog)
+            scenario.onActivity { activity -> activity.showLayoutImportPreview(legacy) }
+            // The installed apps are queried off the main thread before the preview appears.
+            val previewDeadline = SystemClock.uptimeMillis() + IMPORT_TIMEOUT_MS
+            var tracked = false
+            while (!tracked && SystemClock.uptimeMillis() < previewDeadline) {
+                SystemClock.sleep(POLL_MS)
+                scenario.onActivity { tracked = it.layoutImportDialog != null }
             }
+            assertTrue("v1 preview must be tracked like v2", tracked)
             instrumentation.waitForIdleSync()
             scenario.onActivity { activity ->
                 val dialog = activity.layoutImportDialog
@@ -121,9 +126,10 @@ class ActSettingsLegacyImportWidgetTest {
 
     private companion object {
         const val WORK_LENS = "work"
-        const val PKG = "com.example.home"
-        const val ACT = "com.example.home.Main"
-        const val IDENTIFIER = "com.example.home-com.example.home.Main"
+        // A component that is really installed: a v1 import asks PackageManager, not the in-memory list.
+        const val PKG = "com.mckimquyen.lenslauncher"
+        const val ACT = "com.mckimquyen.ui.ActSettings"
+        const val IDENTIFIER = "$PKG-$ACT"
         const val IMPORT_TIMEOUT_MS = 5_000L
         const val POLL_MS = 100L
     }

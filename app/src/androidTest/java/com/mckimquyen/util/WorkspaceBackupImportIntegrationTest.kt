@@ -669,7 +669,7 @@ class WorkspaceBackupImportIntegrationTest {
             )
         )
 
-        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context)).apply(legacy)
+        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context, installedLegacyIds = { setOf("com.example.present-com.example.present.Main") })).apply(legacy)
 
         assertEquals(WorkspaceBackupImportResult.Applied, result)
         assertEquals("Keep", database.appPersistentDao().findByIdentifier(
@@ -693,7 +693,7 @@ class WorkspaceBackupImportIntegrationTest {
             entries = listOf(LayoutBackupEntry("com.example.home", "com.example.home.Main", 0, true, true, true, "Imported", PinnedZone.NONE.name))
         )
 
-        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context)).apply(legacy)
+        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context, installedLegacyIds = { setOf("com.example.home-com.example.home.Main") })).apply(legacy)
 
         assertEquals(WorkspaceBackupImportResult.Applied, result)
         assertEquals(listOf("default", "work"), database.lensWorkspaceDao().getAll().map { it.id })
@@ -727,7 +727,7 @@ class WorkspaceBackupImportIntegrationTest {
             entries = listOf(LayoutBackupEntry("com.example.work", "com.example.work.Main", 0, true, true, true, null, PinnedZone.NONE.name))
         )
 
-        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context)).apply(legacy)
+        val result = WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context, installedLegacyIds = { setOf("com.example.work-com.example.work.Main") })).apply(legacy)
 
         assertEquals(WorkspaceBackupImportResult.Applied, result)
         val restored = database.appPersistentDao().findByIdentifier("default", "com.example.work-com.example.work.Main")

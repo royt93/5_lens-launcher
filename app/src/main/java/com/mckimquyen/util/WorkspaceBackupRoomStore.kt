@@ -14,7 +14,10 @@ class WorkspaceBackupRoomSnapshot(val lenses: List<LensWorkspace>, val rows: Lis
 
 class WorkspaceBackupRoomStore(
     context: Context,
-    private val refreshPipeline: TaskUpdateApps? = (context.applicationContext as? RApplication)?.appRefreshPipeline
+    private val refreshPipeline: TaskUpdateApps? = (context.applicationContext as? RApplication)?.appRefreshPipeline,
+    private val installedLegacyIds: () -> Set<String> = {
+        LayoutBackupIo.installedLegacyApps(context.applicationContext).mapTo(HashSet()) { it.identifier }
+    }
 ) : WorkspaceBackupImportStore {
     private val appContext = context.applicationContext
     private val database = AppDatabase.getInstance()
@@ -77,9 +80,7 @@ class WorkspaceBackupRoomStore(
         val allRows = dao.getAllRows()
         val oldDefault = allRows.filter { it.lensId == LensWorkspace.DEFAULT_LENS_ID }
         val preservedByIdentifier = globalStatsByIdentifier(allRows)
-        val installedIds = com.mckimquyen.app.RAppsSingleton.instance.apps.orEmpty().mapTo(mutableSetOf()) {
-            AppPersistent.generateIdentifier(it.packageName?.toString(), it.name?.toString())
-        }
+        val installedIds = installedLegacyIds()
         val lockedNow = allRows.filter { !it.appOpened }.mapTo(HashSet()) { it.identifier }
         val installedEntries = plan.lenses.single().entries.filter { entry ->
             AppPersistent.generateIdentifier(entry.packageName, entry.name) in installedIds

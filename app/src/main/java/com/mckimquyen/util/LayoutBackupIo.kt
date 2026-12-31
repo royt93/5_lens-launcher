@@ -2,6 +2,8 @@ package com.mckimquyen.util
 
 import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
+import com.mckimquyen.model.App
 import android.net.Uri
 import com.mckimquyen.app.ApplicationScope
 import com.mckimquyen.model.AppDatabase
@@ -102,6 +104,26 @@ object LayoutBackupIo {
                 LayoutBackupParseResult.Malformed
             }
             withContext(Dispatchers.Main) { onResult(result) }
+        }
+    }
+
+    internal fun installedLegacyApps(context: Context): List<App> = context.packageManager
+        .queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+        .mapNotNull { resolved -> resolved.activityInfo?.let { App(packageName = it.packageName, name = it.name) } }
+
+    @JvmStatic
+    fun previewLegacyAsync(context: Context, backup: LayoutBackup, onResult: (LayoutImportApplier.Plan?) -> Unit) {
+        val appContext = context.applicationContext
+        ApplicationScope.scope.launch(Dispatchers.IO) {
+            val plan = try {
+                LayoutImportApplier.plan(backup, installedLegacyApps(appContext))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Logger.e("LayoutBackupIo: installed app query failed", error)
+                null
+            }
+            withContext(Dispatchers.Main) { onResult(plan) }
         }
     }
 

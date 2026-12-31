@@ -125,7 +125,7 @@ class LayoutBackupIoIntegrationTest {
 
         // DB-002: the production v1 path is the transactional coordinator, not a per-app loop.
         val result = kotlinx.coroutines.runBlocking {
-            WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context)).apply(legacy)
+            WorkspaceBackupImportCoordinator(WorkspaceBackupRoomStore(context, installedLegacyIds = { setOf(AppPersistent.generateIdentifier(packageName, componentName)) })).apply(legacy)
         }
         assertEquals(WorkspaceBackupImportResult.Applied, result)
 

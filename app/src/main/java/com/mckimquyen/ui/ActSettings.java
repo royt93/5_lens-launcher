@@ -658,19 +658,19 @@ public class ActSettings extends ActBase implements SettingsMenuHost {
     }
 
     private void showLegacyLayoutImportPreview(LayoutBackup backup) {
-        // DB-002: a v1 file only ever targets the default lens. The preview counts come from the
-        // active lens's list (that is all the app has in memory), but the write goes through the
-        // same transactional coordinator as v2 so it can never touch the lens being viewed.
-        List<App> installedApps = RAppsSingleton.getInstance().getApps();
-        LayoutImportApplier.Plan plan = LayoutImportApplier.INSTANCE.plan(
-                backup, installedApps != null ? installedApps : Collections.emptyList());
-        if (plan.getMatched().isEmpty()) {
-            Toast.makeText(this, R.string.layout_import_nothing_to_import, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        String message = getString(R.string.layout_import_preview_message, plan.getMatched().size(), plan.getSkippedCount())
-                + "\n" + getString(R.string.layout_import_v1_default_lens_note);
-        showImportConfirmDialog(message, backup);
+        LayoutBackupIo.previewLegacyAsync(this, backup, plan -> {
+            if (isFinishing() || isDestroyed()) return Unit.INSTANCE;
+            if (plan == null) {
+                Toast.makeText(this, R.string.layout_import_workspace_failed, Toast.LENGTH_SHORT).show();
+            } else if (plan.getMatched().isEmpty()) {
+                Toast.makeText(this, R.string.layout_import_nothing_to_import, Toast.LENGTH_SHORT).show();
+            } else {
+                String message = getString(R.string.layout_import_preview_message, plan.getMatched().size(), plan.getSkippedCount())
+                        + "\n" + getString(R.string.layout_import_v1_default_lens_note);
+                showImportConfirmDialog(message, backup);
+            }
+            return Unit.INSTANCE;
+        });
     }
 
     private void showImportConfirmDialog(String message, LayoutBackup backup) {
