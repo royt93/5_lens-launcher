@@ -414,7 +414,7 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 
 - An import that would leave only locked lenses is now refused, before the unlock prompt and again in the store (`4af65d23`), so the limit noted in round 36 is closed. Tests red first; host suite 2399, 0 failures; lint 0 errors, 9 warnings.
 - Version 2026.12.31 (20261231). Signed AAB 11.4 MB built from this code, R8 margin check OK, signing contract OK.
-- Pixel smoke of this build: install, cold start, export and adding a lens worked. The refusal toast was not observed on the device: the phone came into use before the import step, so the run stopped there.
+- Pixel smoke of this signed build: with "Lens 1" locked, importing a file that holds only "Lens 1" showed "Keep at least one lens unlocked" (in Vietnamese) with no unlock prompt, and both lenses stayed. 0 app crashes. An earlier attempt stopped because Chrome came to the foreground. Debug 2026.12.31 restored, exported files removed.
 - Owner decision: ship this build. Deferred to a later version: audit of search and quick actions.
 
 ## Acceptance criteria
