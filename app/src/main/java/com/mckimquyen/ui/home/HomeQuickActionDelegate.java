@@ -2,6 +2,10 @@ package com.mckimquyen.ui.home;
 
 import android.Manifest;
 import android.app.Activity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import android.os.Build;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -44,6 +48,15 @@ public final class HomeQuickActionDelegate {
 
     // SEARCH-004: request codes for the permission-gated quick actions. Tests send these literals.
     public static final int REQUEST_CODE_WIFI_SSID = 1002;
+    private static final int LOCATION_BUTTON_SDK = 37;
+    private static final int LOCATION_BUTTON_HEIGHT_DP = 56;
+    private static final int LOCATION_BUTTON_MARGIN_DP = 24;
+
+    private androidx.appcompat.app.AlertDialog disclosure;
+
+    /** Stands in for the platform button, which only exists on Android 17 devices. */
+    @androidx.annotation.VisibleForTesting
+    java.util.function.BiFunction<Activity, java.util.function.Consumer<Boolean>, View> locationButtonFactoryForTest;
     public static final int REQUEST_CODE_CONTACTS = 1003;
 
     /** What ActHome must do after a permission dialog answered. */
@@ -152,6 +165,8 @@ public final class HomeQuickActionDelegate {
 
     /** ActHome.onDestroy lines for the contact controller. */
     public void onDestroy() {
+        if (disclosure != null) disclosure.dismiss();
+        disclosure = null;
         if (callbackManager != null) {
             callbackManager.unregisterTorchCallback(torchCallback);
             callbackManager = null;
@@ -297,7 +312,7 @@ public final class HomeQuickActionDelegate {
             tvQuickActionLabel.setText(permissionRequest.getLabel());
             tvQuickActionValue.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
             tvQuickActionValue.setText(R.string.quick_action_tap_to_allow);
-            quickActionRow.setOnClickListener(v -> requestWifiSsidPermission());
+            quickActionRow.setOnClickListener(v -> explainThenRequestLocation());
         } else if (action instanceof QuickAction.DndAccessRequest dndRequest) {
             tvQuickActionLabel.setText(dndRequest.getLabel());
             tvQuickActionValue.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
@@ -397,8 +412,8 @@ public final class HomeQuickActionDelegate {
             contactActionRow.setContentDescription(activity().getString(R.string.contact_search_permission_rationale));
             btContactCall.setText(R.string.contact_search_allow);
             btContactMessage.setVisibility(View.GONE);
-            contactActionRow.setOnClickListener(v -> requestContactsPermission());
-            btContactCall.setOnClickListener(v -> requestContactsPermission());
+            contactActionRow.setOnClickListener(v -> explainThenRequestContacts());
+            btContactCall.setOnClickListener(v -> explainThenRequestContacts());
         } else {
             contactActionRow.setVisibility(View.GONE);
             contactActionDivider.setVisibility(View.GONE);
@@ -407,6 +422,55 @@ public final class HomeQuickActionDelegate {
             btContactMessage.setOnClickListener(null);
         }
         host.refreshWebSearchFallback();
+    }
+
+    /** What is read and why, and a yes, before the system dialog (Play User Data policy). */
+    private void explainThenRequestContacts() {
+        showDisclosure(explanation(R.string.permission_disclosure_contacts_message)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> requestContactsPermission()));
+    }
+
+    private void explainThenRequestLocation() {
+        MaterialAlertDialogBuilder builder = explanation(R.string.permission_disclosure_location_message);
+        if (locationButtonFactoryForTest == null && Build.VERSION.SDK_INT < LOCATION_BUTTON_SDK) {
+            showDisclosure(builder.setPositiveButton(android.R.string.ok, (dialog, which) -> requestWifiSsidPermission()));
+            return;
+        }
+        // Android 17: the system button is the yes, and it grants by itself.
+        View button = locationButtonFactoryForTest != null
+                ? locationButtonFactoryForTest.apply(activity(), this::onLocationButtonResult)
+                : new SystemLocationButton(activity(), granted -> {
+                    onLocationButtonResult(granted);
+                    return kotlin.Unit.INSTANCE;
+                });
+        float density = activity().getResources().getDisplayMetrics().density;
+        int margin = Math.round(LOCATION_BUTTON_MARGIN_DP * density);
+        FrameLayout holder = new FrameLayout(activity());
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.round(LOCATION_BUTTON_HEIGHT_DP * density));
+        params.setMargins(margin, margin / 2, margin, 0);
+        holder.addView(button, params);
+        showDisclosure(builder.setView(holder));
+    }
+
+    private void onLocationButtonResult(Boolean granted) {
+        if (disclosure != null) disclosure.dismiss();
+        if (granted == null) {
+            Toast.makeText(activity(), R.string.location_button_unavailable, Toast.LENGTH_LONG).show();
+        } else if (granted) {
+            updateQuickAction(host.searchText());
+        }
+    }
+
+    private MaterialAlertDialogBuilder explanation(int message) {
+        return new MaterialAlertDialogBuilder(activity(), R.style.MaterialYouDialogTheme)
+                .setMessage(message)
+                .setNegativeButton(android.R.string.cancel, null);
+    }
+
+    private void showDisclosure(MaterialAlertDialogBuilder builder) {
+        if (disclosure != null) disclosure.dismiss();
+        disclosure = builder.show();
     }
 
     private void requestContactsPermission() {

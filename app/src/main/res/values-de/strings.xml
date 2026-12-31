@@ -373,4 +373,7 @@
     <string name="permission_blocked_open_settings">App-Einstellungen</string>
     <string name="home_launcher_not_set">Nicht festgelegt</string>
     <string name="lens_every_app_hidden">Alle Apps sind ausgeblendet. Blende zuerst eine im Tab „Apps“ ein.</string>
+    <string name="permission_disclosure_contacts_message">Fisheye Launcher liest die Namen und Telefonnummern deiner Kontakte, um bei der Suche Treffer anzuzeigen. Sie bleiben auf diesem Gerät und werden nirgendwohin gesendet.</string>
+    <string name="permission_disclosure_location_message">Android benötigt Zugriff auf den genauen Standort, um den Namen deines WLAN-Netzwerks anzuzeigen. Fisheye Launcher liest, speichert oder sendet deinen Standort nicht. Werbepartner in dieser App können den Standort ebenfalls nutzen, solange der Zugriff erteilt ist.</string>
+    <string name="location_button_unavailable">Die Standortschaltfläche konnte nicht angezeigt werden.</string>
 </resources>

@@ -375,4 +375,7 @@
     <string name="permission_blocked_open_settings">Cài đặt ứng dụng</string>
     <string name="home_launcher_not_set">Chưa đặt</string>
     <string name="lens_every_app_hidden">Tất cả ứng dụng đang bị ẩn. Hãy hiện một app ở tab Ứng dụng trước.</string>
+    <string name="permission_disclosure_contacts_message">Fisheye Launcher đọc tên và số điện thoại trong danh bạ để hiện kết quả khớp khi bạn tìm kiếm. Dữ liệu ở lại trên máy này và không được gửi đi đâu.</string>
+    <string name="permission_disclosure_location_message">Android cần quyền vị trí chính xác để hiện tên mạng Wi-Fi của bạn. Fisheye Launcher không đọc, lưu hay gửi vị trí của bạn. Đối tác quảng cáo trong ứng dụng cũng có thể dùng vị trí khi quyền này đang được cấp.</string>
+    <string name="location_button_unavailable">Không hiển thị được nút vị trí.</string>
 </resources>

@@ -373,4 +373,7 @@
     <string name="permission_blocked_open_settings">ऐप सेटिंग</string>
     <string name="home_launcher_not_set">सेट नहीं है</string>
     <string name="lens_every_app_hidden">सभी ऐप्स छिपे हुए हैं। पहले ऐप्स टैब में कोई एक दिखाएँ।</string>
+    <string name="permission_disclosure_contacts_message">खोज के दौरान मिलते-जुलते नतीजे दिखाने के लिए Fisheye Launcher आपके संपर्कों के नाम और फ़ोन नंबर पढ़ता है। ये इसी डिवाइस पर रहते हैं और कहीं नहीं भेजे जाते।</string>
+    <string name="permission_disclosure_location_message">आपके वाई-फ़ाई नेटवर्क का नाम दिखाने के लिए Android को सटीक जगह की अनुमति चाहिए। Fisheye Launcher आपकी जगह को न पढ़ता है, न सहेजता है और न भेजता है। अनुमति रहने तक ऐप के विज्ञापन पार्टनर भी जगह का इस्तेमाल कर सकते हैं।</string>
+    <string name="location_button_unavailable">जगह वाला बटन नहीं दिखाया जा सका।</string>
 </resources>

@@ -323,6 +323,15 @@ class QuickActionEngineTest {
     }
 
     @Test
+    fun `with the location button the row comes back after its session ends`() {
+        deny(android.Manifest.permission.ACCESS_FINE_LOCATION)
+        com.mckimquyen.search.PermissionAskedFlags.markAsked(context(), com.mckimquyen.util.UtilSettings.KEY_WIFI_SSID_PERMISSION_REQUESTED)
+
+        assertNull("before Android 17 a refusal still hides it", QuickActionEngine.resolveWifiSsid(context(), "wifi name", 36))
+        assertEquals(QuickAction.WifiSsidPermissionRequest("wifi name"), QuickActionEngine.resolveWifiSsid(context(), "wifi name", 37))
+    }
+
+    @Test
     fun `wifi ssid asks for permission the first time it is denied`() {
         deny(android.Manifest.permission.ACCESS_FINE_LOCATION)
         com.mckimquyen.util.UtilSettings(context())

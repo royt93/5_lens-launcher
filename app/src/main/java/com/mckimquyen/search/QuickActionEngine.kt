@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.os.Build
 import android.net.Uri
 import android.net.wifi.WifiManager
 import android.provider.AlarmClock
@@ -387,13 +388,14 @@ object QuickActionEngine {
      * once the app also holds ACCESS_FINE_LOCATION - a deliberate Android privacy restriction,
      * not a bug. Same permission-gate-with-memory pattern as [resolveFlashlightToggle].
      */
-    internal fun resolveWifiSsid(context: Context, raw: String): QuickAction? {
+    internal fun resolveWifiSsid(context: Context, raw: String, sdk: Int = Build.VERSION.SDK_INT): QuickAction? {
         if (AppSearchEngine.normalize(raw) !in WIFI_SSID_KEYWORDS) return null
         val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED
         if (!granted) {
             val alreadyAsked = PermissionAskedFlags.isAsked(context, UtilSettings.KEY_WIFI_SSID_PERMISSION_REQUESTED)
-            return if (alreadyAsked) null else QuickAction.WifiSsidPermissionRequest(raw.trim())
+            // The Android 17 location button grants one session at a time, so its row has to come back.
+            return if (alreadyAsked && sdk < Build.VERSION_CODES.CINNAMON_BUN) null else QuickAction.WifiSsidPermissionRequest(raw.trim())
         }
         val wifiManager = context.applicationContext
             .getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return null

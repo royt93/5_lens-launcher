@@ -368,4 +368,7 @@
     <string name="permission_blocked_open_settings">ການຕັ້ງຄ່າແອັບ</string>
     <string name="home_launcher_not_set">ບໍ່ໄດ້ຕັ້ງ</string>
     <string name="lens_every_app_hidden">ແອັບທັງໝົດຖືກເຊື່ອງໄວ້. ສະແດງແອັບໜຶ່ງໃນແຖບແອັບກ່ອນ.</string>
+    <string name="permission_disclosure_contacts_message">Fisheye Launcher ອ່ານຊື່ ແລະ ເບີໂທໃນລາຍຊື່ຜູ້ຕິດຕໍ່ ເພື່ອສະແດງຜົນທີ່ກົງກັນເວລາທ່ານຄົ້ນຫາ. ຂໍ້ມູນຢູ່ໃນອຸປະກອນນີ້ ແລະ ບໍ່ຖືກສົ່ງໄປໃສ.</string>
+    <string name="permission_disclosure_location_message">Android ຕ້ອງການສິດເຂົ້າເຖິງຕຳແໜ່ງທີ່ແນ່ນອນ ເພື່ອສະແດງຊື່ເຄືອຂ່າຍ Wi-Fi ຂອງທ່ານ. Fisheye Launcher ບໍ່ອ່ານ, ບໍ່ເກັບ ຫຼື ບໍ່ສົ່ງຕຳແໜ່ງຂອງທ່ານ. ຄູ່ຮ່ວມໂຄສະນາໃນແອັບອາດໃຊ້ຕຳແໜ່ງເຊັ່ນກັນໃນຂະນະທີ່ສິດຖືກອະນຸຍາດ.</string>
+    <string name="location_button_unavailable">ບໍ່ສາມາດສະແດງປຸ່ມຕຳແໜ່ງໄດ້.</string>
 </resources>

@@ -368,4 +368,7 @@
     <string name="permission_blocked_open_settings">Setelan aplikasi</string>
     <string name="home_launcher_not_set">Belum disetel</string>
     <string name="lens_every_app_hidden">Semua aplikasi disembunyikan. Tampilkan satu di tab Aplikasi dulu.</string>
+    <string name="permission_disclosure_contacts_message">Fisheye Launcher membaca nama dan nomor telepon di kontak untuk menampilkan hasil yang cocok saat Anda mencari. Data tetap di perangkat ini dan tidak dikirim ke mana pun.</string>
+    <string name="permission_disclosure_location_message">Android memerlukan akses lokasi akurat untuk menampilkan nama jaringan Wi-Fi Anda. Fisheye Launcher tidak membaca, menyimpan, atau mengirim lokasi Anda. Mitra iklan di aplikasi ini juga dapat menggunakan lokasi selama akses diberikan.</string>
+    <string name="location_button_unavailable">Tombol lokasi tidak dapat ditampilkan.</string>
 </resources>

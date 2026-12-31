@@ -378,4 +378,7 @@
     <string name="permission_blocked_open_settings">Ajustes de la app</string>
     <string name="home_launcher_not_set">Sin definir</string>
     <string name="lens_every_app_hidden">Todas las apps están ocultas. Primero muestra una en la pestaña Apps.</string>
+    <string name="permission_disclosure_contacts_message">Fisheye Launcher lee los nombres y números de teléfono de tus contactos para mostrar coincidencias mientras buscas. Se quedan en este dispositivo y no se envían a ningún sitio.</string>
+    <string name="permission_disclosure_location_message">Android necesita acceso a la ubicación precisa para mostrar el nombre de tu red Wi-Fi. Fisheye Launcher no lee, guarda ni envía tu ubicación. Los socios publicitarios de la app también pueden usar la ubicación mientras el acceso esté concedido.</string>
+    <string name="location_button_unavailable">No se ha podido mostrar el botón de ubicación.</string>
 </resources>

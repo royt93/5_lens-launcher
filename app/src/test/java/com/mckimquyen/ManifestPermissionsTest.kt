@@ -2,6 +2,7 @@ package com.mckimquyen
 
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
@@ -16,6 +17,12 @@ class ManifestPermissionsTest {
     @Test
     fun `the camera permission is not requested`() {
         assertTrue("CAMERA" !in permissions)
+    }
+
+    @Test
+    fun `precise location is declared for the location button only`() {
+        assertTrue("USE_LOCATION_BUTTON" in permissions)
+        assertEquals("onlyForLocationButton", permissions.getValue("ACCESS_FINE_LOCATION").getAttributeNS(ANDROID, "usesPermissionFlags"))
     }
 
     private companion object {

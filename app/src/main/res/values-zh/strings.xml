@@ -368,4 +368,7 @@
     <string name="permission_blocked_open_settings">应用设置</string>
     <string name="home_launcher_not_set">未设置</string>
     <string name="lens_every_app_hidden">所有应用都已隐藏。请先在“应用”标签页中显示一个。</string>
+    <string name="permission_disclosure_contacts_message">Fisheye Launcher 会读取通讯录中的姓名和电话号码，以便在你搜索时显示匹配结果。数据只保留在本设备上，不会发送到任何地方。</string>
+    <string name="permission_disclosure_location_message">Android 需要精确位置权限才能显示你的 Wi-Fi 网络名称。Fisheye Launcher 不会读取、保存或发送你的位置。在授权期间，应用中的广告合作伙伴也可能使用位置信息。</string>
+    <string name="location_button_unavailable">无法显示位置按钮。</string>
 </resources>

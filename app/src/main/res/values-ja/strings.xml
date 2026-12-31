@@ -368,4 +368,7 @@
     <string name="permission_blocked_open_settings">アプリの設定</string>
     <string name="home_launcher_not_set">未設定</string>
     <string name="lens_every_app_hidden">すべてのアプリが非表示です。先に「アプリ」タブで表示してください。</string>
+    <string name="permission_disclosure_contacts_message">Fisheye Launcherは、検索中に一致する結果を表示するために連絡先の名前と電話番号を読み取ります。データはこの端末内にとどまり、どこにも送信されません。</string>
+    <string name="permission_disclosure_location_message">Wi-Fiネットワーク名を表示するには、Androidの正確な位置情報の権限が必要です。Fisheye Launcherは位置情報を読み取り、保存、送信しません。権限が許可されている間は、アプリ内の広告パートナーも位置情報を利用する場合があります。</string>
+    <string name="location_button_unavailable">位置情報ボタンを表示できませんでした。</string>
 </resources>

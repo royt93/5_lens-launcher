@@ -399,4 +399,7 @@
     <string name="permission_blocked_open_settings">إعدادات التطبيق</string>
     <string name="home_launcher_not_set">غير محدد</string>
     <string name="lens_every_app_hidden">جميع التطبيقات مخفية. أظهر تطبيقًا من علامة تبويب التطبيقات أولاً.</string>
+    <string name="permission_disclosure_contacts_message">يقرأ Fisheye Launcher أسماء وأرقام هواتف جهات الاتصال لعرض النتائج المطابقة أثناء البحث. تبقى هذه البيانات على هذا الجهاز ولا تُرسل إلى أي مكان.</string>
+    <string name="permission_disclosure_location_message">يحتاج Android إلى إذن الموقع الدقيق لعرض اسم شبكة Wi-Fi. لا يقرأ Fisheye Launcher موقعك ولا يخزنه ولا يرسله. قد يستخدم شركاء الإعلانات في التطبيق الموقع أيضًا ما دام الإذن ممنوحًا.</string>
+    <string name="location_button_unavailable">تعذر عرض زر الموقع.</string>
 </resources>
