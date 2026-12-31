@@ -44,6 +44,9 @@ object BitmapCache {
     @Volatile
     private var cacheSizeKb: Int = computeCacheSizeKb(FALLBACK_STANDARD_HEAP_MB)
 
+    @Volatile
+    private var memoryClassMb: Int = FALLBACK_STANDARD_HEAP_MB
+
     private fun computeCacheSizeKb(standardMemoryClassMb: Int): Int {
         val heapBudgetKb = (standardMemoryClassMb * 1024) / 8
         val iconBudgetKb = ICON_SIZE_KB * MAX_CACHED_ICONS
@@ -59,11 +62,23 @@ object BitmapCache {
         val activityManager = context.applicationContext
             .getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
         val standardMemoryClassMb = activityManager?.memoryClass ?: FALLBACK_STANDARD_HEAP_MB
+        memoryClassMb = standardMemoryClassMb
         cacheSizeKb = computeCacheSizeKb(standardMemoryClassMb)
         // LruCache's maxSize is fixed at construction; resize() is required to actually apply
         // a new budget (reassigning cacheSizeKb alone would not affect the already-built cache).
         cache.resize(cacheSizeKb)
         Log.d(TAG, "Initialized: memoryClass=${standardMemoryClassMb}MB, cacheSize=${cacheSizeKb}KB")
+    }
+
+    /**
+     * Makes room for every icon the home screen draws, up to a quarter of the heap. A cache smaller than the drawn set
+     * misses on every frame: each reload evicts another icon, so the grid flickers and drains the battery.
+     * ponytail: past that ceiling (512 apps at a 128 MB class) the loop returns; smaller bitmaps would be the next step.
+     */
+    fun reserve(iconCount: Int) {
+        val ceilingKb = (memoryClassMb * 1024) / 4
+        val wantedKb = (iconCount * ICON_SIZE_KB).coerceAtMost(ceilingKb).coerceAtLeast(cacheSizeKb)
+        if (wantedKb != cache.maxSize()) cache.resize(wantedKb)
     }
 
     /**

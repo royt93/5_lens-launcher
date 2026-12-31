@@ -135,6 +135,7 @@ class RAppsSingleton private constructor() {
     /** Commits one immutable app/icon generation as a single synchronized operation. */
     fun replaceSnapshot(apps: List<App>, icons: Map<String, Bitmap>) {
         synchronized(this) {
+            if (apps.isNotEmpty()) com.mckimquyen.util.BitmapCache.reserve(apps.size)
             icons.forEach { (iconCacheKey, icon) ->
                 com.mckimquyen.util.BitmapCache.put(iconCacheKey, icon)
             }

@@ -3,6 +3,8 @@ package com.mckimquyen.util
 import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
+import com.mckimquyen.app.RAppsSingleton
+import com.mckimquyen.model.App
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -129,5 +131,20 @@ class BitmapCacheMemoryBudgetTest {
             "expected every one of $appCount icons to still be cached, but evicted: $missing",
             missing.isEmpty()
         )
+    }
+
+    @Test
+    fun `every icon of the current app list fits even beyond the base budget`() {
+        setMemoryClass(128) // base budget: 256 icons
+        BitmapCache.init(context)
+        BitmapCache.clear()
+        val apps = (0 until 300).map { App(packageName = "p$it", name = "n$it", iconCacheKey = "many#$it") }
+        val icon = Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888)
+
+        RAppsSingleton.instance.replaceSnapshot(apps, apps.associate { it.iconCacheKey to icon })
+
+        assertEquals("an evicted icon is reloaded and evicts another, forever", 300, apps.count { BitmapCache.get(it.iconCacheKey) != null })
+        assertTrue("never more than a quarter of the heap", BitmapCache.maxSizeKb() <= 128 * 1024 / 4)
+        RAppsSingleton.instance.clearAllData()
     }
 }
