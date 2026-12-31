@@ -512,8 +512,11 @@ public class ActHome extends ActBase implements LensViewHolderHost, HomeQuickAct
             // lower rows sat under it: the bottom padding is whichever is taller, the bars or the keyboard.
             View searchContent = findViewById(R.id.searchContent);
             int searchBottomInset = Math.max(systemBars.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom);
-            if (searchContent != null && searchContent.getPaddingBottom() != searchBottomInset) {
-                searchContent.setPadding(0, 0, 0, searchBottomInset);
+            // The landscape 3-button bar sits on one side and hid the right end of the results.
+            if (searchContent != null && (searchContent.getPaddingBottom() != searchBottomInset
+                    || searchContent.getPaddingLeft() != systemBars.left
+                    || searchContent.getPaddingRight() != systemBars.right)) {
+                searchContent.setPadding(systemBars.left, 0, systemBars.right, searchBottomInset);
             }
 
             searchBar.post(() -> {

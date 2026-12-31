@@ -3,6 +3,9 @@ package com.mckimquyen.ui
 import android.content.DialogInterface
 import android.os.Looper
 import android.view.View
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.mckimquyen.app.RApplication
 import com.mckimquyen.app.RAppsSingleton
 import com.mckimquyen.model.App
@@ -265,6 +268,19 @@ class ActHomeLensConsistencyTest {
         shadowOf(Looper.getMainLooper()).idle()
 
         assertEquals(px(64), list.paddingLeft)
+    }
+
+    @Test
+    fun `search results stay clear of a side navigation bar`() {
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(30, 0, 100, 0))
+            .build()
+
+        ViewCompat.dispatchApplyWindowInsets(home.findViewById(com.mckimquyen.R.id.rootLayout), insets)
+
+        val content = home.findViewById<View>(com.mckimquyen.R.id.searchContent)
+        assertEquals(30, content.paddingLeft)
+        assertEquals(100, content.paddingRight)
     }
 
     @Test
