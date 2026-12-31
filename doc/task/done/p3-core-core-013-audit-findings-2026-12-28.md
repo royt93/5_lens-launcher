@@ -441,6 +441,13 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - TECNO KJ7, Android 14, same signed release: disclosure, then the system prompt with Precise; "Only this time" showed the real Wi-Fi name. Flashlight on then off with no camera permission. 0 app crashes. The launcher was not installed before and was removed afterwards.
 - TECNO KJ7, Android 14, debug build: 78 related instrumented tests pass (import, backup, search, permissions, icon pack). Signed release: contacts disclosure, system prompt, a matching contact appeared and opened the dialer. 0 app crashes. Launcher removed again.
 
+## Round 40 (final review, upgrade from 2026.04.06)
+
+- Independent review of `4af65d23..d156038b`: no release blocker. Left open, all on the Android 17 path or the disclosure: a refused location button closes the dialog with no message (suspected dead end after repeated refusals); the button is not resized on rotation (suspected); the disclosure stays open after the search panel closes.
+- Tag `v2026.12.31` moved to `d156038b`, the code of the built AAB (owner's pick).
+- Upgrade on Pixel: a build from `release20260406` with icon size 40 and two hidden apps, then `install -r` of the 2026.12.31 release APK, both signed with the debug key. Size and hidden apps kept, language sheet shown once, Home opened, 0 app crashes, 0 ANR. Not the Play-signed build; whether `release20260406` is what Play serves is not verified.
+- Release notes: `doc/RELEASE_NOTES_2026.12.31.md`.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
