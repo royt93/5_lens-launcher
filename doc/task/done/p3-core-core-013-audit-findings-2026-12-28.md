@@ -438,7 +438,7 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - Host suite 2411, 0 failures; lint 0 errors, 9 warnings. Tests red first; removing the disclosure step turns 5 of them red.
 - Pixel release, owner tapped the button: location granted, the `wifi name` row showed the real network name. The grant was gone once the app was closed, and the row offered the button again.
 - Pixel release, contacts: disclosure, then the system prompt; a matching contact appeared and opened the dialer. Permission revoked afterwards. 0 app crashes.
-- Not yet run: Android 14 (TECNO) for the pre-17 permission path.
+- TECNO KJ7, Android 14, same signed release: disclosure, then the system prompt with Precise; "Only this time" showed the real Wi-Fi name. Flashlight on then off with no camera permission. 0 app crashes. The launcher was not installed before and was removed afterwards.
 
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
