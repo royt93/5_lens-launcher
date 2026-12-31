@@ -410,6 +410,13 @@ The owner picked all three fixes and chose "unlock, then import everything" for 
 - Locked import on the signed release (Pixel, built at `be09b97b`): a 2-lens file over 3 lenses with "Lens 1" locked. Cancel at the system prompt left all 3 lenses; the prompt named "Lens 1"; after the owner's fingerprint the workspace had the file's 2 lenses and "Lens 1" was still locked. 0 app crashes. An earlier attempt stopped because Facebook came to the foreground at the file picker. Debug build restored, exported files removed.
 - Independent read-only review of the diff: no serious defect. The unlock prompt now names the locked lenses (it showed "Import layout") and the cancel test waits for a late write. Known limit, older than this change: if the file drops every unlocked lens, the only lens left is the locked one; it can be unlocked in lens management.
 
+## Round 37 (locked-only import, release 2026.12.31)
+
+- An import that would leave only locked lenses is now refused, before the unlock prompt and again in the store (`4af65d23`), so the limit noted in round 36 is closed. Tests red first; host suite 2399, 0 failures; lint 0 errors, 9 warnings.
+- Version 2026.12.31 (20261231). Signed AAB 11.4 MB built from this code, R8 margin check OK, signing contract OK.
+- Pixel smoke of this build: install, cold start, export and adding a lens worked. The refusal toast was not observed on the device: the phone came into use before the import step, so the run stopped there.
+- Owner decision: ship this build. Deferred to a later version: audit of search and quick actions.
+
 ## Acceptance criteria
 - [x] Polaroid OOM: red test, catch in `runExportGuarded`.
 - [x] Lens workspace DB failure: red test, guarded create/rename/delete/seed, `onDone` not called after a failure.
